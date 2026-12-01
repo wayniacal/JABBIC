@@ -2,6 +2,8 @@
 
 What the cover is *for*. Every later keep or cut is judged against this. Answer on the `> **You:**` lines; a few words each is enough. The LLM drafts suggestions under each heading from the analysis; you correct them.
 
+In delegate mode (PLAYBOOK §Two modes), the LLM writes the answers: it replaces each `> **You:**` with `> **Decided (LLM, delegated):**`, and logs each section as a CR whose `You` field quotes the human's delegating words. Worked examples: `examples/tardy-boys/00-brief.md`, `pardy-boys/00-brief.md`, `bardy-boys/00-brief.md`.
+
 ## B1. What is the cover for?
 
 The one or two things a reader should get from it that the original doesn't give them, or gives badly.

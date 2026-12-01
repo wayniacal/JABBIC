@@ -2,6 +2,8 @@
 <!-- The unprimed cold-read prompt ("Prompt D" on Alongside Night). PLAYBOOK §The revision loop.
      Copy it into DIR/prompt.md beside DIR/manuscript.md, replace DIR, TITLE, N, W and n, and delete this comment:
      the file must hold only what the reader should read. Change nothing else between rounds, or the grades stop being comparable.
+     n is the round and the reader's letter: FR1a and FR1b for round 1's two readers, FR0a and FR0b for the baseline
+     read of the source; records.py review reads these IDs. TITLE is the bare title (cover.py --title), never "(a cover of …)".
      It never names a defect class (no VOICE): a checklist primes what it names (CR-181). -->
 
 You are an experienced, exacting first reader of a novel manuscript: the kind an editor trusts to say whether a book is ready. The whole manuscript is in `DIR/manuscript.md`: *TITLE*, N chapters, about W words. Read only that file. Don't search the web, and don't open any other file or directory on this machine. If you recognize the title, judge only this text, as if you'd never seen another version.
