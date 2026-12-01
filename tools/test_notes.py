@@ -88,6 +88,21 @@ with tempfile.TemporaryDirectory() as t:
         "- ¶3 SLOW" in Path(notes).read_text(encoding="utf-8"),
         Path(notes).read_text(encoding="utf-8"),
     )
+    # Line-final dashes join without a space; the offsets used to drift a character each,
+    # and a quote late in a chapter landed in the paragraph before its own.
+    dash = os.path.join(t, "dash")
+    write(
+        os.path.join(dash, "ch01.txt"),
+        "canon 1\n\nI\n\n" + "He began to say—\n\n" * 4 + "Stop it now please.\n",
+    )
+    dnotes = os.path.join(t, "d", "ch01.md")
+    write(dnotes, '- ¶6 X — "Stop it now please" — the last paragraph\n')
+    rc, out = run("checkquotes.py", dash, dnotes)
+    check(
+        "checkquotes: no drift after line-final dashes",
+        rc == 0 and "MOVED" not in out and "CHECK" not in out,
+        out,
+    )
     pnotes = os.path.join(t, "p", "ch01.md")
     write(pnotes, '- p.1 X — "Scrooge signed it on" — page 2\n- ¶7 X — "Marley was dead to"\n')
     rc, out = run("checkquotes.py", paged, pnotes)
