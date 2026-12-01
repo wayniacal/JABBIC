@@ -142,6 +142,43 @@ def page_kept(ch, a, b):
     return kept_words(MARK.sub(" ", t))
 
 
+# Canon from ingest.py has no page markers: there LB and DZ ranges are paragraphs,
+# numbered as applyedits.py --list numbers them (P1 is the chapter heading).
+PAGED = any(MARK.search(t) for t in src.values())
+SPAN = re.compile(r"Ch ?(\d+)|(p\.|¶|P)?~?(\d+)(?: ?[\u2013-] ?(?:p\.|¶|P)?~?(\d+))?")
+
+
+def spans(s, ch=None, bare=False):
+    """[(chapter, first, last)] in s: "Ch6 p.53\u201362 + Ch7 p.63", "Ch19 P2\u2013P18 + P23",
+    "Ch9 ¶28 and ¶42". A number needs a p., ¶ or P mark unless bare (an LB table's own
+    column, "219, 226"); "Ch N" sets the chapter for what follows."""
+    out = []
+    for m in SPAN.finditer(s):
+        if m.group(1):
+            ch = int(m.group(1))
+        elif ch is not None and (bare or m.group(2)):
+            a = int(m.group(3))
+            out.append((ch, a, int(m.group(4) or a)))
+    return out
+
+
+def span_kept(sp):
+    n = k = 0
+    for ch, a, b in sp:
+        if PAGED:
+            x = page_kept(ch, min(a, b), max(a, b))
+        else:
+            x = kept_words(" ".join(src[ch].split("\n")[i] for i in para_lines(ch)[a - 1 : b]))
+        n += x[0]
+        k += x[1]
+    return n, k
+
+
+def para_lines(ch):
+    """Line indexes of chapter ch's paragraphs in canon (one paragraph per non-blank line)."""
+    return [i for i, x in enumerate(src[ch].split("\n")) if x.strip()]
+
+
 low = read(B + "/03-low-level.md", "")
 out = []
 p = out.append
@@ -155,7 +192,7 @@ p(
 p("")
 
 # --- 1. flagged problems and strengths --------------------------------------
-ITEM = re.compile(r"^- \*\*((PR|ST)-(\d+)\.(\d+))\*\* (?:(p\.\S+) )?(.*)$", re.M)
+ITEM = re.compile(r"^- \*\*((PR|ST)-(\d+)\.(\d+))\*\* (?:((?:p\.|¶)\S+) )?(.*)$", re.M)
 
 
 def quotes(rest):
@@ -291,70 +328,83 @@ for label, rx in KINDS if tone else ():
 if tone:
     p("")
 
-# --- 3. lectures and dead zones, by printed page ---------------------------
+# --- 3. lectures and dead zones, by printed page or paragraph ---------------
 pace = read(B + "/06-pacing-map.md", "")
 LB = list(
     re.finditer(
-        r"^\| (LB-\d+) \| (\d+) \| ([\d, \u2013-]+?) \| ([\d,]+) \| ([^|]+) \| ([^|]+) \|",
+        r"^\| (LB-\d+) \| (\d+) \| ([^|]+?) \| ([\d,]+) \| ([^|]+) \| ([^|]+) \|",
         pace,
         re.M,
     )
 )
 DZ = list(re.finditer(r"^\| (DZ-\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|", pace, re.M))
-if LB or DZ:
-    p("## Lectures and dead zones, by printed page")
+# The list form: "- LB-4 Ch5 ¶29\u2013¶38, about 440 words: what it is".
+LIST = {
+    k: list(re.finditer(rf"^- \*{{0,2}}({k}-\d+)\*{{0,2}} (Ch ?\d[^:\n]*): (.*)$", pace, re.M))
+    for k in ("LB", "DZ")
+}
+unit = "printed page" if PAGED else "paragraph"
+if LB or DZ or LIST["LB"] or LIST["DZ"]:
+    p(f"## Lectures and dead zones, by {unit}")
     p("")
     p(
         "Words on the listed pages of the book, and how many survive verbatim. The pages "
         "also hold some non-lecture text, so this is approximate."
+        if PAGED
+        else "Words in the listed paragraphs of the book, and how many survive verbatim."
     )
     p("")
 tot = [0, 0]
-if LB:
+if LB or LIST["LB"]:
     p("- Lecture budget (LB):")
 for m in LB:
     ch = int(m.group(2))
-    n = k = 0
-    for part in m.group(3).split(","):  # "219, 226" is two pages, not a range
-        r = [int(x) for x in re.findall(r"\d+", part)]
-        x = page_kept(ch, min(r), max(r))
-        n += x[0]
-        k += x[1]
+    n, k = span_kept(spans(m.group(3), ch, bare=True))
     tot[0] += n
     tot[1] += k
     p(
-        "  - {}, book Ch{:d} p.{}, {}: {:d} words on the pages, {:d} survive ({}). Analysis "
-        "said: {}.".format(
+        "  - {}, book Ch{:d} {}{}, {}: {:d} words {}, {:d} survive ({}). Analysis said: {}.".format(
             m.group(1),
             ch,
+            "p." if PAGED else "",
             m.group(3).strip(),
             m.group(5).strip(),
             n,
+            "on the pages" if PAGED else "in the paragraphs",
             k,
             pct(k, n),
             m.group(6).strip().replace("**", ""),
         )
     )
-if LB:
-    p(f"  - All lecture pages: {tot[0]:d} words, {tot[1]:d} survive ({pct(tot[1], tot[0])}).")
+for m in LIST["LB"]:
+    n, k = span_kept(spans(m.group(2)))
+    tot[0] += n
+    tot[1] += k
+    p(
+        f"  - {m.group(1)}, {m.group(2).strip()} ({m.group(3).strip()}): {n:d} words, "
+        f"{k:d} survive ({pct(k, n)})."
+    )
+if LB or LIST["LB"]:
+    p(
+        f"  - All lecture {'pages' if PAGED else 'paragraphs'}: {tot[0]:d} words, "
+        f"{tot[1]:d} survive ({pct(tot[1], tot[0])})."
+    )
 dz = [0, 0]
-if DZ:
+if DZ or LIST["DZ"]:
     p("- Dead zones (DZ):")
-for m in DZ:
-    n = k = 0
-    for ch, a, b in re.findall(r"Ch(\d+) p\.(\d+)(?:\u2013(\d+))?", m.group(2)):
-        x = page_kept(int(ch), int(a), int(b or a))
-        n += x[0]
-        k += x[1]
+for m, where, what in [(m, m.group(2), m.group(4)) for m in DZ] + [
+    (m, m.group(2), m.group(3)) for m in LIST["DZ"]
+]:
+    n, k = span_kept(spans(where))
     dz[0] += n
     dz[1] += k
     p(
-        f"  - {m.group(1)}, {m.group(2).strip()} ({m.group(4).strip()}): {n:d} words, {k:d} "
+        f"  - {m.group(1)}, {where.strip()} ({what.strip()}): {n:d} words, {k:d} "
         f"survive ({pct(k, n)})."
     )
-if DZ:
+if DZ or LIST["DZ"]:
     p(f"  - All dead zones: {dz[0]:d} words, {dz[1]:d} survive ({pct(dz[1], dz[0])}).")
-if LB or DZ:
+if LB or DZ or LIST["LB"] or LIST["DZ"]:
     p("")
 
 # --- 4. beats by tag, against the chapter specs' cut lists ------------------
@@ -371,7 +421,7 @@ for f in glob.glob(B + "/09-spec/ch*.md"):
             j = b.split(".")[-1] if b else i
             for k in range(int(i), int(j) + 1):
                 cut.add(f"{ch}.{k:d}")
-beats = re.findall(r"^- (\d{2}\.\d+) p\.\S+ \[([A-Z/ -]+)\]", low, re.M)
+beats = re.findall(r"^- (\d{2}\.\d+) (?:p\.|¶)\S+ \[([A-Z/ -]+)\]", low, re.M)
 if beats:
     p("## Beats, by tag (from the chapter specs' cut lists)")
     p("")

@@ -22,20 +22,24 @@ PRICE = {
     "opus": (4.00, 20.00, 5.00, 0.20),  # Claude Opus 5.5
     "haiku": (0.10, 0.50, 0.125, 0.01),  # Claude Haiku 5.5, prompts up to 100K tokens
 }
-KINDS = [  # (label, title regex), first match wins
-    ("reading notes on the source", r"^Notes ch"),
-    ("analysis documents", r"Timeline|Pacing map|Ideas-vs-expression"),
-    ("chapter specs", r"^Specs |Audit 24|Apply (SQ|follow-up) answers"),
-    ("drafting chapters", r"^Draft Ch|^Ch\d+ as an edit script"),
-    ("whole-book review passes", r"^Pass"),
-    ("applying review fixes", r"^Apply pass fixes"),
-    ("web research", r"."),
+KINDS = [  # (label, keywords in the subagent's title, case ignored); first match wins
+    ("baseline reads of the source", r"\bbaseline"),
+    ("cold and informed reads", r"\b(cold|fresh|informed) read"),
+    ("synthesis", r"synthes|summar|gather"),
+    ("reading notes on the source", r"\bnotes\b|\breader\b|\breading\b"),
+    ("maps and analysis documents", r"\bmaps?\b|timeline|pacing|ideas|dependenc|analysis"),
+    ("chapter specs", r"\bspecs?\b|\baudit"),
+    ("applying review fixes", r"\bfix(es)?\b|\bapply\b|\breview ?\d|\bround\b"),
+    ("compile passes", r"\bcompile\b|\bpass\b|continuity"),
+    ("drafting chapters", r"\bdraft|edit script|recycl"),
+    ("web research", r"research|prior art|precedent|\bweb\b"),
+    ("other", r"."),
 ]
 
 
 def kind(title):
     for label, rx in KINDS:
-        if re.search(rx, title or ""):
+        if re.search(rx, title or "", re.I):
             return label
 
 

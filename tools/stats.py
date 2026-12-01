@@ -73,6 +73,7 @@ for md in chapters:
                     "CUT": "CUT",
                     "FIX": "FIX",
                     "SEAM": "SEAM",
+                    "STYLE": "STYLE",
                 }.get(tag, "OTHER")
                 reasons[tag] = reasons.get(tag, 0) + 1
                 q = re.findall(r'"((?:[^"\\]|\\.)*)"', s.split("#")[0])
@@ -129,10 +130,12 @@ p(
     )
 )
 p(
-    "- Edit-script operations: {:d}. By reason tag: {}. (OTHER: no tag in the comment; Ch1 "
-    "was scripted before tags existed, so its reasons are only in ch01.side.md.)".format(
+    "- Edit-script operations: {:d}. By reason tag: {}. (OTHER: no tag in the comment{}.)".format(
         tot["ops"],
         ", ".join("{} {:d}".format(*kv) for kv in sorted(reasons_tot.items(), key=lambda x: -x[1])),
+        "; Ch1 was scripted before tags existed, so its reasons are only in ch01.side.md"
+        if os.path.basename(os.path.abspath(root)) == "alongside-night"
+        else "",
     )
 )
 p(
@@ -169,13 +172,17 @@ for f in sorted(
     if "followups" in f and n in snaps:
         continue
     snaps.setdefault(n, f)
-keep = fix = other2 = 0
+keep = fix = other2 = delegated_answers = 0
 letters = {}
+# Under delegation the LLM answers on the same lines, marked "(LLM, delegated) keep."
+DELEGATED = re.compile(r"^\(llm, delegated\)\s*")
 lean_follow = lean_against = 0
 for _n, f in sorted(snaps.items()):
     t = read(f)
     for m in re.finditer(r"You \(keep / fix\):\s*(.*)", t):
         a = m.group(1).strip().lower()
+        delegated_answers += bool(DELEGATED.match(a))
+        a = DELEGATED.sub("", a)
         if a.startswith("keep"):
             keep += 1
         elif a.startswith("fix"):
@@ -190,6 +197,8 @@ for _n, f in sorted(snaps.items()):
         if not m:
             continue
         a = m.group(1).strip().lower()
+        delegated_answers += bool(DELEGATED.match(a))
+        a = DELEGATED.sub("", a)
         lm = re.search(
             r"\(([a-d])\)\s*(?:as drafted|keep|cut|restore|\*\*|[^\n]*?\*\*LLM lean)", item
         )
@@ -217,6 +226,8 @@ p(
     )
 )
 p(f"- Where an LLM lean was marked: followed {lean_follow:d}, went against it {lean_against:d}.")
+if delegated_answers:
+    p(f"- Answered by the LLM under the human's delegation: {delegated_answers:d}.")
 p("")
 
 # --- decisions (if the book has a decision log) ------------------------------

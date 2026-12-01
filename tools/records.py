@@ -17,10 +17,11 @@ Change request (one top-level bullet, then nested fields):
 
 Status: PROPOSED, OPEN, ACCEPTED, REJECTED, SUPERSEDED, DEPRECATED, optionally
 followed by a note in parentheses. Review item: a bullet whose bold head starts
-with an ID (FR-3, PA-12, M-1, Q1, B3, 2.4, ...). A head written "ID · title" is
-always an item and needs exactly one "You:" line; any other bold ID counts only
-if it has one. IDs are unique within a section (Q1 may recur per chapter).
-Optional "Status: applied | stet | superseded | open".
+with an ID (FR-3, FR1a-2, PA-12, CP-A1-1, M-1, Q1, B3, 2.4, ...); a letter
+after the round number (FR1a, FR1b) keeps two readers of one round apart. A
+head written "ID · title" is always an item and needs exactly one "You:" line;
+any other bold ID counts only if it has one. IDs are unique within a section
+(Q1 may recur per chapter). Optional "Status: applied | stet | superseded | open".
 
 Exit 1 on errors; warnings don't fail. --strict also lists entries with no date,
 and every legacy entry by name.
@@ -116,7 +117,8 @@ def lint_review(text):
     es = entries(
         text,
         r"^\s*- "
-        r"\*\*((?:[A-Z]+[0-9]*-)?[0-9]+(?:\.[0-9]+)*[A-Z]?|[A-Z]+-[A-Z0-9]+|Q[0-9]+)\b([^*]*)\*\*",
+        r"\*\*((?:[A-Z]+[0-9]*[a-z]?-)?[0-9]+(?:\.[0-9]+)*[A-Z]?|[A-Z]+(?:-[A-Z0-9]+)+|Q[0-9]+)\b"
+        r"([^*]*)\*\*",
     )
     heads = [(i, s) for i, s in enumerate(text.split("\n"), 1) if s.startswith("#")]
     seen, items = {}, 0

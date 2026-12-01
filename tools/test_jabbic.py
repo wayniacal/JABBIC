@@ -248,6 +248,61 @@ with tempfile.TemporaryDirectory() as t:
         "",
     )
 
+# cover.py: the whole cover as one file; --title for a cold read; --source for the baseline.
+with tempfile.TemporaryDirectory() as t:
+    b, j = os.path.join(t, "book"), os.path.join(t, "c.jabbic")
+    book(
+        b,
+        source="canon 1\n\nI: The Start\n\nMarley was dead.\n\nScrooge knew it.\n",
+        edits='title Ch 01 · The Start\nsrc 1\nP2\n  swap "dead" => "gone"   # FIX: test\nP3\n',
+    )
+    with open(os.path.join(b, "book.toml"), "w", encoding="utf-8") as f:
+        f.write('title = "Marley (a cover of A Carol)"\n')
+    run("export", b, j)
+
+    def cover(*args):
+        r = subprocess.run(
+            [sys.executable, "-I", os.path.join(HERE, "cover.py"), *args],
+            capture_output=True,
+            text=True,
+        )
+        return r.returncode, r.stdout + r.stderr
+
+    out = os.path.join(t, "out.md")
+    code, msg = cover(b, j, out)
+    got = Path(out).read_text(encoding="utf-8")
+    check("cover: exit 0", code == 0, msg)
+    check(
+        "cover: book.toml title, bare chapter heading",
+        got == "# Marley (a cover of A Carol)\n\n## Chapter 1\n\n"
+        "Marley was gone.\n\nScrooge knew it.\n",
+        got,
+    )
+    cover(b, j, out, "--titles", "--title", "Marley")
+    got = Path(out).read_text(encoding="utf-8")
+    check(
+        "cover: --title replaces the first line; --titles keeps the script's title",
+        got.startswith("# Marley\n\n## Chapter 1: The Start\n\nMarley was gone.\n"),
+        got,
+    )
+    code, msg = cover("--source", b, out, "--title", "A Carol")
+    got = Path(out).read_text(encoding="utf-8")
+    check(
+        "cover --source: canon's heading paragraph heads each chapter, no .jabbic",
+        code == 0
+        and got == "# A Carol\n\n## I: The Start\n\nMarley was dead.\n\nScrooge knew it.\n",
+        msg + got,
+    )
+    code, msg = cover("--source", os.path.join(b, "work", "source"), out)
+    check(
+        "cover --source: a canon directory directly, titled by its name",
+        code == 0
+        and Path(out).read_text(encoding="utf-8").startswith("# source\n\n## I: The Start"),
+        msg,
+    )
+    code, msg = cover("--source", t, out)
+    check("cover --source: no canon is an error", code != 0 and "no work/source" in msg, msg)
+
 # The signature's rarity and word rules, directly.
 spec = importlib.util.spec_from_file_location("jabbic", TOOL)
 jb = importlib.util.module_from_spec(spec)

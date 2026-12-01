@@ -9,7 +9,7 @@ inside a 5-word run found in the source: kept >= 90%, new <= 10%.
 
 The ledger counts every habit in spec/vocab.toml and BOOK/vocab.toml per
 10,000 words. A habit with scope "narration" counts outside “quoted speech”
-only, per 10,000 words of narration.
+and verse (a paragraph set in *italics*) only, per 10,000 words of narration.
 
 The seam detector scores each new or mixed paragraph of 10+ words: per-word
 rates of a few habits plus mean sentence length, each z-scored against the
@@ -35,6 +35,7 @@ KEPT, NEW = 0.9, 0.1
 MIN_WORDS = 10  # 25 missed the clipped voice, which writes short paragraphs (0.5 experiment)
 FEATURES = ("contraction-narration", "ly-adverb", "short-sentence", "withholding", "said-bookism")
 QUOTE = re.compile(r"“[^”]*(?:”|$)")
+VERSE = re.compile(r"\*[^*]+\*")
 SENT = re.compile(r'(?<=[.!?…])[”\u2019"\']?\s+')
 
 
@@ -43,7 +44,8 @@ def words(s):
 
 
 def narration(s):
-    return QUOTE.sub(" ", s)
+    """s without quoted speech; empty for verse, a paragraph set in italics (*...*)."""
+    return "" if VERSE.fullmatch(s.strip()) else QUOTE.sub(" ", s)
 
 
 def sentences(s):

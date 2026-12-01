@@ -114,10 +114,13 @@ def scan(voc, book):
                     types[t.strip()] += 1
         for m in ID.finditer(s):
             g = m.group(1)
+            # A beat-mix count in a pacing table ("PLO5", "STR1") abbreviates a tag or type.
+            short = len(g) >= 3 and "-" not in m.group(0)
             if (
                 g in voc["prefix"]
                 or g in voc.get("score", {})
                 or any(t.startswith(g) for t in voc.get("tag", {}))
+                or (short and any(t.startswith(g) for t in voc["type"]))
             ):
                 continue
             if g not in voc["prefix"]:
