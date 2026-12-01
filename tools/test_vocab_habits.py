@@ -270,5 +270,26 @@ with tempfile.TemporaryDirectory() as t:
         out,
     )
 
+
+# The core vocabulary is found through a symlinked tools dir (a book repo's tools -> JABBIC/tools).
+with tempfile.TemporaryDirectory() as t:
+    os.symlink(HERE, os.path.join(t, "tools"))
+    r = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            os.path.join(t, "tools", "vocab.py"),
+            "check",
+            os.path.join(t, "nobook"),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    check(
+        "vocab: core found through a symlinked tools dir",
+        "No such file" not in r.stderr,
+        r.stderr[-300:],
+    )
+
 print("ALL PASS" if not fails else f"{len(fails):d} FAILED")
 sys.exit(1 if fails else 0)

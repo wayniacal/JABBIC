@@ -19,7 +19,8 @@ import re
 import sys
 import tomllib
 
-CORE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "spec", "vocab.toml")
+# realpath: a book repo may reach the tools through a symlink (lit-remix/tools -> JABBIC/tools)
+CORE = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "spec", "vocab.toml")
 TABLES = ("prefix", "type", "habit", "tag", "score")
 BASE = "https://jabbic.invalid/vocab/0.5/"
 
