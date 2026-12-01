@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prototype .jabbic exporter and builder (file format 0.5, JABBIC release 0.6; spec: ~/src/JABBIC/DESIGN.md).
+"""Prototype .jabbic exporter and builder (file format 0.5, JABBIC release 0.6; spec: spec/DESIGN.md).
 Older versions of this tool are in tools/attic/; this one builds 0.1 to 0.5 files.
 
   python3 -I tools/jabbic.py export BOOKDIR OUT.jabbic   # bundle 10-draft/chNN.edits

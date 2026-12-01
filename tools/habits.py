@@ -7,7 +7,7 @@ Source: BOOK/work/source/ch*.txt. Cover: FILE, else BOOK/10-draft/chNN.md.
 A cover paragraph is kept, new or mixed by the share of its words that sit
 inside a 5-word run found in the source: kept >= 90%, new <= 10%.
 
-The ledger counts every habit in tools/vocab.toml and BOOK/vocab.toml per
+The ledger counts every habit in spec/vocab.toml and BOOK/vocab.toml per
 10,000 words. A habit with scope "narration" counts outside “quoted speech”
 only, per 10,000 words of narration.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""JABBIC vocabulary: the core (tools/vocab.toml) plus a book's extensions (BOOK/vocab.toml).
+"""JABBIC vocabulary: the core (spec/vocab.toml) plus a book's extensions (BOOK/vocab.toml).
 
   python3 -I tools/vocab.py check BOOK        # errors, then undeclared terms in the analysis
   python3 -I tools/vocab.py skos BOOK > v.ttl # the merged vocabulary as SKOS Turtle
@@ -18,7 +18,7 @@ import re
 import sys
 import tomllib
 
-CORE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vocab.toml')
+CORE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'spec', 'vocab.toml')
 TABLES = ('prefix', 'type', 'habit', 'tag', 'score')
 BASE = 'https://jabbic.invalid/vocab/0.5/'
 

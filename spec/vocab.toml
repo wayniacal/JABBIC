@@ -1,4 +1,4 @@
-# JABBIC core vocabulary (release 0.5). Spec: ~/src/JABBIC/DESIGN.md §Vocabulary.
+# JABBIC core vocabulary (release 0.5). Spec: DESIGN.md §Vocabulary.
 #
 # Three kinds of terms:
 #   [prefix.X]  a typed ID family (A1, PR-03.4, CR-12 …)
