@@ -20,7 +20,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+# realpath: the tools may be reached through a symlink (see CLAUDE.md, Gotchas).
+HERE = os.path.dirname(os.path.realpath(__file__))
 FIXTURE = os.path.join(os.path.dirname(HERE), "examples", "a-christmas-carol", "fixture")
 TOOL = os.path.join(HERE, "applyedits.py")
 fails = 0

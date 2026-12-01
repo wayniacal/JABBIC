@@ -55,6 +55,7 @@ fish: `fish_add_path ~/.local/share/mise/shims`. Any shell, one command:
 
 ## Gotchas
 
+- Book workshops reach these tools through a symlink (`~/src/lit-remix/tools -> ../JABBIC/tools`). Any path that leaves `tools/` (to `spec/`, `examples/`) must start from `os.path.realpath(__file__)`, not `abspath`; `test_vocab_habits.py` checks one such path through a symlink.
 - pyright strict isn't in `just check` yet; the tools need a typing pass (or the Rust port) first; until then ruff is the oracle. On 2026-12-01: 3,075 errors, nearly all `reportUnknown*` and missing parameter types (`uv run pyright tools examples`).
 - Books call the tools with the system `python3` (3.11 on this machine), not mise's 3.12. ruff's `target-version` is `py311` so its fixes stay 3.11-safe: inside an f-string's braces, use the other quote character.
 - String literals spell `’`, `‘`, `–` and the no-break space as `\u2019`, `\u2018`, `\u2013` and `\u00a0` (ruff RUF001). In raw strings that escape is read by `re`, not by Python, so those raw strings work only as regular expressions.
