@@ -1,8 +1,8 @@
 # JABBIC design
 
-Release 0.6; the `.jabbic` file format is 0.5, and align maps a cover onto another edition (goal G3).
+Release 0.7; the `.jabbic` file format is still 0.5 (0.7 changed the repo, the process and the project-side tools, not the file or any built byte).
 
-JABBIC (Judge A Book By Its Cover): a deterministic engine for book covers, meaning a remix of a source text, plus the documented workflow that produces them. First drafted 2026-11-27; this is the current spec, made current on 2026-11-28. Each earlier release's spec is kept in `history/` (`DESIGN-0.1.md` to `DESIGN-0.5.md`). The prototype is the Python tooling in this repo's `tools/`, which made the Alongside Night cover: `tools/jabbic.py` (export, build, check, stats; it reads 0.1 to 0.4 files), `tools/ingest.py` (canon from a clean epub), `tools/records.py` (checks the record schema) and `tools/cover.py` (the readable cover). Superseded tools are in `tools/attic/`. The operational workflow, for an agent with no memory of earlier sessions, is `../process/PLAYBOOK.md`.
+JABBIC (Judge A Book By Its Cover): a deterministic engine for book covers, meaning a remix of a source text, plus the documented workflow that produces them. First drafted 2026-11-27; this is the current spec, made current on 2026-12-01. Each earlier release's spec is kept in `history/` (`DESIGN-0.1.md` to `DESIGN-0.6.md`). The prototype is the Python tooling in this repo's `tools/`, which made the Alongside Night cover and the three *Tower Treasure* covers in `../examples/`: `tools/jabbic.py` (export, build, check, stats; it reads 0.1 to 0.4 files), `tools/ingest.py` (canon from a clean epub), `tools/records.py` (checks the record schema) and `tools/cover.py` (the readable cover). Superseded tools are in `tools/attic/`. The operational workflow, for an agent with no memory of earlier sessions, is `../process/PLAYBOOK.md`.
 
 Changes by release, newest first: `CHANGELOG.md`.
 
@@ -166,20 +166,25 @@ Finish with the current tools. Export the .jabbic in a last pass. An exporter re
 - Q3. **Decided 2026-11-28: beside it.** Review files (side files, decision log, review rounds) live next to the `.jabbic`, and tools read both. The `.jabbic` stays the minimal reproducible artifact.
 - Q4. **Decided 2026-11-28: the repo is `JABBIC`, private for now.** The name is free on crates.io; the phrase "judge a book by its cover" appears in a few unrelated GitHub repos. **License, decided 2026-11-28: Apache-2.0 for the code; CC0 for the spec and the vocabulary**, so anyone can adopt the format without conditions.
   - **Remotes, 2026-12-01:** private GitHub repos `wayniacal/JABBIC` and `wayniacal/lit-remix` (the human: "ltes pus hto private repos. i think even lit-remix is okay since it is private").
-- Q5. **Consolidation: decided 2026-12-01, done the same day.** The human, earlier: "down the line I think actually JABBIC is the whole process and should have the playbook etc, think about if/how you would consolidated". Then, on the LLM's proposal: "lets consolidate. books research and logs stay in the separate … directory … cc0 spec. dont move lit-remix."
+- Q5. **Consolidation: decided 2026-12-01, done the same day (release 0.7).** The human, earlier: "down the line I think actually JABBIC is the whole process and should have the playbook etc, think about if/how you would consolidated". Then, on the LLM's proposal: "lets consolidate. books research and logs stay in the separate … directory … cc0 spec. dont move lit-remix."
   - The format alone is a file nobody can produce without the process, and the *Alongside Night* rounds showed the process (the playbook, the two modes, the revision loop, the prompts) is where most of the value is. JABBIC is three layers in one repo: the spec, the process, and a reference implementation. `~/src/lit-remix` stays the workshop, holding the books, the research and the logs, and keeps its own history; it was copied from, not moved.
   - The layout, as built:
     - `README.md`; `CLAUDE.md`, the entry for a fresh agent (`AGENTS.md` is a symlink to it).
     - `spec/`: this file, `CHANGELOG.md` (the "Changes from" sections), `vocab.toml` (the core vocabulary), `history/`.
-    - `process/`: `PLAYBOOK.md`, `lessons.md`, `literature-remix-process.md` and `templates/`.
+    - `process/`: `PLAYBOOK.md`, `lessons.md`, `literature-remix-process.md` and `templates/`, one template per artifact a cover writes.
     - `tools/`: the Python reference implementation and its tests, stdlib only, under the legendary-taste Python lane (ruff in `just check`). A later Rust crate must pass the same conformance fixtures.
-    - `examples/`: *A Christmas Carol* (the align fixture), *The Tower Treasure* (canon from Standard Ebooks and Gutenberg), and three empty cover directories for it.
+    - `examples/`: *A Christmas Carol* (the align fixture), *The Tower Treasure* (canon from Standard Ebooks and Gutenberg), and its three covers.
   - Licenses: Apache-2.0 for `tools/`; CC0 for `spec/` (including `vocab.toml`) and `process/`, so anyone can adopt the format and the workflow.
-  - Left in `lit-remix`: `alongside-night/`, whose source and cover are copyrighted; the process log; the prior-art research; the blog drafts; the book-specific tools (`extract.py`, `paginate.py` and `where`, written for that book's damaged, paginated epub). The playbook still cites *Alongside Night* as a private case study, by path.
-  - What remains:
-    1. Split this file: `format.md` (normative: the `.jabbic` file, fingerprints, the tidy rules, determinism hazards, conformance) and `records.md`, with this file keeping the goals, the rationale and the open questions.
-    2. A public worked example. The Carol cover waits on the human's answers in `examples/a-christmas-carol/00-ideas.md`; the three *Tower Treasure* covers have directories and no brief. Whichever finishes first replaces *Alongside Night* as the playbook's example.
-    3. The test: a fresh agent makes a cover from this repo alone, in a scratch directory, with the human's brief. Where it stalls is what the docs lack.
-    4. The *Alongside Night* goldens: a check script for `lit-remix` that builds its chapters with this repo's tools. When `lit-remix` switches from its own `tools/` copy is the human's call.
-    5. A typing pass (or the Rust port) before pyright strict joins `just check`.
-    6. A remote, and whether the repo goes public: the human's call. *The Tower Treasure* is public domain in the US only, and "Hardy Boys" is a trademark (`examples/the-tower-treasure/README.md`).
+  - Left in `lit-remix`: `alongside-night/`, whose source and cover are copyrighted; the process log; the prior-art research; the blog drafts; the book-specific tools (`extract.py`, `paginate.py` and `where`, written for that book's damaged, paginated epub). The playbook cites *Alongside Night* as a private case study, by path, and never as a template.
+  - What was left to do, and where it stands:
+    1. Split this file: `format.md` (normative: the `.jabbic` file, fingerprints, the tidy rules, determinism hazards, conformance) and `records.md`, with this file keeping the goals, the rationale and the open questions. Open.
+    2. A public worked example. Done: the three *Tower Treasure* covers replace *Alongside Night* as the playbook's examples. The Carol cover still waits on the human's answers in `examples/a-christmas-carol/00-ideas.md`.
+    3. The test: a fresh agent makes a cover from this repo alone. Done 2026-12-01, three times in parallel, each from a kickoff file in delegate mode. All three finished steps 0 to 11 and graded 6 to 7 against the original's 5 to 6 under the same prompt (`../README.md` §Examples). Each `REPORT.md` lists where the docs failed and the tool bugs; release 0.7 fixed them (`CHANGELOG.md`).
+    4. The *Alongside Night* goldens: done, `~/src/lit-remix/alongside-night/tools/check_goldens.py` builds its chapters with this repo's tools.
+    5. pyright: dropped by the human's decision (CLAUDE.md, Gotchas); ruff is the oracle.
+    6. A remote: done, private (Q4). Whether the repo goes public is the human's call (Q6).
+- Q6. **Held for the human** (release 0.7; the LLM decides none of these):
+  - **The family name in published covers.** The Tardy and Bardy covers keep the source's "Hardy" in the body text (233 and 243 times in their built chapters) and use the parody name in the title and the town's nickname; the Pardy cover renamed the family throughout (its CR-6). "Hardy Boys" is a live trademark (`../examples/the-tower-treasure/README.md`). Whether a published body text may keep "Hardy" is outward-facing.
+  - **pardy-boys CR-46:** merge the three tower searches (Ch17–20), or not. Options in `../examples/pardy-boys/11-pass/review3.md` §3; the cover's lean is (c), keep 24 chapters and cut Ch19's search to a paragraph.
+  - **tardy-boys' delegated changes to a setpiece and the ending:** the bomb hoax moved off the fruit seller to the police station door (CR-33), and the book ends on a new line of Joe's (CR-41). Both were decided by the LLM under delegation and flagged for confirmation in `../examples/tardy-boys/REPORT.md` §4.
+  - **Step 12 for each cover:** the human's own read, with a reader's log.

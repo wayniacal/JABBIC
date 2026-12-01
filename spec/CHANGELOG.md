@@ -2,7 +2,53 @@
 
 Newest first. Each release's full spec is in `history/`; the current one is `DESIGN.md`. Entries before 2026-12-01 name paths as they were in `~/src/lit-remix` (`tools/`, `a-christmas-carol/`); those now live in this repo under `tools/` and `examples/a-christmas-carol/`.
 
-## 2026-12-01: consolidation
+## 0.7, 2026-12-01: consolidation and the first fresh-agent covers
+
+The file format stays 0.5, and no built byte changed: the Carol fixture, the three covers' `.jabbic` checks and *Alongside Night*'s 24 goldens all rebuild as before.
+
+Three fresh agents, each in its own session with only this repo's docs and a kickoff file, made a delegated cover of *The Tower Treasure* in parallel (`examples/tardy-boys/`, `pardy-boys/`, `bardy-boys/`): 91 to 96% of each cover is the source's words, and cold readers graded them 6 to 7 against the original's 5 to 6 under the same prompt. Each `REPORT.md` listed where the docs failed and the tool bugs. What they found, in short:
+
+- every template for notes, maps, specs, style sheet, threads and drafter brief was in the private workshop;
+- canon has no pages, and nothing said how to cite a paragraph; `checkquotes.py` crashed on a page cite;
+- step 9 and the revision loop named different prompts; the `.jabbic` the read needs is step 11's;
+- nothing covered a whole delegated cover, or who answers `You:` lines;
+- the canon's heading paragraph doubled every chapter heading;
+- several tools assumed *Alongside Night* (titles, notes, tags, subagent names).
+
+Process:
+
+- added templates: notes, maps, chapter spec, book style, threads, side file, first-draft brief, informed read
+- added the delegate form to the brief and decision-log templates
+- fixed the decision log's schema path to `spec/DESIGN.md`
+- added "A fully delegated cover" to the playbook's two modes
+- added the paragraph cite `¶N` for canon; `p.N` stays for printed pages
+- added the chapter-heading rule: no P1 in scripts, the title line, `--titles`
+- reworked step 9 as the revision loop's first read, with the baseline beside it
+- added `review0.md` for the compile pass and the reader IDs `FR1a`, `FR1b`
+- added notes on verse, TOML apostrophes, `just check` over the examples
+- replaced every template pointer into `lit-remix` with `templates/` and an example
+- added parallel covers and no-break spaces in names to CLAUDE.md
+
+Tools, each fix with a test (a seventh suite, `test_notes.py`):
+
+- added `cover.py --title` and `cover.py --source` (the original, for the baseline read)
+- added `checkquotes.py --ref FILE` and `¶N` cites; fixed the crash on canon
+- fixed `checkquotes.py`'s offsets, which drifted after dash joins
+- fixed `compile_low.py`'s heading, trailing blank line and paragraph-cited problem types
+- fixed `metrics.py`'s dead zones and lectures on canon, which read 0 words
+- fixed `records.py` on `FR1a-1` and `CP-A1-1` IDs
+- fixed `stats.py`: the STYLE tag, delegated answers, *Alongside Night*'s note
+- reworked `agentstats.py`'s task labels from title keywords
+- fixed `habits.py` counting italic verse as narration
+- fixed `vocab.py` reading a pacing table's "STR1" as an ID
+- regenerated the three covers' `03-low-level.md` with the fixed `compile_low.py`
+
+Examples and spec:
+
+- added the three covers, as their sessions delivered them
+- added the held decisions to `DESIGN.md` (Q6); archived the 0.6 spec
+
+Consolidation:
 
 - moved the spec into `spec/`, the earlier specs into `spec/history/`
 - moved the "Changes from" sections out of `DESIGN.md` into this file
