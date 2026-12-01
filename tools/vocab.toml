@@ -1,0 +1,352 @@
+# JABBIC core vocabulary (release 0.5). Spec: ~/src/JABBIC/DESIGN.md §Vocabulary.
+#
+# Three kinds of terms:
+#   [prefix.X]  a typed ID family (A1, PR-03.4, CR-12 …)
+#   [type.X]    a prose-problem type, for PR items; "X:subtype" is allowed
+#   [habit.X]   a pattern counted by tools/habits.py, in source, kept and new text
+#
+# A book adds its own in BOOK/vocab.toml, with the same tables. A book term may not
+# redefine a core one; tools/vocab.py check says so. Promote a book term to core once
+# two or three books have used it.
+#
+# Every term has a label and a definition, which is what the SKOS export publishes.
+# "aliases" maps older names (Alongside Night's analysis used them) onto a core term.
+
+version = "0.5"
+
+# ---------------------------------------------------------------- source analysis
+[prefix.A]
+label = "arc"
+definition = "A major line of change across the whole book."
+layer = "descriptive"
+
+[prefix.C]
+label = "major character"
+definition = "A character who carries an arc or a premise."
+layer = "descriptive"
+
+[prefix.P]
+label = "premise"
+definition = "A premise or world rule the story depends on."
+layer = "descriptive"
+
+[prefix.T]
+label = "theme"
+definition = "A theme the book argues or dramatizes."
+layer = "descriptive"
+
+[prefix.S]
+label = "subplot"
+definition = "A secondary line of plot spanning several chapters."
+layer = "descriptive"
+
+[prefix.M]
+label = "minor character"
+definition = "A character with a bounded span of appearances."
+layer = "descriptive"
+
+[prefix.SP]
+label = "setpiece"
+definition = "A scene that carries weight on its own."
+layer = "descriptive"
+
+[prefix.W]
+label = "world detail"
+definition = "A coinage, technology, institution or custom of the story world."
+layer = "descriptive"
+
+[prefix.D]
+label = "dangling thread"
+definition = "A setup the book never pays off."
+layer = "descriptive"
+
+[prefix.beat]
+label = "beat"
+pattern = "NN.k"
+definition = "Beat k of source chapter NN, from the reading notes. New beats in a cover take the previous beat's ID plus a letter (23.21A)."
+layer = "descriptive"
+
+[prefix.PR]
+label = "prose problem"
+pattern = "PR-NN.k"
+definition = "A problem in the prose, with a type from [type] and an exact quote of 25 words or fewer."
+layer = "evaluative"
+
+[prefix.ST]
+label = "strength"
+pattern = "ST-NN.k"
+definition = "Material to protect in any rewrite."
+layer = "evaluative"
+
+[prefix.L]
+label = "dependency chain"
+pattern = "Ln.k"
+definition = "A setup and each of its payoffs, as numbered links."
+layer = "descriptive"
+
+[prefix.X]
+label = "cut impact"
+definition = "What breaks if an item is cut."
+layer = "evaluative"
+
+[prefix.TL]
+label = "timeline row"
+definition = "When an event happens in story time, and where it is told (told: chapter), including offstage events revealed later."
+layer = "descriptive"
+
+[prefix.K]
+label = "continuity problem"
+definition = "A contradiction or logic gap in the source."
+layer = "evaluative"
+
+[prefix.PM]
+label = "pacing row"
+definition = "One row per chapter: tension, momentum, the reader's state."
+layer = "evaluative"
+
+[prefix.Q]
+label = "reader question"
+definition = "An open question the reader carries, with the chapter where it opens and where it closes (Carroll's erotetic model)."
+layer = "evaluative"
+
+[prefix.DZ]
+label = "dead zone"
+definition = "A stretch where nothing is at stake and no open question presses."
+layer = "evaluative"
+
+[prefix.IX]
+label = "idea vs. expression"
+definition = "An element split into its free abstract idea and the author's protected expression."
+layer = "evaluative"
+
+[prefix.HB]
+label = "habit"
+definition = "A countable tic: a [habit] term, measured in the source, the kept text and the new text."
+layer = "evaluative"
+
+# ---------------------------------------------------------------- the cover
+[prefix.B]
+label = "brief item"
+pattern = "B1–B7"
+definition = "A section of the brief: purpose, must-keep, must-cut, anti-goals, form, departure distance, review budget."
+layer = "operational"
+
+[prefix.CR]
+label = "change request"
+definition = "A decision, with a verb, targets, the change, its source and the human's words (DESIGN §Records)."
+layer = "operational"
+
+[prefix.IDEA]
+label = "parked idea"
+definition = "An idea not yet ready to be a CR, numbered so CRs can cite it."
+layer = "operational"
+
+[prefix.SG]
+label = "synopsis gap"
+definition = "A gap found by reading the new synopsis as a story."
+layer = "operational"
+
+[prefix.SQ]
+label = "spec question"
+definition = "A question raised while writing chapter specs."
+layer = "operational"
+
+[prefix.PD]
+label = "reviewed edit"
+pattern = "PD-NN.k"
+definition = "One edit in the side-by-side report, keyed by its content so it stays stable."
+layer = "operational"
+
+# ---------------------------------------------------------------- prose-problem types
+[type.TELL-NOT-SHOW]
+label = "tell, not show"
+definition = "A feeling or fact announced instead of dramatized."
+
+[type.SLOW]
+label = "slow"
+definition = "A passage that delays without raising tension."
+subtypes = ["monologue", "logistics", "catalogue"]
+aliases = ["DEAD-END MONOLOGUE:monologue", "DEAD-END:monologue"]
+
+[type.LECTURE]
+label = "lecture"
+definition = "Exposition or argument that stops the story."
+subtypes = ["infodump", "politics", "economics"]
+aliases = ["INFODUMP:infodump"]
+
+[type.CLUNKY]
+label = "clunky"
+definition = "A badly built sentence: unclear reference, broken syntax, overwriting."
+subtypes = ["syntax", "reference", "overwritten", "typo"]
+aliases = ["CLUNKY LINE", "OVERWRITTEN:overwritten", "TYPO:typo", "UNCLEAR:reference"]
+
+[type.TONE]
+label = "tone"
+definition = "A register wrong for the moment or the book."
+subtypes = ["melodrama", "preachy", "leering", "ethnic", "dated", "in-joke", "humor-miss", "flippant"]
+aliases = ["HUMOR-MISS:humor-miss", "HUMOR:humor-miss"]
+
+[type.IMPLAUSIBLE]
+label = "implausible"
+definition = "An event or motive the reader won't believe."
+subtypes = ["event", "motive", "coincidence"]
+aliases = ["CHAR:motive"]
+
+[type.CONTINUITY]
+label = "continuity"
+definition = "A contradiction in facts, time, place or knowledge."
+
+[type.REPETITION]
+label = "repetition"
+definition = "A word, phrase, fact or beat repeated without purpose."
+subtypes = ["word", "name", "fact", "beat"]
+
+[type.POV]
+label = "point of view"
+definition = "A slip out of the viewpoint character's knowledge or head."
+
+[type.DIALOGUE]
+label = "dialogue"
+definition = "Speech no one would say, or tags that do the dialogue's work."
+subtypes = ["unspeakable", "tag", "speaker"]
+aliases = ["ATTRIBUTION:speaker"]
+
+[type.STRUCTURE]
+label = "structure"
+definition = "A problem of order or proportion: a scene in the wrong place, a beat out of scale."
+
+[type.STAKES]
+label = "stakes"
+definition = "The reader doesn't know what's at risk, or why it matters (Labov's missing evaluation); or a strong moment undersold."
+aliases = ["UNDERSOLD"]
+
+[type.CHEAT]
+label = "cheat"
+definition = "Information withheld unfairly, or a coincidence that saves the hero."
+
+[type.SEAM]
+label = "seam"
+definition = "A join where the cover's new text and the source's text read as two writers."
+
+[type.OTHER]
+label = "other"
+definition = "Anything else; say what in the note."
+
+# ---------------------------------------------------------------- beat function tags
+# The bracketed tag on each beat in the reading notes: "- 07.22 p.71 [PLOT/CHAR] …".
+[tag.PLOT]
+label = "plot"
+definition = "Moves the story's events."
+[tag.CHAR]
+label = "character"
+definition = "Reveals or changes a character."
+[tag.WORLD]
+label = "world"
+definition = "Builds the story world."
+[tag.ACTION]
+label = "action"
+definition = "Physical action or danger."
+[tag.HUMOR]
+label = "humor"
+definition = "A joke or comic beat."
+[tag.LECTURE]
+label = "lecture"
+definition = "Exposition or argument."
+[tag.MONOLOGUE]
+label = "monologue"
+definition = "Interior reasoning or reflection."
+[tag.SEX]
+label = "sex"
+definition = "Romantic or sexual content (counted, so content limits can be checked)."
+[tag.SLOW]
+label = "slow"
+definition = "A beat that delays."
+[tag.INFODUMP]
+label = "infodump"
+definition = "Background delivered in a block."
+
+# ---------------------------------------------------------------- score notation
+# The analysis scores items 1–5 on three axes, written "N2 C5 E2".
+[score.N]
+label = "novelty"
+definition = "How fresh the item is, 1–5."
+[score.C]
+label = "centrality"
+definition = "How much the book depends on it, 1–5."
+[score.E]
+label = "execution"
+definition = "How well the source carries it out, 1–5."
+
+# ---------------------------------------------------------------- habits (English)
+# Each pattern is a Python regular expression. scope = "narration" counts outside
+# quoted speech only; "all" (the default) counts everywhere.
+[habit.ly-adverb]
+label = "-ly adverbs"
+definition = "Adverbs ending in -ly; a few are fine, a pile makes prose sound breathless."
+pattern = '\b\w{3,}ly\b'
+
+[habit.said-adverb]
+label = '"said" + an -ly adverb'
+definition = "An adverb propping up a speech tag (\"said brightly\"); the dialogue should carry the tone."
+pattern = '\b(said|asked|replied)\s+(\w+ )?\w+ly\b'
+
+[habit.said-bookism]
+label = "said-bookisms"
+definition = "A fancy verb in place of \"said\" (\"retorted\", \"acknowledged\")."
+pattern = '\b(exclaimed|retorted|interjected|snapped|barked|growled|chuckled|snorted|quipped|intoned|declared|admitted|acknowledged|replied|responded|inquired)\b'
+
+[habit.smile-adverb]
+label = '"smiled"/"grinned" + an adverb'
+definition = "An adverb on a smile or grin (\"grinned fiendishly\")."
+pattern = '\b(smiled|grinned)\s+\w+ly\b'
+
+[habit.nod]
+label = '"nodded"'
+definition = "A nod used as filler between lines of dialogue."
+pattern = '\bnodd\w*'
+
+[habit.smile]
+label = '"smiled"/"grinned"'
+definition = "A smile or grin used as filler between lines of dialogue."
+pattern = '\b(smil|grinn?)\w*'
+
+[habit.head-shake]
+label = '"shook his/her head"'
+definition = "A head-shake used as filler."
+pattern = '\bshook (his|her|their) head'
+
+[habit.shrug]
+label = '"shrugged"'
+definition = "A shrug used as filler."
+pattern = '\bshrug\w*'
+
+[habit.sigh]
+label = '"sighed"'
+definition = "A sigh used as filler."
+pattern = '\bsigh\w*'
+
+[habit.ellipsis]
+label = "ellipses"
+definition = "Trailing-off punctuation; stacked, it makes every speaker hesitate."
+pattern = '…|\.\.\.'
+
+[habit.exclamation]
+label = "exclamation marks"
+definition = "Exclamation marks outside dialogue that needs them."
+pattern = '!'
+
+[habit.withholding]
+label = "\"didn't say / ask / tell\", \"said nothing\""
+definition = "A character pointedly not speaking or asking; powerful once, a mannerism when repeated."
+pattern = '''\b(didn’t|did not|didn't) (say|ask|tell|answer)\b|\bsaid nothing\b'''
+
+[habit.contraction-narration]
+label = "contractions in narration"
+definition = "Contractions in narration (outside speech); a measurable mark of voice."
+pattern = '''\b\w+(n’t|’d|’ll|’re|’ve|’m)\b|\b(it|that|there|he|she|what)’s\b'''
+scope = "narration"
+
+[habit.short-sentence]
+label = "very short sentences (under about 4 words)"
+definition = "Very short sentences and fragments; the clipped voice."
+pattern = '(?<=[.!?”] )[A-Z][^.!?]{0,18}[.!?]'

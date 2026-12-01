@@ -1,0 +1,477 @@
+#!/usr/bin/env python3
+"""Prototype .jabbic exporter and builder (file format 0.5, JABBIC release 0.6; spec: ~/src/JABBIC/DESIGN.md).
+Older versions of this tool are in tools/attic/; this one builds 0.1 to 0.5 files.
+
+  python3 -I tools/jabbic.py export BOOKDIR OUT.jabbic   # bundle 10-draft/chNN.edits
+  python3 -I tools/jabbic.py build  BOOKDIR IN.jabbic OUTDIR  # verify + rebuild chapters
+        [--source CANON_DIR]                 # another copy of the canon (default BOOKDIR/work/source)
+        [--map MAP.txt --source OTHER_CANON] # another edition, through tools/align.py's map
+        [--accept-proposals]                 # use map lines still marked ambiguous ("?")
+  python3 -I tools/jabbic.py check  BOOKDIR IN.jabbic     # build to a temp dir, compare to the
+                                                           # file's output checksums (0.1 files: to 10-draft);
+                                                           # warn on anchors over 8 words
+  python3 -I tools/jabbic.py stats  IN.jabbic           # counts from the file alone
+
+A .jabbic is one UTF-8 file:
+
+  jabbic 0.5
+  fp sha256-nfc-fold-12                             the fingerprint method, by name
+  title "..."                                       from BOOK/book.toml if present (0.6)
+  author "..."                                      optional, from BOOK/book.toml (0.6)
+  ref epub <sha256>
+  ref src N <sha256 of work/source/chNN.txt>        one per source chapter used
+  ref words N                                       the source's words, all chapters (0.4)
+  out NN <sha256 of the built chNN.md>              one per cover chapter (0.2)
+  chapter NN
+  <the chapter's edit script, as applyedits.py reads it, except:>
+    paragraph lines carry a fingerprint:  P12@3fa2c1b0e4d9   P12@.. P13@..
+    ('@', not '#': '#' starts a comment, and 'P40#.. P41#..' would lose P41)
+    a reason tag may lead a comment:       # [FIX CR-118 CR-122] ...   (0.3: decision IDs inside)
+    swap may take a range:                 swap "from" .. "to" => "new"   (0.4)
+  end
+  ...
+  fingerprints
+  N P12 3fa2c1b0e4d9 sig 1a2b3c,4d5e6f,7a8b9c       every source paragraph referenced
+
+The signature (0.5): the paragraph's three rarest words by document frequency
+over the book's source paragraphs, rarest first, ties broken alphabetically,
+each written as the first 6 hex digits of the sha256 of the word (UTF-8). A
+word is a run of letters and digits, with inner apostrophes, after NFC, the
+fingerprint's folding and lowercasing. It quotes nothing: align hashes the
+other edition's words the same way. 0.4 wrote the words themselves; 0.1 to
+0.3 a quoted "first words … last words" hint.
+
+Fingerprint (sha256-nfc-fold-12): the paragraph text as applyedits rebuilds it,
+Unicode NFC, curly quotes and dashes folded to ASCII, whitespace collapsed and
+trimmed; sha256 of the UTF-8; first 12 hex digits. Build refuses any paragraph
+whose fingerprint doesn't match, and reports any built chapter whose sha256
+differs from its out line. 0.1 files (no fp line, no out lines) still build.
+
+Building through a map (another edition): each source paragraph is taken from
+the other edition's paragraph the map names. Fingerprints are checked only on
+"exact" map lines. Every anchor must still be found, by applyedits' own rules.
+An operation whose anchor isn't found once, or whose paragraph is unmapped,
+is skipped and listed in OUTDIR/REJECTS.txt, like patch's .rej. Build refuses
+a map with lines still marked "?" unless given --accept-proposals.
+"""
+import glob
+import hashlib
+import importlib.util
+import os
+import re
+import sys
+import tempfile
+import tomllib
+import unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('applyedits', os.path.join(HERE, 'applyedits.py'))
+ae = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ae)
+
+FOLD = str.maketrans({'‘': "'", '’': "'", '“': '"', '”': '"', '—': '-', '–': '-'})
+TAGS = {'SPEC', 'CUT', 'FIX', 'SEAM', 'EPUB', 'STYLE'}
+VERSIONS = ('0.1', '0.2', '0.3', '0.4', '0.5')
+MAX_ANCHOR = 8   # words; DESIGN.md Q2
+
+
+def sha(path):
+    with open(path, 'rb') as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+FP = 'sha256-nfc-fold-12'
+
+
+def fp(text):
+    norm = re.sub(r'\s+', ' ', unicodedata.normalize('NFC', text).translate(FOLD)).strip()
+    return hashlib.sha256(norm.encode('utf-8')).hexdigest()[:12]
+
+
+def src_path(book, n):
+    return os.path.join(book, 'work', 'source', 'ch%02d.txt' % n)
+
+
+def words(text):
+    return re.findall(r"[^\W_]+(?:'[^\W_]+)*", unicodedata.normalize('NFC', text).translate(FOLD).lower())
+
+
+def book_paras(book):
+    """Every source paragraph of the book, all chapters."""
+    return [p for f in sorted(glob.glob(os.path.join(book, 'work', 'source', 'ch[0-9][0-9].txt')))
+            for p in ae.source_paras(f)]
+
+
+def sighash(w):
+    return hashlib.sha256(w.encode('utf-8')).hexdigest()[:6]
+
+
+def signer(paras):
+    """sig(text): the three rarest words of text by document frequency over paras."""
+    import collections
+    df = collections.Counter(w for p in paras for w in set(words(p)))
+    return lambda text: sorted(set(words(text)), key=lambda w: (df[w], w))[:3]
+
+
+def anchors(text):
+    """(line number, words) for every anchor in a .jabbic's chapter sections."""
+    out, inside = [], False
+    for i, raw in enumerate(text, 1):
+        if raw.startswith('chapter ') or raw == 'end':
+            inside = raw != 'end'
+            continue
+        body = ae.strip_comment(raw.strip())
+        if inside and body and body.split()[0] in ae.EDITS:
+            out += [(i, len(a.split())) for a in ae.parse(body, i)[1]]
+    return out
+
+
+def tag_comment(line):
+    """'  cut "x"   # FIX: why (CR-118)' -> '  cut "x"   # [FIX CR-118] why (CR-118)'."""
+    body = ae.strip_comment(line)
+    rest = line[len(body):]
+    m = re.match(r'(\s*#\s*)(SPEC|CUT|FIX|SEAM|STYLE|epub|EPUB)\b[:,]?\s*(.*)', rest)
+    if m:
+        crs = sorted(set(re.findall(r'\bCR-\d+\b', m.group(3))), key=lambda c: int(c[3:]))
+        return body + m.group(1) + '[%s] ' % ' '.join([m.group(2).upper()] + crs) + m.group(3)
+    return line
+
+
+def export(book, out):
+    paras_cache, used = {}, {}
+    meta = {}
+    if os.path.exists(os.path.join(book, 'book.toml')):   # title and author, else the directory name
+        with open(os.path.join(book, 'book.toml'), 'rb') as f:
+            meta = tomllib.load(f)
+    q = lambda v: str(v).replace('"', '\\"')
+    lines = ['jabbic 0.5', 'fp ' + FP, 'title "%s"' % q(meta.get('title', os.path.basename(book.rstrip('/')) + ' (cover)'))]
+    if meta.get('author'):
+        lines.append('author "%s"' % q(meta['author']))
+    manifest = os.path.join(book, 'work', 'source', 'MANIFEST.txt')
+    epub = glob.glob(os.path.join(book, '*.epub'))
+    if os.path.exists(manifest):   # canon from tools/ingest.py names the epub it came from
+        with open(manifest, encoding='utf-8') as f:
+            lines.append('ref epub %s' % f.readline().split()[1])
+    elif epub:
+        lines.append('ref epub %s' % sha(epub[0]))
+    body = []
+    srcs = set()
+    for ed in sorted(glob.glob(os.path.join(book, '10-draft', 'ch[0-9][0-9].edits'))):
+        n = int(re.search(r'ch(\d+)\.edits$', ed).group(1))
+        body.append('chapter %02d' % n)
+        cur = None
+        for raw in open(ed, encoding='utf-8').read().split('\n'):
+            s = ae.strip_comment(raw.strip())
+            word = s.split()[0] if s else ''
+            if word == 'src':
+                cur = int(s.split()[1])
+                srcs.add(cur)
+                if cur not in paras_cache:
+                    paras_cache[cur] = ae.source_paras(src_path(book, cur))
+            elif re.fullmatch(r'P\d+', word) or word == '+':
+                def add_fp(m):
+                    k = int(m.group(1))
+                    t = paras_cache[cur][k - 1]
+                    used[(cur, k)] = t
+                    return 'P%d@%s' % (k, fp(t))
+                head = re.sub(r'\bP(\d+)\b', add_fp, ae.strip_comment(raw))
+                raw = head + raw[len(ae.strip_comment(raw)):]
+            body.append(tag_comment(raw))
+        body.append('end')
+    for n in sorted(srcs):
+        lines.append('ref src %d %s' % (n, sha(src_path(book, n))))
+    paras = book_paras(book)
+    lines.append('ref words %d' % sum(len(p.split()) for p in paras))
+    lines += body
+    lines.append('fingerprints')
+    sig = signer(paras)
+    for (n, k), t in sorted(used.items()):
+        lines.append(('%d P%d %s sig %s' % (n, k, fp(t), ','.join(map(sighash, sig(t))))).rstrip())
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+    # Output checksums: build what was just written, hash each chapter, add 'out' lines.
+    with tempfile.TemporaryDirectory() as d:
+        chs, _, _ = build(book, out, d, quiet=True)
+        outs = ['out %s %s' % (c, sha(os.path.join(d, 'ch%s.md' % c))) for c in chs]
+    k = max(i for i, l in enumerate(lines) if l.startswith('ref ')) + 1
+    lines[k:k] = outs
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+    return len(used)
+
+
+def read_map(path):
+    """A tools/align.py map -> (targets, flags, other): targets[(n, k)] is (m, (j, ...))
+    or None (unmapped), several j where the other edition split the paragraph ("1 P8+P9"); flags[(n, k)] is the level word and '?' if still ambiguous;
+    other[name] is the sha256 of each other-edition chapter the map was made from."""
+    targets, flags, other = {}, {}, {}
+    with open(path, encoding='utf-8') as f:
+        lines = f.read().split('\n')
+    if not lines or lines[0] != 'jabbic-map 1':
+        sys.exit('%s: not a map (first line "jabbic-map 1")' % path)
+    for i, raw in enumerate(lines[1:], 2):
+        s = raw.split('#', 1)[0].split()
+        if not s or s[0] == 'cover':
+            continue
+        if s[0] == 'other' and len(s) == 3:
+            other[s[1]] = s[2]
+            continue
+        m = re.fullmatch(r'(\d+) P(\d+) -> (?:(\d+) P(\d+(?:\+P\d+)*)|-)((?: \S+)*)', ' '.join(s))
+        if not m:
+            sys.exit('%s line %d: expected "N Pk -> M Pj LEVEL SCORE" or "N Pk -> -"' % (path, i))
+        key = (int(m.group(1)), int(m.group(2)))
+        targets[key] = (int(m.group(3)), tuple(int(j) for j in m.group(4).split('+P'))) if m.group(3) else None
+        rest = m.group(5).split()
+        flags[key] = (rest[0] if rest else 'human', '?' in rest)
+    return targets, flags, other
+
+
+def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=False):
+    """Build every chapter into outdir. Returns (chapters, checksum mismatches or
+    None for 0.1, rejects): rejects are (chapter, line, operation, reason), from a map build."""
+    text = open(jab, encoding='utf-8').read().split('\n')
+    version = text[0].split()[1] if text and text[0].startswith('jabbic ') else None
+    if version not in VERSIONS:
+        sys.exit('not a jabbic file of version %s' % ', '.join(VERSIONS))
+    method = next((l.split()[1] for l in text if l.startswith('fp ')), None)
+    if version != '0.1' and method != FP:
+        sys.exit('unknown fingerprint method %r (this tool knows %s)' % (method, FP))
+    src_dir = source or os.path.join(book, 'work', 'source')
+    outsums = dict(re.findall(r'^out (\S+) ([0-9a-f]{64})$', '\n'.join(text), re.M))
+    targets = None
+    if mapfile:
+        targets, flags, other = read_map(mapfile)
+        bad = [n for n, h in sorted(other.items()) if not os.path.exists(os.path.join(src_dir, n))
+               or sha(os.path.join(src_dir, n)) != h]
+        if bad:
+            sys.exit('%s was made from a different copy of %s: %s' % (mapfile, src_dir, ', '.join(bad)))
+        unsure = sorted(k for k, (_, q) in flags.items() if q)
+        if unsure and not accept:
+            sys.exit('%s: %d lines still marked "?" (first: %d P%d); confirm them in the map, '
+                     'or pass --accept-proposals' % (mapfile, len(unsure), *unsure[0]))
+    else:
+        refs = {int(n): h for n, h in re.findall(r'^ref src (\d+) ([0-9a-f]{64})$', '\n'.join(text), re.M)}
+        bad = [n for n, h in sorted(refs.items())
+               if not os.path.exists(os.path.join(src_dir, 'ch%02d.txt' % n))
+               or sha(os.path.join(src_dir, 'ch%02d.txt' % n)) != h]
+        if bad and not quiet:
+            print('WARN source chapters differ from the reference edition: %s (fingerprints decide)'
+                  % ', '.join(map(str, bad)))
+    paras = {}
+
+    def para(n, k):
+        if n not in paras:
+            p = os.path.join(src_dir, 'ch%02d.txt' % n)
+            paras[n] = ae.source_paras(p) if os.path.exists(p) else []
+        return paras[n][k - 1] if 1 <= k <= len(paras[n]) else None
+
+    chapters, cur_ch, cur_src = {}, None, None
+    errors, rejects = 0, []
+    dead = False   # map build: the current paragraph's source is unmapped
+    for i, raw in enumerate(text, 1):
+        if raw.startswith('chapter '):
+            cur_ch, ls, origin = raw.split()[1], [], []
+            continue
+        if raw == 'end':
+            chapters[cur_ch] = (ls, origin)
+            cur_ch = None
+            continue
+        if cur_ch is None:
+            continue
+        s = ae.strip_comment(raw.strip())
+        word = s.split()[0] if s else ''
+        raw = re.sub(r'#\s*\[(%s)(?: CR-\d+)*\]\s*' % '|'.join(TAGS), '# ', raw)
+        if word == 'src':
+            cur_src = int(s.split()[1])
+            if targets is not None:
+                continue
+            para(cur_src, 0)
+        elif re.fullmatch(r'P\d+@[0-9a-f]+', word) or word == '+':
+            refs = [(int(k), h) for k, h in re.findall(r'\bP(\d+)@([0-9a-f]{12})', s)]
+            if targets is None:
+                for k, h in refs:
+                    t = para(cur_src, k)
+                    if t is None or fp(t) != h:
+                        print('ERROR line %d: src %d P%d fingerprint mismatch' % (i, cur_src, k))
+                        errors += 1
+                ls.append(re.sub(r'\b(P\d+)@[0-9a-f]{12}', r'\1', raw))
+                origin.append((i, s))
+                continue
+            # Through the map: one "src M" + "P j" (or "+ P j") per mapped member.
+            joined = word == '+' and not dead
+            for k, h in refs:
+                tgt = targets.get((cur_src, k))
+                ts = [para(tgt[0], j) for j in tgt[1]] if tgt else [None]
+                if None in ts:
+                    rejects.append((cur_ch, i, 'src %d P%d' % (cur_src, k), 'paragraph unmapped' if tgt is None
+                                    else 'no paragraph %d P%s in the other edition' % (tgt[0], '+P'.join(map(str, tgt[1])))))
+                    continue
+                if flags[(cur_src, k)][0] == 'exact' and fp(' '.join(ts)) != h:
+                    print('ERROR line %d: src %d P%d is mapped "exact" to %d P%d, whose fingerprint differs'
+                          % (i, cur_src, k, tgt[0], tgt[1][0]))
+                    errors += 1
+                ls.append('src %d' % tgt[0])
+                origin.append((i, s))
+                for j in tgt[1]:   # a paragraph the other edition split is joined again
+                    ls.append(('+ P%d' if joined else 'P%d') % j)
+                    origin.append((i, s))
+                    joined = True
+            dead = not joined
+            continue
+        elif word == 'new':
+            dead = False
+        elif dead and (word in ae.EDITS or word in ('add', 'pre')):
+            rejects.append((cur_ch, i, s, 'paragraph unmapped'))
+            continue
+        ls.append(raw)
+        origin.append((i, s))
+    if errors:
+        sys.exit('%d fingerprint errors; not building' % errors)
+    os.makedirs(outdir, exist_ok=True)
+    import shutil
+    # Canon is NFC: apply against NFC copies of the source, so anchors match as fingerprints do.
+    canon = tempfile.mkdtemp()
+    for n in sorted(paras):
+        with open(os.path.join(src_dir, 'ch%02d.txt' % n), encoding='utf-8') as f:
+            t = unicodedata.normalize('NFC', f.read())
+        with open(os.path.join(canon, 'ch%02d.txt' % n), 'w', encoding='utf-8') as f:
+            f.write(t)
+    for ch, (ls, origin) in sorted(chapters.items()):
+        def skip(n, why):
+            rejects.append((ch, origin[n - 1][0], origin[n - 1][1], why))
+        try:
+            ae.LOOSE = targets is not None
+            title, draft = ae.apply(ls, canon, skip=skip if targets is not None else None)
+            ae.LOOSE = False
+        except SystemExit as e:
+            shutil.rmtree(canon)
+            sys.exit('chapter %s: %s' % (ch, e))
+        with open(os.path.join(outdir, 'ch%s.md' % ch), 'w', encoding='utf-8') as f:
+            f.write(ae.render(title, draft))
+    shutil.rmtree(canon)
+    if targets is not None:
+        rejects.sort(key=lambda r: (r[0], r[1]))
+        with open(os.path.join(outdir, 'REJECTS.txt'), 'w', encoding='utf-8') as f:
+            f.write('# operations not applied to %s through %s: %d\n# chapter\tline\toperation\treason\n'
+                    % (src_dir, mapfile, len(rejects)))
+            f.writelines('%s\t%d\t%s\t%s\n' % r for r in rejects)
+    if version == '0.1' or not outsums:
+        return sorted(chapters), None, rejects
+    wrong = [c for c in sorted(chapters) if outsums.get(c) != sha(os.path.join(outdir, 'ch%s.md' % c))]
+    return sorted(chapters), wrong, rejects
+
+
+def stats(jab):
+    """Counts from the .jabbic alone: operations by reason and by decision, new words."""
+    import collections
+    text = open(jab, encoding='utf-8').read().split('\n')
+    by_tag, by_cr, chapters, newwords, ops = collections.Counter(), collections.Counter(), 0, 0, 0
+    ranged = []   # new-text words of each range swap: its old length is in the source, not the file
+    inside = False
+    for raw in text:
+        if raw.startswith('chapter '):
+            inside, chapters = True, chapters + 1
+            continue
+        if raw == 'end':
+            inside = False
+            continue
+        body = ae.strip_comment(raw.strip())
+        if not inside or not body:
+            continue
+        word = body.split()[0]
+        if word in ('title', 'src') or re.fullmatch(r'P\d+(@[0-9a-f]+)?', word) or word == '+':
+            continue
+        ops += 1
+        m = re.search(r'#\s*\[([A-Z]+)((?: CR-\d+)*)\]', raw)
+        by_tag[m.group(1) if m else 'OTHER'] += 1
+        for c in (m.group(2).split() if m else []):
+            by_cr[c] += 1
+        q = re.findall(r'"((?:[^"\\]|\\.)*)"', body)
+        if word in ('new', 'add', 'pre') and q:
+            newwords += len(q[0].split())
+        elif word == 'swap' and len(q) == 2:
+            newwords += max(0, len(q[1].split()) - len(q[0].split()))
+        elif word == 'swap' and len(q) == 3:
+            ranged.append(len(q[2].split()))
+    fps = [l for l in text if re.match(r'\d+ P\d+ [0-9a-f]{12}( |$)', l)]
+    # Source words the file quotes: anchors, plus each signature (0.4) or "first … last" hint (0.1-0.3).
+    # A 0.5 signature is hashes, and quotes nothing.
+    hashed = text[0] == 'jabbic 0.5'
+    an = [w for _, w in anchors(text)]
+    hints = sum(0 if hashed else len(l.split(' sig ', 1)[1].split(',')) if ' sig ' in l
+                else len(l.split('"', 1)[1].rstrip('"').replace('…', '').split()) if '"' in l else 0 for l in fps)
+    total = next((int(l.split()[2]) for l in text if re.match(r'ref words \d+$', l)), None)
+    print('%s: %d chapters, %d operations, %d source paragraphs fingerprinted, about %d new words%s'
+          % (jab, chapters, ops, len(fps), newwords, ' (not netted: %d range swaps, %d words of new text)'
+             % (len(ranged), sum(ranged)) if ranged else ''))
+    print('source words quoted: %d (%d in %d anchors, %d in the fingerprint table)%s; anchors over %d words: %d'
+          % (sum(an) + hints, sum(an), len(an), hints,
+             ', %.1f%% of the source\'s %d' % (100 * (sum(an) + hints) / total, total) if total else '',
+             MAX_ANCHOR, sum(1 for w in an if w > MAX_ANCHOR)))
+    print('by reason: ' + ', '.join('%s %d' % kv for kv in by_tag.most_common()))
+    print('decisions cited: %d; most cited: %s' % (len(by_cr), ', '.join('%s %d' % kv for kv in by_cr.most_common(8))))
+
+
+def main():
+    a = sys.argv[1:]
+
+    def opt(name):
+        if name not in a:
+            return None
+        i = a.index(name)
+        if i + 1 >= len(a):
+            sys.exit('%s needs a value' % name)
+        v = a[i + 1]
+        del a[i:i + 2]
+        return v
+    source, mapfile = opt('--source'), opt('--map')
+    accept = '--accept-proposals' in a
+    if accept:
+        a.remove('--accept-proposals')
+    if mapfile and not source:
+        sys.exit('--map needs --source OTHER_CANON_DIR, the edition the map points into')
+    if len(a) == 3 and a[0] == 'export':
+        n = export(a[1], a[2])
+        print('%s: %d source paragraphs fingerprinted' % (a[2], n))
+    elif len(a) == 4 and a[0] == 'build':
+        chs, wrong, rejects = build(a[1], a[2], a[3], source=source, mapfile=mapfile, accept=accept)
+        if mapfile:
+            print('built %d chapters into %s from %s through %s; %d operations rejected (%s)'
+                  % (len(chs), a[3], source, mapfile, len(rejects), os.path.join(a[3], 'REJECTS.txt')))
+            if wrong:
+                print('chapters that differ from the cover\'s checksums (expected for another edition): %s'
+                      % ', '.join(wrong))
+            elif wrong is not None:
+                print('all chapters match the cover\'s checksums')
+        elif wrong is None:
+            print('built %d chapters into %s (0.1 file: no output checksums to verify)' % (len(chs), a[3]))
+        elif wrong:
+            sys.exit('built %d chapters into %s, but these differ from the cover: %s'
+                     % (len(chs), a[3], ', '.join(wrong)))
+        else:
+            print('built %d chapters into %s; all match the cover\'s checksums' % (len(chs), a[3]))
+    elif len(a) == 3 and a[0] == 'check':
+        book = a[1]
+        over = [(i, w) for i, w in anchors(open(a[2], encoding='utf-8').read().split('\n'))
+                if w > MAX_ANCHOR]
+        for i, w in over:
+            print('WARN line %d: an anchor of %d words (over %d)' % (i, w, MAX_ANCHOR))
+        with tempfile.TemporaryDirectory() as d:
+            chs, wrong, _ = build(book, a[2], d, source=source)
+            if wrong is None:
+                wrong = [c for c in chs if open(os.path.join(d, 'ch%s.md' % c), 'rb').read()
+                         != open(os.path.join(book, '10-draft', 'ch%s.md' % c), 'rb').read()]
+                against = '10-draft'
+            else:
+                against = 'the output checksums'
+        print('%d chapters rebuilt from %s; %s' % (len(chs), a[2],
+              'all match ' + against if not wrong else 'DIFFER from %s: %s' % (against, ', '.join(wrong))))
+        sys.exit(1 if wrong else 0)
+    elif len(a) == 2 and a[0] == 'stats':
+        stats(a[1])
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Add one operation to an edit script, under the paragraph that holds the anchor.
+
+Usage:
+  python3 -I tools/addedit.py SOURCE_DIR SCRIPT.edits 'swap "old" => "new"   # reason'
+
+It finds the source paragraph (in whichever `src` chapters the script uses)
+that contains the operation's first quoted anchor, finds the line in the
+script that starts that paragraph (`P12`, `P12 P13` or `+ P12`), and inserts
+the operation after that line's existing operations. It refuses if the
+anchor is in no used paragraph, or in more than one.
+
+After editing, rebuild and run tests/side-by-side as usual.
+"""
+import importlib.util
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('applyedits', os.path.join(HERE, 'applyedits.py'))
+ae = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ae)
+
+src_dir, script, op = sys.argv[1:4]
+anchor = ae.strings(op, 0)[0]
+lines = open(script, encoding='utf-8').read().split('\n')
+
+hits = []          # (line index of the P line)
+cur_src, paras = None, None
+for i, raw in enumerate(lines):
+    line = ae.strip_comment(raw.strip())
+    if not line:
+        continue
+    word = line.split()[0]
+    if word == 'src':
+        cur_src = int(line.split()[1])
+        paras = ae.source_paras(os.path.join(src_dir, 'ch%02d.txt' % cur_src))
+    elif re.fullmatch(r'P\d+', word) or word == '+':
+        nums = [int(x) for x in re.findall(r'P(\d+)', line)]
+        if any(anchor in paras[n - 1] for n in nums):
+            hits.append(i)
+        else:
+            # straight quotes in the anchor may stand for curly ones
+            pat = re.escape(anchor).replace('"', '["“”]').replace("'", "['‘’]")
+            if any(re.search(pat, paras[n - 1]) for n in nums):
+                hits.append(i)
+if len(hits) != 1:
+    sys.exit('anchor %r is in %d paragraphs used by the script (lines %s)'
+             % (anchor, len(hits), ', '.join(str(h + 1) for h in hits)))
+j = hits[0] + 1
+while j < len(lines) and lines[j].startswith('  '):
+    j += 1
+lines.insert(j, '  ' + op.strip())
+open(script, 'w', encoding='utf-8').write('\n'.join(lines))
+print('added at line %d, under: %s' % (j + 1, lines[hits[0]].strip()))

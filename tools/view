@@ -1,0 +1,6 @@
+#!/bin/sh
+# view FILE.md — read a markdown file in the terminal with tables wrapped to fit.
+# Pipe tables become grid tables whose cells wrap. Needs pandoc. Read-only.
+cols=$(tput cols 2>/dev/null || echo 100)
+pandoc -f gfm -t plain-pipe_tables-simple_tables-multiline_tables \
+  --columns="$cols" "$1" | less -S
