@@ -1,0 +1,104 @@
+# JABBIC changelog
+
+Newest first. Each release's full spec is in `history/`; the current one is `DESIGN.md`. Entries before 2026-12-01 name paths as they were in `~/src/lit-remix` (`tools/`, `a-christmas-carol/`); those now live in this repo under `tools/` and `examples/a-christmas-carol/`.
+
+## 2026-12-01: consolidation
+
+- moved the spec into `spec/`, the earlier specs into `spec/history/`
+- moved the "Changes from" sections out of `DESIGN.md` into this file
+- moved the core vocabulary from `tools/vocab.toml` to `spec/vocab.toml`
+- added `process/`: the playbook, lessons, rationale and templates from lit-remix
+- added `tools/`: the Python reference implementation, copied from lit-remix
+- added `examples/`: *A Christmas Carol* and *The Tower Treasure*, with three empty cover directories
+- replaced the *Alongside Night* goldens in `test_applyedits.py` with the Carol fixture
+- added the legendary-taste wiring: justfile, `.mise.toml`, `pyproject.toml`, ruff
+- licensed code Apache-2.0, spec and process CC0
+
+## 0.6, 2026-11-28: changes from 0.5
+
+Release 0.6, part one: "Shorter anchors" (Q2).
+
+- **The rule:** every quoted source anchor is the shortest one unique in its paragraph, 3 to 8 words, with a range form for longer spans. `tools/anchors.py rewrite` applies it.
+  - **It needs the paragraph as it stands at that operation,** after earlier edits, so it reuses the build engine rather than copying its logic.
+  - **Each rewritten operation must change its paragraph exactly as the old one did,** and each chapter must rebuild byte for byte. If one doesn't, it's rolled back and retried one rewrite at a time.
+  - On Alongside Night, 369 lines were rewritten, with none left non-compliant. All 24 chapters are identical, and the output checksums are unchanged.
+- **A range form for swaps:** `swap "from" .. "to" => "new"`, which searches like `cut "a" .. "b"`.
+- **File format 0.4:**
+  - The fingerprint table's quoted "first words … last words" hint is replaced by a lexical signature (`sig word,word,word`): the paragraph's three rarest words by document frequency, for align.
+  - A new header line, `ref words N`: the source's word count, so `stats` can report the share of the book the file quotes.
+  - `check` warns on anchors over 8 words.
+  - Tools read 0.1–0.3 files too.
+- **Measured on Alongside Night** (0.3 → 0.4):
+  - Anchors quote 6,751 → 4,311 words; the longest went from 56 to 8.
+  - The fingerprint table quotes 8,694 → 4,103 words.
+  - In all, **15,445 → 8,414 of the book's 60,410 words: 25.6% → 13.9%**.
+  - The file is 366 KB → 325 KB.
+  - The 3-word floor and the 3-word signatures set what's left. Hashing the signatures would remove 4,103 words, to about 7%; proposed, not decided.
+- **`stats`' new-word count isn't netted for range swaps**, whose old length is only in the source. It now says so in its output.
+
+Release 0.6, part two: "Align" (G3, D-3, PA-1).
+
+- **File format 0.5: hashed signatures.** `sig h1,h2,h3`, each the first 6 hex digits of sha256 of the NFC-lowercased word. The signature exists only for align, so nothing is lost by making it unreadable, and the fingerprint table now quotes no source words. Decided by the LLM as its lean, under the human's delegation ("less readable", but machine-only). Tools read 0.1–0.4.
+  - **Alongside Night after review 6:** 4,578 of 60,410 source words quoted, **7.6%**, all of it in 1,340 anchors of 3 to 8 words (0.3: 25.6%).
+- **A second-edition reader.** `ingest.py` takes plain text, markdown and HTML as well as EPUB. For Project Gutenberg text it strips the BOM, CRLF, the START and END banners, unwraps hard-wrapped lines and drops `_italic_` marks. The chapter-heading pattern is an option; the default matches `STAVE I`, `Chapter 12`, `BOOK ONE` and markdown headings.
+- **`align.py COVER.jabbic OTHER_CANON -o MAP.txt [--min 0.85] [--report] [--ask]`.** It reads only the `.jabbic` and the other edition, never the reference text, so it works for a reader who owns only their own edition. Levels:
+  1. **exact:** the fingerprint, anywhere.
+  2. **sig:** the signature hashes near the expected position. A "forced slot" (both neighbours fixed, the same number of paragraphs between them in both editions) needs only 2 of 3 hashes.
+  3. **fuzzy:** the anchors of the edits on that paragraph, as text (0.75 × anchor similarity + 0.25 × hashes found), at or above the minimum, in order between fixed neighbours.
+  - Ties, near-ties and anything below the minimum are **ambiguous** (`?`). A paragraph the other edition splits maps to two (`1 P168 -> 1 P168+P169`) and is rejoined.
+  - **MAP.txt is plain text a person can edit:** one line per reference paragraph, with level and score, and the top three candidates commented out under ambiguous ones. Lines a human confirmed are marked `human` and survive re-runs.
+  - **`--report` shows only what a reader must check:** the ambiguous lines, most ambiguous first, and two random non-exact matches per chapter as drift checks. Proven exact matches are never shown.
+  - **`--ask`** walks the ambiguous lines one at a time (y, n, 1–3, s), marking each anchor ✓, ~ or ✗ against the candidate, and re-aligns after each answer.
+- **`jabbic.py build … --map MAP.txt --source OTHER_CANON`.** Mapped paragraphs skip the fingerprint check, but every anchor must still be found. An operation whose anchor isn't found, or whose paragraph is unmapped, is skipped and listed in `OUTDIR/REJECTS.txt`, like patch's `.rej`. Build refuses a map that still has `?` lines unless given `--accept-proposals`. Chapters that differ from the output checksums are listed, which is expected for another edition.
+- **Folding.** Align folds case, quotes, dashes, `--`, underscores and whitespace for matching. Build anchors stay exact plus the old one-way rule (a straight quote finds a curly one) in a reference build. **A map build also folds typography both ways:** a curly quote finds a straight one, and an em or en dash finds `--`. Capitals, words and other punctuation must still match. This tier runs only after the exact and one-way tiers find nothing, and only with `--map`, so a reference build can't change or start accepting typos. Decided by the LLM as its lean, under the delegation.
+- **Smaller fixes:** the header takes `title` and `author` from `BOOK/book.toml`. `stats.py` counts the source as the build sees it (no canon or page markers: Alongside Night is 61,580 words, not 62,272), measures verbatim text without side reports, and runs on a book with no decision log.
+- **The Carol test** (`a-christmas-carol/fixture/`, a test fixture with no creative intent): 91 operations touching 17–19 paragraphs per stave, built against Standard Ebooks, aligned to Gutenberg.
+  - **Alignment:** 671 paragraphs in 0.3 s; 297 exact, 366 by signature (28 in a forced slot), 5 fuzzy, 3 ambiguous, 0 orphaned. All 671 targets are correct, checked by position, including the top proposal for each ambiguous one.
+  - **Build:** 26 operations rejected at first. 13 were typography (12 curly against straight quotes, 1 em dash against `--`), which the two-way fold recovers. **The 13 left are real differences between the editions:** spelling (*potbellied* / *pot-bellied*, *learned* / *learnt*, *forevermore* / *for evermore*), punctuation (`?` / `!`, `;` / `:`), capitals ("One." / "ONE."), a word (*directions* / *direction*). Refusing them is correct: the build must not guess at text.
+  - The write-up is `a-christmas-carol/fixture/align-test.md`.
+
+## 0.5, 2026-11-28: changes from 0.4
+
+Release 0.5, "Vocabulary and habits" (D-5, D-6, D-7, D-10, D-13, PA-65):
+
+- **One vocabulary, in a file** (`tools/vocab.toml`): the ID prefixes, the prose-problem types, the habits, the beat function tags and the score notation (N, C, E), each with a label and a definition (§Vocabulary). A book adds its own terms in `BOOK/vocab.toml`. `vocab.py check` refuses a book term that redefines a core one, and reports terms used in a book's analysis that nobody declared.
+- **Problem types revised (D-6).** There are 15, against Alongside Night's ad hoc 16:
+  - TONE is split by subtype (`TONE:leering`, `TONE:ethnic`, `TONE:dated` …).
+  - The near-empty types are merged (HUMOR-MISS, OVERWRITTEN, CHAR, TYPO become subtypes).
+  - New types are added for what editors check and the first analysis lacked: POV, DIALOGUE, STAKES, CHEAT, SEAM.
+  - Old names map in through `aliases`, so Alongside Night's 325 items still group correctly.
+- **The habit ledger (D-13).** `habits.py` counts every declared habit per 10,000 words in the source, the kept text and the new text. It needs no LLM.
+- **The seam detector.** `habits.py` also scores each new paragraph's habit mix against the kept text's, and lists the outliers. Both fresh readers heard two voices; the measurements found the two forms they took (withholding, then narrative contractions).
+  - **The test** (the release plan's analysis experiment), on the version the first cold reader saw: 16 of the detector's top 30 paragraphs fell in the passages that reader named, against about 7 for a random 30.
+  - **What it missed:** paragraphs under its first 25-word floor, which is where the clipped voice lives. With a 10-word floor, 23 of 30 hit, so the floor is now 10.
+  - **After two rounds of fixes** the top score fell from 36.6 to 23.6 to 14.3, and new narration has no contractions at all.
+- **A copyeditor's word list (D-10):** `wordlist.py`.
+- **SKOS export (PA-65):** `vocab.py skos`, so the vocabulary can be published and linked.
+- **Facets (D-7).** `by:` (who made a claim) and `told:` (where a timeline event is revealed) are adopted, because both were used in practice. `fn:`, `value:` and `see:` stay optional and undeclared until a book uses them.
+
+## 0.4, 2026-11-28: changes from 0.3
+
+Release 0.4, "Ingest and playbook". The order was changed on 2026-11-28 so that a fresh agent can make the *A Christmas Carol* cover. The vocabulary work moves to 0.5.
+
+- **Canon from a clean epub:** `ingest.py BOOK.epub BOOKDIR`. It writes one file per chapter in spine order, one paragraph per line, in NFC, with soft hyphens and zero-width characters removed and curly quotes, dashes and no-break spaces kept. Front and back matter are skipped and listed in `MANIFEST.txt`, along with the epub hash and each chapter's title, paragraph count and hash.
+- **The canon marker.** A chapter file whose first line is `canon 1` is read with every non-blank line as exactly one paragraph. That turns off the repair rules (joins, hyphen mends, heading skips) written for Alongside Night's damaged epub, which would otherwise merge a stave heading into its first paragraph. Files without the marker read as before, and Alongside Night is unchanged.
+- **Anchors:** a typed space matches a no-break, narrow no-break or hair space, as straight quotes already match curly ones. The fingerprint is unaffected.
+- **`ref epub`** is taken from `MANIFEST.txt` when there is one.
+
+## 0.3, 2026-11-28: changes from 0.2
+
+Release 0.3, "Records" (D-4, D-8, D-16):
+
+- **Reason tags carry decision IDs** (goal G4): `# [FIX CR-118 CR-122] free text`. The tags are SPEC, CUT, FIX, SEAM, EPUB and STYLE. STYLE is new; 0.2 left it untagged.
+- **`jabbic stats` reads the file alone:** operations by reason and by decision, and new words. On Alongside Night it agrees with the project's own tally: 1,245 operations.
+- **Change requests and review items have a schema** (§Records), checked by `records.py`. That makes the decision log machine-checkable, and the 0.5 Web Annotation export a mapping rather than a guess.
+
+## 0.2, 2026-11-28: changes from 0.1
+
+Release 0.2, "Identity" (plan: `~/src/lit-remix/prior-art-pass-02.md` §1; decisions D-1, D-2, D-17):
+
+- **NFC.** Canon is Unicode NFC. The fingerprint normalizes to NFC before folding, and apply runs against NFC copies of the source, so a copy whose accents are stored decomposed fingerprints and anchors the same way, and builds the same bytes. Alongside Night: 0 of 1,960 source paragraphs change under NFC, so its fingerprints are unchanged.
+- **The fingerprint method is named** in the header: `fp sha256-nfc-fold-12`. A tool refuses a method it doesn't know. A future change is a new name, never a silent break.
+- **Output checksums (D-1).** One `out NN <sha256>` line per cover chapter, the hash of the built chapter. `build` reports any chapter that differs, so a reader can confirm they rebuilt exactly the cover, not only that their source matched. `check` no longer needs the drafter's files.
+- **Stable IDs take insert suffixes (D-17)**, below.
+- 0.2 tools still build 0.1 files, without output checks.
