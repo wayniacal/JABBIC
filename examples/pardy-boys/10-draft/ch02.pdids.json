@@ -1,0 +1,11 @@
+{
+"delete|\" I'm glad we found him at home . I thought he might have gone out in the car . \"|": 3,
+"insert||. I was up in the barn hanging the lanterns for tonight's party , and never heard a thing": 5,
+"para|\" It is strange , \" Joe agreed . \" On a holiday like this he doesn't usually stay around the farm . \"": 9,
+"para|II : The Stolen Roadster": 8,
+"replace|Hardy|Pardy": 1,
+"replace|Hardy|Pardy#2": 2,
+"replace|Hardy|Pardy#3": 4,
+"replace|Hardy|Pardy#4": 6,
+"replace|Hardy|Pardy#5": 7
+}

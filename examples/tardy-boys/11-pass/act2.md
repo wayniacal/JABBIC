@@ -1,0 +1,46 @@
+# Compile pass, Act 2 (Chapters 9–16)
+
+Act 2 holds. It is almost all Dixon; the new lines are few, short and in his register, and the speakers are clear at every seam. The nickname appears once (Ch15), in dialogue. Nothing contradicts `_threads.md` or breaks the content limits. The weak spot is the method: Ch9 and Ch10 state it outright, but in both scenes what is lost or found has little to do with being late, and Ch10's loss is the boys' own trampling. Fenton's new Ch16 line contradicts Ch14. The rest are small.
+
+- **CP-A2-1 · The method line claims more than the scene shows**
+  - Chapter 9: "Whoever got to this wreck before us took the tires and everything else that would sell"
+  - Dixon's narration, kept just above, says only the tires and "some of the accessories" went, with "few evidences of disturbance". The tuft would have been on the seat for an on-time visitor too, so lateness neither cost nor found anything here (B4).
+  - Severity 2.
+  - Fix: have Frank claim less ("they took what would sell; nobody wanted the hair") and drop "everything else".
+  - You:
+- **CP-A2-2 · The lost footprints are carelessness, not lateness**
+  - Chapter 10: "There was not even a footprint, for the boys had trampled the ground thoroughly after the roadster had been discovered."
+  - Ch6 has Frank and Chet reach the clearing first, with the whole gang trampling after them. Frank's "Too late for footprints" files the loss as a cost of lateness when the boys did the damage themselves, which is the incompetence B4 rules out.
+  - Severity 2.
+  - Fix: let Frank own it in one line: the one time they got somewhere first, they spoiled it; late, they look properly.
+  - You:
+- **CP-A2-3 · "What luck!" right after the method**
+  - Chapter 11: "But imagine finding that wig! What luck!"
+  - One chapter after Frank reasons his way to the wig, Joe uses the word B4 forbids. The side report kept it; read cold, it sounds like the cover's verdict.
+  - Severity 1.
+  - Fix: cut "What luck!" and keep "But imagine finding that wig!"
+  - You:
+- **CP-A2-4 · Late for supper, no cost, no find**
+  - Chapter 13: "it’s after six. I’m away late for supper."
+  - Dixon's, left per spec. But here every lateness reads as the joke, and this one does no work: the repeated gag B4 cuts.
+  - Severity 1.
+  - Fix: end Callie's line at "it’s after six." and drop Frank's "So am I."
+  - You:
+- **CP-A2-5 · The train joke, twice in ten lines**
+  - Chapter 14: "Nobody in Bayport knows better than Joe and I do how a fellow misses a train."
+  - "People do, you know" made the point a few lines up. And the boys never miss a train on the page, so the boast rests on nothing.
+  - Severity 1.
+  - Fix: keep one of the two additions, preferably the exit line, and leave p.104 as Dixon wrote it.
+  - You:
+- **CP-A2-6 · The boys laugh at the men they made late**
+  - Chapter 16: "The Hardy boys and their chums, mingling with the crowd, roared with laughter"
+  - B4: they don't mock the people they keep waiting. B2 keeps the prank, but this is that moment, and Rocco's terror is part of the joke.
+  - Severity 1.
+  - Fix: leave the crowd's laughter and give the Hardys a grin instead of a roar, or let it stand as Dixon's and note the exception.
+  - You:
+- **CP-A2-7 · Fenton has seen them hurry before**
+  - Chapter 16: "And this is the first time I ever saw you two in a hurry to be early for anything."
+  - In Ch14 the boys "shattered all records in their race for home" and "rushed panting" into this same man's library. In Ch10 and Ch11 they dash off to him twice more.
+  - Severity 2.
+  - Fix: narrow the line to other people's doors, for example "the first time I ever saw you two in a hurry to be early at somebody else's door."
+  - You:

@@ -1,0 +1,3443 @@
+jabbic 0.5
+fp sha256-nfc-fold-12
+title "The Tardy Boys (a cover of The Tower Treasure)"
+author "Franklin W. Dixon (cover by JABBIC agents)"
+ref epub bcd83290880245865cc376508beca4e807dd8087f9315b21d09be9477afd25e6
+ref src 1 a81acff48ecde22416d85eb91555fed2ae29e171518b4d0665932dfd8b0de830
+ref src 2 7fed20692e00e645525dd3d4ce42709859e306bede79ea0408c3ccfc9b3ea00b
+ref src 3 8b9d082081d4fe8655ada30790c54266cda130f6819e8d40e0e110bcd2d0fe0c
+ref src 4 76be42d8b46542adb9d16e61bef1d94a570d2771c4e5a67406bdae4b88a43943
+ref src 5 4b902c51cff0d903ada387d8f83b590436e4c6223d2e938dd3e00d08f7c40437
+ref src 6 cbb27ae68dbec0a11a27a7e1028dd16b8bfe5e01c40d6b5d5292c865c82dadd9
+ref src 7 80d908bce8316ff78d30a9872340f0ad7b1a6065eca63d81f6afea69596d93bb
+ref src 8 99fa2425c7f34d325681c0fbebfec4c100f20f068b00d89c847e48379896fbde
+ref src 9 f4586fb500d16022d7b14c786b4ff73aa0e16d5e11987c16ee6dadfa4e036d99
+ref src 10 012ca7aa3849adee49405a6388841406cf5afaae6422c2ebb645518c1cecd240
+ref src 11 4e47099d6e3de7883e6bef9794f73d849a088ddda03443f864af396cc701120d
+ref src 12 31ab6178ed2db37bf067d206d7cd7f1fb761cda4ca0d23249cc78192c843ce3b
+ref src 13 b6b0fd94c53242f41a79cabc7e0af951b7741c16cf8bf7ca8b2ad8b10de31ade
+ref src 14 2137903a91d8d402b88571ac837e30fb7dde41109632dea2e990c4dcb018cd9d
+ref src 15 cc0605f8fef2146f955e7498f2cbd47773ce0b910a3bb0355b4c0925b384559c
+ref src 16 73dbbc2256e5eb8183f33957d8e10651c1d0299e7eef5e551b36848a111ef4d4
+ref src 17 4ded43a06aa7645236871ff7356c1df140f8b123eb7dbf83ed877abdc6fa1e34
+ref src 18 c7ac6f08c66d0fef495d9a9afa023196f08ebe594d28b34772eb1359d97cd40d
+ref src 19 84df9b496c57a2c09edf6077a301fcd0418e45f183453a736a453e6f3b2f50d8
+ref src 20 e3c2cd01d34b7b5a513990ddba10c22c01fb0e77aa3d2b2250597feeb61c89c6
+ref src 21 d232392e59c77c1e1e8e734c640eee027595f730904f398cca650d77f157c9e7
+ref src 22 48ac93e09457ce04f85684d3069b56a8f64791ff06d66c5cd13e729ce82a42b7
+ref src 23 a1f9330b219db3b9f9ef2ff7b9627cd28299d421a772766f5ffd2e9a0428372f
+ref src 24 1aca23aa1cd9af76f2f2bf13947131a35ee823c84ba64722e1cc5c3b37688755
+ref words 41163
+out 01 64b2ddd15501c82ece74e2b7527df52811ee2cf1686dacbfec02521c2a796efa
+out 02 399afdb8eece0928b4fc6b0a0df2477bcaa79c2ab128bc330e601f9f3e2b40a7
+out 03 92450c2bd03b253a92fe3f76f8b3062a82f38c9a6a46ec27b68750af367ee086
+out 04 432a90b636af594a475786430d3688616593a4858a3c71a0f8806338c6b72b58
+out 05 f13fa92f6c7f721528b8958c62aad6e2a0b1be5678e78bc3186302b354069a27
+out 06 f25c8eb0b7ef67722f332fa23b7eb2e5c946cf783d2c9b006efdb8ba3dcd1436
+out 07 1e7e796fd9510fabccd878070f628273cf50178957049312f3dd9ffd390b6eca
+out 08 d9d00abf291b5e1a8d352a0f3f489e98d4738e1fadc93684664fc3e9deb92e10
+out 09 2b7b37e9d42ff2225cc495c80b3c64864e91ec9774e1c36810a36765df7d1eb7
+out 10 8dc6bbaa7e286a413788b3e9302032a66d73fb333c46ed173f62e4137e851d42
+out 11 be47411600499e45726edad9bdf453f08382d0df64b220666e0e0b5ea1a1ba39
+out 12 6ef2a3ab04471f3584c9969ad7ed8b357ccc72bd8f9c83b173a0ff12a075c3a9
+out 13 5fde12ccb07f26b2e37dc36155e7cc5af904490bde9ba7983ebb2f74f0107dd3
+out 14 afec341599c8da56dc487f71b5187523a7a455e46e3d8c37c3d11649533085af
+out 15 dc294c4ede098cac2aac7b21484291effd378b69d70e4981db42df488c687ad6
+out 16 857468294237e95750ebbdc703d00186fc885c94224316d4a0433491ed1880d4
+out 17 29819c89737452eb1ef49cdc50dbbf308e192a681dca23a19e9cbe10c92da6e5
+out 18 bdda49a3a52d35b8bcc702a0a37d404130eb6005bbd9903f9fee6a32b0d58b8c
+out 19 43855bd893ba669e254a540af93fa06f6697bd432441eb77f151d22459028e54
+out 20 401254962e4b00f29541ec9977b833a7a20011d4e2c29f7d04d1a28551ae34e4
+out 21 8504e4bd8ff8d62ab4492582333616da47e4716424b337d70d8570cb1026ad20
+out 22 1527d18824bb2a7b5382dbc053c858c72dd6f677135f6449435f9513ad30c1c9
+out 23 7298027cf65b53c8db9c93e1b2ec1b7231617b4f8a04a16eba96d40dfc43ecb0
+out 24 bb0db8c21fd3e7999b40dcd7b9b6ef5b12713848c9eb3765aba8a7f32fb6a68f
+chapter 01
+# Ch1 edit script. Spec: 09-spec/ch01.md. Model chapter for the drafters (LA-1, CR-14).
+title Ch 01 · The Speed Demon
+src 1
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@c88e0165436c
+P3@fa4fe54ea43c
+P4@e9810115c989
+P5@8e26c8989b2c
+P6@ab0bceca6f5e
+P7@d18ca128e043
+P8@e4f709843fe7
+P9@c6fd651a05b2
+P10@30d222ad0926
+P11@49a02503cc04
+P12@739131777945
+P13@a1cf6b6b85ea
+P14@360b21575a17
+P15@3bde4e5520f3
+P16@2eee1c3d71af
+P17@cac41401f00d
+P18@ae3535eee2e5
+P19@b6f18a7b2333
+P20@44e07ec43425
+P21@07e3514c05bd
+P22@ceadfeb6746a
+P23@fa3eaa37025f
+new "Frank glanced at his wrist watch. “Real case or not, we’re due in Willowville at ten,” he said, “and it’s ten now.”"   # [SPEC CR-14 CR-28] the errand's deadline (CR-14) (new text); SEAM: R0-7, no throttle on the cliff road (CR-28)
+new "“We’d have been there by this time if I hadn’t spent a quarter of an hour hunting for my glove.”"   # [SPEC CR-4 CR-14] why they're late, Joe's half (CR-14, CR-4) (new text)
+new "“And if I hadn’t read the papers over twice to make sure they were all in the envelope,” Frank admitted. “Well, they’re all there, anyway. Dad would rather have them late than have one missing.”"   # [SPEC CR-4 CR-14] Frank's half; thorough, not careless (CR-14, CR-4) (new text)
+new "“They don’t call us the Tardy boys at school for nothing,” said Joe, with a grin."   # [SPEC CR-37] R1-9, the nickname planted before Ch4 confirms it (CR-37) (new text)
+P24@10bca7abc298
+P25@c0c195ea97b7
+P26@0452d14693fb
+P27@3b7eed658f44
+P28@e9b279445315
+P29@8db37bb455dd
+P30@51ab18f8c11d
+  swap "from there to Willowville,” remarked Frank" => "from there to Willowville. We won’t be more than a quarter of an hour late,” remarked Frank"   # [SPEC CR-14] the deadline carried to the moment the car appears (CR-14)
+P31@d5ff4ac4affa
+P32@f6613e4446d7
+P33@1ceafaebf04d
+P34@5cc6325112c3
+P35@f9f2cbde2156
+P36@548abad0608e
+P37@1f7135a40bc3
+P38@19fa4c7561c9
+P39@3fd959172c4e
+P40@8fdeb07e6711
+P41@409d2b81e008
+
+end
+chapter 02
+# Ch2 edit script. Spec: 09-spec/ch02.md. Drafter A (LA-2, CR-15, CR-8).
+title Ch 02 · The Stolen Roadster
+src 2
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@ed1c39d395e1
+P3@1c336d8a145f
+P4@ee8b822f7c75
+P5@203a714c7773
+P6@3a6f80885bd1
+P7@672c5b1c2d21
+P8@c6645b8c655c
+P9@92279d029988
+P10@558fdd9761c8
+P11@4ca02b3b0db8
+P12@7f4e1b9b8fca
+P13@8da6aa13afa8
+P14@de6a9b1f704c
+P15@ede2e9c984a6
+  swap "had given to him, and then" => "had given to him, with an apology to the lawyer’s clerk for being twenty minutes late, and then"   # [SPEC CR-14 CR-15] the papers delivered late (CR-15, CR-14) (new text)
+P16@80900c5c7c46
+  swap "“It’s too early" .. "visit Chet Morton?”" => "“We told Chet Morton we’d be out at his place by eleven for a ride in his roadster,” he said to Joe. “We’ll be late for that, too, unless we hurry.”"   # [SPEC CR-15] the promise to Chet, already slipping (CR-15) (new text)
+P17@7e35077578f4
+  swap "“Good idea,” agreed Joe." => "“Let’s go, then,” agreed Joe."   # [SEAM CR-15] answers the promise, not a suggestion (CR-15) (new text)
+P18@dc2c6bcf9f50
+P19@71f7f14832a2
+P20@7c90513d88de
+P21@4c68b5179c1a
+P22@3c8c5a96e9b9
+P23@dbeb99e637ff
+P24@27cbc45f5016
+P25@a5b4f7481034
+P26@1ee11835bbef
+P27@1dfc562351f2
+P28@a904dac752a6
+  swap "I’m glad we found him at home." => "We’re so late I was afraid he’d given us up."   # [SPEC CR-15] Chet stayed because he was waiting for them (CR-15) (new text)
+P29@5af9c4d14d94
+  swap "“It is strange,” Joe agreed." => "“He promised to wait for us,” said Joe."   # [SPEC CR-15] Joe's half of the swap (CR-15) (new text)
+P30@af48ebba49bc
+P31@07cf7071faab
+P32@7c77a31fe707
+P33@5751df09eb57
+  swap "You’re just in time" => "You’re late"   # [SPEC CR-15] _style.md §4 calibration (CR-15)
+P34@879787221a7c
+P35@42db1e82f159
+P36@9d6dc9d95100
+P37@681d5cb485b0
+P38@1451adaa0056
+new "“If you fellows had come when you said, the three of us would have been out on the road in her,” Chet went on, “and he’d have found nothing but an empty garage.”"   # [SPEC CR-8 CR-15] the cost (CR-15, CR-8) (new text)
+new "Frank flushed. He had no excuse to offer, and he did not try to make one. “You’re right, Chet,” he said. “We’re sorry.”"   # [SPEC CR-4 CR-15] taken without excuse; it stings (CR-15, CR-4) (new text)
+P39@21091a74d5a4
+  swap "locked?”" => "locked?” asked Joe."   # [SEAM CR-28] R0-8, tag the speaker (CR-28)
+P40@b7c7fb077f85
+P41@8d31d8934898
+P42@a06fcf42f646
+P43@86242b03dfa5
+P44@7f951a43e8b6
+P45@14b0446003bf
+P46@437cfa843c19
+P47@5b1aeaeda842
+P48@52e63ea43697
+P49@a0eec1b6d877
+P50@fb11ddeafef5
+P51@ff3e8d6580eb
+P52@ee50a3b1f787
+P53@bd0b4cad775a
+P54@56732c002ffe
+P55@4aecf3dbacb2
+P56@8efb63f2ed7f
+P57@59f40f02ea4e
+P58@e6697e0cef1f
+P59@030da3cd0fc0
+P60@0608b759376c
+P61@6fec58236cbe
+
+end
+chapter 03
+# Ch3 edit script. Spec: 09-spec/ch03.md. Drafter A (CR-8, CR-4, CR-21).
+title Ch 03 · Traces of the Thief
+src 3
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@732ed1a77953
+P3@dd0209ae2be5
+P4@7678754d17cc
+P5@6e1d4a7c3927
+P6@add2d405e315
+P7@412cdd0e93a0
+P8@282a347d89dc
+P9@f09e4096c320
+P10@078c8da5c373
+P11@43c50ef4e5fa
+P12@ce1d9c73df75
+P13@8caa8e4ee3e1
+P14@090611ce0507
+P15@883781bd12db
+P16@49ead633bf50
+P17@1b409bf1f6a2
+P18@ed2f56b55181
+P19@374aceb7884b
+P20@86614211bdff
+P21@51b50618e68d
+P22@6c34c0a5afd2
+P23@efb978947868
+  add "But he was too polite to walk away from the old farmer and his friends while they were still talking to him."   # [SPEC CR-4 CR-8] politeness costs them the time, never foolishness (CR-4, CR-8) (new text)
+P24@59c4be0a261e
+# P25–P26 cut: the farmers' argument halved (CUT, R1-12, CR-34)
+P27@ad1d12360bfa
+P28@0d86aa316604
+# P29–P30 cut: the farmers' argument halved (CUT, R1-12, CR-34); the CR-21 typo fix in P29 goes with it
+P31@955c8f26b11d
+# P32–P34 cut: the farmers' argument halved (CUT, R1-12, CR-34)
+P35@994ca7f3b465
+# P36 cut: the farmers' argument halved (CUT, R1-12, CR-34)
+P37@c30378c394ca
+  swap "he asked" => "Frank asked"   # [SEAM CR-34] R1-12 (CR-34), P36 named the speaker
+P38@bbfec5f2fb70
+P39@ada0d62942d2
+  keep-to "turned away."   # [CUT CR-34] R1-12 (CR-34), the look back from the fence; P45 keeps the wrangle, and the K-1 fix goes with it
+P40@bd86ccafd071
+# P41 cut: the farmers' argument halved (CUT, R1-12, CR-34)
+P42@6e29ffa1bd56
+P43@dbc15ebe8a61
+P44@44fc259a7733
+P45@cae50200ffb5
+P46@104c0e299c4e
+P47@ec096ec8f7c8
+P48@3986ade1a6e9
+P49@25143a45cac5
+P50@0ba4babd1e7e
+P51@0e654ac64ab8
+P52@304cdd3dd5b6
+P53@e23de2bfacf2
+P54@4fb9ecbceee6
+P55@20c34b39c09c
+P56@8a3d45bcc414
+P57@656a6189b707
+new "“Ten minutes!” groaned Joe. “We gave those farmers more than that.”"   # [SPEC CR-8 CR-31] the ten minutes tied to the farmers (CR-8) (new text); R0-6, not the whole gap (CR-31)
+P58@523970c63281
+P59@9d701c49bb19
+P60@23c98f9ae51f
+P61@1acc80bc54f1
+P62@efb109ea3f36
+P63@ba04334d8398
+P64@014aca753162
+P65@995cf6585753
+P66@a94e1d218dee
+
+end
+chapter 04
+# Ch4 edit script. Spec: 09-spec/ch04.md. Drafter A (CR-13, CR-8, CR-22 X3).
+title Ch 04 · The Holdup
+src 4
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@fe8666d766b2
+P3@e8fbd2a47098
+P4@ef7a9a3e16fd
+P5@2cd5a4a32fd3
+P6@0a7e7cded909
+P7@13a237ac5cfd
+P8@84773ee171ba
+  swap "busy?”" => "busy? If it’s the holdup you’ve come about, you’re too late. The fellow’s gone.”"   # [SPEC CR-8 CR-13] Collig notes they come late to the holdup (CR-13, CR-8) (new text)
+new "“We’re all late today, chief,” said Chet, “but these two always are. At school they call them the Tardy boys.”"   # [SPEC CR-13 CR-28] the nickname coined, by Chet (CR-13, SG-2) (new text); SEAM: R0-9, Chet shares the lateness (CR-28)
+new "The chief laughed heavily. “The Tardy boys! Well, well! That’s a good one,” he said."   # [SPEC CR-13] Collig likes it (CR-13) (new text)
+P9@80fb252916c8
+  swap "said Chet Morton" => "said Chet"   # [SEAM CR-28] R0-9, short tag after Chet's line (CR-28)
+P10@67956be6b09b
+P11@9b76aeacfdbc
+P12@2e2e78247212
+P13@8f59b315d1a9
+P14@f0be90f5778e
+P15@02976719657b
+P16@30bc5f56a049
+P17@055b57a611bc
+P18@b4b9c5d952ac
+P19@a92def47dba9
+P20@bcaf0936eb5c
+P21@c1810aa833a2
+P22@67acfd8ea9d7
+P23@73e683a4704f
+P24@1cb7ca059597
+P25@0d7b08ebdda5
+P26@4f6a36ccef04
+  swap "anyone else." => "anyone else. Ten minutes sooner, and we’d have met him at the ticket office door."   # [SPEC CR-31] R0-6, what the ten minutes cost (CR-31) (new text)
+P27@ef1bb2a12ee6
+P28@2ba13dece02c
+P29@ffc8380b9150
+P30@b600f4d7c9a4
+P31@1363fe8298a5
+P32@24627796eb82
+P33@fa69c4efdb4b
+P34@bc52501c5271
+P35@d989928833a7
+P36@7337392a8439
+P37@7faa16afa3eb
+P38@869f72948a0b
+P39@9be2665f3806
+P40@03a504eb333d
+P41@cc50cb107e0b
+P42@375312d6f41a
+P43@b92617215f46
+P44@aff8eff85454
+P45@ea3e65247fc5
+P46@89d9f19b497b
+P47@afb6674d5429
+# P48 cut: the shouting match compressed (CR-22, X3)
+P49@a5bbcb5471d3
+P50@c9bf1f5ea0f6
+# P51 cut: the shouting match compressed (CR-22, X3)
+# P52 cut: the shouting match compressed (CR-22, X3)
+P53@9a2630423b03
+P54@44f2f6fd7de5
+P55@58d73f0c537f
+P56@b026f42493ce
+P57@1720b6d56820
+P58@537d1e17c7ff
+
+end
+chapter 05
+# Ch5 edit script. Spec: 09-spec/ch05.md. Drafter A (CR-22 X1 in part, CR-21, CR-8).
+title Ch 05 · Chet’s Auto Horn
+src 5
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@5fb30b1feb10
+P3@c27bfb68074b
+P4@ece96c3a9df3
+P5@4f0cf408ec06
+P6@46d5de861d72
+P7@e478d1d30bd3
+P8@3f04f9aab503
+P9@247b7578f27d
+P10@b68544c695fb
+P11@d2c123e97a6f
+P12@d490b0070e21
+P13@f7550ae5d858
+P14@5da0a1bb6ee0
+P15@a4e89e9b6bf1
+P16@99ee370713a1
+P17@4164696bf50b
+P18@15798fb1fbd1
+P19@f784ce69026f
+P20@602faea4eca1
+P21@09ab064bbf49
+P22@14fe83226636
+P23@70a916184d7a
+P24@1937e0677ca9
+P25@a69272a210bc
+P26@f4492ea4bda3
+P27@d064aa0f9a1f
+P28@36569d6d940b
+P29@292555cfd724
+P30@3ee3e1b92662
+P31@a0a6ad3bf6d0
+P32@e2d1b56679a5
+P33@6d08381472c6
+P34@8afe30664bfc
+P35@89bb1af80420
+P36@0cc65750ce41
+  swap "that I met Mr. Norton" => "that I passed Mr. Norton"   # [FIX CR-34] R1-22, he has only passed him (CR-34)
+P37@c6f982b7b5c1
+P38@d1192d09a4b2
+P39@faeed6da311e
+P40@d0746f7b9b61
+P41@7f476c15e2e0
+P42@04bd58a19710
+P43@97a168d5f131
+P44@e8d54bbc1284
+P45@5f6dd165d9c9
+P46@d9c8fd2a34c2
+  swap "going fishing up near the dam" => "going on a picnic in the woods"   # [FIX CR-21] the outing settles as the picnic (CR-21) (new text)
+P47@119bb336f7a4
+P48@4eb50574d6a0
+P49@79822ad18cde
+  swap "I’ll be there. Gosh," => "I’ll be there. And ten o’clock means ten o’clock,” he added, with a look at the Hardy boys. “Gosh,"   # [SPEC CR-8 CR-16] Chet's warning (CR-8, CR-16) (new text)
+P50@13d0d15bc69a
+P51@27e657601209
+P52@c7dc4906fbc1
+P53@1b3ac912ddcd
+P54@34259535f282
+P55@b90a13bcf8a0
+P56@95187a65ad21
+P57@d33a693bf7bb
+  cut "Having heard the" .. "automobile would pass. "   # [CUT CR-22] the horn prank trimmed (CR-22, X1 in part)
+  cut " He did not" .. "conceal their smiles."   # [CUT CR-22] the horn prank trimmed (CR-22, X1 in part)
+P58@5258c8ad02e8
+P59@bc519813b1df
+  cut " This time it" .. "insistent than before."   # [CUT CR-22] the horn prank trimmed (CR-22, X1 in part)
+P60@7079c052fc24
+# P61 cut: the horn prank trimmed (CR-22, X1 in part)
+# P62 cut: the horn prank trimmed (CR-22, X1 in part)
+P63@016b39d00c0d
+P64@aa3e2bb49ef3
+  cut ", who were" .. "miss the fun,"   # [CUT CR-22] the horn prank trimmed (CR-22, X1 in part)
+  cut " Then the farmer" .. "looked quickly around."   # [CUT CR-22] the horn prank trimmed (CR-22, X1 in part)
+# P65 cut: the horn prank trimmed (CR-22, X1 in part)
+# P66 cut: the horn prank trimmed (CR-22, X1 in part)
+P67@b82a526c1dcb
+P68@931fd557cdcd
+P69@4c7d3a5cfe7a
+P70@b18026614640
+P71@bfdc49d0770d
+P72@b5e240a3c4fc
+  cut ", when Lem" .. "pay any attention,"   # [CUT CR-22] the horn prank trimmed (CR-22, X1 in part)
+P73@b0315b59b0ec
+P74@40928d24cf95
+P75@7818dc6fd12e
+  cut ", taking off" .. "scratching his head"   # [CUT CR-22] the horn prank trimmed (CR-22, X1 in part)
+P76@d2d0fa54c694
+  cut " He won’t let me pass."   # [CUT CR-22] the horn prank trimmed (CR-22, X1 in part)
+P77@f16f5cc0a2d2
+# P78 cut: the horn prank trimmed (CR-22, X1 in part)
+P79@0a671ae0bc43
+P80@ef373fcbeef6
+P81@8ffa680d5a92
+P82@50bcc8c338f2
+P83@f133f979c75b
+P84@583e9afa3801
+# P85 cut: the horn prank trimmed (CR-22, X1 in part)
+# P86 cut: the horn prank trimmed (CR-22, X1 in part)
+# P87 cut: the horn prank trimmed (CR-22, X1 in part)
+# P88 cut: the horn prank trimmed (CR-22, X1 in part)
+P89@d227108c74ef
+  cut " He didn’t know what to make of it."   # [CUT CR-22] the horn prank trimmed (CR-22, X1 in part)
+  cut " He took it" .. "with their fists."   # [CUT CR-22] the horn prank trimmed (CR-22, X1 in part)
+P90@c9690a4bff45
+P91@a3709c6594d7
+P92@6c4c6632220b
+P93@8b918e87abbb
+  cut " and muttered strong" .. "against the chauffeur"   # [CUT CR-22] the horn prank trimmed (CR-22, X1 in part)
+
+end
+chapter 06
+# Ch6 edit script. Spec: 09-spec/ch06.md. Drafter A (LA-3, CR-16, CR-21, SG-3, SG-4). Joe's tread find moves from p.17-24 (afternoon) to the walk in (morning).
+title Ch 06 · Tire Tracks
+src 6
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@a1319cab2cbf
+P3@60d84b8aa5ef
+P4@fbcb76247a25
+  swap "They met the" .. "covered with dust." => "They were to meet the other boys, half a dozen in all, at the crossroads near Willow River at ten o’clock. But on the way Joe, who was an amateur naturalist in his way, stopped to watch a pair of orioles building a nest in an elm, and Frank waited for him. Then they hurried along the dusty highway."   # [SPEC CR-4 CR-16 CR-34] late; Joe's bird (CR-16, CR-4) (new text); FIX: R1-10, the crossroads the only meeting place (CR-34)
+P5@2285fe5ce2af
+  swap "Chet had not" .. "under his arm." => "it was half past ten and there was nobody there. The others had gone on, but in the dust of the road Chet had scratched with a stick, in letters a foot high, the words “Willow Grove.”"   # [SPEC CR-16] word left in the dust (SG-3, CR-16) (new text)
+# P6 moved below, to the grove (CR-16)
+# P7-P11 cut: the vote happened without them (SG-3, CR-16)
+P12@32a463980586
+new "Frank knew of a short cut, an old road that left the highway a little beyond the crossroads and ran down through the woods toward the river. It had been abandoned for years and was so overgrown with weeds and bushes that it could hardly be called a road at all, but it would save them half a mile."   # [SPEC CR-16] the old creek road; Chet is not with them (CR-16, SG-4) (new text)
+P18@631240b5af6e
+  swap "It was in" .. "ground was wet." => "Near the grove the old road dipped into a hollow where the ground was wet."   # [SEAM CR-16] the find moved to the walk in (CR-16)
+P19@cd5ebfbd0173
+  swap "he muttered to himself" => "he said to Frank"   # [SEAM CR-16] Frank is with him (CR-16)
+P20@2e2b9aa64645
+P21@4f00f689f643
+P22@6483e96da1f4
+P23@914453406360
+P24@88fe1fd0dbf3
+  swap "retraced his steps" .. "after their swim." => "hurried on with Frank, for they were late enough already. They came out in Willow Grove to find the others already there."   # [SPEC CR-16] they hurry on; arrival at the grove (CR-16) (new text)
+  swap "However, he gave" .. "thought and hurried" => "He meant to tell the others about it at the grove, and hurried"   # [SPEC CR-31] R0-5, he means to tell them (CR-31) (new text)
+P6@44c38fb636cf
+  swap "I wouldn’t be" .. "walk this far.”" => "I’d have gone back for you,” said Chet, as he came up to them. “As it is, I walked every step of the way and got to the crossroads on the dot, and you fellows are the ones who are late.”"   # [SPEC CR-16] Chet on time without a car (CR-16) (new text)
+new "“We know it,” admitted Frank. “Joe stopped to watch a pair of orioles building a nest, and I waited for him.”"   # [SEAM CR-28] R0-10, Frank owns up to the orioles (CR-28) (new text)
+new "Chet groaned."   # [SEAM CR-28] R0-10 (CR-28) (new text)
+P13@33a2e3a9bf14
+P14@3a8204454502
+P15@a68e2caf9b5a
+  keep-from "Chet took charge"   # [CUT CR-16] the others' arrival, which the Hardys missed (CR-16)
+P16@953a183a30e1
+  cut " Joe Hardy, who" .. "into the woods."   # [CUT CR-16] Joe's afternoon ramble; the find is now the morning's (CR-16)
+# P17 cut: the ramble into the old road (CR-16)
+P25@e75039c06a73
+  pre "Chet’s reproach, the story of the horn and the rush for the river had put the tire tracks clean out of Joe’s head. Late in the afternoon, as the boys were getting dressed after their swim, he remembered them."   # [SEAM CR-16 CR-31] from p.24's own words (CR-16); R0-5, distracted, not slow (CR-31) (new text)
+P26@9dfac928b30a
+P27@e7e739ce7400
+P28@202af67eed57
+P29@89306c9f249a
+  swap "from which he had just returned" => "from which he and Frank had come that morning"   # [SPEC CR-16] the morning's walk (CR-16)
+P30@c93c444f144e
+P31@30a3fbdfb877
+  swap "it was used just this week" => "it was used within the past week"   # [FIX CR-21] K-5, the car has stood about a week (CR-21)
+  swap "not ten minutes ago" => "this morning"   # [SPEC CR-16] p.31's timing becomes the morning walk (CR-16)
+P32@24e4fc414642
+P33@1f795bc6d86e
+P34@a0654245ce5a
+P35@6ac3dcbff0d6
+P36@78fd4fe39db8
+P37@61a65d1fd763
+P38@e74d94dd681b
+P39@a07f7e9d15a8
+P40@fd90d6982f98
+P41@75353daaa0e1
+P42@6a5db9924655
+P43@948f56f303a0
+P44@af41ad30ecff
+P45@d596d251baf5
+P46@6139037c233e
+P47@2daafeafedd8
+P48@5cd3247e478a
+P49@97014c6729f8
+P50@ff0bb1dd9120
+  swap "He clamored into" => "He clambered into"   # [FIX CR-21] "clamored" (CR-21)
+P51@7137bd513ab7
+P52@665e688a7fee
+  swap "talking earnestly," => "talking earnestly, as though they had been at it all afternoon,"   # [SPEC CR-8 CR-16] they're the last to hear (CR-16, CR-8) (new text)
+P53@ccc95910d43c
+P54@6df94bf41292
+
+end
+chapter 07
+# Ch7 edit script. Spec: 09-spec/ch07.md. Late home for supper; Applegate's growl (CR-26); K-6 in a clause (CR-21).
+title Ch 07 · The Mansion Robbery
+src 7
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@d55c3fdbaa40
+P3@fedfc2550c0e
+P4@35d7179a9eea
+P5@b89d5211f480
+P6@d9550bcc4229
+P7@45d63d9c5a20
+P8@bce682be1349
+P9@9c8f9fc8770f
+P10@9b200422473b
+  swap "arrived home that evening they met" => "arrived home that evening, late for supper after their triumphal ride through town, they met"   # [SPEC CR-26] late home, the roadster ride (CR-26, SG-5)
+P11@2656b5024171
+  swap "“Good day!” he growled" => "“Coming home at this hour! Boys nowadays can’t keep time,” he growled"   # [SPEC CR-21 CR-26] + FIX: the evening "Good day!" becomes the growl Ch17 p.3 cashes (CR-26, CR-21)
+  cut ", in a grudging manner"   # [SEAM CR-28] R0-11, "grudging" fit the old "Good day!", not a reproof (CR-28)
+P12@e5f8ed2ea49d
+P13@66945a080f3d
+P14@a0810e0e56eb
+P15@b1e80141a569
+P16@3aa5f4df172f
+P17@87b34f79bd9b
+P18@251e691918b5
+P19@35b58a81436f
+P20@12d2551dc34e
+P21@941c99237584
+P22@bc4125671b26
+P23@609a0193d540
+P24@66958a0584c8
+P25@06e39ad03ab7
+P26@da3e7236e20c
+P27@bc7b3794faf6
+P28@2841df8626ae
+P29@aec525589387
+P30@44a7ddf85494
+P31@89c7305d26b2
+P32@1b1dd1e0f726
+P33@62ec59c703a1
+P34@bade9e2356fa
+P35@fb87aa34dc1a
+P36@e678004cd717
+  swap "The reason was now evident." => "His father had kept him at home that morning to help with work about the grounds."   # [FIX CR-21 CR-39] K-6, Slim missed the picnic at ten but the theft was found near noon (CR-21); FIX: R2-2, the reason in the same clause (CR-39) (new text)
+P37@beb656a1dacc
+P38@10514f8236a8
+P39@390431473384
+P40@ce49b231d342
+P41@da6427bd980c
+P42@f4b0ebc79757
+P43@e0aab0d29737
+P44@d0a94e010d54
+P45@6080034a1480
+P46@48cb4a48e757
+P47@6447d50b61a8
+P48@375feb7464e6
+P49@ad0d7bbf1446
+P50@198e0dabf0d4
+P51@7074dcdb78de
+P52@b2575efda253
+P53@759ee0928cd0
+P54@619dfed83e73
+P55@5dfbbb476be8
+P56@725cee2764ae
+P57@3296982dd3e9
+
+end
+chapter 08
+# Ch8 edit script. Spec: 09-spec/ch08.md. All kept (CR-12, CR-8); the optional prompt-police clause left out: Dixon's p.37 "You'll be up right away?" already carries it.
+title Ch 08 · The Arrest
+src 8
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@ac661728bec2
+P3@2099a299c959
+P4@ba2d4ab22c57
+P5@09df0c60fd25
+P6@42d39ef0a06a
+P7@75d619c680f6
+P8@9c17187b8195
+P9@81d078c3037b
+P10@ed3d527393ce
+P11@37dd3df20b38
+P12@f24ae61d9e2f
+P13@46ca45106549
+P14@32a781b342ac
+P15@3216b5a1127f
+P16@af20b11f7337
+P17@48b5387199fb
+P18@2a39ff17c6ae
+P19@2868eb71dd20
+P20@e4ba1b99fb44
+P21@308bf8d99d70
+P22@cde9ee04a5bd
+P23@2b6331c5de35
+P24@128a47fe6149
+P25@1e3418857e73
+P26@cddd4427783f
+P27@d04d8562f47e
+P28@7c88b86f40e3
+P29@64601ce6786e
+P30@49d099085940
+P31@444f090ee320
+  cut " As a matter" .. "accurately right now."   # [FIX CR-40] R2-10, it contradicts Perry's "so simple" at p.17 (CR-40)
+P32@2d97a74fd928
+P33@24e08ea5a665
+P34@220f65accf37
+P35@fded35e68d80
+P36@74c553d4184b
+P37@4a14f9d0ad0b
+P38@4b2d0f9694fc
+P39@762807b5f4f4
+P40@04354b87f88e
+P41@f3b521d6f0c6
+P42@f4d9d373e5a6
+P43@cf4b18a97aaf
+P44@f51e61a91849
+P45@6a8264e3a7dc
+P46@6eef05702e4c
+P47@d4b4ad721f58
+P48@62c07194fa82
+P49@a70687330b17
+P50@0c6a0101935a
+P51@db3dcbe919df
+P52@cb67444fb09f
+P53@0dc220df0e10
+P54@f8dc932bc418
+P55@ca38dbfd0f36
+P56@d8a383dca8f9
+P57@65bac4d8d28b
+P58@5953cf9b130e
+P59@14654ce8a68d
+
+end
+chapter 09
+# Ch9 edit script. Spec: 09-spec/ch09.md. The scavengers came first; Frank states the method once (CR-18, LA-4); K-4 (CR-21); the p.28 recap trimmed (CR-22, X7).
+title Ch 09 · Red Hair
+src 9
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@28542e5297b2
+P3@5cf35a1c36c1
+P4@b22ea1c94b70
+P5@0e5cfb7e7045
+P6@5fc3885c959f
+P7@96e4624dbe56
+P8@8a11adaf28fb
+  swap "along the shore road" => "along the country road"   # [FIX CR-28] R0-12, the wreck is on the road to the Morton farm, not the shore road (CR-28)
+P9@97f54fd352f8
+P10@5f0c987ad078
+P11@63562a1650a1
+P12@23372f508983
+P13@a710d35fc18a
+P14@a2f0a9d47066
+P15@2eb13dc5060a
+P16@0911f7c6c055
+P17@e3e2a1f3cf07
+P18@45ccf3dcf656
+P19@ff7e097b97b0
+P20@7991b2dc4ffa
+P21@8f330a0172b0
+P22@8ea2cc06ec06
+P23@1d7e7e87183c
+P24@6cc5ae217ef1
+P25@e63defdc3588
+  swap "he put it on again." => "he put it on again, torn or not. A wig doesn’t have to be whole to pass at a glance."   # [FIX CR-21] K-4, the torn wig worn into Bayport (CR-21)
+  swap "“I see it now! The man" => "“I see it now!” said Frank. “The man"   # [FIX CR-34] R1-11, the speaker named, so "Frank went on" follows Frank (CR-34)
+  swap "wasn’t redheaded.”" => "wasn’t redheaded. That was the trick of it: a dark-haired man at the holdup and a red-haired man in the car, and the police hunting for two men.”"   # [FIX CR-40] R2-8, the wig order is the trick, not a slip (CR-40) (new text)
+new "“Whoever got to this wreck before us took what would sell,” Frank went on. “Nobody wanted a tuft of hair.”"   # [SPEC CR-18 CR-31 CR-34] the method, said once by the boys before Ch23 (CR-18, LA-4) (new text); R0-3, claims only what sold (CR-31); CUT: R1-11, the aphorism (CR-34)
+P26@8779dc300e65
+P27@63c76541146f
+P28@25e8e58f3c77
+  cut " It also served" .. "ticket office."   # [CUT CR-22] the recap of the speeder (CR-22, X7)
+P29@fa504a3f5f81
+P30@01ec401cbde8
+P31@07d714b6eea0
+P32@91265ad77fff
+P33@1190d677133c
+P34@952481043a57
+P35@17c9a7e7bcde
+P36@01cc888d5a9f
+P37@f5af6f5ef20a
+P38@41a8130faa77
+P39@c69e20050125
+P40@040dd30021e1
+P41@b1e80141a569
+P42@afba5e4b0543
+P43@6c308fd6c648
+P44@26667223254c
+P45@9d31a59eec14
+P46@dc46a6e863ef
+P47@04229f1d0259
+P48@8771deb0cf2a
+P49@c71c483ea624
+P50@d7616d89581f
+P51@2f48e8d0ce98
+P52@a06fcf42f646
+P53@ec70958859e7
+P54@37f7db53297c
+P55@80bbbab01989
+P56@a29eedef6756
+P57@ab9225e266e6
+P58@2504c87af074
+P59@4ab1e18b8a88
+P60@a184e095e76c
+
+end
+chapter 10
+# Ch10 edit script. Spec: 09-spec/ch10.md. Late to their own idea (p.53, CR-8); Frank answers "too late" before the find (CR-18, LA-5).
+title Ch 10 · An Important Discovery
+src 10
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@9b32db6006ee
+P3@f4c1fd249d15
+P4@d5b4674f07eb
+P5@3d166917aa33
+P6@a965211d3e13
+P7@4a37d9bbdd90
+P8@ff975330b9e7
+P9@27bd0a50346a
+P10@bdf75e849854
+P11@630d5fac3448
+P12@4c8dd11e7022
+P13@15a2e6b94cac
+P14@a0b66f01b56a
+P15@5302ea532dde
+P16@83e166980614
+P17@657f0d54461a
+P18@4703bdb152ca
+P19@f774a7922945
+P20@3dd9d186e847
+P21@78ef88451931
+P22@52495a9cee5a
+  swap "the previous evening" => "the day before"   # [FIX CR-34] R1-22, they last saw him by day (CR-34)
+P23@c5ec306a6bdd
+P24@001900899400
+P25@161167dc44b4
+P26@01361f352249
+P27@f34600142fad
+P28@7f6d04652936
+P29@9bb9035d86d8
+P30@7d69142112eb
+P31@eafda548617a
+P32@a379150667d8
+P33@8860405996d4
+P34@c70c800194c2
+P35@3bce3ed676cd
+P36@ec84c4ba7814
+  swap "pretty white to me" => "pretty decent to me"   # [STYLE CR-34] R1-2, the dated idiom (CR-34)
+P37@00aafc7b2e11
+P38@0c8f7c829e73
+P39@374575d42adc
+P40@131745d54953
+P41@7ee39a1755db
+P42@f9dc3263d39f
+P43@93236857308a
+P44@7171bb770cb1
+P45@acf4b0e5317c
+P46@81cee87fa972
+P47@8c9198b326c8
+P48@a3cc0d53a54b
+P49@69e1b7f31afb
+P50@fb87aa34dc1a
+P51@2ccbfa0010d1
+P52@ce578caccc78
+P53@e9892667e74b
+P54@5dfcc1265528
+P55@49de1072bbb1
+# P55's "We’re late even with our ideas" cut: Dad's "not an hour after" shows it (CUT, R1-23, CR-34)
+P56@c824f2f6ad06
+P57@04f1bc6c6c0d
+P58@2075d61eadb2
+P59@28e92d1e6872
+P60@4a626e0b40f6
+P61@636f01aa145b
+P62@2f61b59bb0da
+P63@50f47e2e7800
+P64@2f72a894b038
+P65@835e96ed87e7
+P66@8ce417b5b0ca
+P67@b5b3e746eb83
+P68@d97e528ee00e
+P69@7e92b8b19e36
+P70@23c86daf203c
+P71@f073027917b4
+P72@0baf344ff80d
+P73@35e45e9432a6
+P74@0470ccd68fba
+P75@c3089257bc03
+P76@c119f7f27521
+P77@5ba46c8292ee
+P78@3ea0223ff568
+P79@865c1ee20704
+P80@f59dc1f38abf
+P81@38b1fac875b0
+P82@e0d935d6d91a
+P83@dfa70db7cdca
+P84@8679750706ce
+P85@b76e45bbf065
+P86@3d034c310e71
+P87@f90127bc23fb
+new "“The one time we got somewhere first, we tramped it flat,” Frank called back from the bushes. “This time we’ll look properly. A man who leaves a car in a hurry doesn’t carry everything off with him.”"   # [SPEC CR-18 CR-31] Frank answers Joe's "too late" before he finds the wig (CR-18, LA-5) (new text); R0-4, Frank owns the trampling (CR-31)
+P88@a8483ec00378
+  swap "He was interrupted by" => "Joe was about to answer when there came"   # [SEAM CR-18] Frank's answer now breaks off Joe's p.87, so the shout comes after it (CR-18)
+P89@2de1bbb5b728
+P90@b51543e1838d
+P91@b06d9cf1de22
+P92@9cd386b007b1
+P93@0cccd0c0e339
+P94@11a95e62fe67
+P95@a0aeb1ed4c16
+P96@b95ccb5c1e44
+
+end
+chapter 11
+# Ch11 edit script. Spec: 09-spec/ch11.md. All kept (CR-8: no new gag; Dixon's early train at p.50 is the punctual father).
+title Ch 11 · Mr. Hardy Investigates
+src 11
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@233e40e3df4e
+P3@4272861a3ab0
+P4@f5189298c94b
+P5@0ef7f230288d
+P6@98b2bfd2d8f9
+P7@4fea7eb1fec9
+  cut " What luck!"   # [SEAM CR-28] R0-13, luck is not the method (CR-28)
+P8@c1d890f1ffea
+P9@a2f52c623f47
+P10@643a159b3b66
+P11@2e2d695db4f9
+P12@f12fb6b9089f
+P13@176152617395
+P14@ff57ac3dec04
+P15@e41e9969ddec
+P16@05d458248014
+P17@f8f83d1bb82c
+P18@343bb8a24c42
+P19@8892b8b4d8a5
+P20@f982839e15a9
+P21@e79b56758219
+P22@a31602c1767e
+P23@9e1992a86622
+P24@a60cca28a508
+P25@cdbabfac703d
+P26@268c17598aad
+P27@1ceaeeaf5c35
+P28@e6801b3e69ca
+P29@cfd72cbc5fb8
+P30@def048ec8f32
+P31@67f624c58515
+P32@989bf8ff4070
+P33@7df3777d7e02
+P34@926f421914f5
+P35@5303836c57c4
+P36@c20fd81f9a6a
+P37@d6ee0bcf72b5
+P38@2ad5457bc5b9
+P39@c6c0e6d6d48e
+P40@5f63870fdcea
+P41@f3bbfef11986
+P42@a36b09e6a680
+P43@4c7fa42e7fdb
+P44@ffe09b95be8d
+P45@b7d88542ca3d
+P46@11687a6e4ba5
+P47@5a6b22bd7cd3
+P48@56716024d444
+P49@211b0ed13ab7
+P50@12d8b5a26338
+P51@7cf56244974d
+P52@c78c5ad7758a
+P53@41f9ad0ff93c
+P54@0aa618f577c3
+P55@9875869635ba
+P56@98bbe74ab4d9
+P57@306e7118c840
+P58@2e4fca3bbf87
+P59@15ff8f1176c4
+P60@5460324f6861
+P61@baa3e465bf7c
+P62@c78a96331f45
+P63@fcbc7d0fb5e4
+
+end
+chapter 12
+# Ch12 edit script. Spec: 09-spec/ch12.md. Trims the wig-trade talk (CR-22, X4 in part); Morley kept whole.
+title Ch 12 · Days of Waiting
+src 12
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@8842414ab9ba
+P3@d42aa02dc468
+P4@cbe2af3bab4f
+P5@aaa1e0b0c13d
+P6@2ab1afc08f2f
+# P7–P11 cut: the manager's first look and the trade talk (CUT, CR-22 X4)
+P12@cd54641fb059
+# P13–P15 cut: the wig's age, asked and answered twice (CUT, CR-22 X4)
+P16@af3b8e1bc5a5
+P17@3cdfb7dd4d29
+P18@5587f8b8e9e4
+P19@9c083892a44e
+# P20 cut: the manager's prompt, which only the age talk needed (CUT, CR-22 X4)
++ P21@9b067907f788
+  cut "Not quite. Year’n a half, I’d say. "   # [CUT CR-22] + SEAM: answers the cut prompt; Kauffman's muttering runs on into his guess (CR-22 X4)
+P22@f13167b3044c
+# P23–P24 cut: why actors keep two wigs (CUT, CR-22 X4)
++ P25@032272400474
+  cut "” “Ain’t" .. "set of wigs."   # [CUT CR-22] + SEAM: Kauffman's aside on double wigs; his speech runs on to the Crescent (CR-22 X4)
+P26@16918af335d8
+P27@e6de6692fa23
+  keep-to "looking hurt."   # [CUT CR-22] Kauffman's repeat of what he just said (CR-22 X4)
+# P28 cut: the manager vouches for Kauffman again (CUT, CR-22 X4)
+P29@9f88794b5319
+P30@7f0547e3ee7d
+P31@89d71c0e9d5b
+P32@a0e099b32f6f
+P33@2608af56cfdb
+P34@17b29471188f
+P35@5714ff4226a4
+P36@6445414153bb
+P37@7ccdc69b3589
+P38@e204fa3d9cc9
+P39@646dbbeeebc5
+P40@15e9bf44b5dc
+P41@26114d5632d1
+P42@499f097cf704
+P43@42d7f642b015
+  swap "a couple of others" => "some others"   # [FIX CR-21] K-10, the count is "about half a dozen" (p.46) (CR-21)
+P44@a4940b3372ad
+P45@73e36ef673e4
+P46@1c0690a78e4b
+P47@7b07d999d1c0
+P48@d322d16fbeaa
+P49@7e33ee8adf28
+  swap "tossed the wig over to Morley." => "told Morley he should have the wig back as soon as the case was closed."   # [SPEC CR-34] R1-13 (CR-34) (new text): Dad keeps the evidence
+P50@b14cca8d5049
+  swap "I’m sure glad to get it back again" => "I’ll sure be glad to get it back again"   # [SEAM CR-34] R1-13 (CR-34), Morley answers the promise
+P51@9f511721afbe
+P52@8babc62937a9
+P53@6fe9bb053ace
+P54@df948f1574aa
+P55@273e0821b6ef
+P56@d041edc78e9c
+P57@66983e4ca4cc
+P58@2046404db1fd
+P59@7e6ec4e9f3d1
+P60@ad2f8a8f7349
+P61@ecdbc17418b8
+P62@7e5286e1a7d3
+P63@4323c8a74cb3
+
+end
+chapter 13
+# Ch13 edit script. Spec: 09-spec/ch13.md. Kept whole (CR-9); one continuity fix.
+title Ch 13 · In Poor Quarters
+src 13
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@4ba0c467c056
+  swap "and finally an entire week" => "and finally almost a week"   # [FIX CR-21] K-11, agrees with "almost a week ago" (p.26) (CR-21)
+P3@ff391b8dfa86
+P4@bbbc577442ca
+P5@091393c1aadd
+P6@af907e282663
+P7@a3f7b49e18dc
+P8@2535c04c4a52
+P9@0a860b2f0560
+P10@a42730361de8
+P11@60b599823a2b
+P12@eef9d45c736d
+P13@02ea4dedbff6
+P14@9b79301fffaf
+P15@ff83940db37c
+P16@836aa204b6d8
+P17@e8156b438722
+P18@b403c11d08be
+P19@94d9e5553bcb
+P20@569cf825cd0a
+P21@e8e6f56c4973
+P22@75851539f382
+P23@4664dc51bb14
+P24@082ab8a2ca45
+P25@8862b8a73b1e
+P26@63fc29c3bdb4
+P27@57c9ddc15dc0
+P28@0dc3079665b2
+P29@5c76e56f942f
+P30@ae174f1fcd89
+P31@63e2debb88fa
+P32@b6105915ac24
+P33@f2ffc24d4d79
+P34@e771e92c81eb
+P35@10dbf395cb8f
+P36@7e0bd3e35993
+P37@2a835ef18e2a
+P38@50fcea1e60b2
+P39@ee8eedeed0c1
+P40@e38417c665c9
+P41@c30df6db280a
+P42@cd2be16186e7
+P43@cb25d5275e12
+P44@e92bbccc990d
+P45@8e65d8a33e71
+P46@a44c46fc9da8
+P47@8d3cb7ecf5cf
+P48@4fb6fd71cbcc
+P49@4a3cf02b2324
+P50@95f6a16d5c38
+P51@fa774bbfbd8d
+P52@a5217cc898f0
+P53@769cde24c1c0
+P54@267be7e9fb6e
+P55@40801e452d3d
+P56@55f96cfb6a78
+P57@fc389e66e0c7
+P58@fc890c4f394d
+P59@acb5d3793204
+P60@74e5e9ce6c5a
+P61@09c2d61a447b
+P62@24a3532165cb
+P63@f22a28477348
+P64@a7c01ed0984c
+P65@9c91eb650e51
+P66@06976f8e1ecd
+P67@d00d3e68d9dd
+P68@8761db953a32
+P69@7727dd74da88
+P70@9f15b84a6795
+P71@3aad21851b7d
+P72@521f9e106121
+P73@a9e6cfef1fe8
+P74@d8cb38f7b6cd
+P75@6326839ab5d4
+P76@4d5d85d7a7b9
+P77@aef18603ae43
+P78@5dd98d558a05
+
+end
+chapter 14
+# Ch14 edit script. Spec: 09-spec/ch14.md. Kept whole; Frank turns missing trains into a skill (CR-23).
+title Ch 14 · Red Jackley
+src 14
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@6e2a29fe7696
+P3@27c58457ce60
+  swap "early one morning" => "early one Friday morning"   # [SPEC CR-32] R0-19, Ch14 is a Friday, so the tower morning is a Saturday (CR-32)
+P4@3473451557c8
+P5@64326855e351
+P6@09727d8707fb
+P7@1a7c64a343fc
+P8@ca368d0a1d34
+P9@4a1f0ef0ca31
+P10@d8332cc7742b
+P11@fa777043b5e4
+P12@4e38dc9e0e77
+P13@6628a9b8e8bb
+P14@31b1dc31b79a
+P15@75ee90b59b53
+P16@ed294e64d232
+P17@4dfa1bf11e5c
+P18@3a1508121196
+P19@28934da558b4
+P20@86ef7f340bd5
+P21@7df8ebd98212
+P22@d49acbe751f8
+P23@3b2def4c209f
+P24@d0c8c57959bb
+P25@efe58f37ddb8
+P26@e0a204474d83
+P27@392de41a0245
+P28@1aca36089bdf
+  swap "is well known to the police" => "is set down in an old police record"   # [FIX CR-39] R2-4, traced through a record, as Ch12 has it (CR-39) (new text)
+P29@8e93a5368e4b
+P30@a590f04b9bd9
+P31@d1a09e91a55b
+P32@24076504b579
+P33@4a07d3dc5bdc
+P34@247b7578f27d
+P35@d682abf4b1ef
+P36@339715e8736e
+P37@b9d1b3012e14
+  swap "behind him, I had hoped" => "behind him; I had hoped"   # [FIX CR-34] R1-22, the comma splice (CR-34)
+P38@1e630b97a952
+P39@122d19c61f89   # [FIX CR-40] R2-7, the Bayport and Coast plant moved to P56, where it is offhand (CR-40); P39 as Dixon wrote it
+P40@013e965ae5e4
+P41@ece395de0de5
+P42@c4c4664ad686
+P43@37389dbad335
+P44@e92e7fed06f5
+P45@fbdc6f7d43a1
+P46@bd1465c83f8a
+P47@8e4f8b1d70f1
+P48@3aac8343d1a6
+P49@251ced160c1c
+P50@d46fc50549d8
+P51@549e67763646
+P52@b505049906db
+P53@b5b2464aed8c
+P54@2352262a3458
+P55@d301702a6d0b
+P56@1de617734bb6
+  swap "employed by the railroad, and he knows" => "employed by the railroad, on the Bayport and Coast, along the right of way near the State road, and he knows"   # [SPEC CR-35 CR-40] R1-4 (CR-35), moved here from P39 by R2-7 (CR-40) (new text), the railway Ch21 recalls
+P57@2f1dec604789
+P58@343815db9631
+P59@ad519bd2813a
+P60@58f87bc40386
+P61@810d6fb7d7ec
+P62@070900d5ee3a
+P63@88f40b8bbb53
+P64@3feaefd2f92c
+P65@f376f277d33b
+P66@c9778ff52faa
+P67@1a0372bd8457
+P68@03ddb353886b
+P69@d6924ab41e54
+P70@61153c1fa8ad
+P71@acb3f65da15e
+P72@5df6688b6c40
+P73@4ca9474e6f21
+P74@307904a8407d
+P75@f84be7c73b96
+P76@a2294374ca2d
+P77@58713b878b56
+P78@76fe96da63ae
+P79@22a53893e9b7
+P80@ae9b9d00a706
+P81@4211114a4fc6
+P82@57d4e66706a0
+P83@8f0fa3180686
+P84@7652c3681e5c
+P85@76d69f679e02
+P86@fc907a6a8f1d
+P87@1da0a297d516
+P88@91e95f51902f
+P89@54b632082562
+P90@2348c187b005
+P91@650f9bca6280
+P92@680e207b7180
+P93@44240655e08c
+P94@9c1e50b140b9
+P95@0d6193050c5e
+P96@ce405cbfeb2c
+P97@91582652ee80
+P98@ab2083567c57
+P99@4ad50dd86e7d
+P100@52f2dd8891fe
+P101@14ca23331a42
+P102@5567679031ec
+P103@39cf520c53ba
+P104@11da470aa20f
+# R0-14: "People do, you know." dropped; p.104 as Dixon wrote it, the exit line keeps the joke (CR-28)
+P105@693b8e47c7a3
+P106@4391da61ac88
+P107@210e02684671
+P108@95dc9c73a339
+P109@159cb2bc6dcd
+  swap "said Frank. “Come on, Joe." => "said Frank. “Nobody in Bayport knows better than Joe and I do how a fellow misses a train. Come on, Joe."   # [SPEC CR-8 CR-23] lateness as a skill; the plan stays unspoken (CR-23, CR-8) (new text)
+
+end
+chapter 15
+# Ch15 edit script. Spec: 09-spec/ch15.md. Chet's "Tardy boys" (CR-13); Tony's dialect trimmed (CR-17); the hoax moves to the police station bench, Rocco and the Black Hand gone (R1-1, CR-33).
+title Ch 15 · The Chief Gets a Bomb
+src 15
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@714a044ac600
+P3@6bb42bda9716
+P4@233b9181c458
+P5@061a24ec7787
+P6@aa2932cfd30a
+P7@52ea80c573a1
+P8@a6ad894b7720
+P9@e74e288e26cf
+  swap "approaching. “You wouldn’t" => "approaching. “Here come the Tardy boys! You wouldn’t"   # [SPEC CR-13] the nickname, by Chet, beside Dixon's "Pikers" (CR-13) (new text)
+P10@f989f26f9efe
+P11@c6ce2980c96a
+  swap "mattah" => "matter"   # [STYLE CR-17] Tony's accent cut (CR-17)
+  cut ", but he" .. "his companions"   # [STYLE CR-17] the narrator's remark on Tony's accent (CR-17)
+  cut ", however, and" .. "anyone else did"   # [STYLE CR-17] rests on the cut accent remark (CR-17)
+P12@56b57d9b2196
+P13@301ec6e26d64
+P14@6dc559a2e984
+P15@2ef00b9f9f94
+P16@8364e9248891
+P17@c0445a132345
+P18@e543f258b767
+P19@5f3d1c17a55c
+P20@a8d5476d4356
+P21@d05c429febe9
+P22@9a73fece1074
+P23@f0175157721b
+P24@c01eafa0ff8b
+P25@f3f1e661adf9
+# P26–P29 cut: the Black Hand talk (CUT: R1-1, CR-33)
+P30@65f40409afa7
+  swap "“And if he" .. "old police station.”" => "“I’d like to put a bomb under his old police station,” said Joe."   # [CUT CR-33] + SEAM: R1-1 (CR-33), the Black Hand letter goes; Joe's line becomes the plan
+P31@07786ca16a3b
+  cut " “Where we get the bomb?”"   # [STYLE CR-17] Tony's dialect line (CR-17)
+P32@7b5a7b265e32
+P33@3bef64442c46
+P34@87b1bd626f10
+P35@166b2be89e32
+P36@cc12a1e18202
+P37@a0a33fe0e500
+P38@3e8150b632f3
+P39@963670cd9b2c
+  swap "Not far from" .. "boldly forward." => "Beside the door of the Bayport police station stood a long wooden bench. Toward it the boys made their way, and they gathered about it, talking loudly of the ball game."   # [SPEC CR-33] R1-1 (CR-33) (new text), the bench replaces Rocco's stand
++ P43@bd13e6808cb2
+  cut "“He no can" .. "high indignation. "   # [CUT CR-33] R1-1 (CR-33), Rocco's scene goes
+  swap "under the front" .. "gathering about Rocco." => "under the bench. Then the boys moved away."   # [SEAM CR-33] R1-1 (CR-33); "moved away" from p.44
+# P40–P42, P44–P45 cut: Rocco and the Black Hand warning (CUT: R1-1, CR-33)
+P46@8ed76c2f263b
+  swap "Phil Cohen, who" .. "fruit stand again." => "Phil Cohen walked smartly up to the police station again and sat down on the bench, idly swinging his feet."   # [SPEC CR-33] R1-1 (CR-33) (new text), Phil loiters at the bench
+# P47–P50 cut: Rocco (CUT: R1-1, CR-33)
+P51@ed3b648ca407
+  swap "Phil turned aside" .. "into his pocket." => "Presently the door opened and Chief Collig and Detective Smuff came out, on their way to the train. Phil bent down as though to tie his shoe."   # [SPEC CR-33] R1-1 (CR-33) (new text), Phil finds it as the police come out
+  cut " Instead, he said:"   # [SEAM CR-17] Phil's line moves to p.54 (CR-17)
+# P52–P53 cut: Phil's "Oi!" and Rocco's reply (STYLE, CR-17; R1-1, CR-33)
+P54@a024b4ab27b4
+  swap "Rocco?" => "Chief?"   # [SPEC CR-33] R1-1 (CR-33)
+  swap "from in front of the stand" => "from beside the bench"   # [SPEC CR-33] R1-1 (CR-33)
+  swap "under the counter" => "under the bench"   # [SPEC CR-33] R1-1 (CR-33)
+P55@14f37a623eb6
+  swap "Rocco stared." => "The chief stared."   # [SPEC CR-33] R1-1 (CR-33)
+# P56–P57 cut: Rocco's shriek and his flight over the fruit (CUT: R1-1, CR-33); the chief's "A bomb!" follows (p.62)
+P62@bd46171df13d
+  swap "exclaimed" => "shrieked"   # [SEAM CR-33] R1-1 (CR-33), the chief takes the shriek of p.56
+P58@3474912e9fa2
+  swap "on top of the counter" => "back on the bench"   # [SPEC CR-33] R1-1 (CR-33)
+# P59–P61, P63–P64 cut: Rocco's run to the station, his plea, and Smuff's Black Hand line (CUT: R1-1, CR-33)
+P65@7da3f9ddb25f
+  swap "followed Rocco to the corner" => "retreated hastily to the corner"   # [SPEC CR-33] R1-1 (CR-33)
+  swap "the deserted fruit" .. "on the counter" => "the deserted bench, with the package on it"   # [SPEC CR-33] R1-1 (CR-33)
+# P66–P67 cut: the chief's question to Rocco and his answer (CUT: R1-1, CR-33)
+P68@db4eba6a28e5
+P69@a1a759290b3a
+P70@0b3f6fc7ce9b
+P71@88528ed7e55f
+P72@b1b954960eb5
+P73@cb8cc53b2d37
+P74@c93d102dade1
+  swap "on the fruit" .. "danced with impatience" => "on the bench"   # [SPEC CR-33] R1-1 (CR-33)
+P75@58e20a6ed465
+P76@546617a2c2c5
+P77@40ebd7e9c58f
+P78@c0ce68fd9cb0
+
+end
+chapter 16
+# Ch16 edit script. Spec: 09-spec/ch16.md. The hoax at the police station bench (R1-1, CR-33); Fenton notices the hurry (CR-11).
+title Ch 16 · A Confession
+src 16
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@fe010ff8b9b7
+  swap "on the counter" .. "it and pour" => "on the bench by the station door. Go and pour"   # [SPEC CR-33] R1-1 (CR-33)
+P3@2b7fa9fd9b1e
+P4@7a972fd3faef
+P5@34c9f079574c
+P6@1888d2171b5f
+P7@344116fb654e
+  swap "ambled across the street" => "ambled back to the station"   # [SPEC CR-33] R1-1 (CR-33)
+  swap "under Rocco’s fruit stand" => "under the bench by the police station door"   # [SPEC CR-33] R1-1 (CR-33)
+P8@8b76570742e0
+  swap "Mebbe she blowa him all to da bits!" => "Maybe it’ll blow him all to bits!"   # [STYLE CR-17] dialect (CR-17)
+  swap "Rocco" => "a man in the crowd"   # [SPEC CR-33] R1-1 (CR-33), Rocco's line goes to the crowd, so the chief's and Smuff's answers still read
+P9@2b9d7945c2b8
+P10@931a7f64dca6
+P11@87efafbca07e
+  swap "around the fruit stand" => "around the station"   # [SPEC CR-33] R1-1 (CR-33)
+  swap "went back to the fruit stand" => "went back to the station steps"   # [SPEC CR-33] R1-1 (CR-33)
+P12@41dcb025539d
+P13@5d31111a9561
+P14@5eddb014b15b
+P15@ed816baa33d8
+P16@951f0e2589c7
+P17@1736a7fb781b
+P18@202ba036871f
+P19@321e7e9b748f
+P20@b0ad6dbadd6a
+P21@e569253fa77c
+  swap "returned to the police station" => "went back into the police station"   # [SEAM CR-33] R1-1 (CR-33), they are at its door
+P22@77b5f60ea01f
+P23@324b0a03fd60
+P24@820910a83a13
+P25@2fe40a3bcb65
+P26@5ae65878f266
+P27@3cb438fb91ce
+P28@5586302d7531
+P29@1e0fdf50afc1
+P30@55a852e504c1
+P31@7d243879934d
+P32@7196514b70c1
+P33@3be265c199ff
+P34@72c33cf85bef
+P35@dc8a4c04f0e2
+P36@c2685d950b4d
+P37@197de0fb10ab
+P38@4c96595d4f7b
+P39@dfe3e333181f
+P40@d624e00f0831
+P41@1e00a8ec853f
+P42@7c27336f9cd7
+P43@0697494eaeab
+P44@b2fa4906760d
+P45@789ea4d20972
+P46@428950433a09
+P47@5a57453270ca
+P48@8ec22726ccbb
+P49@90d8764eafd0
+P50@2500b585bf51
+P51@33772350c73a
+P52@c5ed7601fa67
+P53@dbea1180379d
+P54@08d596d5e2d3
+P55@dd55c34baaea
+  swap "he said. And then," => "he said. “This is the first time I ever saw you two in a hurry to be on somebody else’s doorstep so early in the day.” And then,"   # [SPEC CR-10 CR-11 CR-28] Fenton notices that for once his sons are in a hurry; his proverbs stay (CR-11, CR-10) (new text); SEAM: R0-15, narrowed to somebody else's door; review's "before breakfast" → "so early in the day", as the scene is after breakfast (CR-28)
+P56@3196d41723a6
+
+end
+chapter 17
+# Ch17 edit script. Spec: 09-spec/ch17.md. The one early arrival fails (CR-11); Dixon's "at this hour of day" kept at P3.
+title Ch 17 · The Search of the Tower
+src 17
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@6b198db05a6e
+P3@ff89fadef286
+P4@7ca7b1649104
+P5@f31543a68e08
+  swap "“Fenton Hardy, the detective? Are you his boys?”" => "“I remember you,” grunted Mr. Applegate."   # [FIX CR-34] R1-20 (CR-34) (new text), he met them in Ch7
+# P6 cut: "Yes, sir." answered the question that goes (CUT: R1-20, CR-34)
++ P7@af5fd600bda4
+P8@5e61c86fbaea
+P9@08ba4cab1acd
+P10@b9fb162e6ba6
+P11@2a1e9ac43135
+P12@75f51b7e0d64
+P13@da3fc71f168e
+P14@b6949231dab9
+P15@167b4a3111f8
+P16@843fa4a55a25
+P17@6b7973e5f714
+P18@11eb48dd072d
+P19@362e6be0bc6c
+P20@b20bc14f447f
+P21@373d301fe546
+  swap "She was a" .. "of thin features," => "She was a thin-featured woman with hair dyed a dusty black,"   # [FIX CR-34] R1-5 (CR-34), Ch7's dye
+P22@c3adeb269229
+P23@3742c126b7c1
+P24@7ec198b40210
+P25@f33cb9e0aba2
+P26@d2d51a89da13
+P27@1df64570c519
+P28@7c228e2c5518
+P29@c1ffbab8413c
+P30@5176f66e901b
+P31@ae92173cea6b
+P32@4b4d35e66543
+P33@0770c58d2b58
+P34@05bf4738c508
+P35@914e7031cabf
+P36@c96fe43113ea
+P37@8f626db65228
+P38@0aabff978a95
+P39@ca88b883d1b1
+P40@ab5492ac6753
+P41@10a4c5a6663d
+P42@d6df1670ed12
+P43@35d0a0ff73a0
+P44@98ccfdf857c9
+P45@5f0d8d2a8247
+P46@3c20422c8f05
+P47@d36054cd2d32
+P48@01d5b9e8fee6
+P49@3000e30499bc
+P50@5d81e9f2d14d
+P51@6c1fce813314
+P52@994d38e4ac10
+P53@48abe4c7647f
+P54@6f07c49d3a78
+P55@507ce0bdb02e
+P56@15164782b6dd
+new "“The one morning we’re early for anything,” said Joe ruefully, “and there’s nothing here to be early for.”"   # [SPEC CR-11] the optional line, they hurried for once and it failed (CR-11) (new text)
+P57@b7500abd5338
+P58@08c2bb924981
+P59@a5a069658151
+P60@24aae5953d2c
+P61@13d2c04901ad
+P62@a751481c0fa9
+P63@92932142f811
+P64@b630994e3ade
+P65@b2f7cad563c8
+P66@0e1b1beaa484
+P67@966b2516a954
+P68@3e8945c29476
+P69@9724b9f7849d
+P70@a282e422ec8a
+P71@98abf0d8013b
+P72@683918d8a67e
+P73@009c8f8b53c0
+
+end
+chapter 18
+# Ch18 edit script. Spec: 09-spec/ch18.md. The Jackley recap to Applegate trimmed, Red Jackley still named (CR-22 X7); handcar → speeder (CR-21 D5).
+title Ch 18 · The New Tower
+src 18
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@7cba721616c2
+P3@a49115a34a44
+P4@15d6e15e0cbc
+P5@712e9a316d5e
+P6@9ec2ba736cac
+P7@973144c47d8d
+P8@6208cfe6b8e5
+P9@8b22b2592ebd
+P10@4fc7caedd4aa
+P11@f4c56af81092
+P12@2946412c41c3
+P13@5e5d2a2fbd83
+  swap "railroad handcar" => "railroad speeder"   # [FIX CR-21] D5, Ch14 calls it a speeder (CR-21)
+  cut ", and he was fatally injured"   # [CUT CR-22] recap, "before he died" carries it (CR-22 X7)
+# P14–P15 cut: "He admitted it? He confessed?" / "He confessed everything." repeat P13 (CUT, CR-22 X7)
+P16@27fba85efdc0
+P17@940a4e7153b7
+P18@21557b4122e9
+P19@6ea8185279df
+P20@007460423302
+P21@65588269fd99
+P22@9a8e10a1d21d
+P23@e9e686d76727
+P24@e1a834543b7f
+P25@91f150d9704f
+P26@98daf878aadb
+P27@1cd17f865726
+P28@ce9ceb41db15
+P29@07918c8aa47c
+P30@d8dbec8d5752
+P31@091d8f0e9fbe
+P32@a94e4b8ce83f
+P33@5e3a4f588c0b
+P34@6964832a2231
+P35@a0d20c5cb8c8
+P36@ae70a3485e87
+P37@75a7a918fac0
+  cut " The new caretaker" .. "on the ceilings."   # [CUT CR-40] R2-5, the new caretaker and the dust, the triple search compressed (CR-40)
+P38@1823e64df2bb
+  cut ", although they" .. "search was fruitless"   # [CUT CR-40] R2-5, room by room (CR-40)
+P39@55d7d5b5cc03
+P40@904c6fd28ae7
+P41@d2bf7ffb1e25
+P42@1d6baad75e46
+P43@e890ce9507c0
+P44@22a78f168fc8
+# P45–P46 cut: the third room and "But the loot was not found." (CUT: R2-5, CR-40)
+P47@38e4e2e55445
+P48@bb853bd1870d
+P49@b7deaeb4275d
+P50@2cb0142beca9
+P51@d3b79c687146
+P52@fe9949545d4d
+P53@9292d6c9edb4
+P54@ccc1151df346
+P55@05ae4933c31e
+P56@e957a59e71d2
+P57@9b83fe2c0ba3
+P58@504bc3326e7c
+P59@6f68881b6020
+P60@ddd25ed028c6
+P61@90ef0e680bb1
+P62@9cbfb6b6bfd5
+
+end
+chapter 19
+# Ch19 edit script. Spec: 09-spec/ch19.md. Riley carries the town's joke (CR-13); the grown-ups' second search compressed (CR-22 X5); Collig told by Riley (CR-21 K-14).
+title Ch 19 · The Mystery Deepens
+src 19
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@acd2a3e6488f
+P3@e784a5a1dd11
+P4@57849b3f5cc6
+  swap "in weeks" => "in a year"   # [FIX CR-34] R1-22, Ch17's dust said a year (CR-34)
+P5@c243a4844f38
+P6@c0358d8e8192
+P7@7258bf6ac7b9
+P8@fcab525f207b
+P9@9aae4171faa8
+P10@6c9efb6fd34b
+P11@201169c5492a
+P12@c78a12a01d91
+P13@cbb488cf4c27
+P14@6b28530d5291
+P15@2829c2e54b3a
+P16@a033d0a7815a
+P17@e01b19cc0049
+P18@59766260cae4
+P19@c821e38c0893
+P20@d5d5cbaa9dc1
+  swap "in weeks" => "in a year"   # [FIX CR-34] R1-22, the same dust as P4 (CR-34)
+P21@e10ef11d7ad5
+P22@7971de5535cc
+P23@c2db9442b22b
+  swap "selling copies of" .. "statement was featured" => "selling the first editions of the afternoon papers, in which the story of the criminal’s last statement, as it had come from the hospital, was featured"   # [FIX CR-39] R2-3, the afternoon paper, the story from the hospital (CR-39) (new text)
+P24@065df14278ee   # K-13 "morning sunshine": no edit reaches it, left (CR-21)
+P25@2a92ce7c3910
+P26@b50602feab3e
+P27@b93c8d711a32
+  swap "in the paper this morning" => "in the afternoon paper"   # [FIX CR-39] R2-3, the confession was told late at night (CR-39)
+P28@4323d5d650fe
+P29@7c0cfeef2204
+P30@82a5ce9c7b2c
+P31@0336b515a6af
+P32@fe63dbb25f6c
+  keep-to "their willing ears."   # P32 in two halves, the new line between
+new "“The Tardy boys got there first for once,” he told each one, “and look what it got them!”"   # [SPEC CR-13 CR-28] the town's joke, one line, dialogue only (CR-13) (new text); SEAM: R0-16, Riley can know they were first, not early (CR-28)
+P32@fe63dbb25f6c
+  keep-from "It was not"   # the second half of P32, after the new line
+P33@c44b6b70ac8e
+P34@c860fdaf2c21
+P35@30b297d0afa6
+P36@1880fe9ea3ba
+P37@515dd8db7334
+  swap "True, he had" .. "himself, who" => "But Hurd Applegate"   # [CUT CR-22] + SEAM: Adelia's opposition is P46's; Applegate's conviction kept (CR-22 X5)
+P38@1617255189f4
+  swap "as soon as Collig had told him" => "as soon as Riley had told him"   # [FIX CR-21] K-14, Riley carried the tale (CR-21)
+P39@74b3bc5adfb0
+P40@c3457d4ac2aa
+P41@40d0e0ecfbc5
+# P42–P45 cut: Fenton's faith in the confession (P11 has it) and the first "hoax" (P51 keeps the line) (CUT, CR-22 X5)
+P46@05a59643a246
+  swap "With that, Mr. Hardy was content. He made" => "Mr. Hardy made"   # [SEAM CR-22] P42–P45 cut (CR-22 X5)
+P47@dd6fd7ad2616   # the torn-up floors, kept (CR-22 X5)
+# P48 cut: the old-tower search retold (CUT, CR-22 X5)
+P49@9169e7487640
+P50@cc5192a095cf
+  keep-from "But as the"   # [CUT CR-22] the tapping and sounding (CR-22 X5)
+P51@3b27ed5b6781   # the hoax line, kept (CR-22 X5)
+P52@13872cc9eca5
+P53@364b37358916
+P54@f025614ee285
+P55@1f5b918eaeae
+P56@7276f4ecb874   # Fenton beginning to doubt Robinson, kept (CR-22 X5)
+# P57–P59 cut: Applegate repeats P41; the grounds searched (CUT, CR-22 X5)
+P60@b317a7e7dc84
+# P61 cut: Fenton repeats P11 (CUT, CR-22 X5)
+P62@2fd9fe85d184
+
+end
+chapter 20
+# Ch20 edit script. Spec: 09-spec/ch20.md. All kept (CR-9); Frank's "soon enough" at P59 is Dixon's weighing of the cost; "Slim" at P80 left (CR-21).
+title Ch 20 · The Flash in the Tower
+src 20
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@daff90b7df68
+P3@531d9c7df513
+P4@fa6191c7957a
+P5@07deb6b20ce9
+P6@0891b0b8e319
+P7@799603f24e88
+P8@78f4e73c8ba0
+P9@90bc8f798c51
+P10@d93f0c17bf9d
+P11@b3f5dfa8e8fe
+P12@4142358fea19
+P13@48b458d93737
+P14@4554b2fbe0af
+P15@7f38a662915a
+P16@dc5ba9ecb2d0
+P17@a150dfcc0593
+P18@5972fcf5082a
+P19@25096c0d5f99
+  swap "taken it away, was" => "taken it away, the police will say, was"   # [FIX CR-40] R2-9, what others will think, not Frank's own view; Dixon's next line brings in the jury (CR-40) (new text)
+P20@601da290b894
+P21@042d11e68442
+P22@8bf2bbe67475
+P23@f8acb43c13e6
+P24@32f765dfa58e
+P25@e99860728631
+P26@53a9e7faff15
+P27@9f43652cd927
+P28@ca75b404634f
+P29@b36f83a8604d
+P30@ee69885364f4
+P31@df2fbebffc6f
+P32@306f10c3eb92
+P33@6be8176db5e3
+P34@49d6afe367b3
+P35@e53f1942b30f
+P36@50c49b4dd67e
+P37@96981e8f990e
+P38@4b4b97c757d5
+P39@e8a04b5df84e
+P40@18cf9b8eb60e
+P41@2eea7e2a5291
+P42@6a8b417a5322
+P43@d7d198b71615
+P44@b4148dd9dad4
+P45@893156c1a6c5
+P46@ee57758472b5
+P47@b0b1738a71c4
+P48@92e0d42650b6
+P49@adff5cb6660e
+P50@941105f0df39
+P51@d15f1edc0c0b
+P52@a24e45b76847
+P53@873b1983b950
+P54@da2095bff016
+P55@3827433af4a0
+P56@fa3b16ebaf2c
+P57@df82784cf60e
+P58@068daf009a90
+P59@a1fd0ece017d
+P60@1633e3e8f7e1
+P61@4913a6262de9
+P62@f603393dad68
+P63@6182e2803875
+P64@d5f8d4ebcfdf
+P65@e426e4e42a91
+P66@519d6579f669
+P67@75b448040451
+P68@fa545991870a
+P69@39180f11ee59
+  swap "the case of The Tower Treasure" => "the Tower case"   # [FIX CR-34] R1-14, the capitalized title read as another book's (CR-34)
+P70@7659b7d05c8f
+P71@e4e60a4f5b63
+P72@a0b4064e3e1e
+P73@7607a90f3a80
+P74@b40d4f4c3212
+P75@c71582f850d7
+P76@3eb59119cff4
+P77@7fd727be8ea8
+P78@27d7a20f8de4
+P79@f11c468ad934
+P80@d5fc5287a0e0
+P81@4282abd07de1
+P82@24b8c3fd8597
+P83@b8914c4308d3
+
+end
+chapter 21
+# Ch21 edit script. Spec: 09-spec/ch21.md. The freights make them late for Chet's, so they lunch above Jackley's line (LA-6, CR-20).
+title Ch 21 · A New Idea
+src 21
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@dcb0d6532a60
+P3@c431ec197fab
+  cut " The fact that" .. "heavily against him."   # [CUT CR-22] the $900 recap (CR-22, X7)
+P4@dc9f4b497255
+  cut ", and although" .. "worth the effort"   # [CUT CR-22] recap of Fenton's work (CR-22, X7)
+P5@d4a430510d1c
+P6@3d9dd54b524f
+P7@d45172f09ad4
+P8@8198fbf866f0
+  swap "after all, eh, Smuff?" => "after all, eh, Smuff? Nor them Tardy boys, neither."   # [SPEC CR-13] Collig's one use, in his I-told-you-so vein (CR-13)
+P9@13b275fbde73
+P10@6fbdcf54d68f
+P11@286d390ee297
+P12@457cef4725ec
+P13@c754efc57df0
+P14@e642f2e2925f
+P15@02f7efe2ca7b
+P16@24f9ce2a1267
+P17@dfac992c39f9
+  swap "After that we" .. "and then home.”" => "After that we’ll cut across country to Chet’s place for lunch, and then home. Chet expects us at noon.”"   # [SPEC CR-29] R0-1, an appointment at the climax (CR-29) (new text)
+new "“Take this lunch along just the same,” said Mrs. Hardy, “in case you are late for his.”"   # [SPEC CR-29] R0-1, she packs it anyway (CR-29) (new text)
+P18@82930e4ed39f
+P19@6c3e47399cab
+P20@8eb71e73cc49
+P21@013710c33949
+new "All the same, when a long freight came laboring up the grade out of the yards they pulled in to the side of the road to watch it go by, and after it had gone they stayed to see a switching engine make up another. Twice more a train held them in the same way, and the morning was nearly gone before they left the last of the yards behind them."   # [SPEC CR-4 CR-20 CR-35] the railway's pull is why they're late (CR-20, CR-4) (new text); SPEC: R1-4, the dawdling eats the morning, "half" → "nearly" (CR-35)
+P22@6466010d8516
+  swap "For more than two hours they rode" => "For the better part of an hour they rode"   # [SPEC CR-35] R1-4, a shorter ride, so the Junction is "not many miles" off (CR-35)
+P23@4383e7ded760
+  swap "“It’s off the" .. "said Frank, “and" => "“It’s after twelve, and we’re too late to get across to Chet’s place for lunch now,” said Frank, looking at his watch. “This road is off the main stream of traffic, and"   # [SPEC CR-20] too late for Chet's, so they eat where they are (CR-20, SG-6)
+P24@2d37e737523c
+P25@db5d817ef740
+P26@ed818b18d51d
+P27@1ccc6d5fabf3
+P28@1c8d59900cfb
+P29@8122fec0edcf
+P30@4dc922e311fe
+P31@9ae1742fab77
+P32@272d8b7b7650
+P33@29104cc5c5dd
+P34@9c7e2624294f
+P35@f6aad0cc5b27
+P36@7e32414ff112
+P37@b7481aa46f1f
+P38@91419ba2162f
+P39@b89429283b03
+P40@e199ffa53c42
+P41@cd8cce5ab69e
+P42@f66df28b1340
+P43@bddeaa6f9407
+P44@bfb66c57ba4c
+P45@143647fe6be5
+P46@878d3e160d3e
+P47@82b4ef241365
+P48@4970da2fe845
+P49@f5a01049a583
+P50@89323b27aa42
+P51@ce7bfcca0579
+P52@09bc3648928b
+P53@11cc77d64e29
+new "“We were in too much of a hurry to think, the first time,” said Joe. “We ran straight to Tower Mansion and never stopped to ask which old tower he meant.”"   # [SPEC CR-29] R0-2, the early hurry is what missed it (CR-29) (new text)
+
+end
+chapter 22
+# Ch22 edit script. Spec: 09-spec/ch22.md. The find kept; Frank's lucky-chance line becomes the lateness line (LA-6, CR-20).
+title Ch 22 · The Search
+src 22
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@bb7129bb3f9d
+P3@6e87400e7428
+P4@0d91bc26212c
+P5@4afcec7f80dc
+P6@a11621fd1f8c
+P7@4cf965d856ca
+P8@0c38e86c3d11
+P9@a7e16cc255ba
+P10@ffe76a8c25c6
+P11@5c0014dd5b23
+P12@dac35e49dcf9
+P13@fc68442b84e6
+P14@7cce00ab8857
+P15@220adcf3b3cc
+P16@54909056673c
+P17@9b7908cf14a3
+P18@0fe6a3b28591
+P19@2739a94a13fa
+P20@67e736dd5d62
+P21@6dbe78bab540
+P22@fcd6f3c77ac7
+P23@51a25b4212bb
+P24@e858d553c3d8
+P25@60a012c0c2e0
+P26@49c97b248e25
+P27@26d055c0bd4e
+P28@a94795fc6191
+P29@51e8aa9f6a75
+P30@587b518db941
+P31@cc581523c3f3
+P32@10b2a559856b
+P33@73e79dd41f47
+P34@9f1ff75c00f2
+P35@bb03657d9b56
+P36@836d0647bf51
+P37@d3f43d6dd407
+P38@9b8017480ba8
+P39@66cdc62978bc
+P40@1ab47c629c8d
+P41@9d1c4224666e
+P42@f56e0e63a100
+P43@478a3676c5fe
+P44@bdc3af659682
+P45@03ae0dfda327
+P46@f6e2ea49c635
+P47@6eec09107f39
+P48@14022cbcb16f
+P49@248de9af87f9
+  swap "turn this treasure over to the Applegates." => "turn this treasure over to Dad, and then to the Applegates."   # [FIX CR-21] Frank names Dad too (K-20, CR-21)
+P50@b48d39ded970
+P51@a1361b0c3e01
+P52@31833b71e2e1
+P53@0c53dc71dc71
+P54@4d51fa00c470
+P55@5aab7707c1e6
+P56@3069f59ec75a
+P57@02f91a27d60c
+P58@e96672ed3bf4
+P59@ebdc3104d448
+  swap "What a lucky" .. "intended and circled" => "If we had been on time for once, we’d never have come down this road!” declared Frank. “We’d have circled"   # [SPEC CR-20] the lateness line (CR-20)
+  swap "Chet’s place we would never" => "Chet’s place, the way we intended, and we would never"   # [SEAM CR-20] keeps Dixon’s plan in the new sentence (CR-20)
+P60@a875235d7baf
+P61@33d821872b65
+  add "It was a long way home, and with a fortune lashed to Frank’s carrier and their mother’s warning against speeding in their ears, they did not dare to hurry."   # [SPEC CR-4 CR-20 CR-28] careful, not careless (CR-20, CR-4) (new text); R0-17, "late for supper again" cut (CR-28)
+
+end
+chapter 23
+# Ch23 edit script. Spec: 09-spec/ch23.md. The library scene is the same evening (CR-30, superseding the next-afternoon move of CR-20); Adelia turns the nickname (CR-20, CR-25, SG-7).
+title Ch 23 · Adelia Applegate’s Compliment
+src 23
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@b7eedbc42a29
+  swap "that afternoon" => "that evening"   # [SPEC CR-20 CR-30] R0-18, the library scene is the same evening as the find (CR-30, superseding SG-7, CR-20 in part)
+P3@cd2b8f90b7cf   # P3 in two halves, Fenton's new line between
+  swap "The Hardy boys had gone directly" => "The Hardy boys had reached home in the late afternoon and had gone directly"   # [SPEC CR-30] R0-18, home in the late afternoon (CR-30)
+  swap ", and Fenton" .. "suavely put it." => "."   # [SEAM CR-37] R1-19, the rest of P3 follows the new line (CR-37)
+new "“I told you to wait until you were through school,” said Fenton Hardy, with a smile, when he had heard them out. “It seems you couldn’t wait.”"   # [SPEC CR-37] R1-19, Fenton's reaction onstage, cashing Ch1 p.9 "wait until we’re through school" (CR-37) (new text)
+P3@cd2b8f90b7cf
+  keep-from "Fenton Hardy had"   # the second half of P3, after the new line (R1-19, CR-37)
+P4@5e251f6cf5d3
+P5@2a669a1d39c2
+P6@f757cf8a58a9
+P7@a501a35ccc39
+P8@474271cafd90
+P9@10349ac37f09
+P10@978797a24dbf
+P11@f7524f409149
+P12@65421589c7fb
+P13@1344a4551495
+P14@6d30ef9ff51b
+P15@29aa7d104f4f
+P16@a43fcbd8f96c
+P17@e19ba6f2e05b
+P18@55cd463cbb16
+P19@663badb492ac
+  swap "where Jackley used to work.”" => "where Jackley used to work. I have since learned that the railway police were watching the yards after the robbery, for the man who had tried to hold up the steamboat office. He couldn’t get away with the sack, so he hid it where he knew nobody ever went and rode out on a freight empty-handed, meaning to come back for it.”"   # [SPEC CR-35 CR-39] R1-3, why Jackley "couldn't get away" (Ch16) (CR-35) (new text); FIX: R2-1, watching for the steamboat-office gunman, not for Jackley by name (CR-39)
+P20@77d6a2faf08d
+P21@47a5f526e1f6
+P22@aba584879f71
+  swap "They found it this morning." => "They found it today."   # [FIX CR-21 CR-30] R0-18, the find was after noon the same day (K-19, CR-21, CR-30)
+P23@8b83b78ad4a4
+P24@5bc60860a3e4
+P25@919333f45f1c
+  swap "search the old tower" => "search the new tower"   # [FIX CR-34] R1-21, she let them into the old tower and refused the new (CR-34)
+  swap "never have been found." => "never have been found. I went up into the old tower myself one night with a flashlight, and all I found was dust."   # [SPEC CR-35] R1-6, Ch20's flash paid off, and her compliment sharpened (CR-35) (new text)
+  swap "spoke crossly to them. Why," => "spoke crossly to them. You call them the Tardy boys, Chief Collig. Well, they got there in the end, which is more than you did. Why,"   # [SPEC CR-13 CR-25] Adelia turns the nickname (CR-25, CR-13) (new text)
+P26@539e1c7ee8b3
+P27@b502259f0f14
+P28@bfa357c293be
+P29@27cfbb88e6b9
+P30@00df94afa449
+P31@754e149ebef2
+P32@5a531678afd1
+P33@911bd051ea14
+P34@ba46b84e9a83
+P35@51d368e7c02e
+P36@558fdd785783
+P37@318314b21b15
+P38@010a70d41695
+P39@4972f1b0a9e9
+P40@e5f3dce95112
+P41@10101f06f107
+P42@4def89768ba7
+P43@15048dc0eb40
+P44@789ef4ef8633
+P45@f946dec953f2
+P46@b28498cb00be
+P47@f0c49d5a8e17
+P48@3f7506b1d0a1
+P49@a813bc74d6a0
+P50@9d65a76bd544
+P51@e99f3f496338
+P52@740dfab73321
+P53@cbdaf7d76544
+P54@1c8351174452
+P55@bb11f53028d2
+P56@49bb934fa4e5
+P57@26070b30d226
+P58@3ed5e92cba53
+P59@7e8f6c7718a1
+P60@b37d16fbe3d2
+
+end
+chapter 24
+# Ch24 edit script. Spec: 09-spec/ch24.md. The boys arrive last (Dixon’s); the plug cut; Hurd’s welcome at any hour (LA-7, CR-24, CR-19).
+title Ch 24 · The Last of the Tower Case
+src 24
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2@ac48f8ed623d
+P3@d95191f0d4b2
+P4@8bd0d40b62b6
+P5@20f87694be6b
+P6@dd5770cf1cb0
+P7@993c4f435a1c
+P8@360b2578f709
+P9@46a208dd5eb2
+P10@c55273667fed
+P11@99a821bb20b2
+P12@3480e2316116
+P13@9abae4a4f71f
+P14@1fc382f335f3
+P15@56ad93d94060
+P16@a0a2a2adda55
+P17@0e44a728f22a
+P18@67a15e70bdfc
+P19@61757cd5b37d
+P20@dc0f1433f69e
+P21@edfaf8d68fbf
+P22@0f4fc5aebec9
+new "“You fellows stood me up for lunch the day you found the treasure,” he went on, turning to the Hardy boys, “but I’ll forgive you. Being late lost me my roadster for a week, and it found you a fortune.”"   # [SPEC CR-36] R1-7, Chet's second standing-up acknowledged; no nickname, Jerry's toast follows (CR-36) (new text)
+P23@8bb1073b58f1
+  swap "We have the Hardy boys to thank" => "We have the Tardy boys to thank"   # [SPEC CR-13] the optional chum’s use, now a compliment (CR-13, Q-T3)
+P24@67693edf0ce9
+P25@d2ce4bbc91c3
+P26@e4dd7af36b68
+P27@9a7cb4fb255d
+P28@a07923a9d145
+P29@1b49d6200216
+P30@05799a3d60a5
+P31@174fa11aaf94
+P32@ab719fcbf3d0
+P33@d3b2d85d0ccb
+P34@30352b35a056
+P35@638dea00c42c
+P36@ce4401504f79
+P37@ba9c8531a637
+P38@8695ee45e5ae
+P39@f579e5196067
+P40@af7ae4f5ae4c
+P41@e69fd3613b8a
+P42@065e4aa48e96
+P43@cbc3cdefb1d2
+P44@50b75d9cb2a9
+  swap "by a man who owed" => "by an old friend who owed"   # [SPEC CR-36] R1-8, a friend's confidence, not a creditor dodge (CR-36)
+  swap "This man owed" .. "been paid first." => "This man was down on his luck, and he owed two other men besides my father."   # [SPEC CR-36] R1-8 (CR-36) (new text)
+  swap "He was afraid" .. "paid Dad, so" => "If the others had heard he had paid Dad first, they would have sued him and ruined him, so"   # [SPEC CR-36] R1-8, the promise kept (CR-36) (new text)
+P45@accad8f103d1
+# P46 cut whole: the series plug (CR-19)
+P47@c757c24a7ea5
+P48@3354a04ba5ef
+P49@03c1a7b25005
+  swap "the Hardy boys and their chums." => "the Hardy boys and their chums, at any hour of day."   # [SPEC CR-24] answers Ch17’s “at this hour of day” (CR-24) (new text)
+P50@77ead09f887c   # the boys' yell (R1-15, CR-36)
+new "“We’ll come, Mr. Applegate,” said Joe, when the noise had died down. “But we won’t promise to be on time!”"   # [SPEC CR-41] R2-11, the book ends on a spoken line, one of the boys accepting (CR-41) (new text)
+# P51–P52 cut: Frank's "pretty good old scout" and Joe's reply (CUT: R1-15, CR-36)
+
+end
+fingerprints
+1 P2 c88e0165436c sig e6f07d,adca51,2a355d
+1 P3 fa4fe54ea43c sig 50e0d2,79b1bc,1c073a
+1 P4 e9810115c989 sig 2acb9c,623f35,6522cf
+1 P5 8e26c8989b2c sig da925a,f2ce34,153096
+1 P6 ab0bceca6f5e sig 164776,17c104,0fa91d
+1 P7 d18ca128e043 sig 70cb54,4d9b14,19ff87
+1 P8 e4f709843fe7 sig 46a817,5ab02c,36119e
+1 P9 c6fd651a05b2 sig bc541a,d9403e,d2e44a
+1 P10 30d222ad0926 sig f62981,10882c,6bab65
+1 P11 49a02503cc04 sig 378bfc,83a700,d409e1
+1 P12 739131777945 sig 2a355d,1853ac,6ee164
+1 P13 a1cf6b6b85ea sig e4c05c,591d72,a90804
+1 P14 360b21575a17 sig ccdd35,9ddff1,1a2fc2
+1 P15 3bde4e5520f3 sig 4813ac,fa2dcc,fdeb33
+1 P16 2eee1c3d71af sig b9cffc,435c14,83a700
+1 P17 cac41401f00d sig d88097,233c0e,c14cdb
+1 P18 ae3535eee2e5 sig 0a610d,90191e,1bac67
+1 P19 b6f18a7b2333 sig 5687fc,16c868,20c29b
+1 P20 44e07ec43425 sig 650ffa,c0f177,00fd26
+1 P21 07e3514c05bd sig 9aea94,92bf37,012e49
+1 P22 ceadfeb6746a sig 74c675,4460e8,669b76
+1 P23 fa3eaa37025f sig 669b76,aa3399,8656aa
+1 P24 10bca7abc298 sig 437887,403b8d,e3eccd
+1 P25 c0c195ea97b7 sig 47afad,3955f8,f811eb
+1 P26 0452d14693fb sig e3d200,a1cb10,1c073a
+1 P27 3b7eed658f44 sig 63d04d,d90ee9,22e4f6
+1 P28 e9b279445315 sig a82ce8,ba27dd,6a2643
+1 P29 8db37bb455dd sig be8094,6c937d,35d3ec
+1 P30 51ab18f8c11d sig 8ce17c,bda9e5,d73d3e
+1 P31 d5ff4ac4affa sig 392f87,78eed4,9dbae3
+1 P32 f6613e4446d7 sig 48fab7,d9c1ac,0b27c1
+1 P33 1ceafaebf04d sig 5a6df9,e5ccfd,b991a4
+1 P34 5cc6325112c3 sig 93504e,3411d6,99bc38
+1 P35 f9f2cbde2156 sig bcd06a,696f6e,36f463
+1 P36 548abad0608e sig 48fab7,5e94ec,7c220d
+1 P37 1f7135a40bc3 sig 167f56,5a4524,d888a3
+1 P38 19fa4c7561c9 sig a76f47,edf722,81dab7
+1 P39 3fd959172c4e sig 9e9627,547657,75badb
+1 P40 8fdeb07e6711 sig 7b29fd,c7ce66,b4def8
+1 P41 409d2b81e008 sig c8536f,cc58a5,f4c7ec
+2 P2 ed1c39d395e1 sig 67c565,39cb75,929260
+2 P3 1c336d8a145f sig f9e225,b05f35,149d47
+2 P4 ee8b822f7c75 sig 56bcdb,ce0395,a1cb10
+2 P5 203a714c7773 sig 62c4ea,6880c5,91f495
+2 P6 3a6f80885bd1 sig 1645d2,39d5ef,b39c26
+2 P7 672c5b1c2d21 sig af5e14,9914f8,80c101
+2 P8 c6645b8c655c sig 96e436,073bf0,f6e09c
+2 P9 92279d029988 sig ccab2e,b77f39,389ec5
+2 P10 558fdd9761c8 sig f25d0f,c54977,3509fd
+2 P11 4ca02b3b0db8 sig 8ea748,cc0294,6e0e6c
+2 P12 7f4e1b9b8fca sig 91f495,34235a,50d22d
+2 P13 8da6aa13afa8 sig 0c9cb7,96e436,b0aa8a
+2 P14 de6a9b1f704c sig fb9cf7,627fd3,5e9e7f
+2 P15 ede2e9c984a6 sig 373e07,a708df,8bddf4
+2 P16 80900c5c7c46 sig f0e68a,f40883,49ee5d
+2 P17 7e35077578f4 sig 93c681,9eace4,ae0a9a
+2 P18 dc2c6bcf9f50 sig 8e321a,e62377,2acb87
+2 P19 71f7f14832a2 sig 8a1e37,74bfa7,5ac8da
+2 P20 7c90513d88de sig e06030,234a83,a621fe
+2 P21 4c68b5179c1a sig 112398,ef875a,4084a3
+2 P22 3c8c5a96e9b9 sig 67905a,d01768,7a4c27
+2 P23 dbeb99e637ff sig 00b929,0b6f39,136dd2
+2 P24 27cbc45f5016 sig 36fc4c,49002d,7e4353
+2 P25 a5b4f7481034 sig f8792a,d4434a,cde568
+2 P26 1ee11835bbef sig 135fc7,17f659,db9fbd
+2 P27 1dfc562351f2 sig ab6558,84884c,f325fb
+2 P28 a904dac752a6 sig c6aa15,283bb9,4ea140
+2 P29 5af9c4d14d94 sig 81c16d,c8cf70,ceb1e2
+2 P30 af48ebba49bc sig bcffaa,e7649a,0da83b
+2 P31 07cf7071faab sig a8cdd2,7653cd,12263a
+2 P32 7c77a31fe707 sig cde485,62d2cb,57523f
+2 P33 5751df09eb57 sig 12d385,d9c1ac,8ccb03
+2 P34 879787221a7c sig 433453,4fdac8,bec168
+2 P35 42db1e82f159 sig 1b00de,dc0fff,36530f
+2 P36 9d6dc9d95100 sig 823d95,24ceef,853916
+2 P37 681d5cb485b0 sig 823d95
+2 P38 1451adaa0056 sig c34045,54b0e3,e45af5
+2 P39 21091a74d5a4 sig 14493f,5a391c,2ad8a7
+2 P40 b7c7fb077f85 sig 21b747,14493f,41b3ab
+2 P41 8d31d8934898 sig 48a53f,a62357,e45af5
+2 P42 a06fcf42f646 sig 939029
+2 P43 86242b03dfa5 sig d93244,2ab62c,361e48
+2 P44 7f951a43e8b6 sig 163c18,a44853,d73d3e
+2 P45 14b0446003bf sig 136dd2,f00eb3,182049
+2 P46 437cfa843c19 sig c0cafc
+2 P47 5b1aeaeda842 sig 360cdb,7e4353,b4def8
+2 P48 52e63ea43697 sig 7e4353,d0faf7,c66790
+2 P49 a0eec1b6d877 sig 5393ec,d512d9,cf8ad4
+2 P50 fb11ddeafef5 sig 395d4c,53bc5c,4c1029
+2 P51 ff3e8d6580eb sig 16d797,16367a,7db055
+2 P52 ee50a3b1f787 sig f2b259,ccb261,bbe7d3
+2 P53 bd0b4cad775a sig 706cd6,e7bf93,cc1d3b
+2 P54 56732c002ffe sig 80d8b1,95d09b,fb46c7
+2 P55 4aecf3dbacb2 sig def696,fd60c4,51c55f
+2 P56 8efb63f2ed7f sig 80c101,c4bdf4,793080
+2 P57 59f40f02ea4e sig 3b56c3,4ffa75,27d7bb
+2 P58 e6697e0cef1f sig 5ac8da,63145a,4ad71c
+2 P59 030da3cd0fc0 sig bb9c8e,bf33e1,7afbb3
+2 P60 0608b759376c sig 2fe840,7b600e,9e20df
+2 P61 6fec58236cbe sig a33603,a39796,255f26
+3 P2 732ed1a77953 sig 6255e1,26c8cc,ba7ff6
+3 P3 dd0209ae2be5 sig 586acb,00fd26,7117ff
+3 P4 7678754d17cc sig fe6d34,ebb1d2,5eb2da
+3 P5 6e1d4a7c3927 sig 81466e,c0f21d,7b74b4
+3 P6 add2d405e315 sig 4e22b6,0576dc,71ed8b
+3 P7 412cdd0e93a0 sig 718ef7,d74ff0,2f2fc7
+3 P8 282a347d89dc sig cec911,80adc1,8950ae
+3 P9 f09e4096c320 sig f10637,d74ff0,9ac0ad
+3 P10 078c8da5c373 sig 34038a,c3d86f,c90377
+3 P11 43c50ef4e5fa sig 0c044a
+3 P12 ce1d9c73df75 sig d864e2,dd1379,00cf4c
+3 P13 8caa8e4ee3e1 sig 82434e,6c6f00,ac5f83
+3 P14 090611ce0507 sig a5f026,793080,8656aa
+3 P15 883781bd12db sig 008328,73a6b8,ec9a56
+3 P16 49ead633bf50 sig cd0d40,77646f
+3 P17 1b409bf1f6a2 sig 0c044a,06926a,c66790
+3 P18 ed2f56b55181 sig c685a2,1fcc08,06926a
+3 P19 374aceb7884b sig e1f797,ec303b,54d1b4
+3 P20 86614211bdff sig 604cee,4c8c02,1d8e08
+3 P21 51b50618e68d sig c685a2,2b2961,ca9781
+3 P22 6c34c0a5afd2 sig 24611d,bc48a5,e0d81b
+3 P23 efb978947868 sig 0491c9,7fb137,fa33c2
+3 P24 59c4be0a261e sig 8636c9,c685a2,06926a
+3 P27 ad1d12360bfa sig 9acef9,2530aa,928ae8
+3 P28 0d86aa316604 sig 42e20c,d5cfed,331b04
+3 P31 955c8f26b11d sig 6cbd2c,e31126,fd6286
+3 P35 994ca7f3b465 sig ac6eb9,ee425d,9c8c01
+3 P37 c30378c394ca sig 06926a,d6a7cd,aa9e9b
+3 P38 bbfec5f2fb70 sig 69e1b1,0903ec,7bce65
+3 P39 ada0d62942d2 sig 8978c1,199201,59d8d2
+3 P40 bd86ccafd071 sig 310aa0,48a39a,03494a
+3 P42 6e29ffa1bd56 sig 06926a,aa9e9b,d0faf7
+3 P43 dbc15ebe8a61 sig b76c1d,8577da,c6aa15
+3 P44 44fc259a7733 sig 36530f,ea5339,76f75e
+3 P45 cae50200ffb5 sig 469f0a,bffee6,cd0c1b
+3 P46 104c0e299c4e sig 083953,3a4194,89b2a0
+3 P47 ec096ec8f7c8 sig e94d1a,90d7cd,7653cd
+3 P48 3986ade1a6e9 sig 3388c2,c8fc6b,cc58a5
+3 P49 25143a45cac5 sig 0f8c06,e290b4,18aa39
+3 P50 0ba4babd1e7e sig 5c5b7b,5d9246,284590
+3 P51 0e654ac64ab8 sig e6d7dd,132a1a,18aa39
+3 P52 304cdd3dd5b6 sig c37d8e,2623bb,c66790
+3 P53 e23de2bfacf2 sig ec2d53,5eb2da,cde485
+3 P54 4fb9ecbceee6 sig 073bf0,038468,d0faf7
+3 P55 20c34b39c09c sig fcfebb,1d0dbd,550a49
+3 P56 8a3d45bcc414 sig 14f22c,a093d3,7efead
+3 P57 656a6189b707 sig 3b74dd,bb5d54,431ba1
+3 P58 523970c63281 sig 897abb,283bb9,af32d7
+3 P59 9d701c49bb19 sig 5e60ff,a67347,c54977
+3 P60 23c98f9ae51f sig d2c648,6de2f5,4e686c
+3 P61 1acc80bc54f1 sig 2623bb,4ea140,c44d86
+3 P62 efb109ea3f36 sig baeff0,47da41,706252
+3 P63 ba04334d8398 sig 5b3d7e,d1b1b6,0fa500
+3 P64 014aca753162 sig d34107,18aa39,22d8ec
+3 P65 995cf6585753 sig 0e9f38,3aada8,09e886
+3 P66 a94e1d218dee sig 0832c0,a20d00,9b4ef3
+4 P2 fe8666d766b2 sig 99d821,d7ebc9,da15ca
+4 P3 e8fbd2a47098 sig 83ad65,7e002e,c01133
+4 P4 ef7a9a3e16fd sig 5823ce,dc2e39,b4c335
+4 P5 2cd5a4a32fd3 sig 132f42,b04cb0,381854
+4 P6 0a7e7cded909 sig 64f34e,ae2215,38d51c
+4 P7 13a237ac5cfd sig ea16f8,5819f5,bdba96
+4 P8 84773ee171ba sig c7f57f,c9bc07,af32d7
+4 P9 80fb252916c8 sig 845e91,2daf5a,49ee5d
+4 P10 67956be6b09b sig b2c399,76720b,f00eb3
+4 P11 9b76aeacfdbc sig 07c101,7f00a7,869387
+4 P12 2e2e78247212 sig ab5aa9,c0cea2,552230
+4 P13 8f59b315d1a9 sig 32c870,5006da,83902a
+4 P14 f0be90f5778e sig 76720b,c685a2,5cc3f8
+4 P15 02976719657b sig a0fd40,10007a,c20dea
+4 P16 30bc5f56a049 sig bf8168,fc097e,1d0dbd
+4 P17 055b57a611bc sig da5400,8187cc,27042f
+4 P18 b4b9c5d952ac sig 43b90e,7ca029,89d33b
+4 P19 a92def47dba9 sig 729d7d,604cee,c685a2
+4 P20 bcaf0936eb5c sig 303901,c8cf70,d9c1ac
+4 P21 c1810aa833a2 sig edb465,ea0890,928582
+4 P22 67acfd8ea9d7 sig 0021e0,b2c399,e21a6b
+4 P23 73e683a4704f sig 6105d6,4933bd,f98600
+4 P24 1cb7ca059597 sig 5006e3,e21a6b,660214
+4 P25 0d7b08ebdda5 sig 2aaf9a,9b5caa,623551
+4 P26 4f6a36ccef04 sig a3ce0b,10007a,251fec
+4 P27 ef1bb2a12ee6 sig 1ba2bc,6382b3,17b669
+4 P28 2ba13dece02c sig 9d5682,9368a7,182049
+4 P29 ffc8380b9150 sig 10beac,0497db,c66790
+4 P30 b600f4d7c9a4 sig dd1379,2ab62c,f96c94
+4 P31 1363fe8298a5 sig 82d88c,f9b007,e6bb56
+4 P32 24627796eb82 sig 4fdac8,ae448a,90c4ae
+4 P33 fa69c4efdb4b sig c0cafc,ba7897,c66790
+4 P34 bc52501c5271 sig 3e040f,87e131,378bfc
+4 P35 d989928833a7 sig 22f829,7dece7,5a391c
+4 P36 7337392a8439 sig c0cafc,78f267,2ad8a7
+4 P37 7faa16afa3eb sig ff80c6,74284d,10beac
+4 P38 869f72948a0b sig 77049f,7efead,52563f
+4 P39 9be2665f3806 sig 04fb78,b6623d,e8b22d
+4 P40 03a504eb333d sig de2b32,d05aa2,cd1bb3
+4 P41 cc50cb107e0b sig fb3a78,d037ec,6436fe
+4 P42 375312d6f41a sig 4505b3,1aac58,5782b1
+4 P43 b92617215f46 sig 50189c,9368a7,74284d
+4 P44 aff8eff85454 sig 54b0e3,6bdaf5,706252
+4 P45 ea3e65247fc5 sig 189f40,4fdac8,5c9473
+4 P46 89d9f19b497b sig 382fc0,096711,626204
+4 P47 afb6674d5429 sig 44c506,f64d9d,8753d1
+4 P49 a5bbcb5471d3 sig e4dc79,f9b007,e6bb56
+4 P50 c9bf1f5ea0f6 sig f2710b,189f40,c8b1a1
+4 P53 9a2630423b03 sig e6bb56,b63b99,2ad8a7
+4 P54 44f2f6fd7de5 sig 5a391c,2ad8a7
+4 P55 58d73f0c537f sig b63b99,2ad8a7
+4 P56 b026f42493ce sig 32f88b,6cd6f4,62cc13
+4 P57 1720b6d56820 sig ed7002,49ee5d,d0faf7
+4 P58 537d1e17c7ff sig f29d4d,dd84d5,6dbefb
+5 P2 5fb30b1feb10 sig 8e4d45,d70afc,79b1bc
+5 P3 c27bfb68074b sig c1f0e5,4bad2e,1c4cc0
+5 P4 ece96c3a9df3 sig 3bc0a2,522140,faa0f7
+5 P5 4f0cf408ec06 sig 020944,e0f4f7,4e686c
+5 P6 46d5de861d72 sig 8c9019,cc1b12,78675c
+5 P7 e478d1d30bd3 sig 0ca758,ec864f,0f3850
+5 P8 3f04f9aab503 sig 2daf5a,9a3058,2f05d4
+5 P9 247b7578f27d sig 5cf653,9f2e6d,79032b
+5 P10 b68544c695fb sig ac0e73,29ba69,fc3086
+5 P11 d2c123e97a6f sig c44762,5a6de3,c50067
+5 P12 d490b0070e21 sig 5729fb,8bd72e,d069c8
+5 P13 f7550ae5d858 sig 2bce05,8a7988,cfd96d
+5 P14 5da0a1bb6ee0 sig eafe89,8dd29a,939029
+5 P15 a4e89e9b6bf1 sig e8b22d,140694,4038c7
+5 P16 99ee370713a1 sig b55e0b,79032b,79c670
+5 P17 4164696bf50b sig c0a6eb,07a875,879915
+5 P18 15798fb1fbd1 sig 95ac09,71a681,112d85
+5 P19 f784ce69026f sig 11f67c,84313e,c6760e
+5 P20 602faea4eca1 sig 08e3c4,74284d,4dc215
+5 P21 09ab064bbf49 sig 184df9,1e5ab3,9f86d0
+5 P22 14fe83226636 sig 2bf61a,68c780,a0af3a
+5 P23 70a916184d7a sig 514cb1,74284d,1c5099
+5 P24 1937e0677ca9 sig 4fdac8,90c4ae,78675c
+5 P25 a69272a210bc sig 2be23c,24ceef
+5 P26 f4492ea4bda3 sig 3e3f9e,9f2e6d,78675c
+5 P27 d064aa0f9a1f sig 5eb67f,2dd6da,2ad8a7
+5 P28 36569d6d940b sig c006c7,24ceef,dc2fc1
+5 P29 292555cfd724 sig 43264e,06d92f,1772b3
+5 P30 3ee3e1b92662 sig c10022,90c4ae,88a188
+5 P31 a0a6ad3bf6d0 sig 52f332,6efcbf,6497e4
+5 P32 e2d1b56679a5 sig 888df6,7482d5,41ffd8
+5 P33 6d08381472c6 sig 51f8b4,76cda0,8044aa
+5 P34 8afe30664bfc sig b3a927,02f777,cb610b
+5 P35 89bb1af80420 sig 636485,6ca115,1ff3a3
+5 P36 0cc65750ce41 sig 0c3563,07d046,7dfef7
+5 P37 c6f982b7b5c1 sig ffe371,6ca115,9cdc6c
+5 P38 d1192d09a4b2 sig 44ea8b,3b9c35,4d591b
+5 P39 faeed6da311e sig 776477,180366,2bce05
+5 P40 d0746f7b9b61 sig 7f2610,10fd87,669b76
+5 P41 7f476c15e2e0 sig 4d0f7f,b80e0a,776477
+5 P42 04bd58a19710 sig 236707,17b669,a20d00
+5 P43 97a168d5f131 sig 1a7966,f7c386,5364b9
+5 P44 e8d54bbc1284 sig 8f68ea,32f556,77049f
+5 P45 5f6dd165d9c9 sig b9043c,8f68ea,c8cf70
+5 P46 d9c8fd2a34c2 sig be7f25,2fcb64,b0120a
+5 P47 119bb336f7a4 sig ae0a9a,770e60,d0faf7
+5 P48 4eb50574d6a0 sig e4432b,102ad2
+5 P49 79822ad18cde sig 4e30ea,5e60ff,0824ab
+5 P50 13d0d15bc69a sig 87838b,92e89a,48095a
+5 P51 27e657601209 sig a214ab,9bd69b,00c428
+5 P52 c7dc4906fbc1 sig 1e142e,d4c99f,3fe7db
+5 P53 1b3ac912ddcd sig f55f97,3dc548,2da977
+5 P54 34259535f282 sig 3ab956,09fe4d,84ccdf
+5 P55 b90a13bcf8a0 sig 26e274,90207b,a49404
+5 P56 95187a65ad21 sig 75badb,81fd67,d08e7e
+5 P57 d33a693bf7bb sig aeb943,dbb296,65083d
+5 P58 5258c8ad02e8 sig bb9586,5ea44c,a4888a
+5 P59 bc519813b1df sig 9ae8a1,30bfdf,cbcf6d
+5 P60 7079c052fc24 sig 6da23c,83ccca,a1d3fc
+5 P63 016b39d00c0d sig e11dc1,e8dc1b,351279
+5 P64 aa3e2bb49ef3 sig 0e4206,83ca68,c5f557
+5 P67 b82a526c1dcb sig f61e64,7b3603,0a7d00
+5 P68 931fd557cdcd sig ba3285,268ad7,6f17fb
+5 P69 4c7d3a5cfe7a sig 009d2d,c23e46,e3ccbe
+5 P70 b18026614640 sig f179a5,ad24c6,09fe4d
+5 P71 bfdc49d0770d sig 0fcd56,a2fc59,e21b6c
+5 P72 b5e240a3c4fc sig d4cc56,85b872,8e0a1b
+5 P73 b0315b59b0ec sig aa415c,0a7a27,82c563
+5 P74 40928d24cf95 sig 0021e0,d71f0b,7f1c0f
+5 P75 7818dc6fd12e sig 115584,5ad3aa,c2a5ac
+5 P76 d2d0fa54c694 sig a55ec2,4ef786,075f4a
+5 P77 f16f5cc0a2d2 sig d1a1bf,f9eeb6,a821c6
+5 P79 0a671ae0bc43 sig 724248,d74ff0,0c5608
+5 P80 ef373fcbeef6 sig f8d807,2bf61a,09fe4d
+5 P81 8ffa680d5a92 sig 279b8a,8ed6e7,954309
+5 P82 50bcc8c338f2 sig e5b84c,2bc5ec,efa50f
+5 P83 f133f979c75b sig f695e7,4a211f,e7cd9c
+5 P84 583e9afa3801 sig 66883f,e11dc1,351279
+5 P89 d227108c74ef sig 17bf03,115dc3,3b118e
+5 P90 c9690a4bff45 sig 5a9cf4,a71518,58c70c
+5 P91 a3709c6594d7 sig 459b3f,b2dfe8,724248
+5 P92 6c4c6632220b sig e1ab6e,32f88b,c8e07c
+5 P93 8b918e87abbb sig 5a81ff,e852f2,e87a9c
+6 P2 a1319cab2cbf sig 09e886,f64a33,d978e0
+6 P3 60d84b8aa5ef sig 32cdb6,e25f64,2740e5
+6 P4 fbcb76247a25 sig 73cce4,9cb70c,446b97
+6 P5 2285fe5ce2af sig ca20fb,154b28,0f82ac
+6 P6 44c38fb636cf sig 4e2b57,7a6c4f,0df365
+6 P12 32a463980586 sig b9a160,e7dadf,8f8e24
+6 P13 33a2e3a9bf14 sig cf8aaf,47360b,831101
+6 P14 3a8204454502 sig a00e66,bf197f,2a4248
+6 P15 a68e2caf9b5a sig 8f39e0,332095,c8b2c8
+6 P16 953a183a30e1 sig 6983e4,381cfb,629bee
+6 P18 631240b5af6e sig 03b4cc,534c51,c92710
+6 P19 cd5ebfbd0173 sig 7b74b4,c91e5b,362960
+6 P20 2e2b9aa64645 sig 53fce6,c83543,cd4240
+6 P21 4f00f689f643 sig 6201eb,425f28,c91e5b
+6 P22 6483e96da1f4 sig 00a9e0,1b00de,425f28
+6 P23 914453406360 sig 39cbbd,321829,52dabe
+6 P24 88fe1fd0dbf3 sig 0439db,d493f8,701efb
+6 P25 e75039c06a73 sig ab2385,710c37,eabc01
+6 P26 9dfac928b30a sig 4d3971,02566e,87346e
+6 P27 e7e739ce7400 sig 729d7d,8a0e7f,553f3e
+6 P28 202af67eed57 sig 6d6920,efa50f,362a28
+6 P29 89306c9f249a sig 740b33,93c4ab,646964
+6 P30 c93c444f144e sig 6e8fe4,2bce05,f83916
+6 P31 30a3fbdfb877 sig a77de8,50f7be,2739d8
+6 P32 24e4fc414642 sig 001935,49ee5d,d0faf7
+6 P33 1f795bc6d86e sig 04ade5,efa50f,de663a
+6 P34 a0654245ce5a sig 55efa0,2b2961
+6 P35 6ac3dcbff0d6 sig bc5597,3fd305,a5add1
+6 P36 78fd4fe39db8 sig 2ac76c,e74443,44f69e
+6 P37 61a65d1fd763 sig 1b34ff,425f28,efa50f
+6 P38 e74d94dd681b sig 5887e7,1f5bb9,8ad703
+6 P39 a07f7e9d15a8 sig cbc8a8,aef450,5fa896
+6 P40 fd90d6982f98 sig 4775e2,c2a5ac,2e09d5
+6 P41 75353daaa0e1 sig 5fd35d,58a69b,7d7570
+6 P42 6a5db9924655 sig 9edfa0,052557,ca9781
+6 P43 948f56f303a0 sig a3e591,f554ea,cbb5b0
+6 P44 af41ad30ecff sig 74bfa7,0f101d,89364a
+6 P45 d596d251baf5 sig 96cbf3,f98600,76f75e
+6 P46 6139037c233e sig e4357c,315393,038468
+6 P47 2daafeafedd8 sig dce190,e2e4da,dfb36f
+6 P48 5cd3247e478a sig 64a190,e3b933,f8ea31
+6 P49 97014c6729f8 sig 41f0c2,157080,04e027
+6 P50 ff0bb1dd9120 sig 190513,37b4cc,33cc81
+6 P51 7137bd513ab7 sig 596d40,37ae59,231455
+6 P52 665e688a7fee sig 1a1d67,ab8261,426d6e
+6 P53 ccc95910d43c sig e0f4f7,1c48f6,10beac
+6 P54 6df94bf41292 sig 34a989,1f58b1,f99d34
+7 P2 d55c3fdbaa40 sig e08d70,a123a7,beb942
+7 P3 fedfc2550c0e sig 913a53,3c743a,1de511
+7 P4 35d7179a9eea sig b2fd5c,146879,27a011
+7 P5 b89d5211f480 sig 1cb0f5,375eca,4775e2
+7 P6 d9550bcc4229 sig 01699a,8f76fd,e9300d
+7 P7 45d63d9c5a20 sig e4059f,512627,dd3e5e
+7 P8 bce682be1349 sig 948248,22040c,5f40ad
+7 P9 9c8f9fc8770f sig 7620ae,8a935a,bb905d
+7 P10 9b200422473b sig f77582,03e2c0,df3922
+7 P11 2656b5024171 sig 62b320,9888e0,042584
+7 P12 e5f8ed2ea49d sig 39c00a,8636c9,4a7541
+7 P13 66945a080f3d sig e448ef,0ca0c5,ceb04a
+7 P14 a0810e0e56eb sig f99d34,49000c,30de4f
+7 P15 b1e80141a569 sig 223ae5,79032b,79c670
+7 P16 3aa5f4df172f sig c2a116,0bd873,8a7988
+7 P17 87b34f79bd9b sig 99341d,8044aa,543b1c
+7 P18 251e691918b5 sig a9e7a8,af3ce0,2ea71c
+7 P19 35b58a81436f sig a0af3a,97fe8a,004095
+7 P20 12d2551dc34e sig 7a76d5,111572,587cce
+7 P21 941c99237584 sig 3dcbf3,67f9b9,9ecfb3
+7 P22 bc4125671b26 sig b198f3,bf33e1,e4432b
+7 P23 609a0193d540 sig 8b3369,502366,8044aa
+7 P24 66958a0584c8 sig e17576,0e895c,7edb36
+7 P25 06e39ad03ab7 sig 50189c,a4076e,768c49
+7 P26 da3e7236e20c sig fa1ead,29ba0e,90c4ae
+7 P27 bc7b3794faf6 sig 57794b,2958d4,54bd8e
+7 P28 2841df8626ae sig 248eff,40542f,b72065
+7 P29 aec525589387 sig 50ece2,05f514,d88335
+7 P30 44a7ddf85494 sig 52dabe,be8dff,d77e22
+7 P31 89c7305d26b2 sig 982776,8e5efd,d73009
+7 P32 1b1dd1e0f726 sig 486ea4,99341d,f905b1
+7 P33 62ec59c703a1 sig c2665e
+7 P34 bade9e2356fa sig 3c10a0,927a3a,ac88c5
+7 P35 fb87aa34dc1a sig f7d0aa,ae448a,90c4ae
+7 P36 e678004cd717 sig adf5a8,2b3275,be16f2
+7 P37 beb656a1dacc sig 02a25e,203e30,5caab9
+7 P38 10514f8236a8 sig 957347,f07820,df7682
+7 P39 390431473384 sig 02566e,0b4bd7,68752b
+7 P40 ce49b231d342 sig efbde7,982776,c6740c
+7 P41 da6427bd980c sig 745c93,d78e3c,38a81e
+7 P42 f4b0ebc79757 sig 20c29b,8fcfcc,f905b1
+7 P43 e0aab0d29737 sig 0fd924,f96954,30c546
+7 P44 d0a94e010d54 sig 3990f3,6bdaf5,ace141
+7 P45 6080034a1480 sig 7688bd,f78fca,d409e1
+7 P46 48cb4a48e757 sig 3c6a36,c42765,7688bd
+7 P47 6447d50b61a8 sig 711168,da0235,3902eb
+7 P48 375feb7464e6 sig 214460,28790d,5bfa70
+7 P49 ad0d7bbf1446 sig 44863b,0e376c,c0f177
+7 P50 198e0dabf0d4 sig 759df4,be8dff,14f22c
+7 P51 7074dcdb78de sig eb3811,17d5ef,27ce1d
+7 P52 b2575efda253 sig 4568e7,2a4af7,c2672d
+7 P53 759ee0928cd0 sig 8d97de,17d5ef,ceb04a
+7 P54 619dfed83e73 sig a53b79,2b4b2e,ace8f8
+7 P55 5dfbbb476be8 sig 98aa66,e793da,e9b72a
+7 P56 725cee2764ae sig 9073ac,ebe413,987939
+7 P57 3296982dd3e9 sig 4c9553,f00eb3,6fe8ec
+8 P2 ac661728bec2 sig 068015,00cf4c,4bb15d
+8 P3 2099a299c959 sig 51997f,a4d268,80ee6e
+8 P4 ba2d4ab22c57 sig 4c9553,9eace4,3d0922
+8 P5 09df0c60fd25 sig cec3c2,9d6b30,3e6805
+8 P6 42d39ef0a06a sig b2bb48,70ce87,bf5b63
+8 P7 75d619c680f6 sig 94e822,9d6b30,70ce87
+8 P8 9c17187b8195 sig 626204,2ad8a7,372f7e
+8 P9 81d078c3037b sig db709d,b9e00c,d9b2fe
+8 P10 ed3d527393ce sig 961eb4,cd1bb3,071579
+8 P11 37dd3df20b38 sig a24e10,c5c4ba,fa1f14
+8 P12 f24ae61d9e2f sig bd878f,6200f5,dbfbe1
+8 P13 46ca45106549 sig 8d2ac8,d1905c,879915
+8 P14 32a781b342ac sig edb465,268ad7,0c5608
+8 P15 3216b5a1127f sig e6c18f,07a875,e244f1
+8 P16 af20b11f7337 sig b48111,75ca3c,2998b3
+8 P17 48b5387199fb sig f41f2c,879915,78f267
+8 P18 2a39ff17c6ae sig 54ae9e,879915,bb0347
+8 P19 2868eb71dd20 sig a4076e,de7d1b
+8 P20 e4ba1b99fb44 sig 2be23c,254bb9
+8 P21 308bf8d99d70 sig cdb011,8d2ac8,a0b967
+8 P22 cde9ee04a5bd sig cdb011,1c073a,b6d9e5
+8 P23 2b6331c5de35 sig f41f2c,b6d9e5,879915
+8 P24 128a47fe6149 sig aa3600,678db3,e40dff
+8 P25 1e3418857e73 sig 358970,de7d1b,2ad8a7
+8 P26 cddd4427783f sig 0818ab,edcd8e,182049
+8 P27 d04d8562f47e sig 2b4b2e,ad8fda,348c10
+8 P28 7c88b86f40e3 sig df4d19,e1d290,0ed98b
+8 P29 64601ce6786e sig e4dc79,3c10a0,8d2ac8
+8 P30 49d099085940 sig 341802,ad8fda,5f3258
+8 P31 444f090ee320 sig 5489eb,05da38,218158
+8 P32 2d97a74fd928 sig cfd96d,879915,9c1963
+8 P33 24e08ea5a665 sig 7fb137,442b7a,f6ce79
+8 P34 220f65accf37 sig df2fc6,251fec,9eace4
+8 P35 fded35e68d80 sig 2a15ed,6e16db,f39d51
+8 P36 74c553d4184b sig 5f7f73,81bae8,dd2944
+8 P37 4a14f9d0ad0b sig 875c34,712d58,2cf24d
+8 P38 4b2d0f9694fc sig 995551,733972,b9776d
+8 P39 762807b5f4f4 sig 006f23,7dece7,c44d86
+8 P40 04354b87f88e sig 8d2ac8,e0a623,2be23c
+8 P41 f3b521d6f0c6 sig 3ef631,f1c562,bf5b63
+8 P42 f4d9d373e5a6 sig d2c648,68752b,2e3200
+8 P43 cf4b18a97aaf sig ace141,183d6d,d1ffaf
+8 P44 f51e61a91849 sig c454a4,51997f,9d5682
+8 P45 6a8264e3a7dc sig 7187f0,d1905c,a4076e
+8 P46 6eef05702e4c sig 3dc5e5,1f6e0c,aca004
+8 P47 d4b4ad721f58 sig 93bc5d,327138,cf0fa9
+8 P48 62c07194fa82 sig 588d2c,63bd70,4c9553
+8 P49 a70687330b17 sig d08704,89f45d,5a7cf4
+8 P50 0c6a0101935a sig 3da83d,eb3811,58d54e
+8 P51 db3dcbe919df sig 14ebe5,3cb968,21c3cd
+8 P52 cb67444fb09f sig 06108a,6f347b,40d1f6
+8 P53 0dc220df0e10 sig a2df0a,4e6800,98aa66
+8 P54 f8dc932bc418 sig cf0622,2f05d4
+8 P55 ca38dbfd0f36 sig 668e08,bc5597,9dc08e
+8 P56 d8a383dca8f9 sig 173f46,223ae5,f7eab3
+8 P57 65bac4d8d28b sig a02e10,35c7b0,8810ad
+8 P58 5953cf9b130e sig 5d3082,242870,665402
+8 P59 14654ce8a68d sig acf6f7,41ab9c,c9b5fc
+9 P2 28542e5297b2 sig 2d48a2,dd515d,efa1f3
+9 P3 5cf35a1c36c1 sig fde281,254bb9,910adf
+9 P4 b22ea1c94b70 sig e937e0,763cdc,afa6e9
+9 P5 0e5cfb7e7045 sig 70d16c,fab862,e8b22d
+9 P6 5fc3885c959f sig 0f780b,8d0133,136dd2
+9 P7 96e4624dbe56 sig f9754b,c23b31,4cd0e2
+9 P8 8a11adaf28fb sig 068a57,d1a891,f10637
+9 P9 97f54fd352f8 sig 0127ea,00fd26,dede1e
+9 P10 5f0c987ad078 sig f96c94,c0a6eb,4dd672
+9 P11 63562a1650a1 sig 977ef5,29ba69,665045
+9 P12 23372f508983 sig a06d7b,5e8c99,6631f4
+9 P13 a710d35fc18a sig 35e3ab,9507b2,cbc373
+9 P14 a2f0a9d47066 sig ece9a1,fd3dfa,ea1a9d
+9 P15 2eb13dc5060a sig 4c424a,a8ef01,7efead
+9 P16 0911f7c6c055 sig 0bcfdd,766c1d,58a69b
+9 P17 e3e2a1f3cf07 sig 052557,3c01eb,de663a
+9 P18 45ccf3dcf656 sig 8beb51,5d2c13,8accd6
+9 P19 ff7e097b97b0 sig 4dc215,b1f51a
+9 P20 7991b2dc4ffa sig 55d906,152397,24c7da
+9 P21 8f330a0172b0 sig 665045,0d0c27,37a680
+9 P22 8ea2cc06ec06 sig b4da13,79a547,9eace4
+9 P23 1d7e7e87183c sig 27d7bb,00cc10,f5bd35
+9 P24 6cc5ae217ef1 sig 94d5c9,9f242f,ba1c56
+9 P25 e63defdc3588 sig 9f242f,3e040f,c47fbc
+9 P26 8779dc300e65 sig 15bd52,4c424a,aa3399
+9 P27 63c76541146f sig b2b7d6,409539,4c75b9
+9 P28 25e8e58f3c77 sig db08ad,5df57e,33bf6f
+9 P29 fa504a3f5f81 sig cde997,7ae4b7,4e3795
+9 P30 01ec401cbde8 sig 0b3a7b,f7c465,bd2555
+9 P31 07d714b6eea0 sig df8776,f12e1a,5e580e
+9 P32 91265ad77fff sig e80f71,5824ab,ac2d81
+9 P33 1190d677133c sig ebe413,f905b1,4cd0e2
+9 P34 952481043a57 sig 2f3c3e,f64d9d,c50067
+9 P35 17c9a7e7bcde sig e8b22d,140694,4038c7
+9 P36 01cc888d5a9f sig 749ab2,a4262e,5a7cf4
+9 P37 f5af6f5ef20a sig 1c9996,758766,6092e6
+9 P38 41a8130faa77 sig d0944f,665045,ee9fa5
+9 P39 c69e20050125 sig e6640d,b48111,c66790
+9 P40 040dd30021e1 sig d4434a,f5bd35,2b2961
+9 P41 b1e80141a569 sig 223ae5,79032b,79c670
+9 P42 afba5e4b0543 sig 941488,41364e,b1b1bd
+9 P43 6c308fd6c648 sig c14cdb,106a58,f7eab3
+9 P44 26667223254c sig 2eaa6c
+9 P45 9d31a59eec14 sig cd94ec,350e58,6ca5ca
+9 P46 dc46a6e863ef sig 171158,bd2555,74cac7
+9 P47 04229f1d0259 sig c52028,3c01eb,0e031e
+9 P48 8771deb0cf2a sig 57fc4c,23bcd2,8b3e27
+9 P49 c71c483ea624 sig 45e846,c47fbc,18e1dd
+9 P50 d7616d89581f sig 45e846,5c5f9b,e6bb56
+9 P51 2f48e8d0ce98 sig 0282d9,6d6920,aa9e9b
+9 P52 a06fcf42f646 sig 939029
+9 P53 ec70958859e7 sig 975675,431190,2272be
+9 P54 37f7db53297c sig d29eae,50189c,cc6a77
+9 P55 80bbbab01989 sig 2523fb,8b616a,1b34ff
+9 P56 a29eedef6756 sig ee0422,b0688a,566810
+9 P57 ab9225e266e6 sig 8fcfcc,c9bc07,68752b
+9 P58 2504c87af074 sig 8044aa
+9 P59 4ab1e18b8a88 sig a6ab9e,a24e10,036fae
+9 P60 a184e095e76c sig 856087,4d3a22,dda71a
+10 P2 9b32db6006ee sig 24c5f5,8ff79c,722310
+10 P3 f4c1fd249d15 sig b22bac,ed93e0,70ac66
+10 P4 d5b4674f07eb sig c354eb,b728b7,d35c41
+10 P5 3d166917aa33 sig 6b86b2,2ac9a6,7696ff
+10 P6 a965211d3e13 sig 6e5d6c,e823da,49e763
+10 P7 4a37d9bbdd90 sig 12681d,d39245,38a81e
+10 P8 ff975330b9e7 sig 4249a1,d627a4,7336b9
+10 P9 27bd0a50346a sig 97488f,e7cd9c,82523f
+10 P10 bdf75e849854 sig 95d09b,ebe413,f9754b
+10 P11 630d5fac3448 sig 91a993,fc9136,05cecc
+10 P12 4c8dd11e7022 sig 722310,b7b30d,a0af3a
+10 P13 15a2e6b94cac sig a0b967,3eaf88,fa51fd
+10 P14 a0b66f01b56a sig 8fcfcc,d2bfef,9113a8
+10 P15 5302ea532dde sig 94df48,f905b1,0e031e
+10 P16 83e166980614 sig bb52dd,97519f,a90804
+10 P17 657f0d54461a sig a0af3a,d44401,ca9781
+10 P18 4703bdb152ca sig c0a6eb,4dd672,24ceef
+10 P19 f774a7922945 sig a7d8b2,9bb099,7696ff
+10 P20 3dd9d186e847 sig bce296,bb52dd,a3ce0b
+10 P21 78ef88451931 sig ebe413,efa50f,78f267
+10 P22 52495a9cee5a sig 51763d,d58caf,ffbfab
+10 P23 c5ec306a6bdd sig ad95d5,a6a272,97488f
+10 P24 001900899400 sig 569109,e196e0,dacbc4
+10 P25 161167dc44b4 sig 389ec5,0127ea,31207a
+10 P26 01361f352249 sig 42674d,362960,c44d86
+10 P27 f34600142fad sig 711168,683a62,87e56c
+10 P28 7f6d04652936 sig dede1e,a7a45e,92b635
+10 P29 9bb9035d86d8 sig 3743b2,c22bd1,b0688a
+10 P30 7d69142112eb sig eb9eba,5a4524,b17dfa
+10 P31 eafda548617a sig c6f556,470664,955c0f
+10 P32 a379150667d8 sig 8577da,68ac02,ebe413
+10 P33 8860405996d4 sig b23a57,088911,4cb4ea
+10 P34 c70c800194c2 sig 5f4b42,e428ee,bcbead
+10 P35 3bce3ed676cd sig d88097,0daf0c,be9b76
+10 P36 ec84c4ba7814 sig 3f4738,babc1b,7970bc
+10 P37 00aafc7b2e11 sig f5fe88,6bc4f4,569109
+10 P38 0c8f7c829e73 sig 87e56c,ea5339,52f332
+10 P39 374575d42adc sig 0a65aa,1d9283,6de2f5
+10 P40 131745d54953 sig 176fae,7a3657,b42135
+10 P41 7ee39a1755db sig 683a62,10beac,a7937b
+10 P42 f9dc3263d39f sig 05029d,442b40,c9046f
+10 P43 93236857308a sig a33039,0895a5,ae0a9a
+10 P44 7171bb770cb1 sig dea711,2f2fc7,f86b1f
+10 P45 acf4b0e5317c sig 2f2fc7,f9754b,4cd0e2
+10 P46 81cee87fa972 sig c9046f,417191,6efcbf
+10 P47 8c9198b326c8 sig 533ce8,ca0f69,dea711
+10 P48 a3cc0d53a54b sig 749ab2
+10 P49 69e1b7f31afb sig 206cd5,442b40,7dece7
+10 P50 fb87aa34dc1a sig f7d0aa,ae448a,90c4ae
+10 P51 2ccbfa0010d1 sig f1abe1,632126,8044aa
+10 P52 ce578caccc78 sig 04b163,88a188,fd963e
+10 P53 e9892667e74b sig 19566f,491d26,53f251
+10 P54 5dfcc1265528 sig 94d47a,a33039,e0a623
+10 P55 49de1072bbb1 sig a87b3e,a5c935,ae0a9a
+10 P56 c824f2f6ad06 sig e28014,ba34f5,e8b3fe
+10 P57 04f1bc6c6c0d sig 287ad7,b6aa42,8dccea
+10 P58 2075d61eadb2 sig 9146cf,0c044a,7696ff
+10 P59 28e92d1e6872 sig 8a7988,6631f4,94c05f
+10 P60 4a626e0b40f6 sig 9f1746,a4c3ed,2f2fc7
+10 P61 636f01aa145b sig 4cd0e2,24ceef,ca9781
+10 P62 2f61b59bb0da sig 1dfd1e,fc7acb,e8b3fe
+10 P63 50f47e2e7800 sig 6ab6c1,ed7f02,339efe
+10 P64 2f72a894b038 sig 56ee5b,c66790,ac0b52
+10 P65 835e96ed87e7 sig 269f9e,9b58e6,e0a623
+10 P66 8ce417b5b0ca sig d81c55,b7b30d,7130df
+10 P67 b5b3e746eb83 sig dc0fff,442b40,9113a8
+10 P68 d97e528ee00e sig 2bb8bf,106b08,49000c
+10 P69 7e92b8b19e36 sig 12a7bd,95f1a2,e11dc1
+10 P70 23c86daf203c sig d97b2a,360f84,2ad8a7
+10 P71 f073027917b4 sig d1905c,8a7988,3c01eb
+10 P72 0baf344ff80d sig a3b142,06926a,0497db
+10 P73 35e45e9432a6 sig 4c424a,8272f4,1ba2eb
+10 P74 0470ccd68fba sig 2230cc,69ef5a,2348f9
+10 P75 c3089257bc03 sig 6497e4,f9754b,b81923
+10 P76 c119f7f27521 sig 9c1963,b8d31e
+10 P77 5ba46c8292ee sig b50c13,f455b8,d1a891
+10 P78 3ea0223ff568 sig 84448f,40004d,bcc693
+10 P79 865c1ee20704 sig 34f529,e82e3f,32a856
+10 P80 f59dc1f38abf sig 430bb9,3f49db,ee9fa5
+10 P81 38b1fac875b0 sig 1ab570,3f3406,7ad8db
+10 P82 e0d935d6d91a sig 50ae17,0b118a,4ba8de
+10 P83 dfa70db7cdca sig 4373ba,297fd6,417191
+10 P84 8679750706ce sig 759df4,fdf9c2,d84973
+10 P85 b76e45bbf065 sig 8e24b0,089001,6b5a3d
+10 P86 3d034c310e71 sig 18c3bc,417191,aee408
+10 P87 f90127bc23fb sig d8e66c,5146f2,759df4
+10 P88 a8483ec00378 sig b6efa0,d512d9,0b4bd7
+10 P89 2de1bbb5b728 sig 22c72a,8c64c1,3fc9b6
+10 P90 b51543e1838d sig 184f9a,cef3bd,e9ae5c
+10 P91 b06d9cf1de22 sig 08cb72,4224c5,ce8ee0
+10 P92 9cd386b007b1 sig 224947,b63b99,2ad8a7
+10 P93 0cccd0c0e339 sig e34749,d8fe18,de663a
+10 P94 11a95e62fe67 sig 49a191,ca2ed2,90038b
+10 P95 a0aeb1ed4c16 sig 6d38f6,e862cc,151e58
+10 P96 b95ccb5c1e44 sig fec3b1,749a1a,7e1ddf
+11 P2 233e40e3df4e sig 91c620,80f584,ae448a
+11 P3 4272861a3ab0 sig 15bd52,c66790,ac0b52
+11 P4 f5189298c94b sig bd573a,c44d86,879915
+11 P5 0ef7f230288d sig 9f1746,dd5ace,5b3975
+11 P6 98b2bfd2d8f9 sig f83f07,cdbb10,9d6f96
+11 P7 4fea7eb1fec9 sig c2a116,7fdd65,591e97
+11 P8 c1d890f1ffea sig 7dd530,f9754b,3c01eb
+11 P9 a2f52c623f47 sig 637ab2,dd93df,64a3d8
+11 P10 643a159b3b66 sig d4b624,4c5170,906c7f
+11 P11 2e2d695db4f9 sig 51da96,5ba2e5,2d26e7
+11 P12 f12fb6b9089f sig dc81c8,cd0d40,84313e
+11 P13 176152617395 sig c2bf27,ae26eb,0f471c
+11 P14 ff57ac3dec04 sig 5ecd36,57a0f1,4a7541
+11 P15 e41e9969ddec sig 50189c,0ae467,9b4738
+11 P16 05d458248014 sig 9f1746,dd5ace,5b3975
+11 P17 f8f83d1bb82c sig 1869c9,c5c4ba,ac4edf
+11 P18 343bb8a24c42 sig 4771ed,8218f3,79f076
+11 P19 8892b8b4d8a5 sig 4a3387,e776a0,2c2c98
+11 P20 f982839e15a9 sig 393193,224947,bcc649
+11 P21 e79b56758219 sig b4267c,073380,9cbc69
+11 P22 a31602c1767e sig f5bd35,14f22c,f83322
+11 P23 9e1992a86622 sig 4c75b9,46ba34,7efead
+11 P24 a60cca28a508 sig c28ef5,b55e0b,79032b
+11 P25 cdbabfac703d sig 0f0953,4771ed,ee9fa5
+11 P26 268c17598aad sig bc1691,a6fffc,f168cc
+11 P27 1ceaeeaf5c35 sig 8044aa,879915,9f5841
+11 P28 e6801b3e69ca sig 12dba5,100028,34b953
+11 P29 cfd72cbc5fb8 sig bc73dd,8218f3,18e1dd
+11 P30 def048ec8f32 sig 0abaa4,348c10,502366
+11 P31 67f624c58515 sig d2bfef,c9bc07,de663a
+11 P32 989bf8ff4070 sig 096711,e564b4,81df63
+11 P33 7df3777d7e02 sig d9bceb,e564b4,3eaf88
+11 P34 926f421914f5 sig 75c7d7,1cf6e7,72c5ab
+11 P35 5303836c57c4 sig 26bdb9,460ee6,e3456b
+11 P36 c20fd81f9a6a sig f86b1f,ac0b52,c9a8dc
+11 P37 d6ee0bcf72b5 sig 04b163,29ba0e,90c4ae
+11 P38 2ad5457bc5b9 sig 53e5e7,1aca80,d772eb
+11 P39 c6c0e6d6d48e sig 0824ab,52563f,6497e4
+11 P40 5f63870fdcea sig f90152,303197,8b6e13
+11 P41 f3bbfef11986 sig acdd32,999825,cc2585
+11 P42 a36b09e6a680 sig e3eb29,98fca4,59dbf3
+11 P43 4c7fa42e7fdb sig be65c5,b80e0a,b5f90a
+11 P44 ffe09b95be8d sig 1f08d7,c50525,0afa5b
+11 P45 b7d88542ca3d sig 3d486f,3379fe,393193
+11 P46 11687a6e4ba5 sig 3d486f,493162,2dc46a
+11 P47 5a6b22bd7cd3 sig b6c458,c09395,971fa5
+11 P48 56716024d444 sig 7f7265,971fa5,a64e98
+11 P49 211b0ed13ab7 sig ea51ae,961eb4,6acac3
+11 P50 12d8b5a26338 sig f40883,7c58ea,8d0288
+11 P51 7cf56244974d sig e12bd0,766a93,bd0802
+11 P52 c78c5ad7758a sig 97a962,04efaf,b353c8
+11 P53 41f9ad0ff93c sig 450284,7aa5eb,bafd15
+11 P54 0aa618f577c3 sig bf197f,776af9,ca9066
+11 P55 9875869635ba sig 268dc4,53d8ba,6868e8
+11 P56 98bbe74ab4d9 sig ceab38,85738f,4d3a22
+11 P57 306e7118c840 sig 8b29bc,460ee6,a9e206
+11 P58 2e4fca3bbf87 sig 8898e2,87eba7,776af9
+11 P59 15ff8f1176c4 sig 0b4bd7,bd573a,913a4c
+11 P60 5460324f6861 sig f6002c,102ad2,ada53d
+11 P61 baa3e465bf7c sig 4d1109,68752b,cfd96d
+11 P62 c78a96331f45 sig 2295ff,19fba0,f1abe1
+11 P63 fcbc7d0fb5e4 sig 8e9498,139bf7,c92c50
+12 P2 8842414ab9ba sig f0b496,c9c372,12bb4b
+12 P3 d42aa02dc468 sig 2c038b,6aa7cb,a130dd
+12 P4 cbe2af3bab4f sig 1e1576,7b989f,707ff1
+12 P5 aaa1e0b0c13d sig 21eb21,4771ed,6ee4a4
+12 P6 2ab1afc08f2f sig 5bcb35,21eb21,eafe89
+12 P12 cd54641fb059 sig c3e2d7,ab530a,e15348
+12 P16 af3b8e1bc5a5 sig 9e34d5,fa9451,a9f4b3
+12 P17 3cdfb7dd4d29 sig c7d253,341802,2ab62c
+12 P18 5587f8b8e9e4 sig 96f16e,b6623d,76176d
+12 P19 9c083892a44e sig dfb60a,b1f51a,224947
+12 P21 9b067907f788 sig 367a1c,03fefb,aeb240
+12 P22 f13167b3044c sig 50c7a9,dcdb9d,de4eb1
+12 P25 032272400474 sig 605b72,2ce06a,5ed8d9
+12 P26 16918af335d8 sig 824d42,7fdbf2,7dece7
+12 P27 e6de6692fa23 sig c86038,8d9001,a5c7d1
+12 P29 9f88794b5319 sig c2b2f9,312177,f6002c
+12 P30 7f0547e3ee7d sig 9df6b0,c6aa15,ac4edf
+12 P31 89d71c0e9d5b sig 94af67,312177,5e1cf4
+12 P32 a0e099b32f6f sig 7554e3,1298a6,0baa2d
+12 P33 2608af56cfdb sig 9c1b70,c28ad2,daad3b
+12 P34 17b29471188f sig 0a7be0,44b3c5,6fe6c3
+12 P35 5714ff4226a4 sig c63300,2f8eb5,3e860f
+12 P36 6445414153bb sig cd340d
+12 P37 7ccdc69b3589 sig b4d54d,e272de,f3a22c
+12 P38 e204fa3d9cc9 sig 234a83,45dc6e,10beac
+12 P39 646dbbeeebc5 sig 155028,0d4fc4,632126
+12 P40 15e9bf44b5dc sig 41f5dc,b2faf4,001547
+12 P41 26114d5632d1 sig 82bf79,1cf4a2,878c24
+12 P42 499f097cf704 sig 2be23c
+12 P43 42d7f642b015 sig 34707c,9d2546,4a1898
+12 P44 a4940b3372ad sig 7ee611,523411,e4ed18
+12 P45 73e36ef673e4 sig b59e8f,1137b1,d1905c
+12 P46 1c0690a78e4b sig bdfcc4,b22d1d,abc9ac
+12 P47 7b07d999d1c0 sig cc1b12,e862cc,eafe89
+12 P48 d322d16fbeaa sig 83f64d,c80f02,d84973
+12 P49 7e33ee8adf28 sig 9dd767,00e768,6aad23
+12 P50 b14cca8d5049 sig 8a1eb3,3379fe,e196e0
+12 P51 9f511721afbe sig e94815,1f5087,d73009
+12 P52 8babc62937a9 sig c9046f,a33039,eafe89
+12 P53 6fe9bb053ace sig cb848c,87a0ac,8e752b
+12 P54 df948f1574aa sig 7bcb60,bbe900,001547
+12 P55 273e0821b6ef sig a8bc68,05e884,b76c1d
+12 P56 d041edc78e9c sig 8a97fb,c633eb,84135b
+12 P57 66983e4ca4cc sig 00e768,10882c,8293bf
+12 P58 2046404db1fd sig 2a21fe,5e8c99,b63b99
+12 P59 7e6ec4e9f3d1 sig 60bca9,c15c14,12d264
+12 P60 ad2f8a8f7349 sig 707592,acef2c,555eab
+12 P61 ecdbc17418b8 sig 582a51,a8677d,2e254d
+12 P62 7e5286e1a7d3 sig 24f102,d2c648,c0cea2
+12 P63 4323c8a74cb3 sig 8d53a3,c00062,2c810f
+13 P2 4ba0c467c056 sig 29a882,22c909,46905d
+13 P3 ff391b8dfa86 sig 35d197,80ee6e,409539
+13 P4 bbbc577442ca sig 0ad2e0,94e822,e06e30
+13 P5 091393c1aadd sig 55b4ee,83d82a,d0c1d4
+13 P6 af907e282663 sig a816d0,f5b720,79a547
+13 P7 a3f7b49e18dc sig 552230,9368a7,68752b
+13 P8 2535c04c4a52 sig 551f5c,3e3eed,00cf4c
+13 P9 0a860b2f0560 sig 5cf653,9f2e6d,77646f
+13 P10 a42730361de8 sig 2623bb,ebe413,106a58
+13 P11 60b599823a2b sig dcd867,22c72a,af1931
+13 P12 eef9d45c736d sig 7aa5eb,582967,ca9781
+13 P13 02ea4dedbff6 sig 83a700,faef61,a1d989
+13 P14 9b79301fffaf sig 8baabe,738956,3b906b
+13 P15 ff83940db37c sig ac90a7,6382b3,db8ffb
+13 P16 836aa204b6d8 sig bf90ac,6382b3,5e8c99
+13 P17 e8156b438722 sig a93fcd,2769fc,0c086c
+13 P18 b403c11d08be sig d80c9b,0f101d,d8fe18
+13 P19 94d9e5553bcb sig 52cac3,4697ef,2f05d4
+13 P20 569cf825cd0a sig fe7634,e760bd,dda71a
+13 P21 e8e6f56c4973 sig 55faf5,6cb09f,2dd6da
+13 P22 75851539f382 sig 10fbdf,dd5ace,10beac
+13 P23 4664dc51bb14 sig 8ed6e7,e793da,70332d
+13 P24 082ab8a2ca45 sig 9c05ce,4c8c02,f83916
+13 P25 8862b8a73b1e sig 57523f,10beac,b9776d
+13 P26 63fc29c3bdb4 sig c33a70,cea23d,70d16c
+13 P27 57c9ddc15dc0 sig 5b729e,2bce05,9150c7
+13 P28 0dc3079665b2 sig a7722b,939029
+13 P29 5c76e56f942f sig 30b879,10fbdf,6de2f5
+13 P30 ae174f1fcd89 sig e6c18f,2c1585,07a875
+13 P31 63e2debb88fa sig 182049,614230,2623bb
+13 P32 b6105915ac24 sig cbd954,646964,8c64c1
+13 P33 f2ffc24d4d79 sig f3e823,8d97de,76a74e
+13 P34 e771e92c81eb sig 8ee416,83c8e4,2a3643
+13 P35 10dbf395cb8f sig 39be15,a9bbc0,fc66f0
+13 P36 7e0bd3e35993 sig d90ee9,0df365,d2bfef
+13 P37 2a835ef18e2a sig 2769fc,b81923,c44d86
+13 P38 50fcea1e60b2 sig d67e2e,1c48f6,8c64c1
+13 P39 ee8eedeed0c1 sig cf1326,c84681,553cfa
+13 P40 e38417c665c9 sig ea6648,493da6,713d66
+13 P41 c30df6db280a sig c0eb01,e5ccfd,310aa0
+13 P42 cd2be16186e7 sig 10e86c,2e79db,79891e
+13 P43 cb25d5275e12 sig 7d72fa,97fe8a,68241c
+13 P44 e92bbccc990d sig 109100,f66fe7,11102e
+13 P45 8e65d8a33e71 sig 68fa37,247610,5d5766
+13 P46 a44c46fc9da8 sig e39c47,392245,d58caf
+13 P47 8d3cb7ecf5cf sig e3c595,5edd18,ae0fac
+13 P48 4fb6fd71cbcc sig 957347,9bb8c0,e5ccfd
+13 P49 4a3cf02b2324 sig 76a74e,c6aa15,d6e212
+13 P50 95f6a16d5c38 sig 692aaf,329127,06c604
+13 P51 fa774bbfbd8d sig 36530f,c50067,39be15
+13 P52 a5217cc898f0 sig 74a1e0,4d51fd,190ab8
+13 P53 769cde24c1c0 sig 5f3b4a,c2665e,79032b
+13 P54 267be7e9fb6e sig 5cf653,9f2e6d,354cbf
+13 P55 40801e452d3d sig 29bed2,dbfe93,e54a06
+13 P56 55f96cfb6a78 sig af1931,fcec91,bb0347
+13 P57 fc389e66e0c7 sig 190ab8,cd1bb3,df7682
+13 P58 fc890c4f394d sig 21d242,d1710e,4cf141
+13 P59 acb5d3793204 sig c14595,0c56a4,b21dab
+13 P60 74e5e9ce6c5a sig c1b7cf,8d0288,d2bfef
+13 P61 09c2d61a447b sig 827a02,da7cc6,626c08
+13 P62 24a3532165cb sig c357c4,58cc61,c54977
+13 P63 f22a28477348 sig f64d9d,6a3dd6,190ab8
+13 P64 a7c01ed0984c sig f25c46,8444af,497fd7
+13 P65 9c91eb650e51 sig 153b2a,3513d9,19fba0
+13 P66 06976f8e1ecd sig 8b71bc,9eace4,cc6a77
+13 P67 d00d3e68d9dd sig 6b8471,fcfebb,c4773d
+13 P68 8761db953a32 sig 46fd05,6f45ce,f642b4
+13 P69 7727dd74da88 sig 2a12da,c974e1,7cc5af
+13 P70 9f15b84a6795 sig 98fca4,4d51fd,44778d
+13 P71 3aad21851b7d sig bafd15,ab6db5,aa9e9b
+13 P72 521f9e106121 sig 5ecd36,77646f,cdc299
+13 P73 a9e6cfef1fe8 sig 8a7988
+13 P74 d8cb38f7b6cd sig c90a45,cd8736,925103
+13 P75 6326839ab5d4 sig 2acb87,2dc46a,6de2f5
+13 P76 4d5d85d7a7b9 sig c14c1d,8fc2fa,ff0139
+13 P77 aef18603ae43 sig f5b720,82e35a,ca7b73
+13 P78 5dd98d558a05 sig d08e7e,c8fc6b,d6e212
+14 P2 6e2a29fe7696 sig 6df37d,68752b,ae448a
+14 P3 27c58457ce60 sig 2ba137,6dc09a,5d7613
+14 P4 3473451557c8 sig 25a63e,546f04,6c1fd9
+14 P5 64326855e351 sig c40576,7b74b4,362960
+14 P6 09727d8707fb sig 8cbf2d,0afa5b,d3fb71
+14 P7 1a7c64a343fc sig 631ee2,51391b,f2e9a2
+14 P8 ca368d0a1d34 sig e9d5ee,42ad43,123fd6
+14 P9 4a1f0ef0ca31 sig 129ce5,9eb956,cd8d70
+14 P10 d8332cc7742b sig 8bf9fd,ffc0c8,f13786
+14 P11 fa777043b5e4 sig 565417,58cec2,a9e206
+14 P12 4e38dc9e0e77 sig 400f16,97c10e,ddf7ff
+14 P13 6628a9b8e8bb sig e651c2,476598,d9325e
+14 P14 31b1dc31b79a sig 5f3b4a,749ab2,a4262e
+14 P15 75ee90b59b53 sig f5e6d0,9f925c,8dd29a
+14 P16 ed294e64d232 sig ecbc6c,1f5087,56ccc4
+14 P17 4dfa1bf11e5c sig 5a434b,8636c9,80cfa3
+14 P18 3a1508121196 sig 68c780,8a7988,a7722b
+14 P19 28934da558b4 sig 1cdc2b,0db52f,417191
+14 P20 86ef7f340bd5 sig 3d6df2,c9113f,5777ff
+14 P21 7df8ebd98212 sig 6092e6,d84973,a57c4e
+14 P22 d49acbe751f8 sig 7117ff,fab862,987939
+14 P23 3b2def4c209f sig 82a353,10beac,c66790
+14 P24 d0c8c57959bb sig aac0a0,96d963,7117ff
+14 P25 efe58f37ddb8 sig a511ae,4dc215,b1f51a
+14 P26 e0a204474d83 sig 739c5b,f88ec6,cbb260
+14 P27 392de41a0245 sig 7efead,8272f4,06926a
+14 P28 1aca36089bdf sig 6b45d2,43f841,5a638a
+14 P29 8e93a5368e4b sig e6640d,b48111,c66790
+14 P30 a590f04b9bd9 sig f7270c,57794b,303197
+14 P31 d1a09e91a55b sig 603ec1,75ca3c,5a7cf4
+14 P32 24076504b579 sig 906c7f,a93fcd,50c9c4
+14 P33 4a07d3dc5bdc sig 6a8da5,ee0874,75ca3c
+14 P34 247b7578f27d sig 5cf653,9f2e6d,79032b
+14 P35 d682abf4b1ef sig da7efa,7c6e05,ad7a57
+14 P36 339715e8736e sig 17b669,94e856,bb0347
+14 P37 b9d1b3012e14 sig 68d09a,5184a1,60f7e0
+14 P38 1e630b97a952 sig a47a2e,f8c739,151e58
+14 P39 122d19c61f89 sig 4325ed,2415c5,3306bf
+14 P40 013e965ae5e4 sig d54059,b63b99,372f7e
+14 P41 ece395de0de5 sig eab2e6,8afe3c,247610
+14 P42 c4c4664ad686 sig 7f1c0f,ac88c5,d76774
+14 P43 37389dbad335 sig a289b2,ddc6af,0db52f
+14 P44 e92e7fed06f5 sig 5a638a,ee0874,a27bfb
+14 P45 fbdc6f7d43a1 sig 5de94d,254bb9,ca9781
+14 P46 bd1465c83f8a sig 75b184,57e28d,a8d79f
+14 P47 8e4f8b1d70f1 sig 720879,cfd96d,f8c739
+14 P48 3aac8343d1a6 sig 8b5777,ce7611,6cb09f
+14 P49 251ced160c1c sig ae714c,b0ad6b,f23be8
+14 P50 d46fc50549d8 sig 223ae5,d73009,79c670
+14 P51 549e67763646 sig eec4c3,a8d79f,a4f12c
+14 P52 b505049906db sig 512eea,378ce5,fa51fd
+14 P53 b5b2464aed8c sig a157d3,5c5777,81db8e
+14 P54 2352262a3458 sig d14d50,3c469e,ceb00a
+14 P55 d301702a6d0b sig f83916,46ba34,00e13e
+14 P56 1de617734bb6 sig c8bf82,4b39a3,5946f7
+14 P57 2f1dec604789 sig 614eca,3cf46a,295af2
+14 P58 343815db9631 sig 7f5d16,e9fa04,97d340
+14 P59 ad519bd2813a sig 0c5307,8d3762,584178
+14 P60 58f87bc40386 sig f3c228,9ee9db,2c2c98
+14 P61 810d6fb7d7ec sig 04e4f7,f796e2,30f7cd
+14 P62 070900d5ee3a sig 552230,39be15,8044aa
+14 P63 88f40b8bbb53 sig ef3793,8a4685,af3ce0
+14 P64 3feaefd2f92c sig c9e482,8d3762,8ab4ca
+14 P65 f376f277d33b sig 6df1b3,c23e46,417bef
+14 P66 c9778ff52faa sig 1ba2eb
+14 P67 1a0372bd8457 sig 417bef,50ac81,52f332
+14 P68 03ddb353886b sig 8db948,97519f,373cb2
+14 P69 d6924ab41e54 sig 11d404,5b3975,1ba2eb
+14 P70 61153c1fa8ad sig e5c798,4ae4af,11d404
+14 P71 acb3f65da15e sig d10dd5,07c101,138096
+14 P72 5df6688b6c40 sig edb465,84a47f,a621fe
+14 P73 4ca9474e6f21 sig 32bbd2,0ed98b,e67fd7
+14 P74 307904a8407d sig 98d8b4,5a3241,ec303b
+14 P75 f84be7c73b96 sig 93278e,c57d7e,49000c
+14 P76 a2294374ca2d sig 75ca3c,de7d1b
+14 P77 58713b878b56 sig a4ad48,dc2fc1,5448f2
+14 P78 76fe96da63ae sig 2682e7,cdcb99,a8e707
+14 P79 22a53893e9b7 sig 80415b,117027,d69c16
+14 P80 ae9b9d00a706 sig 70dc32,64146d,928582
+14 P81 4211114a4fc6 sig 30a9ca,32d38f,c8f405
+14 P82 57d4e66706a0 sig 079a94,c8f405,febb9f
+14 P83 8f0fa3180686 sig d8d4ab,de7d94,03c9f7
+14 P84 7652c3681e5c sig 3ea38f,9c73aa,460ee6
+14 P85 76d69f679e02 sig 749ab2,2ad8a7,28391d
+14 P86 fc907a6a8f1d sig ee0874,f8c739,bbfcd4
+14 P87 1da0a297d516 sig f86b1f,8044aa,cd1bb3
+14 P88 91e95f51902f sig dd5ace,5a391c,749ab2
+14 P89 54b632082562 sig 75c929,8187cc,038468
+14 P90 2348c187b005 sig ae448a,90c4ae,64146d
+14 P91 650f9bca6280 sig c26fe7,d145ec,23b18e
+14 P92 680e207b7180 sig 82523f,ac0b52,b2c66d
+14 P93 44240655e08c sig b308a7,a7bd98,6be55e
+14 P94 9c1e50b140b9 sig dc818a,e54a06,2a4248
+14 P95 0d6193050c5e sig 72f4be,5654d4,54ae9e
+14 P96 ce405cbfeb2c sig a27f98,2769fc,3ba8d0
+14 P97 91582652ee80 sig 8293bf,413565,79032b
+14 P98 ab2083567c57 sig 02c974,af1c68,10882c
+14 P99 4ad50dd86e7d sig fa690b,8ed6e7,a821c6
+14 P100 52f2dd8891fe sig 9bb099,38b965,8f1f74
+14 P101 14ca23331a42 sig cd1659,ec303b,54d1b4
+14 P102 5567679031ec sig e76845,6b1243,339efe
+14 P103 39cf520c53ba sig 09f20e,637308,af1c68
+14 P104 11da470aa20f sig d93a9a,e78c20,a621fe
+14 P105 693b8e47c7a3 sig 2a4af7,733972,68c780
+14 P106 4391da61ac88 sig 2cf24d,82e35a,e67fd7
+14 P107 210e02684671 sig 81bae8,373cb2,3c4823
+14 P108 95dc9c73a339 sig 15c533,44c506,9337e7
+14 P109 159cb2bc6dcd sig e78c20,80688f,116f54
+15 P2 714a044ac600 sig d6e212,10beac,360f84
+15 P3 6bb42bda9716 sig 80688f,116f54,4137b0
+15 P4 233b9181c458 sig 8044aa,cdc299
+15 P5 061a24ec7787 sig 628a98,ed4561,af1c68
+15 P6 aa2932cfd30a sig b4d5a1,f9d37c,25e04e
+15 P7 52ea80c573a1 sig 3e17c0,a97b09,8ad703
+15 P8 a6ad894b7720 sig ec4786,114049,42c97d
+15 P9 e74e288e26cf sig b5327b,ee98a9,e9de08
+15 P10 f989f26f9efe sig bb9e8c,34a989,be8dff
+15 P11 c6ce2980c96a sig a3a7f0,b41e65,8705e6
+15 P12 56b57d9b2196 sig 424a04,a373f1,352b84
+15 P13 301ec6e26d64 sig 17f29b,7cf6b0,631b11
+15 P14 6dc559a2e984 sig 57104c,0c0305,ce4e14
+15 P15 2ef00b9f9f94 sig 166e1c,14493f,645dfc
+15 P16 8364e9248891 sig af6ee9,5674df,864b67
+15 P17 c0445a132345 sig b55e0b,49ee5d,d0faf7
+15 P18 e543f258b767 sig b8262e,ac996a,e2f172
+15 P19 5f3d1c17a55c sig 1f5087,c28ef5,4b2592
+15 P20 a8d5476d4356 sig 749ab2,fa51fd,8e7fc0
+15 P21 d05c429febe9 sig 9113a8,6ca7ea,116f54
+15 P22 9a73fece1074 sig 44de9b,44bc24,7fdbf2
+15 P23 f0175157721b sig 06e29b,80f70a,25cdb4
+15 P24 c01eafa0ff8b sig b129ae,a5945a,005a8d
+15 P25 f3f1e661adf9 sig b5a0aa,b4ea3e,23b6a8
+15 P30 65f40409afa7 sig 0d7567,5a3365,36530f
+15 P31 07786ca16a3b sig 63e9d5,e9e326,d14a58
+15 P32 7b5a7b265e32 sig 470326,384d81,3cf46a
+15 P33 3bef64442c46 sig eb0afd,aa3399,c66790
+15 P34 87b1bd626f10 sig 6f8860,2be23c,d0faf7
+15 P35 166b2be89e32 sig b0491d,10d396,7150e9
+15 P36 cc12a1e18202 sig 2895a2,dc1bfe,998d40
+15 P37 a0a33fe0e500 sig a57cf9,c9bc07,f9754b
+15 P38 3e8150b632f3 sig adbf45,e43a7e,bf9b9b
+15 P39 963670cd9b2c sig ff43a5,612054,c228bb
+15 P43 bd13e6808cb2 sig af2dd7,57d59e,f05499
+15 P46 8ed76c2f263b sig b79624,8b4c3c,5c4d35
+15 P51 ed3b648ca407 sig 21f5b5,3a7bd3,a72e5b
+15 P54 a024b4ab27b4 sig efe899,618d66,4b2592
+15 P55 14f37a623eb6 sig 6b4cc8,2fa2b5,57e1f0
+15 P58 3474912e9fa2 sig 4c3cc4,f92132,af4229
+15 P62 bd46171df13d sig 5ecd36,eb0afd,de663a
+15 P65 7da3f9ddb25f sig b4efc5,24b9d2,45d227
+15 P68 db4eba6a28e5 sig faea16,eb0afd,acba25
+15 P69 a1a759290b3a sig f2e9a2,ed29bc,277c9f
+15 P70 0b3f6fc7ce9b sig 2744cc
+15 P71 88528ed7e55f sig 180366,7dece7,8a7988
+15 P72 b1b954960eb5 sig f9a2f0,9d52a3,54d1b4
+15 P73 cb8cc53b2d37 sig a193d2,d43c8b,25e042
+15 P74 c93d102dade1 sig e4f32b,cec911,fb1406
+15 P75 58e20a6ed465 sig 233f04,2bc5ec,3547cb
+15 P76 546617a2c2c5 sig f9eeb6,45d227,a4a00c
+15 P77 40ebd7e9c58f sig 2998b3,5a7cf4
+15 P78 c0ce68fd9cb0 sig bbebec,73efb8,6fd52c
+16 P2 fe010ff8b9b7 sig ed29bc,7fdbf2,277c9f
+16 P3 2b7fa9fd9b1e sig 8e4764,e48510,2bc5ec
+16 P4 7a972fd3faef sig ed29bc,277c9f,0f4168
+16 P5 34c9f079574c sig bbbf7a,5a2a0e,19b635
+16 P6 1888d2171b5f sig d3a487,98d8b4,1c168a
+16 P7 344116fb654e sig 26807f,216919,072e1a
+16 P8 8b76570742e0 sig fcc91e,e4db14,6a19d9
+16 P9 2b9d7945c2b8 sig 9a7366,64e893,9150c7
+16 P10 931a7f64dca6 sig 60e047,604cee,0895a5
+16 P11 87efafbca07e sig 31c4c1,729cd8,01b7bf
+16 P12 41dcb025539d sig c06f54,c2a5ac,25609f
+16 P13 5d31111a9561 sig 977f45,352c00,d89466
+16 P14 5eddb014b15b sig 1c6b6b,a3749f,6aa8fe
+16 P15 ed816baa33d8 sig 2fb41c,39b61d,1d4097
+16 P16 951f0e2589c7 sig 20962f,ff2188,2958d4
+16 P17 1736a7fb781b sig f948c4,10eb99
+16 P18 202ba036871f sig 58904e,5e94ec,6a7ef1
+16 P19 321e7e9b748f sig eea82f,314dfe,0499f7
+16 P20 b0ad6dbadd6a sig 41d37e,5e94ec,d8198e
+16 P21 e569253fa77c sig e36227,74cd18,5fe373
+16 P22 77b5f60ea01f sig a39a7f,e3b1f5,e0b0f9
+16 P23 324b0a03fd60 sig 260684,7c58ea,089001
+16 P24 820910a83a13 sig b67cab,28867a,37290d
+16 P25 2fe40a3bcb65 sig 5f4d44,1d1251,ca7b73
+16 P26 5ae65878f266 sig fcfebb,f9ed2b,49000c
+16 P27 3cb438fb91ce sig a30d5f,8a8a1a,56ee5b
+16 P28 5586302d7531 sig 5dceae,70332d,fb46c7
+16 P29 1e0fdf50afc1 sig 9cca07,46da67,f13786
+16 P30 55a852e504c1 sig 18b263,bfa110,ceb00a
+16 P31 7d243879934d sig 28a3a5,a7937b,f8c739
+16 P32 7196514b70c1 sig b33f0f,75ca3c,372f7e
+16 P33 3be265c199ff sig 1959dd,f53624,4e3795
+16 P34 72c33cf85bef sig aee4b1,20e95e,04b163
+16 P35 dc8a4c04f0e2 sig f28b51,95f394,c0d285
+16 P36 c2685d950b4d sig 52563f,2ad8a7,372f7e
+16 P37 197de0fb10ab sig 261b09,63d04d,0ef715
+16 P38 4c96595d4f7b sig 5c52b6,75ca3c,ac0b52
+16 P39 dfe3e333181f sig b33f0f,52c8e0,ffbfab
+16 P40 d624e00f0831 sig 30bc67,5ddf61,90e63d
+16 P41 1e00a8ec853f sig 183e1b,6631f4,de663a
+16 P42 7c27336f9cd7 sig f977b9,23c075,cc9622
+16 P43 0697494eaeab sig 3bf088,36fc4c,d84973
+16 P44 b2fa4906760d sig 1ac7f6,30bc67,5ddf61
+16 P45 789ea4d20972 sig 812ee6,6ee0e3,0feae1
+16 P46 428950433a09 sig 3d7eb3,0497db,75857a
+16 P47 5a57453270ca sig 15bd52,cced28,c9bc07
+16 P48 8ec22726ccbb sig bce296,c6760e,2ab62c
+16 P49 90d8764eafd0 sig 8de814,5746ce,512eea
+16 P50 2500b585bf51 sig 8de814,a7a45e,04b163
+16 P51 33772350c73a sig 7b0456,eabc01,8f0ae9
+16 P52 c5ed7601fa67 sig e6c2d7,eb3811,ed7002
+16 P53 dbea1180379d sig 588d2c,7696ff,a0af3a
+16 P54 08d596d5e2d3 sig 9146cf,20e95e,88a188
+16 P55 dd55c34baaea sig 02c855,6c3549,c61717
+16 P56 3196d41723a6 sig e6f07d,0ca0c5,848333
+17 P2 6b198db05a6e sig 6cdfd2,2483f2,617c06
+17 P3 ff89fadef286 sig 72e850,be7854,8ceb7b
+17 P4 7ca7b1649104 sig 823a0d,348c10,29ba0e
+17 P5 f31543a68e08 sig d73009,ba7897,5448f2
+17 P7 af5fd600bda4 sig 8656aa,a7722b,ac0b52
+17 P8 5e61c86fbaea sig 36530f,1d8e08,1c48f6
+17 P9 08ba4cab1acd sig 5c121b,8656aa,3c01eb
+17 P10 b9fb162e6ba6 sig aef450,ee8250,0f13e1
+17 P11 2a1e9ac43135 sig 39fbe8,d9bceb,665045
+17 P12 75f51b7e0d64 sig 878c93,b27152,f7d0aa
+17 P13 da3fc71f168e sig 3f8fee,5654d4,aa3399
+17 P14 b6949231dab9 sig aa3399,8dd29a,6ed033
+17 P15 167b4a3111f8 sig 089857,303901,a64e98
+17 P16 843fa4a55a25 sig ad24c6,266550,ee6eb6
+17 P17 6b7973e5f714 sig b1e474
+17 P18 11eb48dd072d sig c5d4b4,f2377e,615b26
+17 P19 362e6be0bc6c sig 9e6997,8656aa,749ab2
+17 P20 b20bc14f447f sig 28cdd2,9c1963,fcec91
+17 P21 373d301fe546 sig cd3b48,c46396,e2e8a9
+17 P22 c3adeb269229 sig 230d83,208d9a,fcf149
+17 P23 3742c126b7c1 sig b808e1,8656aa,3c01eb
+17 P24 7ec198b40210 sig d3cd17,5e1cf4,3eaf88
+17 P25 f33cb9e0aba2 sig 0f13e1,baed35,e6640d
+17 P26 d2d51a89da13 sig 38b965,d409e1,cf2e5b
+17 P27 1df64570c519 sig ee8250,4e686c,e564b4
+17 P28 7c228e2c5518 sig 439741,577936,d409e1
+17 P29 c1ffbab8413c sig 18679f,f99d34,1f5bb9
+17 P30 5176f66e901b sig c50067,2a21fe,348c10
+17 P31 ae92173cea6b sig df71b0,6259cf,34abcc
+17 P32 4b4d35e66543 sig 823a0d,4dd672,af32d7
+17 P33 0770c58d2b58 sig e3b010,02a727,7428b2
+17 P34 05bf4738c508 sig 941a02,963adc,a9382f
+17 P35 914e7031cabf sig c18696,157dca,7130df
+17 P36 c96fe43113ea sig 1e262c,97519f,6631f4
+17 P37 8f626db65228 sig 493b8b,d512d9,48306f
+17 P38 0aabff978a95 sig 5e8818,03b6b3,bf5b1c
+17 P39 ca88b883d1b1 sig e3456b,0eeea7,6120d7
+17 P40 ab5492ac6753 sig 56ee5b,77049f,c29277
+17 P41 10a4c5a6663d sig 6f3170,0bb5e9,351279
+17 P42 d6df1670ed12 sig adde2c,26c87f,e447d2
+17 P43 35d0a0ff73a0 sig f62981,4c6a48,fa51fd
+17 P44 98ccfdf857c9 sig ce2692,d0013c,d7d5dc
+17 P45 5f0d8d2a8247 sig faef61,cced28,f9754b
+17 P46 3c20422c8f05 sig c5fc27,39e0f5,8c6fb1
+17 P47 d36054cd2d32 sig 8171c4,a5c7d1,6bab65
+17 P48 01d5b9e8fee6 sig f30f80,2d3c82,eb0d23
+17 P49 3000e30499bc sig bfd5a8,2db681,f90ac9
+17 P50 5d81e9f2d14d sig e776a0,22c72a,1785cf
+17 P51 6c1fce813314 sig 1ba1a9,a3e1f4,0eeea7
+17 P52 994d38e4ac10 sig cd8b27,e27f26,e52892
+17 P53 48abe4c7647f sig e1d290,ff8844,283bb9
+17 P54 6f07c49d3a78 sig 6bdb26,9f7411,1801b0
+17 P55 507ce0bdb02e sig 04b447,d294fc,9313db
+17 P56 15164782b6dd sig 8e35a0,297fd6,2bce05
+17 P57 b7500abd5338 sig bf8348,edf648,e7eeb3
+17 P58 08c2bb924981 sig 6f6906,182049,de663a
+17 P59 a5a069658151 sig 59d59b,6fe8ec,cba06b
+17 P60 24aae5953d2c sig 14272b,69ea74,ba7ff6
+17 P61 13d2c04901ad sig c54977,c4773d,70d16c
+17 P62 a751481c0fa9 sig 2f2fc7,f9754b,241932
+17 P63 92932142f811 sig 851d49,31e289,bb52dd
+17 P64 b630994e3ade sig 15bd52,61b0a3,c0a6eb
+17 P65 b2f7cad563c8 sig e20312,0c68f6,a139c5
+17 P66 0e1b1beaa484 sig 615b26,d14a58,c57d7e
+17 P67 966b2516a954 sig 61b0a3,db8ffb,92b635
+17 P68 3e8945c29476 sig 5caab9,1ba1a9,d409e1
+17 P69 9724b9f7849d sig 7130df,5746ce,94c05f
+17 P70 a282e422ec8a sig 808cc9,babc1b,c2d37d
+17 P71 98abf0d8013b sig 287598,0576dc,0c87ed
+17 P72 683918d8a67e sig c8f24d,460254,236707
+17 P73 009c8f8b53c0 sig 76f1e4,a99284,d1ce00
+18 P2 7cba721616c2 sig 3ec3a0,23bec2,14f22c
+18 P3 a49115a34a44 sig 81ebed,c2234e,fa1ead
+18 P4 15d6e15e0cbc sig 18679f,646964,6422b1
+18 P5 712e9a316d5e sig 6f8860,240652,1869c9
+18 P6 9ec2ba736cac sig d0b403,6db7d8,879915
+18 P7 973144c47d8d sig 591e97,c4773d,dea711
+18 P8 6208cfe6b8e5 sig a47a2e,9150c7,749ab2
+18 P9 8b22b2592ebd sig b73781,79891e,6497e4
+18 P10 4fc7caedd4aa sig b31402,b4c9e1,75ca3c
+18 P11 f4c56af81092 sig 52c8e0,044c5f,28a3a5
+18 P12 2946412c41c3 sig 3e55a6,28a3a5,c37d8e
+18 P13 5e5d2a2fbd83 sig fb5eeb,155162,60b6e2
+18 P16 27fba85efdc0 sig 39fbe8,61b0a3,d409e1
+18 P17 940a4e7153b7 sig 255703,ae82d0,de2b32
+18 P18 21557b4122e9 sig b48111
+18 P19 6ea8185279df sig cba06b,ad2015,582967
+18 P20 007460423302 sig 2dd6da,e244f1,2ad8a7
+18 P21 65588269fd99 sig e3d11d,297fd6,6c1ff0
+18 P22 9a8e10a1d21d sig c3eefb,1c5099,9150c7
+18 P23 e9e686d76727 sig 7a8b63,ba7ff6,99262a
+18 P24 e1a834543b7f sig 9cfb46,310375,c6e2f6
+18 P25 91f150d9704f sig de2b32,0c044a,a57c4e
+18 P26 98daf878aadb sig 3d79a8,01e3c9,ba0f95
+18 P27 1cd17f865726 sig 793080,6f6906,8753d1
+18 P28 ce9ceb41db15 sig 5654d4,241932,bc16f5
+18 P29 07918c8aa47c sig bcb933,faef61,0f13e1
+18 P30 d8dbec8d5752 sig fc070a,4862f4,999aaa
+18 P31 091d8f0e9fbe sig 5ff5cf,c54977,49002d
+18 P32 a94e4b8ce83f sig b7012d,6120d7,ac4edf
+18 P33 5e3a4f588c0b sig dcfff5,68c780,97519f
+18 P34 6964832a2231 sig 029f33,5c5f9b,8b3369
+18 P35 a0d20c5cb8c8 sig 49002d,7dece7,97519f
+18 P36 ae70a3485e87 sig 3cbaeb,7b481f,4d7120
+18 P37 75a7a918fac0 sig 26e3d3,bb4ad7,bf0bb4
+18 P38 1823e64df2bb sig 8a71ff,11c209,2ea802
+18 P39 55d7d5b5cc03 sig deb723,ee0e4f,428c7a
+18 P40 904c6fd28ae7 sig ec4e59,b1e993,0eeea7
+18 P41 d2bf7ffb1e25 sig c8b1a1,79b4aa,de2b32
+18 P42 1d6baad75e46 sig 0c5608,1f5bb9,487225
+18 P43 e890ce9507c0 sig 7fdd65,28d874,87102a
+18 P44 22a78f168fc8 sig ee93e1,d2bfef,22044f
+18 P47 38e4e2e55445 sig 83180b,6aad23,430bb9
+18 P48 bb853bd1870d sig 79310d,c2d37d,18679f
+18 P49 b7deaeb4275d sig c47836,d05aa2,cab264
+18 P50 2cb0142beca9 sig d120a3,3b906b,1ba1a9
+18 P51 d3b79c687146 sig a1d989,dc7c81,193c45
+18 P52 fe9949545d4d sig 889393,442b7a,2a59d5
+18 P53 9292d6c9edb4 sig 1cdc2b,0b27c1,2dd6da
+18 P54 ccc1151df346 sig 0818ab,84ccdf,edcd8e
+18 P55 05ae4933c31e sig bb7a7f,0e6170,f4397b
+18 P56 e957a59e71d2 sig c2e0c3,3f8fee,79f076
+18 P57 9b83fe2c0ba3 sig 84bb16,873f81,b90f3c
+18 P58 504bc3326e7c sig b2932d,d5a201,1d0fea
+18 P59 6f68881b6020 sig 0916fc,9514f4,18679f
+18 P60 ddd25ed028c6 sig 6f6906,b1e474,dc2fc1
+18 P61 90ef0e680bb1 sig c67c12,796e43,b78e58
+18 P62 9cbfb6b6bfd5 sig 73efb8,66883f,ca2ed2
+19 P2 acd2a3e6488f sig b573e0,322003,5b9f79
+19 P3 e784a5a1dd11 sig b1e993,6a3dd6,72c5ab
+19 P4 57849b3f5cc6 sig eb0d23,1cf6e7,68c780
+19 P5 c243a4844f38 sig 8044aa,879915,0e031e
+19 P6 c0358d8e8192 sig 4ba8de,8ceb7b,8de814
+19 P7 7258bf6ac7b9 sig 72c5ab,97519f,cdc299
+19 P8 fcab525f207b sig ba7ff6,be9b76,a3b142
+19 P9 9aae4171faa8 sig f104f5,348c10,d8fe18
+19 P10 6c9efb6fd34b sig 6d847a,dbf8b7,89b8f7
+19 P11 201169c5492a sig 624915,af6ee9,5d6799
+19 P12 c78a12a01d91 sig 51755c,5fbffc,6a3dd6
+19 P13 cbb488cf4c27 sig f09567,fdeb33,828408
+19 P14 6b28530d5291 sig 0ca69a,2eaa6c,03eb87
+19 P15 2829c2e54b3a sig 5e7434,961eb4,d1ffaf
+19 P16 a033d0a7815a sig bf5b63,f00eb3,5746ce
+19 P17 e01b19cc0049 sig 64ea62,28e5c0,20dd3b
+19 P18 59766260cae4 sig 1e8abf,ba27ed,a9e206
+19 P19 c821e38c0893 sig e3d11d,1d9283,2534e2
+19 P20 d5d5cbaa9dc1 sig f4a6f8,eb0d23,8ceb7b
+19 P21 e10ef11d7ad5 sig 9aec65,87102a,f86b1f
+19 P22 7971de5535cc sig e6bb56,2f2fc7,543b1c
+19 P23 c2db9442b22b sig c62d18,e73982,55279e
+19 P24 065df14278ee sig d18156,686f74,991540
+19 P25 2a92ce7c3910 sig b5c846,49000c,35bafb
+19 P26 b50602feab3e sig 091e60,dc7c81,fb46c7
+19 P27 b93c8d711a32 sig 796bfc,724248,382635
+19 P28 4323d5d650fe sig 75ca3c,372f7e
+19 P29 7c0cfeef2204 sig ac5f83,0fb0a3,961eb4
+19 P30 82a5ce9c7b2c sig 2da776,1b34ff,5a391c
+19 P31 0336b515a6af sig dc0de4,2230cc,69ef5a
+19 P32 fe63dbb25f6c sig d25361,549463,b0ff24
+19 P33 c44b6b70ac8e sig bc62a3,26a223,c0bd51
+19 P34 c860fdaf2c21 sig 1c6333,1c48f6,6497e4
+19 P35 30b297d0afa6 sig 851d49,279b8a,e57bd9
+19 P36 1880fe9ea3ba sig 5c5777,ebb3de,11d819
+19 P37 515dd8db7334 sig ac8954,b5bea4,71eee6
+19 P38 1617255189f4 sig 055f82,80ee6e,9313db
+19 P39 74b3bc5adfb0 sig 10e3e8,8753d1,b1b886
+19 P40 c3457d4ac2aa sig ae714c,8044aa,c66790
+19 P41 40d0e0ecfbc5 sig 680dce,0c2473,e5b84c
+19 P46 05a59643a246 sig b540ca,2070f7,cdce82
+19 P47 dd6fd7ad2616 sig cbdb01,309074,08996f
+19 P49 9169e7487640 sig 45dc6e,42674d,5916eb
+19 P50 cc5192a095cf sig c25914,0a5a9b,05d280
+19 P51 3b27ed5b6781 sig 42af43,1d9328,cced28
+19 P52 13872cc9eca5 sig 4012bb,bb52dd,5448f2
+19 P53 364b37358916 sig 35bafb,b48111,21af6f
+19 P54 f025614ee285 sig f78fca,2a59d5,7dd530
+19 P55 1f5b918eaeae sig 99341d,7dd530,0e031e
+19 P56 7276f4ecb874 sig 829d31,e0f895,982776
+19 P60 b317a7e7dc84 sig 50cac0,480926,fe5b0b
+19 P62 2fd9fe85d184 sig 598030,3e1181,4f0d9e
+20 P2 daff90b7df68 sig 64a3d8,b882b8,b1e993
+20 P3 531d9c7df513 sig 54aa7f,8ab27b,d59609
+20 P4 fa6191c7957a sig e3e068,dff066,a7f8c0
+20 P5 07deb6b20ce9 sig 3902eb,c37d8e,6efcbf
+20 P6 0891b0b8e319 sig e0f4f7,50189c,8c90cb
+20 P7 799603f24e88 sig 614230,1785cf,cab264
+20 P8 78f4e73c8ba0 sig c37d8e,10beac,ed5eb9
+20 P9 90bc8f798c51 sig 006f23,b4c9e1,9150c7
+20 P10 d93f0c17bf9d sig b98cf9,001935,a9bbc0
+20 P11 b3f5dfa8e8fe sig 686b5b,0c5608,749ab2
+20 P12 4142358fea19 sig 91dc94,b3c28f,7afbb3
+20 P13 48b458d93737 sig 668e08,f9eeb6,362960
+20 P14 4554b2fbe0af sig e2271f,9cbc69,c2e0c3
+20 P15 7f38a662915a sig 31c575,ab3200,645dfc
+20 P16 dc5ba9ecb2d0 sig a57cf9,b3c28f,9113a8
+20 P17 a150dfcc0593 sig 41a1c1,793080,a718e3
+20 P18 5972fcf5082a sig aca004,27ce1d,e78c20
+20 P19 25096c0d5f99 sig 38a81e,87102a,99341d
+20 P20 601da290b894 sig f2710b,b3c28f,5746ce
+20 P21 042d11e68442 sig b4950f,2e79db,97c10e
+20 P22 8bf2bbe67475 sig c7dc0d,862417,0afe3b
+20 P23 f8acb43c13e6 sig dede1e,4b2592,f7eab3
+20 P24 32f765dfa58e sig d0c92c,36fc4c,dede1e
+20 P25 e99860728631 sig 6e1402,94a23d,e5c6fd
+20 P26 53a9e7faff15 sig 45602f,0b547a,4072ac
+20 P27 9f43652cd927 sig bc1691,2bce05,716eca
+20 P28 ca75b404634f sig 0ea589,9af211,484aab
+20 P29 b36f83a8604d sig a67347,a5ebed,3a5a25
+20 P30 ee69885364f4 sig 852408,b319c6,38c863
+20 P31 df2fbebffc6f sig 16a7b8,f0fb92,556ec7
+20 P32 306f10c3eb92 sig c8a69f,5c52b6,373cb2
+20 P33 6be8176db5e3 sig c8a69f,6cb09f,c29277
+20 P34 49d6afe367b3 sig 0f2cfb,272478,ce3d01
+20 P35 e53f1942b30f sig b319c6,f53624,4d8aaa
+20 P36 50c49b4dd67e sig 7f8331,63145a,a5f026
+20 P37 96981e8f990e sig 821119,9b569c,360f84
+20 P38 4b4b97c757d5 sig 7d72fa,82523f,88a188
+20 P39 e8a04b5df84e sig b0f4b2,41a1c1,0282d9
+20 P40 18cf9b8eb60e sig e4dc79,f7eab3,ab7ae3
+20 P41 2eea7e2a5291 sig 712d58,ff0139,8f1f74
+20 P42 6a8b417a5322 sig 2bda9b,cf0622,bc16f5
+20 P43 d7d198b71615 sig 5a9b9f,79032b,79c670
+20 P44 b4148dd9dad4 sig 157dca,68241c,ee0874
+20 P45 893156c1a6c5 sig db9fbd,208a97,c8a69f
+20 P46 ee57758472b5 sig ee0874,a4076e,187897
+20 P47 b0b1738a71c4 sig 2f0724,ea4c55,bd938c
+20 P48 92e0d42650b6 sig b5a24f,d9460d,45e846
+20 P49 adff5cb6660e sig 2ebfa6,c7330e,8636c9
+20 P50 941105f0df39 sig 240652,b12b89,b0f4b2
+20 P51 d15f1edc0c0b sig 3eaf88,193c45,46599c
+20 P52 a24e45b76847 sig 008231,8652b6,665402
+20 P53 873b1983b950 sig 7d6408,deac5c,8de814
+20 P54 da2095bff016 sig ba27ed,598030,71fc65
+20 P55 3827433af4a0 sig f1c562,5a391c,4d040d
+20 P56 fa3b16ebaf2c sig c8b1a1,761190,5e8c99
+20 P57 df82784cf60e sig f68958,f3e823,8293bf
+20 P58 068daf009a90 sig 3a63b3,d6b590,7a3657
+20 P59 a1fd0ece017d sig 47d8bd,b2dfe8,a47a2e
+20 P60 1633e3e8f7e1 sig 10fbdf,c37d8e,7e1ddf
+20 P61 4913a6262de9 sig 5de94d,5c52b6,efa50f
+20 P62 f603393dad68 sig d2bfef,b90bc9,dc7c81
+20 P63 6182e2803875 sig 1e262c,bd573a,5c52b6
+20 P64 d5f8d4ebcfdf sig 7e9e5a,b20ad0,319b44
+20 P65 e426e4e42a91 sig 914ff4,13d6db,ac0a28
+20 P66 519d6579f669 sig 54c9ce,31207a,8ad703
+20 P67 75b448040451 sig 7178a9,4e4f98,74ccb1
+20 P68 fa545991870a sig bc1955,d848e1,91c620
+20 P69 39180f11ee59 sig c44bb2,d4fba0,ca7b73
+20 P70 7659b7d05c8f sig 63c955,cef3bd,279b8a
+20 P71 e4e60a4f5b63 sig 851e43,91c0c1,aee610
+20 P72 a0b4064e3e1e sig 8171c4,82523f,dfb60a
+20 P73 7607a90f3a80 sig 21161a,af5e14,93c4ab
+20 P74 b40d4f4c3212 sig 749a1a,073bf0,03494a
+20 P75 c71582f850d7 sig b982ea,1d9283,2a21fe
+20 P76 3eb59119cff4 sig 02a727,ced636,aff7dd
+20 P77 7fd727be8ea8 sig b8b0e7,ae19f6,b982ea
+20 P78 27d7a20f8de4 sig d7e83e,f057d6,0ae467
+20 P79 f11c468ad934 sig 2251fc,4a7541,0b4bd7
+20 P80 d5fc5287a0e0 sig f62b60,9985c2,bb9e8c
+20 P81 4282abd07de1 sig 282cb3,74ae32,57523f
+20 P82 24b8c3fd8597 sig 0497db,9f5841,dc7c81
+20 P83 b8914c4308d3 sig 0ec8b3,879915,dc7c81
+21 P2 dcb0d6532a60 sig f6e09c,284d1e,6df37d
+21 P3 c431ec197fab sig a2f89e,1b4b65,3f3af1
+21 P4 dc9f4b497255 sig cb8980,8759f9,5a95db
+21 P5 d4a430510d1c sig c6e897,bfba70,cdd754
+21 P6 3d9dd54b524f sig e0cf52,27c995,63f75c
+21 P7 d45172f09ad4 sig 41a68b,3a2a5f,cc03f4
+21 P8 8198fbf866f0 sig 544e2d,dacbc4,cd340d
+21 P9 13b275fbde73 sig eb0b42,84a47f,0ae467
+21 P10 6fbdcf54d68f sig a0b967,3eaf88,9f5841
+21 P11 286d390ee297 sig d471a5,5fff5b,e228fb
+21 P12 457cef4725ec sig 4ad6f4,32f556,8d0288
+21 P13 c754efc57df0 sig 8a1967,aba4cc,10fbdf
+21 P14 e642f2e2925f sig cf0622,f3bb79,4e686c
+21 P15 02f7efe2ca7b sig 624c95,8648a0,8cf9db
+21 P16 24f9ce2a1267 sig 599c46,45666d,94a48d
+21 P17 dfac992c39f9 sig 378bfc,541c05,deb538
+21 P18 82930e4ed39f sig da0e64,d00d82,d1a891
+21 P19 6c3e47399cab sig ff298e,bc020a,4f0b54
+21 P20 8eb71e73cc49 sig c04114,c2333a,83a003
+21 P21 013710c33949 sig ce7222,382439,640480
+21 P22 6466010d8516 sig df9050,0b007b,e7adc8
+21 P23 4383e7ded760 sig dca83e,4a3d41,e02d7f
+21 P24 2d37e737523c sig a20f6f,16cfee,8c8d06
+21 P25 db5d817ef740 sig 541c05,96466c,97519f
+21 P26 ed818b18d51d sig f65402,23c075,58467d
+21 P27 1ccc6d5fabf3 sig 3743b2,23c075,58467d
+21 P28 1c8d59900cfb sig 0df365,68241c,75ca3c
+21 P29 8122fec0edcf sig 0b5149,17788e,aad2b6
+21 P30 4dc922e311fe sig ad42f1,9fdaa5,5d6799
+21 P31 9ae1742fab77 sig 35e103,5ddf61,b7b30d
+21 P32 272d8b7b7650 sig 35e103,6b5a3d,614230
+21 P33 29104cc5c5dd sig c2e0c3,db8ffb,362960
+21 P34 9c7e2624294f sig a663a6,140bed,f78fca
+21 P35 f6aad0cc5b27 sig c75f8a,ba0f95,aff64e
+21 P36 7e32414ff112 sig ee8bae,3fb456,4ba697
+21 P37 b7481aa46f1f sig 1a5db2,d7dbd3,34d11e
+21 P38 91419ba2162f sig 6ef3b0,8a802b,506c65
+21 P39 b89429283b03 sig 14e32f,f763ca,bf1aa0
+21 P40 e199ffa53c42 sig bd8bf4,55ff05,325fb3
+21 P41 cd8cce5ab69e sig 619504,a0dbbe,e90231
+21 P42 f66df28b1340 sig e1e6ce,199f98,8420c8
+21 P43 bddeaa6f9407 sig 205c3e,0b4bd7,987939
+21 P44 bfb66c57ba4c sig 6ee164,99a702,fa4413
+21 P45 143647fe6be5 sig 793080,183e1b,0f4168
+21 P46 878d3e160d3e sig 11507a,cba06b,ea325d
+21 P47 82b4ef241365 sig f8c739,fb46c7,620111
+21 P48 4970da2fe845 sig 87102a,35bafb,cba06b
+21 P49 f5a01049a583 sig e37aa9,b63b99,372f7e
+21 P50 89323b27aa42 sig bc5597,a5add1,7c220d
+21 P51 ce7bfcca0579 sig a0b967,f39592,30de4f
+21 P52 09bc3648928b sig 47a2ff,4c424a,f07820
+21 P53 11cc77d64e29 sig 54db45,127652,92b635
+22 P2 bb7129bb3f9d sig 0df365,f3bb79,a0a44e
+22 P3 6e87400e7428 sig 79c2c0,d0d0c0,54d3d8
+22 P4 0d91bc26212c sig 309fd2,aedd1c,665e4b
+22 P5 4afcec7f80dc sig 76f569,8810ad,af32d7
+22 P6 a11621fd1f8c sig 0818ab,8810ad,6f6906
+22 P7 4cf965d856ca sig 7b481f,80f584,910adf
+22 P8 0c38e86c3d11 sig 0bc26e,5d347f,a0af9f
+22 P9 a7e16cc255ba sig 47a2ff,2bb80d,f905b1
+22 P10 ffe76a8c25c6 sig e793da,913a4c,c2665e
+22 P11 5c0014dd5b23 sig 7696ff,6631f4,2998b3
+22 P12 dac35e49dcf9 sig 27804b,d069c8,79adb2
+22 P13 fc68442b84e6 sig e6b886,c639cb,a0f5bf
+22 P14 7cce00ab8857 sig 5034d9,c8d907,9c7554
+22 P15 220adcf3b3cc sig 8322e8,066cf4,be9b76
+22 P16 54909056673c sig 1d0f3b,b2b7d6,5605a5
+22 P17 9b7908cf14a3 sig 911561,94f94c,db1302
+22 P18 0fe6a3b28591 sig 3c01eb,762069
+22 P19 2739a94a13fa sig 17b7ec,2d988c,8c1b49
+22 P20 67e736dd5d62 sig 14ebe5,84a47f,8c90cb
+22 P21 6dbe78bab540 sig 35a005,7c512b,67f9b9
+22 P22 fcd6f3c77ac7 sig 26ccc0,600116,3ec976
+22 P23 51a25b4212bb sig a2ecfc,e662de,a63799
+22 P24 e858d553c3d8 sig 54d5db,47373e,5dd468
+22 P25 60a012c0c2e0 sig ded321,feaa99,b88889
+22 P26 49c97b248e25 sig e564b4,efa50f,d9298a
+22 P27 26d055c0bd4e sig 9c6d63,18c3bc,091e60
+22 P28 a94795fc6191 sig d21f85,b79a95,a6e67f
+22 P29 51e8aa9f6a75 sig 39b44f,8a2f8b,bd2105
+22 P30 587b518db941 sig 0b6f39,5c52b6,e564b4
+22 P31 cc581523c3f3 sig ef875a,e4dc79,92b635
+22 P32 10b2a559856b sig df864c,cd7b47,bd9dc5
+22 P33 73e79dd41f47 sig 6279ba,d5459c,ec44b8
+22 P34 9f1ff75c00f2 sig c8dacf,c71107,2ef04d
+22 P35 bb03657d9b56 sig 90c0d9,99f785,03e567
+22 P36 836d0647bf51 sig cde997,bd573a,bcc649
+22 P37 d3f43d6dd407 sig 74ae32,ad2015,b9776d
+22 P38 9b8017480ba8 sig 4137b0,1eb796,46599c
+22 P39 66cdc62978bc sig 03e567,528cc8,a455b4
+22 P40 1ab47c629c8d sig 5d10c1,54e88e,f6002c
+22 P41 9d1c4224666e sig e14042,34f9a1,d34592
+22 P42 f56e0e63a100 sig da7fc2,78044b,157fc5
+22 P43 478a3676c5fe sig d68ebe
+22 P44 bdc3af659682 sig 0f13e1,8044aa,a4262e
+22 P45 03ae0dfda327 sig ef2d12,f21dea,d087b6
+22 P46 f6e2ea49c635 sig 36809a,74ae32,bd573a
+22 P47 6eec09107f39 sig 9bb8c0,ae448a,90c4ae
+22 P48 14022cbcb16f sig 5e4643,c2e0c3,1f5bb9
+22 P49 248de9af87f9 sig 28206e,8f0ae9,591e97
+22 P50 b48d39ded970 sig 5f4f04,21c1f3,32132b
+22 P51 a1361b0c3e01 sig daf7c2,884e45,0ce960
+22 P52 31833b71e2e1 sig baaf53,073bf0,84a47f
+22 P53 0c53dc71dc71 sig 0832c0,10eb99,cc6a77
+22 P54 4d51fa00c470 sig 378bfc,ca31af,68241c
+22 P55 5aab7707c1e6 sig 83094e,74ccb1,12ea12
+22 P56 3069f59ec75a sig 83094e,a64e98,49000c
+22 P57 02f91a27d60c sig 75ffd2,fb2240,7187f0
+22 P58 e96672ed3bf4 sig c9a75b,13bfaf,670863
+22 P59 ebdc3104d448 sig f62e5b,09e886,db9fbd
+22 P60 a875235d7baf sig a32876,02566e,25609f
+22 P61 33d821872b65 sig 197580,c1ae67,c2b644
+23 P2 b7eedbc42a29 sig 05e884,ffccf7,c8e07c
+23 P3 cd2b8f90b7cf sig 33a1ce,902c3b,a3013c
+23 P4 5e251f6cf5d3 sig 7c44d3,a2a92f,5f7b1e
+23 P5 2a669a1d39c2 sig 339efe,528cc8,5e580e
+23 P6 f757cf8a58a9 sig 97d340,905301,18e1dd
+23 P7 a501a35ccc39 sig 51c55f,ee8250,11507a
+23 P8 474271cafd90 sig b5c846,9b4738,626204
+23 P9 10349ac37f09 sig 8c659f,eda15c,c0cea2
+23 P10 978797a24dbf sig b0688a,f9dc68,180366
+23 P11 f7524f409149 sig e48510,073bf0,64146d
+23 P12 65421589c7fb sig 10beac,de663a,a0b967
+23 P13 1344a4551495 sig 823d95,35bafb,9150c7
+23 P14 6d30ef9ff51b sig 939029
+23 P15 29aa7d104f4f sig 6e4cad,63fbb8,c3b6cc
+23 P16 a43fcbd8f96c sig ff8844,87102a,a8ef01
+23 P17 e19ba6f2e05b sig 87102a,35bafb,b48111
+23 P18 55cd463cbb16 sig 6c1ff0,72c5ab,6ef7c9
+23 P19 663badb492ac sig fbfdf1,9ecfb3,f83916
+23 P20 77d6a2faf08d sig 1b0829,f695e7,686b5b
+23 P21 47a5f526e1f6 sig 3547cb,c66790,a4ad48
+23 P22 aba584879f71 sig 30662c,7478dc,b808e1
+23 P23 8b83b78ad4a4 sig 073ea8,2ec716,f07820
+23 P24 5bc60860a3e4 sig 52dabe,22044f,efa50f
+23 P25 919333f45f1c sig dd80cd,7c4f8e,4862f4
+23 P26 539e1c7ee8b3 sig 1ffcd5,5fa483,5c4fbf
+23 P27 b502259f0f14 sig 82c6fc,5ad3aa,9f2e6d
+23 P28 bfa357c293be sig 90c4ae,a4ad48,b1d6b9
+23 P29 27cfbb88e6b9 sig 82c6fc,f83322,3eaf88
+23 P30 00df94afa449 sig d58037,928582,5ef5ef
+23 P31 754e149ebef2 sig 4b63a9,dc4b4e,961eb4
+23 P32 5a531678afd1 sig 2a1db4,22044f,ee0874
+23 P33 911bd051ea14 sig 6382b3
+23 P34 ba46b84e9a83 sig 3e23e8,2e7d2c,008f07
+23 P35 51d368e7c02e sig 45418b,790ddf,d49062
+23 P36 558fdd785783 sig 0d7925,80c6cf,736506
+23 P37 318314b21b15 sig fb7da7,36eee0,2d50bf
+23 P38 010a70d41695 sig 168f19,ab6db5,626c08
+23 P39 4972f1b0a9e9 sig 507e2a,ac4edf,f1abe1
+23 P40 e5f3dce95112 sig 15a596,8ff4a3,886c67
+23 P41 10101f06f107 sig ff80c6,0c5608,edcd8e
+23 P42 4def89768ba7 sig f8ea31,c2665e,79032b
+23 P43 15048dc0eb40 sig 183d6d,0818ab,715dc8
+23 P44 789ef4ef8633 sig e61a3d,ffa635,56568d
+23 P45 f946dec953f2 sig b71c93,c0b806,e6c18f
+23 P46 b28498cb00be sig c125d0,e20a54,509c40
+23 P47 f0c49d5a8e17 sig 6ba6c3,21c3cd,9d52a3
+23 P48 3f7506b1d0a1 sig 4ffb61,e9cde3,0576dc
+23 P49 a813bc74d6a0 sig ef55d6,236707,0c56a4
+23 P50 9d65a76bd544 sig 36858e,544e2d,ff7772
+23 P51 e99f3f496338 sig 1a11a5,adca51,a22f3a
+23 P52 740dfab73321 sig 589229,2fe392,a0af3a
+23 P53 cbdaf7d76544 sig 3def73,42b1b3,007af6
+23 P54 1c8351174452 sig be07f5,5c1710,d49e1c
+23 P55 bb11f53028d2 sig bd8b4b,4373ba,5aa4af
+23 P56 49bb934fa4e5 sig 827a02,86c0c4,1e4453
+23 P57 26070b30d226 sig 961f78,10fd87,222b0b
+23 P58 3ed5e92cba53 sig 070c16,20f65c,f0be1f
+23 P59 7e8f6c7718a1 sig 81d647,37dfcd,4f0d9e
+23 P60 b37d16fbe3d2 sig 36cb04,a6a272,1980d3
+24 P2 ac48f8ed623d sig 595f05,6df37d,9602ee
+24 P3 d95191f0d4b2 sig 5f0af5,46dbed,e18602
+24 P4 8bd0d40b62b6 sig ab99e5,16d34b,ec822a
+24 P5 20f87694be6b sig 6c6ca0,5c0bc2,9b4738
+24 P6 dd5770cf1cb0 sig e6a33b,aba4cc,310aa0
+24 P7 993c4f435a1c sig fbb27f,a0af3a,d44401
+24 P8 360b2578f709 sig 4381dc,e18602,9af211
+24 P9 46a208dd5eb2 sig 091e60,4f0d9e,ae448a
+24 P10 c55273667fed sig 77f2f0,591d72,c14cdb
+24 P11 99a821bb20b2 sig 4044c1,77f2f0,352b84
+24 P12 3480e2316116 sig 233c0e,bc16f5,939029
+24 P13 9abae4a4f71f sig e4d14b,ed541a,86fb8a
+24 P14 1fc382f335f3 sig 192f9a,5014f9,433453
+24 P15 56ad93d94060 sig 4d1109,ea5339,01db91
+24 P16 a0a2a2adda55 sig bb1201,ca4176,113b67
+24 P17 0e44a728f22a sig 05ec87,6e3552,dbe42c
+24 P18 67a15e70bdfc sig 7766ec,19bda4,e57bd9
+24 P19 61757cd5b37d sig 9014fa,07b68a,b2b7d6
+24 P20 dc0f1433f69e sig 0f3b19,80688f,8b5b9d
+24 P21 edfaf8d68fbf sig f4549a,06df90,95d9da
+24 P22 0f4fc5aebec9 sig cca015,811eb8,393193
+24 P23 8bb1073b58f1 sig 909802,e67fd7,0f3b19
+24 P24 67693edf0ce9 sig e21443,dd8058,028331
+24 P25 d2ce4bbc91c3 sig 7970bc,1c48f6,68241c
+24 P26 e4dd7af36b68 sig e4357c,0f3b19,2a59d5
+24 P27 9a7cb4fb255d sig fd8ed7,67867f,54d200
+24 P28 a07923a9d145 sig 05fb61
+24 P29 1b49d6200216 sig 58a69b,99341d,75a288
+24 P30 05799a3d60a5 sig 05fb61
+24 P31 174fa11aaf94 sig 05fb61,8656aa,d05aa2
+24 P32 ab719fcbf3d0 sig d0b403,4cd0e2
+24 P33 d3b2d85d0ccb sig 7ce2b9,1b0017,c44d86
+24 P34 30352b35a056 sig e9c32f,4469b6,f12e1a
+24 P35 638dea00c42c sig 36fc4c,fa1f14,10eb99
+24 P36 ce4401504f79 sig 0ae467,bb0347
+24 P37 ba9c8531a637 sig c0cafc
+24 P38 8695ee45e5ae sig 21c552,251fec,ca9066
+24 P39 f579e5196067 sig 0f3b19,927a3a,ac88c5
+24 P40 af7ae4f5ae4c sig 842408,e25920,1aa20c
+24 P41 e69fd3613b8a sig 0818ab,edcd8e,a718e3
+24 P42 065e4aa48e96 sig 9d6f96,cdb011,631b11
+24 P43 cbc3cdefb1d2 sig 350050,7dd530,939029
+24 P44 50b75d9cb2a9 sig 308f40,4fef65,0d015b
+24 P45 accad8f103d1 sig 493878,915165,092c79
+24 P47 c757c24a7ea5 sig 05fb61,37bb4c,c6740c
+24 P48 3354a04ba5ef sig 0736fd,e0afcd,e0b0f9
+24 P49 03c1a7b25005 sig dbba92,fc97e0,123fd6
+24 P50 77ead09f887c sig 6c4c36,ad8fda,315393

@@ -1,0 +1,64 @@
+# Ch12 edit script. Spec: 09-spec/ch12.md. Trims the wig-trade talk (CR-22, X4 in part); Morley kept whole.
+title Ch 12 · Days of Waiting
+src 12
+
+P1
+P2
+P3
+P4
+P5
+P6
+# P7–P11 cut: the manager's first look and the trade talk (CUT, CR-22 X4)
+P12
+# P13–P15 cut: the wig's age, asked and answered twice (CUT, CR-22 X4)
+P16
+P17
+P18
+P19
+# P20 cut: the manager's prompt, which only the age talk needed (CUT, CR-22 X4)
++ P21
+  cut "Not quite. Year’n a half, I’d say. "   # CUT + SEAM: answers the cut prompt; Kauffman's muttering runs on into his guess (CR-22 X4)
+P22
+# P23–P24 cut: why actors keep two wigs (CUT, CR-22 X4)
++ P25
+  cut "” “Ain’t" .. "set of wigs."   # CUT + SEAM: Kauffman's aside on double wigs; his speech runs on to the Crescent (CR-22 X4)
+P26
+P27
+  keep-to "looking hurt."   # CUT: Kauffman's repeat of what he just said (CR-22 X4)
+# P28 cut: the manager vouches for Kauffman again (CUT, CR-22 X4)
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+P39
+P40
+P41
+P42
+P43
+  swap "a couple of others" => "some others"   # FIX: K-10, the count is "about half a dozen" (p.46) (CR-21)
+P44
+P45
+P46
+P47
+P48
+P49
+P50
+P51
+P52
+P53
+P54
+P55
+P56
+P57
+P58
+P59
+P60
+P61
+P62
+P63

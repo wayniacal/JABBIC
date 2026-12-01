@@ -1,0 +1,78 @@
+# Ch18 edit script (step 7). Spec: 09-spec/ch18.md.
+# Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch18.edits 10-draft/ch18.md
+title Ch 18 · The New Tower
+src 18
+
+# Beats 18.1-18.2: Frank tells Applegate
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+  cut ", and he was a notorious criminal"   # CUT: CR-17 the ¶13 recap trimmed
+  swap "railroad handcar" => "railroad speeder"   # FIX: CR-28 K-7 speeder, as in Ch14 ¶39
+
+# Beats 18.3-18.6: "In the old tower"; Applegate's turn; the new tower
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+  swap "although they rummaged" .. "and there again" => "and in the next room, again,"   # CUT: CR-17 the search summary; SEAM
+P39
+P40
+P41
+P42
+P43
+P44
+P45
+  cut " They even inspected" .. "unknown to them."   # CUT: CR-17 the search summary (the boys never sound the floors; Ch19 needs it)
+
+# P46 ("But the loot was not found.") cut: FIX CP2-4/CC-3 (CR-33), it repeated "again in vain" after the CR-17 cut
+
+# Beats 18.8-18.12: the roof; the $900; Adelia's taunts
+P47
+P48
+P49
+P50
+P51
+P52
+P53
+P54
+P55
+P56
+P57
+new "Frank’s ballad book was in his pocket, and under “Henry Robinson—” there was still nothing; the morning had put the end of it further off than ever."   # SPEC: CR-11 the ballad has no ending
+P58
+P59
+P60
+P61
+P62

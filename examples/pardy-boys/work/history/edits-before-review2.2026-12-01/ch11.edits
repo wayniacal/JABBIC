@@ -1,0 +1,84 @@
+# Ch11 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch11.edits 10-draft/ch11.md
+title Ch 11 · Mr. Pardy Investigates
+src 11
+
+P2
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P10
+# P11–P12 cut: CR-15 recap (the hunch and the theory again)
+P13
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "The great detective was frankly" => "He was frankly"   # FIX: b:FR1-9 (CR-38), the great-detective tic; "He", not review1's "Mr. Pardy", which would open two sentences running
+P14
+P15
+P16
+P17
+P18
+P19
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P20
+P21
+P22
+P23
+P24
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P25
+P26
+P27
+P28
+P29
+P30
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P31
+P32
+P33
+P34
+P35
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P36
+P37
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P38
+P39
+P40
+P41
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P42
+P43
+  swap "Hardy picked" => "Pardy picked"   # STYLE: the family is Pardy (CR-6)
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P44
+P45
+P46
+  cut " I’ve heard Dad say" .. "a crook at all."   # CUT: R1-4 (CR-34), the bedtime talk trimmed
+# P47–P48 cut: R1-4 (CR-34), the bedtime talk trimmed ("slippery customer")
+P49
+P50
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P51
+  swap "The Hardy" => "The Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+# FIX: a:FR1-11 and b:FR1-10 (CR-38), the spring dance cut whole (it never comes back); CR-8's swap after "far afield." removed
+P52
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P53
+P54
+P55
+P56
+P57
+P58
+P59
+P60
+P61
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P62
+P63
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)

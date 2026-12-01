@@ -1,0 +1,6 @@
+{
+"delete|, as usual ,|": 1,
+"replace|Hardy|Bardy": 3,
+"replace|old|new": 4,
+"replace|this morning|today": 2
+}

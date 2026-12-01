@@ -1,0 +1,67 @@
+# Ch21 edit script (step 7). Spec: 09-spec/ch21.md.
+# Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch21.edits 10-draft/ch21.md
+title Ch 21 · A New Idea
+src 21
+
+# Beats 21.1-21.3: a week; Robinson held; Collig's song of triumph
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+  swap "“I guess these professional" => "“Let them Bardy boys make up a song about this one, the way they did about the clock. I guess these professional"   # SPEC: CR-12 (SG-6) Collig's jab at the Bardy boys, leaning on S-E
+P9
+P10
+P11
+new "For once the Bardy boys had no song to answer with, and Bayport noticed it."   # SPEC: CR-2 the boys silent (B-L1)
+
+# Beats 21.4-21.6: the outing, on purpose (CR-7)
+P12
+P13
+new "“Besides,” he went on, “I’d like to ride out along the Bayport and Coast. That’s the railway Red Jackley used to work for, and his first crime was stealing freight from the road. If there’s ever to be a verse about Jackley it has to be true, and you can’t write a true verse about a railway you’ve never seen.”"   # SPEC: CR-7 the trip is for a true Jackley verse (B-L5; _threads.md §4)
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+  swap "Always on the alert for new country to explore," => "This was the Bayport and Coast, the line they had come to see, and"   # SPEC: CR-7 the side road is a choice
+P23
+P24
+
+# Beat 21.7 (¶25-¶28, naming the line) cut: CR-7, no longer a discovery
+P29
+  swap "Mention of Jackley’s name revived recollections of the Tower Mansion case, and when" => "When"   # CUT: CR-7 after the ¶25-¶28 cut
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+new "Frank had his ballad book open on his knee, at the page where he had copied Jackley’s words: I hid it in the old tower. Under them, where the Jackley verse was to go, the page was still blank."   # SPEC: CR-8 the book open at the dying words (B-L4)
+
+# Beats 21.8-21.11: the view, the two water towers, the idea
+P37
+P38
+P39
+P40
+P41
+P42
+P43
+P44
+P45
+P46
+P47
+P48
+P49
+P50
+P51
+P52
+P53

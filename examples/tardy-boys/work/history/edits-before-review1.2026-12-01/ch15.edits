@@ -1,0 +1,91 @@
+# Ch15 edit script. Spec: 09-spec/ch15.md. Chet's "Tardy boys" (CR-13); Tony's and Rocco's dialect trimmed (CR-17).
+title Ch 15 · The Chief Gets a Bomb
+src 15
+
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+  swap "approaching. “You wouldn’t" => "approaching. “Here come the Tardy boys! You wouldn’t"   # SPEC: the nickname, by Chet, beside Dixon's "Pikers" (CR-13) (new text)
+P10
+P11
+  swap "mattah" => "matter"   # STYLE: Tony's accent cut (CR-17)
+  cut ", but he" .. "his companions"   # STYLE: the narrator's remark on Tony's accent (CR-17)
+  cut ", however, and" .. "anyone else did"   # STYLE: rests on the cut accent remark (CR-17)
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+  cut " “Where we get the bomb?”"   # STYLE: Tony's dialect line (CR-17)
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+P39
+  cut ", like most of his countrymen, he"   # STYLE: the narrator's ethnic aside (CR-17)
+P40
+P41
+P42
+P43
+  keep-from "Then, angered"   # STYLE: Rocco's dialect lines (CR-17)
+  swap "wares, he burst" => "wares, Rocco burst"   # SEAM: names the speaker once his lines are gone (CR-17)
+P44
+P45
+  swap "“Poof!" .. "he said it" => "Rocco snapped his fingers bravely at the Black Hand, but he gulped as he did it"   # STYLE: dialect line turned into narration of his fear (CR-17) (new text)
+P46
+P47
+# P48–P50 cut: Rocco's dialect, and a Black Hand mention that only repeats p.44 (STYLE, CR-17)
+P51
+  cut " Instead, he said:"   # SEAM: Phil's line moves to p.54 (CR-17)
+# P52–P53 cut: Phil's "Oi!" and Rocco's dialect reply; Phil's question stands in p.54 (STYLE, CR-17)
+P54
+P55
+P56
+  keep-to "he shrieked."   # STYLE: Rocco's dialect line; his shriek stays (CR-17)
+P57
+P58
+P59
+  cut " Da Blacka Hand!"   # STYLE: dialect; the Black Hand stays in p.60 (CR-17)
+P60
+# P61 cut: Rocco's dialect lines (STYLE, CR-17)
+P62
+P63
+# P64 cut: Rocco's dialect line (STYLE, CR-17)
+P65
+P66
+new "Rocco nodded, his teeth chattering."   # STYLE: replaces his dialect answer, p.67, with narration of his fear (CR-17) (new text)
+P68
+P69
+P70
+P71
+P72
+P73
+P74
+P75
+P76
+P77
+P78

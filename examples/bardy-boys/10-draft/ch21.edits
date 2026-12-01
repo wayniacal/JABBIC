@@ -1,0 +1,74 @@
+# Ch21 edit script (step 7). Spec: 09-spec/ch21.md.
+# Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch21.edits 10-draft/ch21.md
+title Ch 21 · A New Idea
+src 21
+
+# Beats 21.1-21.3: a week; Robinson held; Collig's song of triumph
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+  swap "“I guess these professional" => "“Let them Bardy boys make up a song about this one, the way they did about the clock. I guess these professional"   # SPEC: CR-12 (SG-6) Collig's jab at the Bardy boys, leaning on S-E
+P9
+P10
+P11
+new "For once Frank and Joe had no song to answer with, and Bayport noticed it."   # SPEC: CR-2 the boys silent (B-L1); FIX: CP2-8/CC-7 (CR-33) the narrator doesn't say "Bardy boys"
+
+# Beats 21.4-21.6: the outing, on purpose (CR-7)
+P12
+P13
+new "“Besides,” he went on, “I’d like to ride out along the Bayport and Coast. That’s the railway Red Jackley used to work for, and his first crime was stealing freight from the road. If there’s ever to be a verse about Jackley it has to be true, and you can’t write a true verse about a railway you’ve never seen.”"   # SPEC: CR-7 the trip is for a true Jackley verse (B-L5; _threads.md §4)
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+  swap "For more than two hours they rode" => "For the better part of an hour they rode"   # FIX: CC-6 (CR-33) the State road is the way to Jackley's line; eases K-14
+  swap "Always on the" .. "country to explore," => "This was the Bayport and Coast, the line they had come to see, and"   # SPEC: CR-7 the side road is a choice
+P23
+  swap "and the country" .. "of some trees." => "and it’s wooded farther on, so we can have our lunch in the shade too."   # FIX: CP2-9 (CR-33) the shade comes second
+P24
+
+# Beat 21.7 (¶25-¶28, naming the line) cut: CR-7, no longer a discovery
+P29
+  swap "Mention of Jackley’s" .. "case, and when" => "When"   # CUT: CR-7 after the ¶25-¶28 cut
+P30
+P31
+P32
+P33
+P34
+P35
+  swap "If I remember" .. "that Jackley worked." => "So this is the part of the country where Jackley worked."   # FIX: CP2-10 (CR-33) the trip was made to see it; no need to remember
+P36
+new "Frank had his ballad book open on his knee, at the page where he had copied Jackley’s words: I hid it in the old tower. Under them, where the Jackley verse was to go, the page was still blank."   # SPEC: CR-8 the book open at the dying words (B-L4)
+
+new "A ballad had to have a man’s own words, and these were a railroad man’s. Perhaps that was why they would not go into a verse about the mansion. What would a railroad man mean by the old tower?"   # SPEC: R1-1 (CR-36) the ballad cracks the case: Frank's craft asks the question (Ch16's "a man’s own words", Ch14's "a railroad man", Ch19's "would not go into any verse")
+
+# Beats 21.8-21.11: the view, the two water towers, the idea
+P37
+  pre "Frank looked up from the book. "   # SPEC: R1-1 (CR-36) the view answers him; ¶41's "had given him an idea" now confirms it
+P38
+P39
+P40
+P41
+  swap "had given him" .. "to his brother." => "had answered his question, and he turned to tell his brother."   # FIX: FRB2-15, FR2-19 (CR-39) no "too absurd" after the ballad-book question
+P42
+P43
+P44
+P45
+P46
+P47
+P48
+P49
+P50
+P51
+P52
+P53

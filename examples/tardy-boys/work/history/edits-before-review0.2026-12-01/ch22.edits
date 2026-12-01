@@ -1,0 +1,69 @@
+# Ch22 edit script. Spec: 09-spec/ch22.md. The find kept; Frank's lucky-chance line becomes the lateness line (LA-6, CR-20).
+title Ch 22 · The Search
+src 22
+
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+P39
+P40
+P41
+P42
+P43
+P44
+P45
+P46
+P47
+P48
+P49
+  swap "turn this treasure over to the Applegates." => "turn this treasure over to Dad, and then to the Applegates."   # FIX: Frank names Dad too (K-20, CR-21)
+P50
+P51
+P52
+P53
+P54
+P55
+P56
+P57
+P58
+P59
+  swap "What a lucky" .. "intended and circled" => "If we had been on time for once, we’d never have come down this road!” declared Frank. “We’d have circled"   # SPEC: the lateness line (CR-20)
+  swap "Chet’s place we would never" => "Chet’s place, the way we intended, and we would never"   # SEAM: keeps Dixon’s plan in the new sentence (CR-20)
+P60
+P61
+  add "It was a long way home, and with a fortune lashed to Frank’s carrier and their mother’s warning against speeding in their ears, they did not dare to hurry. They would be late for supper again."   # SPEC: late home for supper; careful, not careless (CR-20, CR-4) (new text)

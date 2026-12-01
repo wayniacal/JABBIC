@@ -1,0 +1,75 @@
+# Ch23 edit script. Spec: 09-spec/ch23.md. The library scene is the same evening (CR-30, superseding the next-afternoon move of CR-20); Adelia turns the nickname (CR-20, CR-25, SG-7).
+title Ch 23 · Adelia Applegate’s Compliment
+src 23
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2
+  swap "that afternoon" => "that evening"   # SPEC: R0-18, the library scene is the same evening as the find (CR-30, superseding SG-7, CR-20 in part)
+P3   # P3 in two halves, Fenton's new line between
+  swap "The Hardy boys had gone directly" => "The Hardy boys had reached home in the late afternoon and had gone directly"   # SPEC: R0-18, home in the late afternoon (CR-30)
+  swap ", and Fenton" .. "suavely put it." => "."   # SEAM: R1-19, the rest of P3 follows the new line (CR-37)
+new "“I told you to wait until you were through school,” said Fenton Hardy, with a smile, when he had heard them out. “It seems you couldn’t wait.”"   # SPEC: R1-19, Fenton's reaction onstage, cashing Ch1 p.9 "wait until we’re through school" (CR-37) (new text)
+P3
+  keep-from "Fenton Hardy had"   # the second half of P3, after the new line (R1-19, CR-37)
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+  swap "where Jackley used to work.”" => "where Jackley used to work. I have since learned that the railway police were watching the yards after the robbery, for the man who had tried to hold up the steamboat office. He couldn’t get away with the sack, so he hid it where he knew nobody ever went and rode out on a freight empty-handed, meaning to come back for it.”"   # SPEC: R1-3, why Jackley "couldn't get away" (Ch16) (CR-35) (new text); FIX: R2-1, watching for the steamboat-office gunman, not for Jackley by name (CR-39)
+P20
+P21
+P22
+  swap "They found it this morning." => "They found it today."   # FIX: R0-18, the find was after noon the same day (K-19, CR-21, CR-30)
+P23
+P24
+P25
+  swap "search the old tower" => "search the new tower"   # FIX: R1-21, she let them into the old tower and refused the new (CR-34)
+  swap "never have been found." => "never have been found. I went up into the old tower myself one night with a flashlight, and all I found was dust."   # SPEC: R1-6, Ch20's flash paid off, and her compliment sharpened (CR-35) (new text)
+  swap "spoke crossly to them. Why," => "spoke crossly to them. You call them the Tardy boys, Chief Collig. Well, they got there in the end, which is more than you did. Why,"   # SPEC: Adelia turns the nickname (CR-25, CR-13) (new text)
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+P39
+P40
+P41
+P42
+P43
+P44
+P45
+P46
+P47
+P48
+P49
+P50
+P51
+P52
+P53
+P54
+P55
+P56
+P57
+P58
+P59
+P60

@@ -1,0 +1,72 @@
+# Ch16 edit script (step 7). Spec: 09-spec/ch16.md.
+# Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch16.edits 10-draft/ch16.md
+title Ch 16 · A Confession
+src 16
+
+# Beats 16.1-16.4: Riley and the pail; the alarm clock
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+  swap "“Mebbe she blowa him all to da bits!”" => "“Maybe it will blow him all to bits!”"   # FIX: CR-14 Rocco speaks plain English
+P9
+P10
+P11
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+new "Chief Collig had not so much as turned toward the station before some boys in the crowd had made a song of it, and it would be all over Bayport by dark. Nobody ever knew who made it."   # SPEC: CR-12 the town's jingle, not the boys'
+new "*Oh, Collig and Smuff and Riley too*"   # SPEC: CR-12 S-E line 1 (_threads.md §3)
+new "*Poured water on a clock,*"   # SPEC: CR-12 S-E line 2
+new "*And when they’d soaked it through and through*"   # SPEC: CR-12 S-E line 3
+new "*It only said “Tick-tock!”*"   # SPEC: CR-12 S-E line 4
+new "Passing the Hardy boys at the edge of the crowd, the chief glared at them. “I know who made that song up,” he said."   # SPEC: CR-12 Collig blames them (SG-6)
+new "They had not made it, but they said nothing."   # SPEC: CR-12 the boys didn't; they say nothing
+P21
+new "When the crowd had thinned, Frank and Joe went back to the fruit stand and bought every bruised and soaked piece of fruit on it, at full price, out of their own pockets. They ate bananas for a week. Rocco thought them the kindest boys in Bayport, and they did not tell him why."   # SPEC: CR-15 the boys pay for Rocco's fruit (_threads.md §4)
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+P39
+P40
+P41
+P42
+P43
+P44
+new "Frank took out his ballad book and wrote the words down just as his father had said them: I hid it in the old tower. A ballad had to have a man’s own words."   # SPEC: CR-8 the dying words in the ballad book (_threads.md §4)
+P45
+P46
+P47
+P48
+P49
+P50
+P51
+P52
+P53
+P54
+P55
+P56

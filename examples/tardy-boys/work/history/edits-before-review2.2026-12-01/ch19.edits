@@ -1,0 +1,71 @@
+# Ch19 edit script. Spec: 09-spec/ch19.md. Riley carries the town's joke (CR-13); the grown-ups' second search compressed (CR-22 X5); Collig told by Riley (CR-21 K-14).
+title Ch 19 · The Mystery Deepens
+src 19
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2
+P3
+P4
+  swap "in weeks" => "in a year"   # FIX: R1-22, Ch17's dust said a year (CR-34)
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+  swap "in weeks" => "in a year"   # FIX: R1-22, the same dust as P4 (CR-34)
+P21
+P22
+P23
+P24   # K-13 "morning sunshine": no edit reaches it, left (CR-21)
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+  keep-to "their willing ears."   # P32 in two halves, the new line between
+new "“The Tardy boys got there first for once,” he told each one, “and look what it got them!”"   # SPEC: the town's joke, one line, dialogue only (CR-13) (new text); SEAM: R0-16, Riley can know they were first, not early (CR-28)
+P32
+  keep-from "It was not"   # the second half of P32, after the new line
+P33
+P34
+P35
+P36
+P37
+  swap "True, he had" .. "himself, who" => "But Hurd Applegate"   # CUT + SEAM: Adelia's opposition is P46's; Applegate's conviction kept (CR-22 X5)
+P38
+  swap "as soon as Collig had told him" => "as soon as Riley had told him"   # FIX: K-14, Riley carried the tale (CR-21)
+P39
+P40
+P41
+# P42–P45 cut: Fenton's faith in the confession (P11 has it) and the first "hoax" (P51 keeps the line) (CUT, CR-22 X5)
+P46
+  swap "With that, Mr. Hardy was content. He made" => "Mr. Hardy made"   # SEAM: P42–P45 cut (CR-22 X5)
+P47   # the torn-up floors, kept (CR-22 X5)
+# P48 cut: the old-tower search retold (CUT, CR-22 X5)
+P49
+P50
+  keep-from "But as the"   # CUT: the tapping and sounding (CR-22 X5)
+P51   # the hoax line, kept (CR-22 X5)
+P52
+P53
+P54
+P55
+P56   # Fenton beginning to doubt Robinson, kept (CR-22 X5)
+# P57–P59 cut: Applegate repeats P41; the grounds searched (CUT, CR-22 X5)
+P60
+# P61 cut: Fenton repeats P11 (CUT, CR-22 X5)
+P62

@@ -1,0 +1,9 @@
+{
+"delete|agreed|": 6,
+"insert||, with an apology to the lawyer's clerk for being twenty minutes late": 1,
+"insert||said": 5,
+"replace|Good idea|Let's go , then": 2,
+"replace|I'm glad we found him at home|We're so late I was afraid he'd given us up": 3,
+"replace|It is strange|He promised to wait for us": 4,
+"replace|just in time|late": 7
+}

@@ -1,0 +1,88 @@
+# Ch19 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch19.edits 10-draft/ch19.md
+title Ch 19 · The Mystery Deepens
+src 19
+
+P2
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P3
+# CUT: CR-15 recap, P4–P7 (the search retold to Fenton)
+P8
+# CUT: CR-15 recap, P9–P10
+P11
+P12
+P13
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P14
+P15
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P16
+P17
+P18
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P19
+P20
+  swap "in weeks. Why," => "in weeks,” said Joe. “Why,"   # FIX: CR-16 K-21 the line is Joe's; the tag says so
+P21
+P22
+P23
+P24
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P25
+P26
+# CUT: CR-15 P27–P28, Riley's run-up
+P29
+P30
+P31
+P32
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  cut " It was not long before" .. "a false confession."   # CUT: CR-15 the rumor told twice; P33 carries it
+P33
+P34
+P35
+# CUT: CR-15 P36
+P37
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P38
+  swap "as soon as Collig had told him" => "as soon as Riley had told him"   # FIX: CR-16 K-21 Riley carried the tale (P32)
+P39
+P40
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P41
+P42
+P43
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P44
+P45
+P46
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P47
+P48
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+new "Toward noon there was a clatter of feet on the drive, and the Pardy boys’ chums arrived, unasked. Chet Morton carried a basket of sandwiches, and behind him came Biff Hooper, Jerry Gilroy, Phil Cohen and Tony Prito, with their sleeves already rolled up. The whole city had been laughing at the Pardys, and this was the gang’s answer."   # SPEC: CR-11, CR-20 the gang volunteers
+new "“We heard there was a hunt on,” said Chet, setting down the basket. “We want to be in on it.”"   # SPEC: CR-20 the gang volunteers
+new "Fenton Pardy looked at the eager faces and put them to work. Hurd Applegate raised no objection, for the more hands the better, he said. But Adelia Applegate met the newcomers in the hall, and her wrath grew visibly."   # SPEC: CR-11 Adelia's wrath
+new "“A houseful of boys tramping through my house!” she cried. “Dust on every stair and crumbs in every room! I never heard the like!”"   # SPEC: CR-11 Adelia's wrath
+new "Slim Robinson was not among them. He was at work in the grocery, and it was his father who was under suspicion. The newcomers went at the search as if it were a game; the Pardy boys, who had been at it since breakfast, went at it grimly."   # SPEC: CR-20 Slim's absence; the boys grim
+P49
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  cut " when the search was over,"   # SEAM: the gang's arrival now sits between the old tower and this line
+P50
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P51
+P52
+P53
+P54
+P55
+P56
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "may have had a hand" => "might have had a hand"   # FIX: CR-16 tense
+P57
+P58
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P59
+P60
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "by that time Adelia" => "by that time the gang were dusty to the eyebrows and Chet’s sandwiches were long gone, Adelia"   # SPEC: CR-20 the gang in the sundown tableau
+  swap "As for the boys," => "As for the Pardy boys,"   # SEAM: the gang is in the tableau too
+P61
+P62

@@ -1,0 +1,84 @@
+# Ch24 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch24.edits 10-draft/ch24.md
+title Ch 24 · The Last of the Tower Case
+src 24
+
+P2
+P3
+  swap "of the theft, and went" => "of the theft, and, now that he was free and back at his post at Tower Mansion, went"   # SPEC: CR-16 K-19 Robinson freed
+P4
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P5
+P6
+P7
+P8
+  swap "A mighty nice start" => "What’s left after we pay the Bayport band will be a mighty nice start"   # SPEC: R1-2 (CR-32) the band paid out of the reward (a:FR1-10)
+P9
+P10
+P11
+P12
+P13
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  add "Frank and Joe had asked her whether it might be the Robinsons’ party, in honor of their good name, and she had declared, shrilly, that it was exactly what she had meant it to be."   # SPEC: CR-14 VOW paid. SPEC: R1-2 (CR-32) the boys asked Adelia to make it the Robinsons'
+P14
+  swap "So Slim Robinson, Chet" => "So Slim Robinson, the guest of honor, and Chet"   # SPEC: R-1 (CR-27) Slim named the guest of honor (A3-12)
+  add "Mr. and Mrs. Robinson and the twins had been invited as well, for it was their party, and so had Callie Shaw and Iola Morton. This was the real one, and Callie had waited for it."   # SPEC: R1-2 (CR-32) the whole family, Callie and Iola (a:FR1-15, b:FR1-13, b:FR1-22); answers Callie's "until the real one" (Ch13)
+new "Frank and Joe heard the band before they reached the gates. On the lawn between the two towers the Bayport band was playing a march, loud enough to be heard all over the city. It had been paid for out of the reward. Joe had once wanted a brass band on every corner of Bayport, but one would have to do."   # SPEC: R1-2 (CR-32) the band on the lawn, out of the reward; Joe's "brass band" (Ch10)
+P15
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P16
+P17
+  swap "prepared for the boys" => "prepared for them all"   # SPEC: R1-2 (CR-32) the table is the whole party's
+P18
+# FIX: R3-4 (CR-45) a:FR3-17, the next line: "The picnic had come first, and then the Tower affair" became the plain reason: the robbery broke the afternoon the roadster came home (Ch4: the lanterns hang "till it comes home")
+new "From the ceiling hung Chet Morton’s paper lanterns, the very ones that had hung unlit in his barn since the day his roadster was stolen. The roadster had come home from the picnic on the same afternoon the Tower robbery broke, and Chet had saved them for a party worth them. Tonight every one of them was lit. In the middle of the table was the place of honor for Slim, with places beside it for his father and mother and the twins."   # SPEC: R1-2 (CR-32) Chet's lanterns (Ch4, b:FR1-4); the Robinsons at the table from the start. SPEC: R2-6 (CR-44) a:FR2-6, why the lanterns waited past the roadster's homecoming (Ch6's picnic); Ch4 stays
+new "Mrs. Robinson stopped beside Callie on the way to her place. “You brought us our first party, Callie, a cake and a pound of coffee,” she said. “I shan’t forget it.”"   # SPEC: R2-4 (CR-42) a:FR2-18, b:FR2-20: Mrs. Robinson's beat, Ch13's housewarming gifts
+new "“That was only something small,” said Callie."   # SPEC: R2-4 (CR-42) a:FR2-17, b:FR2-21: Callie's Ch13 words
+new "“And this is the real one,” said Frank. “We kept you waiting long enough for it.”"   # SPEC: R2-4 (CR-42) a:FR2-17, b:FR2-21: Frank answers Ch13's "until the real one"
+P19
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P20
+P21
+  swap "the Hardy boys and their chums" => "the Pardy boys and their guests"   # STYLE: the family is Pardy (CR-6). SPEC: R2-4 (CR-42) a:FR2-18, the Robinsons and Callie are at the table
+  swap "the last boy sank back in his chair" => "the last guest sank back"   # SPEC: R2-4 (CR-42) a:FR2-18, the Robinsons and Callie are at the table
+P22
+P23
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P34
+P35
+P36
+P37
+P38
+P39
+# CUT: R3-3 (CR-45) a:FR3-19 P40, the "weaker" cheers and the hoarseness joke, which landed on the man the party honors
+new "Mr. Robinson, at Slim’s side, half rose and bowed to them, as red as his son. “Thank you, boys,” he said. “A man finds out who his friends are when he is in trouble, and I have found out.”"   # SPEC: R2-4 (CR-42) a:FR2-18, b:FR2-20: the cheers to his face. ADD: R3-3 (CR-45) a:FR3-19 Mr. Robinson's one spoken line of thanks
+new "Slim looked down at his father, and Mr. Robinson, whose promise it was, nodded to him to tell it."   # SPEC: R2-4 (CR-42) b:FR2-20: the promise is Mr. Robinson's to release; Slim keeps Dixon's speech
+P41
+P42
+P43
+P44
+  swap "And when my Dad" => "He’s paid them both now, and Dad is free to tell it. And when my Dad"   # SPEC: CR-16 K-3 the promise is done
+  swap "paid Dad, so he made" => "paid Dad. He was a sick man with a family, and a lawsuit would have ruined them all. So he made"   # SPEC: R1-7 (CR-37) the promise costs Robinson something admirable (b:FR1-28)
+new "“A Pardy keeps his promises, too,” Joe whispered to his brother. Frank looked down the long table at Slim and grinned."   # SPEC: CR-14 VOW paid, answers Ch8's "That’s a promise"
+P45
+  swap "The boys looked" => "The other boys looked"   # FIX: A3-13 (CR-30) the gang, not the brothers who just whispered
+# SPEC: R1-2 (CR-32) supersedes CR-27: the Robinsons no longer come in with Hurd; they have been at the table from the start
+P47   # CUT: CR-14 P46, the series advertisement
+P48
+P49
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P50
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P51
+P52
+new "Out on the lawn the band struck up again, and above it every window in the two towers was lit, so that all Bayport could see that Tower Mansion was having a party at last."   # SPEC: R1-2 (CR-32) the pun line goes (b:FR1-29); one image after Dixon's exchange: the lit towers and the band. "At last" answers Ch7's "no party since the Major’s day"

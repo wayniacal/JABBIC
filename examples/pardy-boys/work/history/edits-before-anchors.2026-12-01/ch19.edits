@@ -1,0 +1,92 @@
+# Ch19 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch19.edits 10-draft/ch19.md
+title Ch 19 · The Mystery Deepens
+src 19
+
+P2
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P3
+# CUT: CR-15 recap, P4–P7 (the search retold to Fenton)
+P8
+new "“And there wasn’t a footprint in the dust of either tower,” Joe put in."   # FIX: R2-1 (CR-39) a:FR2-11, b:FR2-12, Fenton hears the dust before he weighs it (P4–P6 stay cut as recap, CR-15)
+# CUT: CR-15 recap, P9–P10
+P11
+P12
+P13
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P14
+P15
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "It does look rather bad,”" => "It will look rather bad to the chief,”"   # FIX: R2-1 (CR-39) a:FR2-11, the case against Robinson is Collig's and Applegate's, not Fenton's (Shared facts)
+P16
+P17
+  swap "either. But sometimes," => "either. If no one has walked in the dust of either tower, then Robinson never went in after the stuff. But Collig will say that sometimes,"   # FIX: R2-1 (CR-39) a:FR2-11, b:FR2-12, Fenton takes the dust point; the doubt becomes the chief's (Shared facts)
+  swap "gives in. I’d hate to believe that of Robinson, but if" => "gives in, and if"   # FIX: R2-1 (CR-39) the doubt is not Fenton's own
+  swap "tower I’ll have to admit" => "tower, Applegate will say"   # FIX: R2-1 (CR-39) what Applegate will say, not what Fenton thinks
+  swap "mixed up in it.”" => "mixed up in it. Dust won’t convince either of them, or a jury. Only the stuff itself will do that. If Jackley hid it in the tower, it is somewhere a man could reach without walking across the floor, and we must find it.”"   # FIX: R2-1 (CR-39) a:FR2-11, b:FR2-12, why search on: a hiding place that needs no walking (CR-24's "where nobody walks", Ch18)
+P18
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P19
+P20
+  swap "in weeks. Why," => "in weeks,” said Joe. “Why,"   # FIX: CR-16 K-21 the line is Joe's; the tag says so
+  swap "in weeks," => "in months,"   # FIX: A3-3, K2-14 (CR-30) weeks would let Jackley in; Ch17 says a year
+P21
+P22
+P23
+P24
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P25
+P26
+# CUT: CR-15 P27–P28, Riley's run-up
+P29
+P30
+P31
+P32
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  cut " It was not long before" .. "a false confession."   # CUT: CR-15 the rumor told twice; P33 carries it
+P33
+P34
+P35
+# CUT: CR-15 P36
+P37
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P38
+  swap "as soon as Collig had told him" => "as soon as Riley had told him"   # FIX: CR-16 K-21 Riley carried the tale (P32)
+P39
+P40
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P41
+P42
+P43
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P44
+P45
+P46
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P47
+# CUT: R1-4 (CR-34) P48, the old tower's empty result; P49 says it
+new "Toward noon there was a clatter of feet on the drive, and the Pardy boys’ chums arrived, unasked. Chet Morton carried a basket of sandwiches, and behind him came Biff Hooper, Jerry Gilroy, Phil Cohen and Tony Prito, with their sleeves already rolled up. The whole city had been laughing at the Pardys, and this was the gang’s answer."   # SPEC: CR-11, CR-20 the gang volunteers. FIX: R1-5 (CR-35) "Toward noon" again: the search is the Sunday, undoing A3-4's "After school"
+new "“We heard there was a hunt on,” said Chet, setting down the basket. “We want to be in on it.”"   # SPEC: CR-20 the gang volunteers
+new "Fenton Pardy looked at the eager faces and put them to work. Hurd Applegate raised no objection, for the more hands the better, he said. But Adelia Applegate met the newcomers in the hall, and her wrath grew visibly."   # SPEC: CR-11 Adelia's wrath
+new "“A pack of boys tramping through my house!” she cried. “Dust on every stair and crumbs in every room! I never heard the like!”"   # SPEC: CR-11 Adelia's wrath. FIX: A3-5 (CR-30) "A houseful of boys" became "A pack of boys": one "house"
+new "Slim Robinson was not among them. He had told Chet that he would not set foot in Tower Mansion while his father was under suspicion there. The newcomers went at the search as if it were a game; the Pardy boys, who had been at it since breakfast, went at it grimly."   # SPEC: CR-20 Slim's absence; the boys grim. FIX: R1-5 (CR-35) a Sunday, so no grocery: Slim stays away by his own choice, the one reason
+P49
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  cut " when the search was over,"   # SEAM: the gang's arrival now sits between the old tower and this line
+P50
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+# CUT: R1-4 (CR-34) P51–P54, the "hoax" quarrel again (P42–P44 had it); P55 carries the point
+P55
+  swap "Robinson?”" => "Robinson?” he demanded."   # SEAM: R1-4 (CR-34) the cut took the speaker's lines before it
+P56
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  cut " In spite of his knowledge" .. "affair after all."   # CUT: R2-1 (CR-39) a:FR2-11, b:FR2-12, Fenton no longer suspects Robinson (replaces CR-16's tense fix, whose words go with it)
+# CUT: R1-4 (CR-34) P57, the chief's theory again (P43)
+P58
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+# CUT: R1-4 (CR-34) P59, the grounds searched; P60's "until sundown" covers it
+P60
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  pre "By then the gang were dusty to the eyebrows and Chet’s sandwiches were long gone."   # SPEC: CR-20 the gang in the sundown tableau. FIX: A3-7 (CR-30) its own sentence, so Dixon's list stands
+  swap "As for the boys," => "As for the Pardy boys,"   # SEAM: the gang is in the tableau too
+P61
+P62

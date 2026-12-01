@@ -1,0 +1,40 @@
+# The Bardy Boys' own vocabulary (JABBIC 0.5): terms this cover needed that the core lacks.
+# Check: python3 -I ~/src/JABBIC/tools/vocab.py check examples/bardy-boys
+
+[prefix.LB]
+label = "lecture budget"
+definition = "A block of exposition or recap, with its paragraphs, word count and what it restates. Used in 06-pacing-map.md; Alongside Night declares it too, so it's a candidate for core."
+layer = "evaluative"
+
+# The bard rule's own words: how often the cover says them, against the source.
+[habit.song-talk]
+label = "song talk"
+definition = "The cover's bard vocabulary: song, ballad, verse, sing, ukulele. Counts how loud the bard rule is in kept, mixed and new text."
+pattern = '\b(songs?|ballads?|verses?|sing|sang|sung|singing|ukulele|uke)\b'
+
+[habit.bardy]
+label = '"Bardy"'
+definition = "The town's nickname for the boys."
+pattern = '\bBardy\b'
+
+# Dixon's own tics, for the habit ledger.
+[habit.chums]
+label = '"chums" and "lads"'
+definition = "Dixon's words for boys."
+pattern = '\b(chums?|lads?)\b'
+
+[habit.ill-say]
+label = '"I’ll say"'
+definition = "Dixon's boys' all-purpose agreement."
+pattern = "I[’']ll say"
+
+# The tone scan (CR-14, CR-16): tags the cover set out to remove.
+[habit.ethnic-tag]
+label = "ethnic tags and dialect"
+definition = "A character tagged by origin, or given eye dialect for a laugh (Rocco's stage Italian, the Black Hand, 'wild Indians', 'pretty white')."
+pattern = '\b(Italian|Black Hand\w*|Indians?|Oi|da|t’ink|pretty white)\b'
+
+[habit.spinster]
+label = "spinster jokes"
+definition = "Jokes at Adelia Applegate's age, dye and looks."
+pattern = '\b(maiden lady|uncertain years|dyed|missionary|tartar|broomstick)\b'

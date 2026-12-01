@@ -1,0 +1,19 @@
+{
+"delete|You've been pretty white to me all through this —|": 7,
+"insert||The biggest party Bayport ever saw is spoken for already , and it's the Robinsons ' , money or no money .": 3,
+"insert||Think of the party a thousand dollars would throw ! A brass band on every corner of Bayport !": 2,
+"para|\" A thousand dollars ! \"": 17,
+"para|X : An Important Discovery": 16,
+"replace|Hardy|Pardy": 1,
+"replace|Hardy|Pardy#10": 14,
+"replace|Hardy|Pardy#11": 15,
+"replace|Hardy|Pardy#2": 4,
+"replace|Hardy|Pardy#3": 5,
+"replace|Hardy|Pardy#4": 6,
+"replace|Hardy|Pardy#5": 8,
+"replace|Hardy|Pardy#6": 9,
+"replace|Hardy|Pardy#7": 10,
+"replace|Hardy|Pardy#8": 11,
+"replace|Hardy|Pardy#9": 13,
+"replace|study|library": 12
+}

@@ -1,0 +1,15 @@
+{
+"delete|\" I know every wig that goes out of my shop . I give ' em all my pers'nal attention . Morley got the wig — and he got another like it a month ago . I remember . \"|": 3,
+"delete|\" ¶ \" Why would he do that ? \" asked Mr . Hardy . ¶ Kauffman shrugged his shoulders . ¶ \" Ain't none of my business . Lots of actors keep a double set of wigs .|": 2,
+"delete|About two years old , isn't it ? \" prompted the manager . ¶ \" Not quite . Year'n a half , I'd say .|": 1,
+"para|\" A long time . But still — \"": 11,
+"para|\" Exactly . If an actor wants a wig of some special nature , we do our best to please him . We only make the wigs to order . \"": 8,
+"para|\" I'll do the best I can . \"": 12,
+"para|\" It may be difficult . This wig is not new . In fact , I would say it was turned out about two years ago . \"": 10,
+"para|\" Kauffman is right , \" put in the manager . \" Morley has a very good account with us . If Kauffman says he remembers the wig , it must be so . \"": 13,
+"para|\" The very reason I thought it would be easier to trace this , \" replied Mr . Hardy . \" If you turned out thousands of them every year it might be more difficult . You sell to an exclusive theatrical trade , I believe . \"": 7,
+"para|\" Then you will probably have a record of this one . \"": 9,
+"para|\" We are not , as you know , a wig - making firm , \" he said . \" That is , the wig department is a very small side line with us . \"": 6,
+"para|The manager picked it up . He inspected it carefully and frowned .": 5,
+"replace|a couple of|some": 4
+}

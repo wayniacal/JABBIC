@@ -1,0 +1,84 @@
+# Ch16 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch16.edits 10-draft/ch16.md
+title Ch 16 · A Confession
+src 16
+
+P2
+  swap "on the counter of the fruit stand." => "on the top step."   # SPEC: CR-12 the station steps, not the fruit stand
+P3
+P4
+P5
+P6
+P7
+  swap "that a bomb" .. "Rocco’s fruit stand" => "that the chief had been given a bomb"   # SPEC: CR-12, CR-21 Rocco goes
+# P8 cut: Rocco's line (CR-21); a bystander says it.
+new "“Maybe it’ll blow him all to bits!” suggested a voice in the crowd fearfully."   # SPEC: CR-21 Rocco's line given to the crowd
+P9
+P10
+P11
+  swap "hunted around the fruit stand until" => "hunted around until"   # SEAM: CR-21 the fruit stand goes
+  swap "went back to the fruit stand," => "went back to the steps,"   # SPEC: CR-12 the station steps, not the fruit stand
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+new "In the bottom of the sodden box lay an unsigned card. Smuff read it out before he thought. The clock, it said, was the gift of the Citizens of Bayport, so the chief would never be late again."   # SPEC: CR-12 the card
+P19
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "had been duped" => "had frightened themselves"   # FIX: A2-9 (CR-28) nobody tricked them; the scare was Smuff's own
+  add "Biff Hooper clapped the dripping Con Riley on the back and declared him the bravest man in Bayport."   # FIX: A2-7 (CR-28) the joke stays off the constable
+P20
+P21
+  add "Inside, the chief and Smuff spent the evening arguing over whose fault it was, and forgot the hospital altogether."   # FIX: CR-16 K-11 why no later train; FIX: A2-10, K2-3 (CR-28) the chief and Smuff, not the crowd, and no hunt for the sender (Shared facts)
+  add "The chief had his suspicions of a certain kazoo band, but a man cannot very well arrest a band for giving him a present."   # FIX: R2-5 (CR-43) a:FR2-10, the fallout: he suspects the gang and can't act (still no hunt, CR-28)
+P22
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P23
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "next morning he" => "next morning, which was a Saturday, he"   # FIX: R1-5 (CR-35), a:FR1-21 and b:FR1-20, no school for the tower searches of Ch17–19 (Shared facts)
+P24
+  swap "Mrs. Hardy" => "Mrs. Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P25
+P26
+P27
+P28
+P29
+P30
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P31
+P32
+P33
+P34
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P35
+P36
+P37
+P38
+P39
+P40
+  cut " But he said" .. "the old tower."   # CUT: CR-15 the dying words told again
+P41
+P42
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P43
+# P44 cut: CR-15 the dying words a third time.
+P45
+  cut "Probably he didn’t hide it very carefully. "   # CUT: CR-15 recap
+P46
+P47
+P48
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P49
+P50
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P51
+P52
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P53
+P54
+P55
+P56
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)

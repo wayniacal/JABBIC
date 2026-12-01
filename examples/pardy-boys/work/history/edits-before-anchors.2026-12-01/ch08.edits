@@ -1,0 +1,75 @@
+# Ch8 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch08.edits 10-draft/ch08.md
+title Ch 08 · The Arrest
+src 8
+
+P2
+P3
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P35
+P36
+P37
+  cut ", but I wasn’t sure"   # CUT: a:FR1-7, b:FR1-7 (CR-38) Applegate has been sure since Ch7
+P38
+P39
+P40
+P41
+P42
+P43
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P44
+P45
+P46
+P47
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P48
+P49
+P50
+P51
+P52
+  # MOVE: R-3 (CR-29) the hats now come off in Ch7, when Applegate names Robinson; CR-9's swap here is gone
+P53
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P54
+P55
+P56
+P57
+P58
+P59
+new "Outside, the shadows of the two towers lay long across the lawn. Joe pulled a crumpled paper hat out of his pocket, looked at it, and put it back again."   # SPEC: CR-9 the vow (VOW plant; _style.md §3 calibration)
+new "“That’s the first party I ever saw go flat all at once,” he said."   # SPEC: CR-9 the vow (VOW plant; _style.md §3 calibration)
+new "“It isn’t over,” said Frank. “It’s only put off. The day Mr. Robinson is cleared, Slim and his mother and the twins are going to have the biggest party Bayport ever saw.”"   # SPEC: CR-9 the vow (VOW plant; _style.md §3 calibration)
+new "“That’s a promise,” declared Joe."   # SPEC: CR-9 the vow (VOW plant; _style.md §3 calibration)
+new "They shook hands on it, solemnly, there on the driveway of Tower Mansion."   # SPEC: CR-9 the vow (VOW plant; _style.md §3 calibration)

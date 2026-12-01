@@ -1,0 +1,58 @@
+# Ch1 edit script (step 7, the model chapter). Spec: 09-spec/ch01.md.
+# Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch01.edits 10-draft/ch01.md
+title Ch 01 · The Speed Demon
+src 1
+
+# Beats 1-4: the cold open, the ride, the boys, the family
+P1
+P2
+  swap "detectives when we grow up.”" => "detectives when we grow up, and not just a pair of song-makers.”"   # FIX: R1-9 (CR-36) the first line sells the bards
+P3
+P4
+P5
+P6
+P7
+new "Bayport knew them better as the Bardy boys. Chet Morton had given them the name, for there was hardly a fire at the docks or a ball game at the high school that one or the other of them did not turn into a song within the week. Joe made up the quick, comic ones on the spot and sang them to a ukulele, which rode this morning on the carrier of his motorcycle. Frank wrote the long ballads, slowly, in a small black notebook he called his ballad book."   # SPEC: CR-10 the nickname, Joe's ukulele, Frank's ballad book (_style.md §4)
+
+# Beats 5-7: the ambition, Mother, the forgery case
+P8
+P9
+P10
+  swap "and the other a lawyer.”" => "and the other a lawyer, and neither of us a ballad singer.”"   # SPEC: CR-10 Mother wants no ballad singers
+P11
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+new "“And our song about the slick bookkeeper got sung all over Bayport for a month,” said Joe. “Even Dad hummed it.”"   # SPEC: CR-10 the forgery case was also their song (mentioned, not quoted)
+new "“We only sang it after it was finished,” said Frank. “We couldn’t sing the end of it till the fellow confessed. A ballad has to be true, and you can’t sing the last verse till you know how it ends.”"   # SPEC: CR-11 the rule, decided wording (_threads.md §2); FIX: CP1-1 (CR-33) "We only sang it after"
+
+# Beat 8: a real case now
+P21
+P22
+P23
+
+# Beats 9-11: the road, the car (CR-23: Dixon's words)
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+P39
+P40
+P41

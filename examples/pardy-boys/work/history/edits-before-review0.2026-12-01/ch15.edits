@@ -1,0 +1,86 @@
+# Ch15 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch15.edits 10-draft/ch15.md
+title Ch 15 · The Chief Gets a Bomb
+src 15
+
+P2
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P3
+P4
+P5
+P6
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P7
+P8
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P9
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P10
+P11
+  swap "“What’s the mattah?”" => "“What’s the matter?”"   # FIX: CR-21 Tony's accent
+  swap "prosperous Italian building contractor, but he had" .. "to his companions." => "prosperous building contractor."   # FIX: CR-21 Tony's accent note
+  cut ", however, and laughed as much at his own errors as anyone else did"   # SEAM: CR-21 joins the cut
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+# P25 cut: CR-12 the ideas trimmed (Chet's fight). P26-P31, P33-P34 cut: the Black Hand and the bomb (CR-5, CR-12, CR-21).
+new "“We can’t lay hands on the chief’s watch,” said Frank slowly, “but we might lay hands on the chief. Did any of you fellows ever know Chief Collig to leave a story unfinished?”"   # SPEC: CR-12 the plan
+new "“Only once,” said Joe. “That was the day you broke in on him at the police station. He had just got to a case he had in the winter of nineteen-twelve.”"   # SPEC: CR-12 the plan (pays Ch4's plant)
+new "“Or was it nineteen-eleven?” said Frank, and the boys grinned. “Give him a crowd, and three cheers, and a present on his own front steps, and he’ll make a speech if every train in the State is waiting for him. We’ll give him a testimonial, fellows. At the police station door, at half past six.”"   # SPEC: CR-12 the plan
+new "The idea was received with a whoop. Tony Prito, who could letter a sign as neatly as any of his father’s painters, was to make a banner. Jerry Gilroy was to get up a band. Biff Hooper, who had the loudest voice in the school, was to lead the cheers, and Phil Cohen was to carry the present."   # SPEC: CR-20 the gang's work
+new "“What present?” asked Biff."   # SPEC: CR-12 the plan
+P32
+  swap "I’ll get a bomb. I’ll guarantee to keep the chief in town." => "I know the very thing."   # SPEC: CR-12 the present, not a bomb (no scare planned)
+P35
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P36
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P37
+new "Tony spread an old sheet on the floor and lettered across it in red paint, in capitals a foot high, “BAYPORT’S GREATEST DETECTIVE.” Jerry dug a dozen kazoos out of the Pardy boys’ box of party things. Frank gave the shining object a few turns, held it to his ear, and nodded with satisfaction."   # SPEC: CR-12 the barn
+P38
+  swap "the shining object was placed." => "the shining object was placed, with a card that nobody signed."   # SPEC: CR-12 the unsigned card
+  swap "carefully wrapped up," => "carefully wrapped up and labeled “From the Citizens of Bayport,”"   # SPEC: CR-12 the label
+  swap "Tony carrying" => "Phil carrying"   # SPEC: CR-20 Phil carries the present
+# P39-P45 cut: Rocco and the Black Hand (CR-5, CR-12, CR-21).
+P46
+  swap "Phil Cohen, who had remained" .. "of a nearby building." => "the gang drew up before the steps of the police station."   # SEAM: CR-12 into the testimonial
+new "Jerry Gilroy raised his kazoo, and the band struck up a march. It was not a large band, but it made up in noise what it lacked in practice. Tony and Biff held the banner aloft at the foot of the steps. Bayport had never been known to pass a band, and in less than five minutes a crowd had gathered in front of the police station."   # SPEC: CR-12 the testimonial
+new "Then the door opened, and Chief Collig and Detective Smuff came out to see what the commotion was about. They had not meant to start for the train quite so soon, but the chief could never hear a crowd without wishing to say a word to it."   # SPEC: CR-12 the testimonial (SG-5)
+new "“Three cheers for Chief Collig!” roared Biff Hooper, and the crowd, which did not know what the occasion was but was willing to cheer anybody, gave them with a will. Detective Smuff, who had read the banner and taken it for himself, looked hurt."   # SPEC: CR-12 the testimonial
+new "Phil Cohen marched up the steps and handed the chief the package. “From the Citizens of Bayport,” he said, and marched down again before anyone could ask him which citizens he meant."   # SPEC: CR-12 the present (SG-4)
+new "Chief Collig turned very red with pleasure. He read the label twice, set the box down on the top step beside him, and cleared his throat."   # SPEC: CR-12 the testimonial
+new "“Citizens of Bayport,” he began, “this here is a surprise. I ain’t a man for speeches. But when a man has been doin’ his duty without fear or favor, and the citizens see fit to recognize it, that man has got to say a few words. Now, I remember a case I had in the winter of nineteen-twelve. Or was it nineteen-eleven?”"   # SPEC: CR-12 the speech (pays Ch4's plant)
+new "It was nineteen-twelve, as it turned out, and the case reminded the chief of another, in nineteen-nine, which had been solved, he said, entirely by himself, and that one reminded him of a third. Each time he paused for breath the band played a few bars of salute, the crowd applauded, and the chief, much gratified, began again. The boys of the gang kept perfectly straight faces. Chet Morton, in the front row, listened with his mouth a little open and his cap over his heart, as though every word were precious to him."   # SPEC: CR-12 the speech
+new "At ten minutes to seven Detective Smuff, watch in hand, plucked at his superior’s sleeve. “Chief,” he whispered, “the train—”"   # SPEC: CR-12 the speech
+new "“There’s trains every day, Smuff,” said the chief, with dignity. “A testimonial don’t come but once.” And he went on to the robbery at the feed store in nineteen-fourteen."   # SPEC: CR-12 the speech
+new "At last the chief stopped for a deep breath, and in the pause, as the band happened not to be playing, Detective Smuff, who stood nearest the box, heard a sound. From the inside of the package came a steady tick-tock, tick-tock."   # SPEC: CR-12 the ticking
+new "Smuff went white. He backed down two steps at once. “Chief!” he yelled. “Get away from it! It’s a bomb!”"   # SPEC: CR-12 the ticking (the scare is Smuff's own)
+new "The crowd fell back in a hurry. The gang looked at one another, and said nothing at all."   # SPEC: CR-12 the ticking
+P62
+# P63-P64 cut: the "Black Handers" and Rocco (CR-21).
+P65
+  swap "followed Rocco to the corner." => "retreated across the street to the corner."   # SPEC: CR-12 the station steps, not the fruit stand
+  swap "fruit stand, with the package on the counter." => "station steps, with the package on the top step."   # SPEC: CR-12 the station steps, not the fruit stand
+P66
+P68
+  swap "“Must be a bomb, all right,” said Smuff. “" => "“Just like a clock,” said Smuff. “Must be a bomb, all right. "   # SPEC: CR-21 P67's dialect goes; Smuff answers
+P69
+P70
+P71
+P72
+P73
+P74
+  swap "on the fruit stand counter, while Rocco danced with impatience." => "on the top step."   # SPEC: CR-12, CR-21 Rocco and the fruit stand go
+P75
+P76
+P77
+P78

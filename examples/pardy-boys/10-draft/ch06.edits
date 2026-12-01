@@ -1,0 +1,71 @@
+# Ch6 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch06.edits 10-draft/ch06.md
+title Ch 06 · Tire Tracks
+src 6
+
+P2
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P3
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  add "Frank carried their portable phonograph, and Joe a box of records and a bag of paper hats."   # SPEC: CR-17 the picnic party (first sight of the phonograph and hats)
+P4
+P5
+P6
+P7
+P8
+  cut " Where are we going?"   # SEAM: CR-16 Willow Grove was fixed in Ch5
+  swap "Everybody’s here." => "Everybody but Slim."   # FIX: A1-8 (CR-30) the party counts heads; sets up Ch7's "The reason was now evident."
+P10
+  swap "All those in favor say" => "All those in favor of Willow Grove say"   # SEAM: A1-9 (CR-30) the vote needs its question back
+P11
+P12
+P13
+P14
+P15
+  cut " like wild Indians"   # FIX: CR-21
+new "This was no ordinary picnic. In the Pardy boys’ opinion it was a party, and its guest of honor was Chet, who had been glum all week without his roadster. After the first swim Frank set the phonograph on a stump and wound it up, and Joe passed round the paper hats; nobody was allowed to refuse one. When a scratchy record of the Charleston went on, two of the boys danced it on the grass, with more vigor than skill. By the time Mrs. Pardy’s sandwiches and cake came out, with everything the others had brought, Chet was laughing as loudly as any of them."   # SPEC: CR-17 the picnic is a party; FIX: A1-10 (CR-30) drop "For"; A1-11 (CR-30) the games and race are Dixon's to tell next
+P16
+  cut "The day passed" .. "of such days. "   # SEAM: CR-17 the new paragraph made the day unusual
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P37
+P38
+P39
+P40
+P41
+P42
+P43
+P44
+P45
+P46
+P47
+P48
+P49
+new "“We said we’d give you a bigger party the day the roadster comes home,” said Frank. “This is the day!”"   # SPEC: CR-17 the barn-party promise paid; FIX: A1-12 (CR-30) split so the line stays Frank's
+new "Chet answered with a whoop."   # SPEC: CR-17; FIX: A1-12 (CR-30) its own paragraph
+P50
+  swap "He clamored" => "He clambered"   # FIX: CR-16 clamored → clambered
+P51
+  swap "In this manner the triumphal" => "Somebody held the phonograph on his knees and kept it playing, and every boy wore a paper hat. In this manner the triumphal"   # SPEC: CR-17 the welcome-home parade
+P52
+P53
+P54

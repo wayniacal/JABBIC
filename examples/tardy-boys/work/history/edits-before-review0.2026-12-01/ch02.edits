@@ -1,0 +1,73 @@
+# Ch2 edit script. Spec: 09-spec/ch02.md. Drafter A (LA-2, CR-15, CR-8).
+title Ch 02 · The Stolen Roadster
+src 2
+
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+P14
+P15
+  swap "had given to him, and then" => "had given to him, with an apology to the lawyer’s clerk for being twenty minutes late, and then"   # SPEC: the papers delivered late (CR-15, CR-14) (new text)
+P16
+  swap "“It’s too early" .. "visit Chet Morton?”" => "“We told Chet Morton we’d be out at his place by eleven for a ride in his roadster,” he said to Joe. “We’ll be late for that, too, unless we hurry.”"   # SPEC: the promise to Chet, already slipping (CR-15) (new text)
+P17
+  swap "“Good idea,” agreed Joe." => "“Let’s go, then,” agreed Joe."   # SEAM: answers the promise, not a suggestion (CR-15) (new text)
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+  swap "I’m glad we found him at home." => "We’re so late I was afraid he’d given us up."   # SPEC: Chet stayed because he was waiting for them (CR-15) (new text)
+P29
+  swap "“It is strange,” Joe agreed." => "“He promised to wait for us,” said Joe."   # SPEC: Joe's half of the swap (CR-15) (new text)
+P30
+P31
+P32
+P33
+  swap "You’re just in time" => "You’re late"   # SPEC: _style.md §4 calibration (CR-15)
+P34
+P35
+P36
+P37
+P38
+new "“If you fellows had come when you said, the three of us would have been out on the road in her,” Chet went on, “and he’d have found nothing but an empty garage.”"   # SPEC: the cost (CR-15, CR-8) (new text)
+new "Frank flushed. He had no excuse to offer, and he did not try to make one. “You’re right, Chet,” he said. “We’re sorry.”"   # SPEC: taken without excuse; it stings (CR-15, CR-4) (new text)
+P39
+P40
+P41
+P42
+P43
+P44
+P45
+P46
+P47
+P48
+P49
+P50
+P51
+P52
+P53
+P54
+P55
+P56
+P57
+P58
+P59
+P60
+P61

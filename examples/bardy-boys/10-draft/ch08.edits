@@ -1,0 +1,70 @@
+# Ch8 edit script (step 7). Spec: 09-spec/ch08.md.
+# Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch08.edits 10-draft/ch08.md
+title Ch 08 · The Arrest
+src 8
+
+# Beats 08.1-08.3: Slim and the combination slip
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+
+# The interrogation through the door (CR-23 spirit: every line kept)
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+P39
+P40
+P41
+P42
+P43
+P44
+P45
+P46
+
+# The hallway; the Robinsons' rooms
+P47
+  swap "an abrupt and tragic turn." => "an abrupt and tragic turn. Frank found that he had every word of it by heart."   # SPEC: CR-1 / B-L4 Frank keeps the exact words; FIX: CP1-6 (CR-33) ends at "by heart."
+P48
+P49
+P50
+P51
+P52
+P53
+P54
+P55
+P56
+P57
+P58
+P59

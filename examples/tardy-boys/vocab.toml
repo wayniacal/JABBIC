@@ -1,0 +1,37 @@
+# The Tardy Boys' own vocabulary (JABBIC 0.5): terms this cover needed that the core lacks.
+# Core terms: ~/src/JABBIC/spec/vocab.toml. Check: python3 -I ~/src/JABBIC/tools/vocab.py check .
+
+[prefix.LB]
+label = "lecture budget"
+definition = "A block of exposition, with its paragraph span, word count and whether the story needs it (06-pacing-map.md). Alongside Night declares it too; a candidate for core."
+layer = "evaluative"
+
+[prefix.LA]
+label = "late arrival"
+definition = "A point where the cover makes the boys arrive late, with what it costs or finds (08-r1-pass.md)."
+layer = "prescriptive"
+
+[habit.late]
+label = "lateness words"
+definition = "Late, early, on time, in time, too late: the cover's subject, counted in source, kept and new text."
+pattern = '\b([Ll]ate|[Ee]arly|on time|in time|too late)\b'
+
+[habit.tardy]
+label = '"Tardy"'
+definition = "The nickname; dialogue only (CR-13), six to eight uses."
+pattern = '\bTardy\b'
+
+[habit.oh-boy]
+label = "Dixon's boy-talk"
+definition = "Oh boy, I'll say, You bet, Gee: the boys' slang, as a check that new dialogue matches it."
+pattern = "\\b(Oh,? boy|I[’']ll say|You bet|Gee)\\b"
+
+[habit.lads]
+label = '"lads" and "chums"'
+definition = "Dixon's narrator's words for the boys."
+pattern = '\b(lads?|chums?)\b'
+
+[habit.dialect]
+label = "ethnic dialect and tags"
+definition = "The dated material CR-17 trims: Black Hand, Italian, Dago-style eye dialect (da, dat, mebbe, blowa)."
+pattern = '\b(Black Hand|Italian|[Mm]ebbe|blowa|da bits)\b'

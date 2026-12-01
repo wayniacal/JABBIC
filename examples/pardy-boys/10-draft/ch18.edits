@@ -1,0 +1,71 @@
+# Ch18 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch18.edits 10-draft/ch18.md
+title Ch 18 · The New Tower
+src 18
+
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+  swap "a railroad handcar" => "a railway gasoline speeder"   # FIX: CR-16 handcar → speeder, as Ch14 P39 has it
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+new "“A search party of three!” Joe whispered to his brother, with a grin."   # SPEC: CR-11 the chapter's one pun
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+P37
+new "At the door of the first room Frank stopped and looked at the floor. The dust lay as smooth as it had in the old tower, without a footprint anywhere. “Nobody has walked in here, either,” he said quietly."   # FIX: CR-24 the new tower's dust
+new "“Never mind the dust,” snapped Hurd Applegate. “He could have tucked the stuff away where nobody walks. We’ll look everywhere.”"   # FIX: CR-24 Applegate insists
+P38
+# CUT: R1-4 (CR-34) P39, the search compressed; P40 shows Applegate's mood
+P40
+  swap "he muttered" => "Hurd Applegate muttered"   # SEAM: R1-4 (CR-34) P39 named him; now the line must
+# CUT: R1-4 (CR-34) P41–P44, the search compressed: the same doubts again
+P45
+# CUT: R1-4 (CR-34) P46, P45 already says the search was in vain
+P47
+  swap "the rear tower" => "the new tower"   # FIX: R3-4 (CR-45) a:FR3-11 the tower is "the new tower" everywhere else
+P48
+P49
+P50
+P51
+P52
+P53
+# CUT: R3-1 (CR-45) b:FR3-15 Joe's "Besides, nobody has walked in the dust of either tower." (A3-2, CR-30) goes: the dust refrain is kept in Ch19 and Ch21; Frank's own line above still keeps CR-24
+P54
+P55
+P56
+P57
+  cut " They realized that" .. "with the theft."   # SPEC: CR-24 with no footprints in either tower the theory isn't probable
+P58
+P59
+P60
+P61
+P62
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)

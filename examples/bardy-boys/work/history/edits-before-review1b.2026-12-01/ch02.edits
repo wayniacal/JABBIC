@@ -1,0 +1,78 @@
+# Ch2 edit script (step 7). Spec: 09-spec/ch02.md.
+# Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch02.edits 10-draft/ch02.md
+title Ch 02 · The Stolen Roadster
+src 2
+
+# Beats 1-3: the near miss and "Road hog!" (CR-23: Dixon's words)
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+P14
+new "Joe had made a verse about the road hog on the way, and Frank would not let him sing it till he had put in the red hair."   # SPEC: CR-9 the lead-in to S-A
+new "“It’s the one thing we’re sure of,” said Frank."   # SPEC: CR-9 Frank insists on the red hair
+new "*Oh, the road hog came a-roaring down*"   # SPEC: CR-9 road-hog verse S-A
+new "*The shore road by the sea,*"   # SPEC: CR-9 road-hog verse S-A
+new "*With a shock of hair as red as flame,*"   # SPEC: CR-9 road-hog verse S-A
+new "*And he never stopped for me!*"   # SPEC: CR-9 road-hog verse S-A
+
+# Beats 4-12: the papers, Chet, the wreck, the stolen roadster
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+P39
+P40
+P41
+P42
+P43
+P44
+P45
+P46
+P47
+P48
+P49
+P50
+P51
+P52
+P53
+P54
+P55
+P56
+P57
+P58
+P59
+
+# Beat 13: the chase begins
+P60
+  cut " There was only" .. "by this time."   # CUT: CR-28 K-9 Chet's gas line
+P61

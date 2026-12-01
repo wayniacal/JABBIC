@@ -1,0 +1,12 @@
+{
+"insert||. Then I'll have something to write under his name in the ballad book": 8,
+"para|\" A thousand dollars ! \"": 3,
+"para|\" I don't know . Dad sure took the wind out of our sails that time , didn't he ? \"": 4,
+"para|\" I'll say he did . But it was just as well . Saved us a lot of trouble . \"": 5,
+"para|\" Looks as if Dad has the inside track on the case , anyway . If any of the jewels are turned in he will be the first to hear of it . What chance have we ? \"": 7,
+"para|\" We might have been going around to all the pawnshops in the city and not getting anywhere . \"": 6,
+"replace|and the police are barred from|can't take": 9,
+"replace|previous evening|day before": 1,
+"replace|their duty to find the thief if they can|his case": 10,
+"replace|white|square": 2
+}

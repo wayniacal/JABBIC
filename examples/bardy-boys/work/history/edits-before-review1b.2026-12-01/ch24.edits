@@ -1,0 +1,79 @@
+# Ch24 edit script (step 7). Spec: 09-spec/ch24.md.
+# Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch24.edits 10-draft/ch24.md
+title Ch 24 · The Last of the Tower Case
+src 24
+
+# Beats 24.1-24.5: the fickle town; the walk up; Adelia's gown; the table
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+P14
+P15
+P16
+P17
+new "Before the others had found their places, Miss Applegate drew Frank and Joe to one side."   # SPEC: CR-20 Adelia's reason (_threads.md §4)
+new "“You two saw my light in the old tower that night,” she said. “Don’t tell me you didn’t. And it never turned up in one of your songs. That’s when I made up my mind you were decent boys.”"   # SPEC: CR-20 she knows; no song; decent boys
+new "The Hardy boys did not know what to say."   # SPEC: CR-20
+
+# Beats 24.6-24.9: the banquet, the cheers, Slim and the $900
+P18
+  pre "Then she turned to the table."   # FIX: CP2-11 (CR-33) SEAM: her aside ends before she speaks to everyone
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+P39
+P40
+P41
+P42
+P43
+P44
+new "“Then there’s nothing left to keep the last verse back,” said Joe."   # SPEC: CR-21; FIX: CP2-13/CC-8 (CR-33) the $900 releases the verse, decided wording (_threads.md §4)
+P45
+  swap "when Hurd Applegate" .. "racket was about" => "when Hurd Applegate came in to see what the racket was about, with Miss Applegate behind him,"   # FIX: CP2-12 (CR-33) Adelia hears her house sung
+new "Then Joe unslung the ukulele he had carried up on its cord, and for the first time the Hardy boys sang the Ballad of Tower Mansion all the way through, from the castle on the hill to the end. This was how it ended:"   # SPEC: CR-21 the first full singing; FIX: CC-9 (CR-33) no "nobody had heard before"
+new "*“I hid it in the old tower,”*"   # SPEC: CR-21 S-G
+new "*Red Jackley said, and died;*"   # SPEC: CR-21 S-G
+new "*But the old tower was a water tank*"   # SPEC: CR-21 S-G
+new "*Down by the railway side.*"   # SPEC: CR-21 S-G
+new "*So Henry Robinson is free,*"   # SPEC: CR-21 S-G
+new "*His name as clean as rain;*"   # SPEC: CR-21 S-G
+new "*And that’s the end of the Tower song*"   # SPEC: CR-21 S-G
+new "*Till we’ve a case again.*"   # SPEC: CR-21 S-G
+new "The chums had heard it only once, but they roared the last lines back at the singers, and went on singing them long after the Hardy boys had stopped."   # SPEC: CR-12 the chums sing it back (SQ-13, CR-31)
+
+# Beat 24.10 (¶46, the series plug) cut: CR-17
+# Beat 24.11: Hurd's speech; the old scout
+P47
+P48
+P49
+  swap "and their chums.”" => "and their chums. And I should like to be in that ballad of yours myself.”"   # SPEC: CR-21 Hurd asks to be in the ballad
+P50
+P51
+P52

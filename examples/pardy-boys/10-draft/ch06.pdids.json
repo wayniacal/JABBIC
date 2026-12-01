@@ -1,0 +1,14 @@
+{
+"delete|The day passed in the usual fashion of such days .|": 6,
+"delete|Where are we going ?|": 4,
+"delete|like wild Indians|": 5,
+"insert||Frank carried their portable phonograph , and Joe a box of records and a bag of paper hats .": 3,
+"insert||Somebody held the phonograph on his knees and kept it playing , and every boy wore a paper hat .": 10,
+"para|\" What do you say to Willow Grove ? \"": 12,
+"para|VI : Tire Tracks": 11,
+"replace|Hardy|Pardy": 1,
+"replace|Hardy|Pardy#2": 2,
+"replace|Hardy|Pardy#3": 7,
+"replace|Hardy|Pardy#4": 8,
+"replace|clamored|clambered": 9
+}

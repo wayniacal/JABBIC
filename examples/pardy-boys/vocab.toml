@@ -1,0 +1,37 @@
+# The Pardy Boys' own vocabulary (JABBIC 0.5): terms this cover needs that the core lacks.
+# Core terms: ~/src/JABBIC/spec/vocab.toml. Check: python3 -I ~/src/JABBIC/tools/vocab.py check .
+
+[habit.party-word]
+label = '"party" and "parties"'
+definition = "The cover's premise word. Counted to see whether the new text leans on it more than the scenes need."
+pattern = '\bpart(y|ies)\b'
+
+[habit.party-pun]
+label = "party puns"
+definition = "The puns the brief allows once a chapter at most (B4): search party, guilty party, party line, crashing a party."
+pattern = '\b(search|guilty|third) party\b|\bparty line\b|\bcrashed (his|Chet’s|the) (own )?(car|party)\b'
+
+[habit.party-prop]
+label = "party props"
+definition = "The cover's party things: phonograph, records, paper hats, kazoos, confetti, lanterns, the banner."
+pattern = '\b(phonograph|paper hats?|kazoos?|confetti|lanterns?|banner)\b'
+
+[habit.ethnic-tag]
+label = "ethnic tags and caricature"
+definition = "The source's ethnic comedy (Rocco, the Black Hand, wild Indians, an accent note) that CR-21 cuts; should be 0 in the cover."
+pattern = '\b(Italian|Black Hand|Blacka|Indians|countrymen|Oi!|mattah)\b'
+
+[habit.dixon-tag]
+label = "Dixon's speech tags"
+definition = "The said-bookisms that make his voice (exclaimed, declared, remarked, retorted, observed); new text should use them about as often as he does."
+pattern = '\b(exclaimed|declared|remarked|retorted|observed|ejaculated)\b'
+
+[habit.drink-tobacco]
+label = "drink and tobacco"
+definition = "Anything the brief bars from the boys' parties (B4); the source's own (Fenton's pipe, the farmhands' plug) is counted too."
+pattern = '\b(beer|wine|whisk(e)?y|liquor|cider|gin|cigar(ette)?s?|pipe|tobacco)\b'
+
+[prefix.LB]
+label = "lecture budget"
+definition = "A block of exposition in the source, with its paragraphs, word count and whether the story needs it (06-pacing-map.md §5)."
+layer = "evaluative"

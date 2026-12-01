@@ -1,0 +1,20 @@
+{
+"delete|, although they rummaged about in all the corners , looked beneath the table , behind the chairs — looked everywhere , in fact|": 9,
+"delete|, and he was a notorious criminal|": 1,
+"delete|Not until they were quite satisfied that the loot had not been hidden there , did they ascend the stairs to the next room , and there again their search was fruitless .|": 10,
+"delete|They even inspected the window ledges and tapped the floors and ceiling in the faint hope of finding some secret cupboard that was unknown to them .|": 7,
+"delete|all the corners , looked beneath the table , behind the chairs — looked everywhere , in fact . Not until they were quite satisfied that the loot had not been hidden there , did they ascend the stairs to|": 4,
+"delete|and there|": 5,
+"insert||,": 6,
+"para|\" Don't believe there was anything in that yarn , after all , \" he muttered , as they went up the stairs to the third room .": 13,
+"para|\" Haven't we hunted carefully enough ? \" Hurd Applegate snapped .": 17,
+"para|\" I don't see why he should lie about it , after he confessed , \" remarked Frank thoughtfully . \" Dad told us that he admitted not being able to get away with the stuff . \"": 14,
+"para|\" Perhaps he hid it a little more carefully than we imagine , \" put in Joe .": 16,
+"para|\" Then where did he hide it ? \" demanded Applegate . \" If he wasn't lying , the stuff must be around here some place . \"": 15,
+"para|But the loot was not found .": 8,
+"para|In the third room their search was again in vain . They even inspected the window ledges and tapped the floors and ceiling in the faint hope of finding some secret cupboard that was unknown to them .": 18,
+"replace|although they rummaged about|and": 3,
+"replace|handcar|speeder": 2,
+"replace|rooms|room after another": 12,
+"replace|two of the|one": 11
+}

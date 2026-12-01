@@ -1,0 +1,54 @@
+# Compile pass, Act 2 (Chapters 9 to 16)
+
+Act 2 reads as one book. Chapters 9 to 16 are 91 to 98 per cent Dixon, and the new text is short and mostly in his register. The vow's two carries (Joe's brass band and Frank's "spoken for already" in Ch10, Callie's "until the real one" in Ch13) land without strain, and the Ch13 housewarming is the act's best new scene: the gifts are ordinary, Mrs. Robinson receives them as a hostess, and the joke is never on the family. No drink, no tobacco and no anachronism anywhere; nobody makes a party pun. Ch15's rebuild holds together. The chief comes out because Bayport never passes a band, and he gives up the train himself ("A testimonial don’t come but once"), so the plan works through his vanity and needs no luck. Ch16 picks up on the same steps, its added sentence keeps the police from trying a later train, and Ch20's "We kept Collig and Smuff from catching that train." is still true. The weak spots are where Dixon's planted-bomb story shows through ("duped", Chet's "plan"), a scare the reader will take as planned whatever the spec intends, and the chief's evening spent hunting senders he met face to face. Ch15's narrator is also drier and wittier than Dixon's ("willing to cheer anybody", "which citizens he meant", "never been known to pass a band", all within a page). That stays on the right side of `_style.md` §3, but it is the one place the new writer can be heard. Between Ch11 and Ch15 the boys throw no party (Ch12 has Fenton's one-line aside, Ch14 nothing). The spec planned it that way, and the straight stretch makes the testimonial land harder.
+
+- **A2-1 · "nobody guessed it" when they just did**
+  - Chapter 9: "Then the fellow’s been going to a costume party all along, and nobody guessed it!"
+  - Joe says "nobody guessed it" a breath after the boys have guessed it, and the tag adds a beat to a line already widened from the spec's.
+  - **Fix:** Cut ", and nobody guessed it".
+  - You:
+- **A2-2 · The spring dance: a promise never paid, in the vow's words**
+  - Chapter 11: "which Frank and Joe had been planning for weeks and had promised to make the liveliest the school ever saw"
+  - A party the boys "promised" is set up and never held or mentioned again, and "the liveliest the school ever saw" repeats the vow's formula ("the biggest party Bayport ever saw") one chapter after Ch10 repeated it, which wears it thin before Ch23 pays it.
+  - **Fix:** Cut "and had promised to make the liveliest the school ever saw", so the dance stays a passing mention; whether it should come back later is the human's call.
+  - You:
+- **A2-3 · "Sworn to the Robinsons"**
+  - Chapter 13: "Frank told her of the party he and Joe had sworn to the Robinsons on the night of the arrest."
+  - The boys swore it to each other on the driveway (Ch8), and the Robinsons have never been told; "sworn to" says they were, and the housewarming depends on the family not knowing.
+  - **Fix:** Change "sworn to the Robinsons" to "sworn for the Robinsons".
+  - You:
+- **A2-4 · Chet's "plan" when the plan is Frank's**
+  - Chapter 15: "Chet proceeded to lay forth his plan in a stealthy whisper. It was received with chuckles and murmurs of admiration."
+  - The plan is Frank's and has just been "received with a whoop"; Chet has only the present, so "his plan" and a second round of applause are Dixon's old scene, where Chet planned the bomb, showing through.
+  - **Fix:** Change "lay forth his plan" to "describe his present".
+  - You:
+- **A2-5 · Is the scare Smuff's own?**
+  - Chapter 15: "Frank gave the shining object a few turns, held it to his ear, and nodded with satisfaction."
+  - The spec says nobody plans a scare, but the gang winds the clock, checks that it ticks, wraps it unsigned, chuckles at Chet's secret, and then the kazoos, which salute "each time he paused", happen not to play in the one pause that matters; most readers will take the scare as planned and "happened" as a fig leaf. Raised for the human: a planned scare still punches at the chief and Smuff, so it may be acceptable, but it isn't what the spec says.
+  - **Fix:** Cut "held it to his ear, and nodded with satisfaction" so the winding reads as readying a gift, or leave it if the human accepts a scare the gang half intended.
+  - You:
+- **A2-6 · The banner and Smuff's hurt**
+  - Chapter 15: "Detective Smuff, who had read the banner and taken it for himself, looked hurt."
+  - The joke (Smuff is the town's detective, so "BAYPORT’S GREATEST DETECTIVE" must be him, until the cheers go to the chief) is left for the reader to assemble, and on first reading "taken it for himself" and "looked hurt" seem to contradict each other.
+  - **Fix:** End the sentence "looked hurt to hear whose name the crowd was cheering."
+  - You:
+- **A2-7 · The gang's silence before a crowd, and Con Riley**
+  - Chapter 15: "The crowd fell back in a hurry. The gang looked at one another, and said nothing at all."
+  - Raised for the human: the gang lets a street crowd believe there is a bomb, and in Ch16 lets Con Riley, the beat constable, douse it believing it live and then "achieve a sickly smile" while the crowd laughs. Dixon had the same, but B4 says pranks punch at the vain and the powerful, and Riley is neither.
+  - **Fix:** Leave it if the human reads Riley as fair game in the chief's farce; otherwise give the gang one Ch16 clause, for instance Biff clapping Riley on the back as the bravest man in Bayport.
+  - You:
+- **A2-8 · "Station steps" reads as the depot**
+  - Chapter 15: "Then they peeped around until they could see the deserted station steps, with the package on the top step."
+  - After a page about the seven o'clock train, "station" on its own points to the railway depot, not the police station where the box sits.
+  - **Fix:** Change "station steps" to "police station steps".
+  - You:
+- **A2-9 · "Duped" survives from the planted bomb**
+  - Chapter 16: "when the crowd saw how Chief Collig and his assistants had been duped they joined in the merriment."
+  - Dixon's "duped" fit a bomb the boys planted under a fruit stand; in the cover nobody pretended there was a bomb, so the word tells the reader the gang tricked the officers and undoes Ch15's care about who made the scare.
+  - **Fix:** Change "had been duped" to "had frightened themselves".
+  - You:
+- **A2-10 · Who goes inside, and could the chief not guess?**
+  - Chapter 16: "The crowd howled and whooped with laughter. Inside, they spent the evening trying to learn which citizens of Bayport had sent the clock"
+  - "They" follows "The crowd", so on first reading the crowd goes inside. A larger question for the human: the chief took the box from Phil's hands under Tony's banner, an hour after the Pardy boys heard him name the seven o'clock train, and the gang laughed first, so a whole evening spent wondering who sent it asks a lot even of Collig.
+  - **Fix:** Change "Inside, they" to "Inside, the chief and Smuff"; the human decides whether the hunt for the senders needs a word on why they never think of Phil.
+  - You:

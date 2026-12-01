@@ -1,0 +1,263 @@
+# The Pardy Boys cover: decision log
+
+Delegate mode for the whole cover. The human delegated it in KICKOFF.md (2026-12-01), so every CR here is decided by the LLM under that delegation (`By: LLM (delegated)`), and its `You` line quotes the human's own words. IDs are never renumbered or reused. A decided CR is never edited to change its meaning: a later CR supersedes it, and both say so. Check with `python3 -I ~/src/JABBIC/tools/records.py log 08-decision-log.md`.
+
+The human's words, quoted on every CR below as the delegation:
+
+- The idea: "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+- The mode (KICKOFF.md, written for the human): "The human delegated this cover fully, from the brief to a finished, checked cover."
+
+Verbs: KEEP, CUT, REWORK, ADD, MOVE, MERGE, RESTORE, STYLE, FIX, REWORD, REPLACE, PROTECT. Status: PROPOSED, OPEN, ACCEPTED, REJECTED, SUPERSEDED, DEPRECATED.
+
+## Still waiting on you
+
+- CR-46: merge the three tower searches, or not (`11-pass/review3.md` H-1; `REPORT.md` §4). Nothing else blocks the cover.
+
+## Change requests
+
+- **CR-1 · ACCEPTED** · REWORK · B1 (the cover's purpose)
+  - Change: a comic cover with the case intact. Frank and Joe are Bayport's champion party-throwers; every step of the case turns into a party they throw, join or crash. The case is played straight; the parties carry the comedy. When Mr. Robinson is arrested the party stops, and the boys swear a party for his family when he's cleared; the last chapter pays it off.
+  - Why / source: `00-brief.md` B1, written 2026-12-01 from KICKOFF.md.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-2 · ACCEPTED** · PROTECT · B2 (what must survive)
+  - Change: the whole clue chain in order; Mr. Robinson's trouble played straight; the source's own comedy (Collig and Smuff, the auto horn, the farmhands, Morley, Adelia, the alarm clock); the five named lines; the ending through the banquet.
+  - Why / source: `00-brief.md` B2, 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-3 · ACCEPTED** · CUT · B3 (what must go)
+  - Change: the ethnic comedy (Rocco and the "Black Hand" in Ch15–16, Tony's accent note, "wild Indians", "Oi!", "pretty white to me"); the repeated recaps of the clue chain; the series advertisement in Ch24; slack in Ch12, 13 and 19 to 21.
+  - Why / source: `00-brief.md` B3, 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-4 · ACCEPTED** · PROTECT · B4 (anti-goals)
+  - Change: no drink, drugs or tobacco at the boys' parties and no new romance; no party at the Robinsons' expense; no luck the source didn't have; no random gags; at most one party pun a chapter; no winks at the series; no new villains or crimes; pranks punch up, never at the poor or a foreigner.
+  - Why / source: `00-brief.md` B4, 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-5 · ACCEPTED** · REPLACE · B3, Ch15–16 (the prank)
+  - Change: the prank keeps its job (Collig and Smuff miss the seven o'clock train) and its alarm clock, but loses its target. Instead of frightening a fruit seller with a "Black Hand" bomb, the gang throws the chief a surprise party in front of the station, a testimonial he's too vain to walk away from. The details are settled in step 4 (CR-12).
+  - Why / source: `00-brief.md` B3 and B4, 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - Consequences: Ch15 P39–P78 and Ch16 P2–P22 are rebuilt; Rocco leaves the book. Ch20 P29 ("We kept Collig and Smuff from catching that train") still holds.
+  - By: LLM (delegated)
+- **CR-6 · ACCEPTED** · STYLE · B5 (form; the family's name)
+  - Change: 38,000 to 46,000 words; the source's 24 chapters in order; past tense, the source's narrator; spring 1927, Bayport; all ages; the content limits. The family is Pardy throughout (Frank, Joe, Fenton, Mrs. Pardy), matching the title; everyone else keeps the source's name. Every "Hardy" in the text becomes "Pardy".
+  - Why / source: `00-brief.md` B5, 2026-12-01. The title is the human's ("the PARDY BOYS"), and `examples/the-tower-treasure/README.md` says the titles use the parody names, never "Hardy Boys", which is a live trademark.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - Consequences: 240 occurrences in about 230 paragraphs, one swap each; generated as each chapter's starting edit script (`10-draft/chNN.edits`), so the drafters write only the party changes.
+  - By: LLM (delegated)
+- **CR-7 · ACCEPTED** · KEEP · B6, B7 (departure distance; review budget)
+  - Change: departure 3, recycled through edit scripts, at least 70% of the cover's words the source's. No human review before step 12; one decision round, the synopsis gate, one compile pass, two or more cold readers a round, up to two revision rounds.
+  - Why / source: `00-brief.md` B6 and B7, 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "The human delegated this cover fully, from the brief to a finished, checked cover."
+  - By: LLM (delegated)
+- **CR-8 · ACCEPTED** · REWORK · A5, P1, C1, C2 (the party map)
+  - Change: the chapter-by-chapter party map of `08-r1-pass.md` §2 is the cover's outline: one party (or none, Ch8 and Ch20) a chapter, who throws it, and how the case survives it. The boys are introduced as Bayport High's party animals as well as would-be detectives (Ch1 P7, a sentence).
+  - Why / source: `08-r1-pass.md` §2, 2026-12-01, from `01` §5 lever 1.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - Consequences: `04` L8 (new chain). Each chapter spec carries its line of the map.
+  - By: LLM (delegated)
+- **CR-9 · ACCEPTED** · KEEP · A2, SP7, SP8, Ch8 (the arrest)
+  - Change: the arrest is played straight. The boys arrive in party trim from the roadster's parade; at the Robinsons' door they take off their paper hats; outside, at the chapter's end (new, a short scene), they swear Slim's family a party when his father is cleared.
+  - Why / source: `08-r1-pass.md` §1 and §2; the step 1 reader's question on Ch8; B4 "no party at the Robinsons' expense".
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - Consequences: plants `04` L8.2, paid in Ch23–24 (CR-13, CR-14).
+  - By: LLM (delegated)
+- **CR-10 · ACCEPTED** · REWORK · S6, Ch13 (the visit)
+  - Change: Callie turns the visit to the Robinsons into a housewarming: she and Frank stop on the way for a cake and a pound of coffee. The poor street, Mrs. Robinson's dignity, the talk of leaving town and Callie's charge to Frank stay as the source has them.
+  - Why / source: `08-r1-pass.md` §1 and §2.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-11 · ACCEPTED** · REWORK · A4, SP13, Ch17–19 (the search of the tower)
+  - Change: Ch17: the boys come ready to celebrate, with a bag of confetti; the dust and the empty tower unchanged; on the roof the wind takes a pinch of it. Ch18: Applegate joins, a search party of three. Ch19: the full search becomes a search party, with the gang volunteering and Adelia's wrath growing. One "search party" pun, in Ch18 or Ch19, not both. Ch22: Joe throws the last of the confetti from the water tank.
+  - Why / source: `08-r1-pass.md` §2 and §3 (L5.3: no crowd in the old tower before Frank reads the dust).
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-12 · ACCEPTED** · REWORK · SP11, S7, Ch15–16 (the prank, settling CR-5)
+  - Change: the gang throws Chief Collig a surprise testimonial at the station door at half past six: a kazoo band, a banner Tony letters, three cheers led by Biff, and a present Phil carries, a box with the old alarm clock from the barn, wound and ticking, "so the chief would never be late again". The chief, true to his long-winded stories (Ch4 P2), makes a speech. Smuff hears the ticking and cries bomb. From there the source's scene is kept: the chief sends for Riley, Riley pours the pails, Smuff opens the box, the crowd laughs, and the train is gone. Rocco, the "Black Hand", Tony's accent note and Phil's "Oi!" leave the book. The gang plans no bomb scare: the scare is Smuff's own.
+  - Why / source: `08-r1-pass.md` §2 and §4; `07` §3 (four HIGH items, all here); `04` L4.6–L4.7, L6.1.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - Consequences: Ch4 gets a new two-line plant of the chief's long story. Ch20 P29 stays true.
+  - By: LLM (delegated)
+- **CR-13 · ACCEPTED** · REWORK · SP17, Ch23 (the surprise)
+  - Change: the source's "little surprise" for the chief and Robinson becomes a surprise party: Mrs. Robinson and Slim wait behind the library curtains with the gang, and come out when Applegate offers Robinson his hand. The police comedy, Adelia's compliment and the checks unchanged.
+  - Why / source: `08-r1-pass.md` §2 and §4; pays `04` L8.5.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-14 · ACCEPTED** · REPLACE · X9, Ch24 (the banquet and the last line)
+  - Change: the banquet is the party the boys swore in Ch8: Slim's welcome, at Adelia's table. The series advertisement (Ch24 P46) is replaced by a closing line in the cover's own name.
+  - Why / source: `08-r1-pass.md` §2; CR-3.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-15 · ACCEPTED** · CUT · B3 (the recaps and the slack)
+  - Change: the clue-chain recaps lose their repetition where the scene still turns without them (Ch9 P28, Ch11 P11–P12, Ch16 P42–P45, Ch19 P2–P11; Ch18's telling to Applegate stays, since his consent needs it). Ch12 P58–P61 and Ch19 P23–P36 are compressed. The farmhands (Ch3) trimmed, not cut.
+  - Why / source: `08-r1-pass.md` §2 and §4; `04` X5, X7, X8.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-16 · ACCEPTED** · FIX · continuity and copy
+  - Change: the fixes in `08-r1-pass.md` §6 (summer to spring; the fishing trip to the picnic; "clamored", "Once of them", "disspiritedly"; Morley's watch; the handcar; "this morning"; the end of Slim's promise), plus any `05` K item the specs adopt.
+  - Why / source: `08-r1-pass.md` §6; the step 1 notes.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-17 · ACCEPTED** · ADD · Ch1–6 (Chet's barn party and the roadster's welcome)
+  - Change: Ch1–2: after the errand the boys are due at Chet's to help ready a barn party; the roadster was stolen while Chet hung lanterns. Ch4: Chet puts the party off, and the boys promise him a bigger one the day the roadster comes home. Ch6: the Willow Grove picnic is that party; Joe still wanders off alone; the ride home is the roadster's welcome, with the phonograph playing. Ch2's one pun: the thief crashed Chet's party.
+  - Why / source: `08-r1-pass.md` §2 and §3 (L2.3).
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-18 · ACCEPTED** · STYLE · all chapters (the new text's voice)
+  - Change: new text is written in Dixon's register (`09-spec/_style.md`): plain past tense, said-bookisms as the source uses them, period slang ("I’ll say!", "Gosh"), no modern idiom. At most one party pun a chapter (B4).
+  - Why / source: `08-r1-pass.md` §5; B4.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-19 · ACCEPTED** · KEEP · Ch7 P7 ("used to be a blonde but she dyed")
+  - Change: kept as Chet's joke.
+  - Why / source: `08-r1-pass.md` §1, a step 1 reader's question; B2 names it.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-20 · ACCEPTED** · ADD · M10, D7 (the gang's work)
+  - Change: the parties give the gang work: in Ch15 Tony letters the banner, Phil carries the box, Biff leads the cheers, Jerry the kazoo band; in Ch19 they volunteer for the search party; in Ch23 they wait behind the curtains. No accents, no ethnic markers.
+  - Why / source: `08-r1-pass.md` §1.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-21 · ACCEPTED** · CUT · the remaining ethnic and racial lines
+  - Change: "yelling like wild Indians" (Ch6 P15), "pretty white to me" (Ch10 P36), Tony's accent note (Ch15 P11), Phil's "Oi!" (Ch15 P52) and Rocco's lines in Ch16 go or are reworded. The farmhands' rural dialect (Ch3) and Kauffman's (Ch12) are kept as period comedy, since they mock no group; Con Riley's corned beef and cabbage (Ch5 P73) is kept.
+  - Why / source: `07-ideas-vs-expression.md` §3; CR-3.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-22 · ACCEPTED** · KEEP · chapter titles
+  - Change: the source's chapter titles stay, renamed (Ch11 "Mr. Pardy Investigates"); "The Chief Gets a Bomb" still fits the new prank.
+  - Why / source: `08-r1-pass.md` §2.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-23 · ACCEPTED** · FIX · K-2, `04` L4.5, L5.6 (plant Jackley's railway)
+  - Change: in Ch14 Fenton names Jackley's railway, the Bayport and Coast, on the stretch along the State road (a few words). Ch21 P27 ("Don’t you remember Dad telling us that?") is then true, and a reader can solve the water tower fairly.
+  - Why / source: `05-timeline-continuity.md` K-2 (HIGH), 2026-12-01; sent to the Ch9–16 spec writer.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-24 · ACCEPTED** · FIX · K-1, Ch18 (the new tower's dust)
+  - Change: in Ch18 Frank notices that the new tower's dust is unbroken too; the search goes on because Applegate insists and the loot could be hidden where nobody walks (a sentence or two). The Ch19 full search then makes sense as a hunt for a hiding place, not for footprints.
+  - Why / source: `05-timeline-continuity.md` K-1 (HIGH), 2026-12-01; sent to the Ch17–24 spec writer.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-25 · SUPERSEDED** · REWORK · SQ-1, Ch23–24 (who comes to the vow's party)
+  - Change: the vow names Slim, his mother and the twins. The whole family is at the Ch23 surprise party (the twins Paula and Tessie added behind the curtains); the Ch24 banquet stays Slim's party with the boys, as the source has it. Ch20's line becomes "in days", not "in a week".
+  - Superseded by: CR-27
+  - Why / source: `09-spec/ch24.md` SQ-1, 2026-12-01. Lean (a) of two: (a) the family in Ch23, the boys in Ch24; (b) the family at the banquet, which would rewrite Adelia's boys' supper.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-26 · SUPERSEDED** · KEEP · K-4, SQ-1 of `09-spec/ch09`–`ch16` (the calendar after D11)
+  - Change: the calendar stays as loose as the source's. No chapter names a weekday after Ch6, except Ch21's Saturday; `_threads.md`'s day numbers after D11 are approximate. Nothing is added to explain school days.
+  - Superseded by: CR-35
+  - Why / source: `05-timeline-continuity.md` K-4 (MED); the Ch9–16 spec writer's question, 2026-12-01. Options: (a) leave it loose; (b) name weekdays and add a line about skipping school. Lean (a): the source never asks the reader to count, and (b) adds text for no story gain.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-27 · SUPERSEDED** · REWORK · R-1, Ch11, Ch13, Ch24 (the vow paid in full)
+  - Change: in Ch24 Hurd Applegate comes in with Mr. and Mrs. Robinson and the twins for the last cheers, and Slim is named the guest of honor; Ch11 loses "and had promised to make the liveliest the school ever saw"; Ch13 "sworn to" becomes "sworn for". Supersedes CR-25's "the banquet stays boys only".
+  - Why / source: `11-pass/review.md` R-1, from the compile pass (A3-11, A3-12, K2-1, K2-2, A2-2, A2-3), 2026-12-01.
+  - Supersedes: CR-25
+  - Superseded by: CR-32
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-28 · ACCEPTED** · FIX · R-2, Ch15–16 (the scare is Smuff's own)
+  - Change: the gang readies a present, not a scare: no testing the tick, the silence is the chief's own, Ch16 drops "duped" and the hunt for the sender, and Biff hails the soaked Con Riley as the bravest man in Bayport.
+  - Why / source: `11-pass/review.md` R-2 (A2-4 to A2-10, K2-3), 2026-12-01. Keeps CR-12.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-29 · ACCEPTED** · MOVE · R-3, Ch7–8 (the paper hats)
+  - Change: the boys take off their paper hats in Ch7, when Applegate names Robinson, not at the Robinsons' door in Ch8 as CR-9 placed it. CR-9's vow is unchanged.
+  - Why / source: `11-pass/review.md` R-3 (A1-14), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-30 · ACCEPTED** · FIX · R-4 and §2 (the compile pass's single items)
+  - Change: Chet chases the thief with the barn party's lanterns round his neck (Ch2); the visit to Chet's is no longer a whim; and the single fixes of `11-pass/review.md` §2. Kept against the readers: K2-8 (the barn party needs no third mention) and A1-15 ("the first party I ever saw go flat").
+  - Why / source: `11-pass/review.md` R-4 and §2, 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-31 · ACCEPTED** · REWORK · R1-1, Ch20–22 (the boys earn the water tower)
+  - Change: the Saturday ride follows Jackley's line on purpose; the wordless realization stays; Ch22's "What a lucky chance" goes; Fenton is stuck, not quitting (Ch20).
+  - Why / source: `11-pass/review1.md` R1-1, from cold reads 1a and 1b (snapshotted `work/history/cold-read-1a-notes.2026-12-01.md`, `cold-read-1b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-32 · ACCEPTED** · REWORK · R1-2, Ch23–24 (one party, big and public)
+  - Change: Ch24's supper is the promised party: the Robinsons at the table from the start, Slim the guest of honor, Callie and Iola, Chet's lanterns, the Bayport band paid from the reward; Ch23's "had begun" sentence goes; the pun line at the end goes.
+  - Why / source: `11-pass/review1.md` R1-2, from cold reads 1a and 1b (snapshotted `work/history/cold-read-1a-notes.2026-12-01.md`, `cold-read-1b-notes.2026-12-01.md`), 2026-12-01.
+  - Supersedes: CR-27
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-33 · ACCEPTED** · FIX · R1-3, Ch23 (Jackley's loose ends)
+  - Change: Fenton explains in Ch23 how Jackley got the combination and why he hid the loot on his old line.
+  - Why / source: `11-pass/review1.md` R1-3, from cold reads 1a and 1b (snapshotted `work/history/cold-read-1a-notes.2026-12-01.md`, `cold-read-1b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-34 · ACCEPTED** · CUT · R1-4, Ch1, 3, 5, 11, 12, 18, 19 (the middle sags less)
+  - Change: Ch18–19's searches compressed; the horn prank and the farmhands trimmed by a third (B2 keeps them); Ch11–12's waiting trimmed; Ch1 P19–P20 cut. Kept against: dramatizing Jackley's chase; merging Ch17–18.
+  - Why / source: `11-pass/review1.md` R1-4, from cold reads 1a and 1b (snapshotted `work/history/cold-read-1a-notes.2026-12-01.md`, `cold-read-1b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-35 · ACCEPTED** · FIX · R1-5, Ch16, Ch19 (the calendar and school)
+  - Change: Ch16's breakfast is a Saturday; Ch19's search the Sunday; the gang "Toward noon"; Slim stays away by choice.
+  - Why / source: `11-pass/review1.md` R1-5, from cold reads 1a and 1b (snapshotted `work/history/cold-read-1a-notes.2026-12-01.md`, `cold-read-1b-notes.2026-12-01.md`), 2026-12-01.
+  - Supersedes: CR-26
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-36 · ACCEPTED** · FIX · R1-6, Ch15 (the scare stays innocent)
+  - Change: the gang tries to explain and can't be heard; Frank supplies the clock.
+  - Why / source: `11-pass/review1.md` R1-6, from cold reads 1a and 1b (snapshotted `work/history/cold-read-1a-notes.2026-12-01.md`, `cold-read-1b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-37 · ACCEPTED** · FIX · R1-7, Ch24 (Robinson's promise)
+  - Change: the debtor is a sick man with a family whom a lawsuit would ruin.
+  - Why / source: `11-pass/review1.md` R1-7, from cold reads 1a and 1b (snapshotted `work/history/cold-read-1a-notes.2026-12-01.md`, `cold-read-1b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-38 · ACCEPTED** · FIX · review1 §2 (single items)
+  - Change: the single fixes in `11-pass/review1.md` §2; kept against the readers as listed there.
+  - Why / source: `11-pass/review1.md` §2, from cold reads 1a and 1b (snapshotted `work/history/cold-read-1a-notes.2026-12-01.md`, `cold-read-1b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-39 · ACCEPTED** · FIX · R2-1, Ch19–20 (the dust carries its weight)
+  - Change: Fenton and Frank accept the dust; the case against Robinson becomes the chief's and the town's, not theirs.
+  - Why / source: `11-pass/review2.md` R2-1, from cold reads 2a and 2b (snapshotted `work/history/cold-read-2a-notes.2026-12-01.md`, `cold-read-2b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-40 · ACCEPTED** · FIX · R2-2, Ch21 (the water tower confirms)
+  - Change: the two water towers confirm Frank's plan; "too absurd" goes; Joe's surprise becomes a statement.
+  - Why / source: `11-pass/review2.md` R2-2, from cold reads 2a and 2b (snapshotted `work/history/cold-read-2a-notes.2026-12-01.md`, `cold-read-2b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-41 · ACCEPTED** · REWORK · R2-3, Ch23 (the boys give the reveal)
+  - Change: Frank and Joe announce and explain the find; Jackley watched the dial through the window; he dared not carry the bonds on a train. Revises CR-33's explanation.
+  - Why / source: `11-pass/review2.md` R2-3, from cold reads 2a and 2b (snapshotted `work/history/cold-read-2a-notes.2026-12-01.md`, `cold-read-2b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-42 · ACCEPTED** · ADD · R2-4, Ch24 (the Robinsons and Callie speak)
+  - Change: Mr. Robinson releases Slim to tell the $900; the cheers to his face; a beat for Mrs. Robinson; an exchange for Callie and Frank.
+  - Why / source: `11-pass/review2.md` R2-4, from cold reads 2a and 2b (snapshotted `work/history/cold-read-2a-notes.2026-12-01.md`, `cold-read-2b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-43 · ACCEPTED** · FIX · R2-5, Ch15–16 (the bomb keeps the chief)
+  - Change: the chief means to run for the train after one more story; the ticking stops him; Ch16 he suspects the kazoo band and can't arrest it.
+  - Why / source: `11-pass/review2.md` R2-5, from cold reads 2a and 2b (snapshotted `work/history/cold-read-2a-notes.2026-12-01.md`, `cold-read-2b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-44 · ACCEPTED** · FIX · R2-6 and §2, Ch24, Ch1
+  - Change: the lanterns hung unlit, saved for a party worth them; Ch1 P8's second sentence cut.
+  - Why / source: `11-pass/review2.md` R2-6, from cold reads 2a and 2b (snapshotted `work/history/cold-read-2a-notes.2026-12-01.md`, `cold-read-2b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-45 · ACCEPTED** · FIX · R3-1 to R3-4 (the last small round)
+  - Change: Fenton's blind spot given a reason; the dust refrain trimmed; the water tower a confirmation, not a double take; Mr. Robinson's cheer and line; the single slips of `11-pass/review3.md` §1.
+  - Why / source: `11-pass/review3.md` §1, from cold reads 3a and 3b (snapshotted `work/history/cold-read-3a-notes.2026-12-01.md`, `cold-read-3b-notes.2026-12-01.md`), 2026-12-01.
+  - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
+  - By: LLM (delegated)
+- **CR-46 · OPEN** · MERGE · H-1, Ch17–19 (the three tower searches)
+  - Change: held for the human: (a) keep as now; (b) merge Ch17–19 into two chapters (breaks B5); (c) keep 24 chapters, cut Ch19's search to a paragraph. Lean (c) if the human wants the point.
+  - Why / source: `11-pass/review3.md` §3, from cold reads 3a and 3b (snapshotted `work/history/cold-read-3a-notes.2026-12-01.md`, `cold-read-3b-notes.2026-12-01.md`), 2026-12-01.
+  - By: LLM (delegated)
+
+---
+
+## Parked ideas
+
+- (none yet)

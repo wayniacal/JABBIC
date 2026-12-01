@@ -1,0 +1,69 @@
+# Ch21 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch21.edits 10-draft/ch21.md
+title Ch 21 · A New Idea
+src 21
+
+P2
+P3
+P4
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P5
+P6
+P7
+P11   # CUT: CR-3 P8–P10, the chief and Smuff's echo act; P6–P7 keep the joke
+  swap "Fenton Hardy" => "Fenton Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P12
+P13
+  swap "forgotten how to play" => "forgotten how to have a party"   # SPEC: VOW carry (CR-9), the wording of _threads.md
+P14
+  swap "some lunch.”" => "some lunch. A picnic for two is better than no picnic at all.”"   # SPEC: VOW carry (CR-9), a picnic for two
+new "“And I know where we can eat it,” said Frank. “Remember what Dad told us? Jackley was once employed by the Bayport and Coast, along the right of way near the State road. Nobody walked in the dust of either tower, Joe. If he didn’t mean the mansion, the answer may lie out on his own old ground. Let’s take our lunch out there and look it over.”"   # SPEC: R1-1 (CR-31) the ride is on purpose: Dad's words from Ch14, the dust of Ch17–18
+new "“Look for what?”"   # SPEC: R1-1 (CR-31) they don't know what they're looking for
+new "“I don’t know,” Frank admitted. “But it won’t hurt to look.”"   # SPEC: R1-1 (CR-31)
+P15
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P16
+P17
+  cut " After that we" .. "and then home."   # SPEC: R1-1 (CR-31) the plan Ch22's "lucky chance" turned on; both go
+P18
+P19
+P20
+P22   # CUT: CR-3 P21, the railway musing
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "Always on the" .. "this side road." => "Frank had been watching for just such a crossing."   # SPEC: R1-1 (CR-31) the side road taken because it follows Jackley's line; P24 turns them down it
+# CUT: R1-1 (CR-31) P23, the shade as the reason for the side road; the reason is now Jackley's line
+P24
+  cut "This appeared to" .. "public affair. "   # CUT: R1-1 (CR-31) the rest of the shade reason
+  swap "Accordingly, the boys" => "The boys"   # SEAM: the reason it followed is cut
+P25
+  swap "asked Frank" => "asked Joe"   # SPEC: R1-1 (CR-31) Frank knows the line; Joe asks
+P26
+P27
+  swap "The Bayport and" .. "from the road." => "Then we’re on Jackley’s old ground."   # SPEC: R2-2 (CR-40), R1-1 (CR-31) a plain statement: Frank planned the ride; no surprise
+# CUT: R1-1 (CR-31) P28, "I’d forgotten all about it": Frank planned the ride on it
+P29
+P30   # CUT: CR-15 P31–P32 after this, the lunch review trimmed
+  swap "roastbeef" => "roast-beef"   # FIX: CR-16 typo
+P33
+P34
+# CUT: R1-1 (CR-31) P35–P36, Dad's words again: Frank gave them before they set out
+P37
+P38
+P39
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P40
+P41
+  swap "The sight of" .. "to his brother." => "Jackley’s old ground ran for miles of track, but here, perhaps, was the very place they had come out to look for."   # SPEC: R2-2 (CR-40) the towers confirm the plan; "too absurd for consideration" goes. CUT: R3-2 (CR-45) b:FR3-17, a:FR3-15 "The sight of the two water stations had given him an idea." goes too: the idea is Frank's from the start, and the shared look (P43–P45) stays
+P42
+P43
+P44
+P45
+P46
+P47
+P48
+P49
+P50
+P51
+P52
+P53
+  cut " Why didn’t we think of it before, Joe?"   # CUT: R3-2 (CR-45) b:FR3-17 they did think of it before: the towers confirm, not reveal

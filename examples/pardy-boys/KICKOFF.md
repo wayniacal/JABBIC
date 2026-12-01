@@ -4,7 +4,7 @@ You're making a JABBIC cover of *The Tower Treasure* (Franklin W. Dixon, 1927), 
 
 ## The human's idea, in their words
 
-"cover the first hardy boys book three ways, the PARDY BOYS where they are party animals and so are all of their adventures"
+"cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
 
 In short: Frank and Joe are party animals, and every adventure is a party: the chase, the search of the tower, the arrest. The mystery still has to work.
 

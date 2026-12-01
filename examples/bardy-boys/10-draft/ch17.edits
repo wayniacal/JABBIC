@@ -1,0 +1,83 @@
+# Ch17 edit script (step 7). Spec: 09-spec/ch17.md.
+# Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch17.edits 10-draft/ch17.md
+title Ch 17 · The Search of the Tower
+src 17
+
+# Beats 17.1-17.4: Hurd at the door; Adelia
+P1
+P2
+P3
+P4
+P5
+  swap "“Fenton Hardy, the detective? Are you his boys?”" => "“Fenton Hardy’s boys? I remember you. You’re the pair that make up songs about other people’s signs.”"   # FIX: R1-6 (CR-36) Applegate knows them, grudge and all (Ch7)
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+new "“And I’ll be bound these are the boys that make up songs about folks, too,” she added. “I’ll have no songs made up about this house.”"   # SPEC: CR-20 setup (L9, _threads.md §5) Adelia wants no song-makers
+
+# Beats 17.5-17.13: the old tower searched (CR-23: Dixon's words)
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+P39
+P40
+P41
+P42
+P43
+P44
+P45
+P46
+P47
+P48
+P49
+P50
+P51
+P52
+P53
+P54
+P55
+P56
+P57
+P58
+P59
+P60
+P61
+P62
+P63
+P64
+P65
+P66
+P67
+P68
+P69
+P70
+P71
+P72
+P73

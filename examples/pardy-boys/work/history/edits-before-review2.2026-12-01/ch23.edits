@@ -1,0 +1,87 @@
+# Ch23 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch23.edits 10-draft/ch23.md
+title Ch 23 · Adelia Applegate’s Compliment
+src 23
+
+P2
+P3
+  swap "The Hardy" => "The Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "Hardy had" => "Pardy had"   # STYLE: the family is Pardy (CR-6)
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  add "Frank and Joe, for their part, had fetched Slim from the grocery and Mrs. Robinson and the twins, Paula and Tessie, from home, while Chet Morton rounded up the gang."   # SPEC: CR-13, CR-25 the surprise party, who comes
+P4
+P5
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  add "Nor did he notice that the heavy curtains at the end of the library bulged a little. Behind them waited Mrs. Robinson, the twins and Slim, with Chet, Biff, Jerry, Phil and Tony, who for once were keeping very quiet."   # SPEC: CR-13, CR-20, CR-25 the guests behind the curtains. FIX: A3-9 (CR-30) "for once" is the gang's, not the family's (B4)
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+P14
+P15
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P16
+P17
+P18
+P19
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap ", down at the Junction," => " on the Bayport and Coast,"   # FIX: K2-15 (CR-30) no chapter names the Junction; Ch14 and Ch21 name the line
+new "“And it all fits,” said the detective. “Jackley was the stranger Perry saw under the trees before the robbery. He must have read the combination off the slip on Mr. Applegate’s desk, through the open library window. But with the jewel list in every pawnshop and the police watching the railways, he could neither sell the stuff nor carry it out of the State. So he rode a freight down his old line and hid it where he knew nobody ever went.”"   # SPEC: R1-3 (CR-33) Jackley's loose ends: Slim's stranger (Ch9), the slip by the open window (Ch8), the jewel list (Ch10), the railways watched (Ch14, per the coordinator), the freight
+P20
+P21
+P22
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+  swap "this morning." => "today."   # FIX: CR-16 K-13, they found it at lunch
+P23
+P24
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P25
+  swap "spoke crossly to them." => "spoke crossly to them. I went up there myself one night with a flashlight, and never found a thing."   # SPEC: CR-16 K-20 Adelia's flashlight (Ch20)
+P26
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P37
+new "Hurd Applegate took the caretaker’s hand and shook it warmly. At that moment the heavy curtains at the end of the library parted, and out came Mrs. Robinson on Slim’s arm, with Paula and Tessie close behind her, and behind them Chet Morton and the gang. Biff Hooper called for three cheers for Mr. Robinson, and they were given with a will. Mrs. Robinson went straight to her husband, and Slim stood beside them both."   # SPEC: CR-13, CR-25 the surprise party. SPEC: R1-2 (CR-32) "The party … had begun" goes: this is only the start; Ch24 is the promised party
+new "Chief Collig stared at the curtains as though he expected the rest of Bayport to come out from behind them. Smuff only stared."   # SPEC: CR-13 the police may only stare
+P38
+  swap "he asked." => "asked Mr. Robinson, his wife’s hand in his."   # SEAM: the speaker after the new paragraphs. FIX: A3-10 (CR-30) he has seen his wife come in
+P39
+P40
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P41
+P42
+P43
+P44
+P45
+P46
+P47
+  swap "to my wife and daughters—and to Perry. He’ll" => "to all of us—and Perry will"   # FIX: K2-16 (CR-30) his family stands beside him since the curtains parted
+P48
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P49
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
+P50
+P51
+P52
+P53
+P54
+P55
+P56
+P57
+P58
+P59
+P60
+  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)

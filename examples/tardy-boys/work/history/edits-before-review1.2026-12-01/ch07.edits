@@ -1,0 +1,65 @@
+# Ch7 edit script. Spec: 09-spec/ch07.md. Late home for supper; Applegate's growl (CR-26); K-6 in a clause (CR-21).
+title Ch 07 · The Mansion Robbery
+src 7
+
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+  swap "arrived home that evening they met" => "arrived home that evening, late for supper after their triumphal ride through town, they met"   # SPEC: late home, the roadster ride (CR-26, SG-5)
+P11
+  swap "“Good day!” he growled" => "“Coming home at this hour! Boys nowadays can’t keep time,” he growled"   # SPEC + FIX: the evening "Good day!" becomes the growl Ch17 p.3 cashes (CR-26, CR-21)
+  cut ", in a grudging manner"   # SEAM: R0-11, "grudging" fit the old "Good day!", not a reproof (CR-28)
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+  swap "The reason was now evident." => "His father had kept him at home that morning."   # FIX: K-6, Slim missed the picnic at ten but the theft was found near noon (CR-21)
+P37
+P38
+P39
+P40
+P41
+P42
+P43
+P44
+P45
+P46
+P47
+P48
+P49
+P50
+P51
+P52
+P53
+P54
+P55
+P56
+P57
