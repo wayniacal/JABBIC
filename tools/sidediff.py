@@ -13,8 +13,9 @@ that the paragraph reuses, and prints:
 The comparison ignores what isn't the author's: {p.N} markers, line breaks
 inside paragraphs, curly vs. straight quotes, and "down- fall" style
 hyphenation breaks from the epub. A "canon 1" source (tools/ingest.py) is
-read with applyedits.source_paras, one paragraph per line, without pages. Markdown headings and lines starting
-with '<!--' or '>' in the draft are skipped.
+read with applyedits.source_paras, one paragraph per line, without pages.
+Markdown headings and lines starting with '<!--' or '>' in the draft are
+skipped.
 
 The output is markdown. With --ids FILE (a JSON map, created if missing),
 PD IDs are stable: an edit keeps its ID across runs, new edits get the next
@@ -290,7 +291,8 @@ for entry in report:
     counts[cls] = counts.get(cls, 0) + 1
     p1 = None
     final.append(
-        f"- **P{n:d} · {cls}** · {nw:d} words, {round(100 * share):d}% from the book · ch{ch:02d}{pg}"
+        f"- **P{n:d} · {cls}** · {nw:d} words, {round(100 * share):d}% from the book · "
+        f"ch{ch:02d}{pg}"
     )
     for tag, i1, i2, j1, j2 in ops:
         old = detok(span[i1:i2])
@@ -336,7 +338,8 @@ for i, j in left:
     text = detok(stoks[i:j])
     shown = text if len(text) <= 200 else text[:90] + " … " + text[-90:]
     report.append(
-        f'  - PD-{dch:02d}.{eid:d} · CUT whole paragraph ({nwords(stoks[i:j]):d} words, ch{swhere[i]:02d}{at(spages[i])}): "{shown}"'
+        f"  - PD-{dch:02d}.{eid:d} · CUT whole paragraph ({nwords(stoks[i:j]):d} words, "
+        f'ch{swhere[i]:02d}{at(spages[i])}): "{shown}"'
     )
 if left:
     k = len(report) - len(left)
@@ -352,7 +355,8 @@ print(
     )
 )
 print(
-    f"- Draft: {total:d} words in {len(paras):d} paragraphs. Verbatim from the book, in order: {reused:d} words ({round(100 * reused / total) if total else 0:d}%)."
+    f"- Draft: {total:d} words in {len(paras):d} paragraphs. Verbatim from the book, in "
+    f"order: {reused:d} words ({round(100 * reused / total) if total else 0:d}%)."
 )
 print(
     "- Paragraphs: "

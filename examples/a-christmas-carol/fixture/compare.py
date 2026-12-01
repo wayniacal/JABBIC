@@ -33,7 +33,10 @@ def why(anchor, text):
             " (and quotes)" if sym != anchor else ""
         )
     if al.mfold(anchor) in al.mfold(text):
-        return f"capitals differ: {anchor!r} vs {text[al.mfold(text).index(al.mfold(anchor)) :][: len(anchor)]!r}"
+        return (
+            f"capitals differ: {anchor!r} vs "
+            f"{text[al.mfold(text).index(al.mfold(anchor)) :][: len(anchor)]!r}"
+        )
     a, t = al.mfold(anchor), al.mfold(text)
     best = max(
         ((al.partial(a, t[i : i + len(a) + 4]), i) for i in range(max(1, len(t) - len(a)))),

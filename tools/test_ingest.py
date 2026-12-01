@@ -17,7 +17,8 @@ fails = []
 
 CONTAINER = """<?xml version="1.0"?>
 <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
-  <rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles>
+  <rootfiles><rootfile full-path="OEBPS/content.opf" \
+media-type="application/oebps-package+xml"/></rootfiles>
 </container>"""
 OPF = """<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id">
@@ -49,7 +50,8 @@ CH1 = PAGE % (
 CH2 = PAGE % (
     "bodymatter",
     """
-<section epub:type="chapter"><hgroup><h2><span>Stave</span> <span>II</span></h2><p>The End</p></hgroup>
+<section epub:type="chapter"><hgroup><h2><span>Stave</span> <span>II</span></h2>\
+<p>The End</p></hgroup>
 <p>He went home.</p></section>""",
 )
 WANT1 = (
@@ -163,10 +165,13 @@ with tempfile.TemporaryDirectory() as t:
 GUT = (
     "﻿The Project Gutenberg eBook of Tiny\r\n\r\nTitle: Tiny\r\n\r\n"
     "*** START OF THE PROJECT GUTENBERG EBOOK TINY ***\r\n\r\n\r\nTINY\r\n\r\nPREFACE\r\n\r\n"
-    "A word to the reader,\r\nin two lines.\r\n\r\nCONTENTS\r\n\r\nStave I: One\r\nStave II: Two\r\n\r\n\r\n"
-    "STAVE I:  ONE\r\n\r\nMARLEY was dead: to begin\r\nwith. A breezy spot--say\r\nSaint Paul's for instance--\r\n"
+    "A word to the reader,\r\nin two lines.\r\n\r\nCONTENTS\r\n\r\nStave I: One\r\nStave "
+    "II: Two\r\n\r\n\r\n"
+    "STAVE I:  ONE\r\n\r\nMARLEY was dead: to begin\r\nwith. A breezy spot--say\r\nSaint "
+    "Paul's for instance--\r\n"
     'literally _so_ weak.\r\n\r\n        "God bless you,\r\n         merry gentleman!"\r\n\r\n'
-    "STAVE II:  TWO\r\n\r\nHe went home.\r\n\r\n*** END OF THE PROJECT GUTENBERG EBOOK TINY ***\r\n\r\n"
+    "STAVE II:  TWO\r\n\r\nHe went home.\r\n\r\n*** END OF THE PROJECT GUTENBERG EBOOK TINY "
+    "***\r\n\r\n"
     "License text\r\nmore license.\r\n"
 )
 with tempfile.TemporaryDirectory() as t:
@@ -183,7 +188,8 @@ with tempfile.TemporaryDirectory() as t:
         'text: unwrapped, "--" joined, italics dropped, verse one paragraph',
         got
         == (
-            "canon 1\n\nSTAVE I: ONE\n\nMARLEY was dead: to begin with. A breezy spot--say Saint Paul's for "
+            "canon 1\n\nSTAVE I: ONE\n\nMARLEY was dead: to begin with. A breezy spot--say "
+            "Saint Paul's for "
             'instance--literally so weak.\n\n"God bless you, merry gentleman!"\n'
         ),
         repr(got),
@@ -273,8 +279,10 @@ with tempfile.TemporaryDirectory() as t:
 
     html = os.path.join(t, "tiny.html")
     Path(html).write_text(
-        "<html><body><p>*** START OF THE PROJECT GUTENBERG EBOOK TINY ***</p><h1>Tiny</h1><h2>Contents</h2>"
-        "<p>Stave I</p><h2>Chapter 0</h2><h2>STAVE I</h2><p>It was <i>dark</i>.</p><h2>STAVE II</h2><p>Then light.</p>"
+        "<html><body><p>*** START OF THE PROJECT GUTENBERG EBOOK TINY "
+        "***</p><h1>Tiny</h1><h2>Contents</h2>"
+        "<p>Stave I</p><h2>Chapter 0</h2><h2>STAVE I</h2><p>It was "
+        "<i>dark</i>.</p><h2>STAVE II</h2><p>Then light.</p>"
         "<p>*** END OF THE PROJECT GUTENBERG EBOOK TINY ***</p><p>license</p></body></html>",
         encoding="utf-8",
     )

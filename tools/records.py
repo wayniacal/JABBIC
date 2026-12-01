@@ -115,7 +115,8 @@ def lint_review(text):
     errs, warns = [], []
     es = entries(
         text,
-        r"^\s*- \*\*((?:[A-Z]+[0-9]*-)?[0-9]+(?:\.[0-9]+)*[A-Z]?|[A-Z]+-[A-Z0-9]+|Q[0-9]+)\b([^*]*)\*\*",
+        r"^\s*- "
+        r"\*\*((?:[A-Z]+[0-9]*-)?[0-9]+(?:\.[0-9]+)*[A-Z]?|[A-Z]+-[A-Z0-9]+|Q[0-9]+)\b([^*]*)\*\*",
     )
     heads = [(i, s) for i, s in enumerate(text.split("\n"), 1) if s.startswith("#")]
     seen, items = {}, 0

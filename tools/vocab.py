@@ -30,7 +30,8 @@ def _read(path):
 
 
 def load(book=None):
-    """(voc, errors). voc: {'version', 'prefix', 'type', 'habit', 'alias'}; every term has 'origin'."""
+    """(voc, errors). voc: {'version', 'prefix', 'type', 'habit', 'alias'}; every term
+    has 'origin'."""
     errs = []
     core = _read(CORE)
     voc = {"version": core.get("version", ""), "alias": {}}
@@ -154,7 +155,8 @@ def check(book):
     for p, c in prefixes.most_common():
         print(f"WARN undeclared ID prefix {p}: {c:d} uses (first: {ex[p]})")
     print(
-        f"{len(errs):d} errors, {len(types):d} undeclared types, {len(prefixes):d} undeclared prefixes"
+        f"{len(errs):d} errors, {len(types):d} undeclared types, {len(prefixes):d} "
+        f"undeclared prefixes"
     )
     return 1 if errs else 0
 

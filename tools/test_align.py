@@ -34,7 +34,8 @@ REF = [
 ]
 OTHER = [
     "CHAPTER ONE",  # P1  capitals: sig
-    "Juliet whistled at the pier until the ferry came, as the song says.",  # P2  decoy, before the frame
+    "Juliet whistled at the pier until the ferry came, as the song "
+    "says.",  # P2  decoy, before the frame
     REF[1],
     REF[3],
     REF[4],  # P3-P5 exact
@@ -189,7 +190,8 @@ with tempfile.TemporaryDirectory() as t:
         out,
     )
 
-    # Build refuses unconfirmed proposals; --accept-proposals builds them, and lists what it couldn't apply.
+    # Build refuses unconfirmed proposals; --accept-proposals builds them, and lists
+    # what it couldn't apply.
     o1 = os.path.join(t, "o1")
     code, out = run("jabbic.py", "build", book, jab, o1, "--map", mp, "--source", other)
     check(
@@ -209,7 +211,8 @@ with tempfile.TemporaryDirectory() as t:
     check(
         "REJECTS: chapter, line, operation, reason",
         re.search(
-            r'^01\t\d+\tswap "the colour of ash" => "the shade of ash"\tanchor \'the colour of ash\' found 0 times$',
+            r'^01\t\d+\tswap "the colour of ash" => "the shade of ash"\tanchor \'the colour '
+            r"of ash\' found 0 times$",
             rej,
             re.M,
         )
@@ -231,7 +234,8 @@ with tempfile.TemporaryDirectory() as t:
         built,
     )
 
-    # --ask: take the split, leave the rewritten paragraph unmapped; the answers become "human" lines.
+    # --ask: take the split, leave the rewritten paragraph unmapped; the answers
+    # become "human" lines.
     code, out = run("align.py", jab, other, "-o", mp, "--ask", stdin="1\nn\n")
     m = lines(mp)
     check(
@@ -269,7 +273,8 @@ with tempfile.TemporaryDirectory() as t:
         "unmapped paragraph left out", "Juliet" not in built and "A new last line." in built, built
     )
 
-    # A stale map: "exact" to a paragraph whose fingerprint differs, or made from another copy of the edition.
+    # A stale map: "exact" to a paragraph whose fingerprint differs, or made from
+    # another copy of the edition.
     bad = os.path.join(t, "bad.txt")
     Path(bad).write_text(
         Path(mp).read_text(encoding="utf-8").replace("1 P2 -> 1 P3 exact", "1 P2 -> 1 P4 exact"),

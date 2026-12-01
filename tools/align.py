@@ -160,7 +160,8 @@ class Aligner:
         self.evf = {r: [mfold(a) for a in an] for r, an in self.ev.items()}
 
     def feats(self, t):
-        """(fingerprint, folded text, word hashes, words) of target t, a tuple of other paragraphs."""
+        """(fingerprint, folded text, word hashes, words) of target t, a tuple of other
+        paragraphs."""
         if t not in self.fcache:
             x = self.text(t)
             self.fcache[t] = (
@@ -235,7 +236,8 @@ class Aligner:
             and count[self.fps[r]] == 1
         ]
         pairs.sort()
-        # The frame: the heaviest increasing run of targets; a confirmed pair outweighs any number of exact ones.
+        # The frame: the heaviest increasing run of targets; a confirmed pair outweighs
+        # any number of exact ones.
         w = [10**6 if c else 1 for _, _, c in pairs]
         best, prev = list(w), [-1] * len(pairs)
         for i in range(len(pairs)):
@@ -341,7 +343,8 @@ class Aligner:
                     keys.insert(i, r)
                     tgts.insert(i, t)
                     taken.update(t)
-        # A proposal beside a paragraph nobody took may be half of a split: ask, if the two together score higher.
+        # A proposal beside a paragraph nobody took may be half of a split: ask, if the
+        # two together score higher.
         for r in refs:
             t, level, s = res.get(r, (None, None, 0))[:3]
             if level not in ("sig", "fuzzy"):
@@ -355,7 +358,8 @@ class Aligner:
                         break
         for r in refs:
             if r not in res:
-                # Still in doubt: a split in the other edition is proposed when it scores clearly better.
+                # Still in doubt: a split in the other edition is proposed when it scores
+                # clearly better.
                 lo, hi, cands, exp = look(r, split=True)
                 single = [c for c in cands if len(c[1]) == 1]
                 if (
@@ -386,11 +390,15 @@ def write_map(al, res, cover, path):
     lines = ["jabbic-map 1", f"cover {os.path.basename(cover)} {jb.sha(cover)}"]
     lines += ["other {} {}".format(*kv) for kv in sorted(al.hashes.items())]
     lines += [
-        '# One line per source paragraph the cover uses: "src P -> other-edition chapter P, level, score".',
-        "# exact: same fingerprint (proven). sig: every signature hash (two thirds in the one slot order",
+        '# One line per source paragraph the cover uses: "src P -> other-edition chapter P, '
+        'level, score".',
+        "# exact: same fingerprint (proven). sig: every signature hash (two thirds in the "
+        "one slot order",
         f"# leaves), anchors (if any) at least {al.smin:.2f}.",
-        '# fuzzy: anchors and signature, scored 0-1. human: confirmed by a person. "- orphan": no candidate.',
-        '# A line ending in "?" is ambiguous; its top candidates follow, commented out. To settle one,',
+        '# fuzzy: anchors and signature, scored 0-1. human: confirmed by a person. "- '
+        'orphan": no candidate.',
+        '# A line ending in "?" is ambiguous; its top candidates follow, commented out. To '
+        "settle one,",
         '# write the right target (or "-") and replace the rest of the line with "human".',
         '# jabbic.py build refuses "?" lines unless given --accept-proposals.',
     ]
@@ -460,7 +468,8 @@ def report(al, res, seed):
         for r in sorted(rnd.sample(pool, min(2, len(pool)))):
             g, level, s = res[r][:3]
             print(
-                f"  {r[0]:d} P{r[1]:d} -> {al.name(g)} {level} {s:.2f}\n    {anchors_line(al, r)}\n    {snippet(al.text(g), 160)}"
+                f"  {r[0]:d} P{r[1]:d} -> {al.name(g)} {level} {s:.2f}\n    "
+                f"{anchors_line(al, r)}\n    {snippet(al.text(g), 160)}"
             )
 
 

@@ -120,9 +120,8 @@ p("")
 p("## The cover")
 p("")
 p(
-    "- Book: {:d} words in its chapters. Cover: {:d} words in {:d} chapters ({:d}% of the book).".format(
-        book_words, tot["words"], len(chapters), round(100 * tot["words"] / book_words)
-    )
+    "- Book: {:d} words in its chapters. Cover: {:d} words in {:d} chapters ({:d}% of the "
+    "book).".format(book_words, tot["words"], len(chapters), round(100 * tot["words"] / book_words))
 )
 p(
     "- Verbatim from the book, in order: {:d} words, {:d}% of the cover.".format(
@@ -130,7 +129,8 @@ p(
     )
 )
 p(
-    "- Edit-script operations: {:d}. By reason tag: {}. (OTHER: no tag in the comment; Ch1 was scripted before tags existed, so its reasons are only in ch01.side.md.)".format(
+    "- Edit-script operations: {:d}. By reason tag: {}. (OTHER: no tag in the comment; Ch1 "
+    "was scripted before tags existed, so its reasons are only in ch01.side.md.)".format(
         tot["ops"],
         ", ".join("{} {:d}".format(*kv) for kv in sorted(reasons_tot.items(), key=lambda x: -x[1])),
     )
@@ -147,7 +147,8 @@ p("")
 for n, w, verb, ops, neww, pd, reasons in rows:
     pct = f"{round(100 * verb / w):d}%" if verb is not None and w else "?"
     p(
-        "- Ch{}: {:d} words, {} verbatim, {:d} operations ({}), ~{:d} new words, {} reviewed edits.".format(
+        "- Ch{}: {:d} words, {} verbatim, {:d} operations ({}), ~{:d} new words, {} "
+        "reviewed edits.".format(
             n,
             w,
             pct,
@@ -207,7 +208,8 @@ for _n, f in sorted(snaps.items()):
 p(f"## The owner's review answers ({len(snaps):d} chapters)")
 p("")
 p(
-    f"- Borderline lines (§2): {keep + fix + other2:d} answered; fix {fix:d}, keep {keep:d}, other {other2:d}."
+    f"- Borderline lines (§2): {keep + fix + other2:d} answered; fix {fix:d}, keep "
+    f"{keep:d}, other {other2:d}."
 )
 p(
     "- Questions (§3): {:d} answered; {}.".format(

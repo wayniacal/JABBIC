@@ -77,7 +77,8 @@ with tempfile.TemporaryDirectory() as t:
     check("header 0.5", text.startswith("jabbic 0.5\nfp sha256-nfc-fold-12\n"), text[:80])
     check("ref words: the source's words, all chapters", "\nref words 34\n" in text, text)
 
-    # Rarest first ("marley" and "was" are in more than one paragraph), ties alphabetical; hashed (0.5).
+    # Rarest first ("marley" and "was" are in more than one paragraph), ties
+    # alphabetical; hashed (0.5).
     def h(w):
         return hashlib.sha256(w.encode("utf-8")).hexdigest()[:6]
 
@@ -102,7 +103,8 @@ with tempfile.TemporaryDirectory() as t:
     code, out = run("check", b, j)
     check("round trip", code == 0 and "all match the output checksums" in out, out)
 
-    # NFC: a decomposed "e" + combining accent gives the same fingerprints as the composed character.
+    # NFC: a decomposed "e" + combining accent gives the same fingerprints as the
+    # composed character.
     b2 = os.path.join(t, "book2")
     nfd = SOURCE.replace("caf\u00e9", "cafe\u0301")
     assert nfd != SOURCE
@@ -174,7 +176,8 @@ with tempfile.TemporaryDirectory() as t:
         and "about 7 new words" in out,
         out,
     )
-    # Anchors: "dead" (1 word) and ", and the café was shut" (6: the comma counts); hashed signatures: none.
+    # Anchors: "dead" (1 word) and ", and the café was shut" (6: the comma counts);
+    # hashed signatures: none.
     check(
         "stats: source words quoted",
         "source words quoted: 7 (7 in 2 anchors, 0 in the fingerprint table), "

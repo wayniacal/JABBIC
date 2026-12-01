@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Prototype .jabbic exporter and builder (file format 0.5, JABBIC release 0.6; spec: spec/DESIGN.md).
-Older versions of this tool are in tools/attic/; this one builds 0.1 to 0.5 files.
+"""Prototype .jabbic exporter and builder (file format 0.5, JABBIC release 0.6;
+spec: spec/DESIGN.md). Older versions of this tool are in tools/attic/; this one
+builds 0.1 to 0.5 files.
 
   python3 -I tools/jabbic.py export BOOKDIR OUT.jabbic   # bundle 10-draft/chNN.edits
   python3 -I tools/jabbic.py build  BOOKDIR IN.jabbic OUTDIR  # verify + rebuild chapters
-        [--source CANON_DIR]                 # another copy of the canon (default BOOKDIR/work/source)
+        [--source CANON_DIR]                 # another copy of the canon
+                                             # (default BOOKDIR/work/source)
         [--map MAP.txt --source OTHER_CANON] # another edition, through tools/align.py's map
         [--accept-proposals]                 # use map lines still marked ambiguous ("?")
-  python3 -I tools/jabbic.py check  BOOKDIR IN.jabbic     # build to a temp dir, compare to the
-                                                           # file's output checksums (0.1 files: to 10-draft);
+  python3 -I tools/jabbic.py check  BOOKDIR IN.jabbic     # build to a temp dir, compare to
+                                                           # the file's output checksums
+                                                           # (0.1 files: to 10-draft);
                                                            # warn on anchors over 8 words
   python3 -I tools/jabbic.py stats  IN.jabbic           # counts from the file alone
 
@@ -221,7 +224,8 @@ def export(book, out):
 
 def read_map(path):
     """A tools/align.py map -> (targets, flags, other): targets[(n, k)] is (m, (j, ...))
-    or None (unmapped), several j where the other edition split the paragraph ("1 P8+P9"); flags[(n, k)] is the level word and '?' if still ambiguous;
+    or None (unmapped), several j where the other edition split the paragraph ("1 P8+P9");
+    flags[(n, k)] is the level word and '?' if still ambiguous;
     other[name] is the sha256 of each other-edition chapter the map was made from."""
     targets, flags, other = {}, {}, {}
     with open(path, encoding="utf-8") as f:
@@ -293,9 +297,8 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
         ]
         if bad and not quiet:
             print(
-                "WARN source chapters differ from the reference edition: {} (fingerprints decide)".format(
-                    ", ".join(map(str, bad))
-                )
+                "WARN source chapters differ from the reference edition: {} (fingerprints "
+                "decide)".format(", ".join(map(str, bad)))
             )
     paras = {}
 
@@ -358,7 +361,8 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
                     continue
                 if flags[(cur_src, k)][0] == "exact" and fp(" ".join(ts)) != h:
                     print(
-                        f'ERROR line {i:d}: src {cur_src:d} P{k:d} is mapped "exact" to {tgt[0]:d} P{tgt[1][0]:d}, whose fingerprint differs'
+                        f'ERROR line {i:d}: src {cur_src:d} P{k:d} is mapped "exact" to '
+                        f"{tgt[0]:d} P{tgt[1][0]:d}, whose fingerprint differs"
                     )
                     errors += 1
                 ls.append(f"src {tgt[0]:d}")
@@ -407,7 +411,8 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
         rejects.sort(key=lambda r: (r[0], r[1]))
         with open(os.path.join(outdir, "REJECTS.txt"), "w", encoding="utf-8") as f:
             f.write(
-                f"# operations not applied to {src_dir} through {mapfile}: {len(rejects):d}\n# chapter\tline\toperation\treason\n"
+                f"# operations not applied to {src_dir} through {mapfile}: "
+                f"{len(rejects):d}\n# chapter\tline\toperation\treason\n"
             )
             f.writelines("{}\t{:d}\t{}\t{}\n".format(*r) for r in rejects)
     if version == "0.1" or not outsums:
@@ -452,7 +457,8 @@ def stats(jab):
         elif word == "swap" and len(q) == 3:
             ranged.append(len(q[2].split()))
     fps = [s for s in text if re.match(r"\d+ P\d+ [0-9a-f]{12}( |$)", s)]
-    # Source words the file quotes: anchors, plus each signature (0.4) or "first … last" hint (0.1-0.3).
+    # Source words the file quotes: anchors, plus each signature (0.4) or "first … last"
+    # hint (0.1-0.3).
     # A 0.5 signature is hashes, and quotes nothing.
     hashed = text[0] == "jabbic 0.5"
     an = [w for _, w in anchors(text)]
@@ -468,7 +474,8 @@ def stats(jab):
     )
     total = next((int(s.split()[2]) for s in text if re.match(r"ref words \d+$", s)), None)
     print(
-        "{}: {:d} chapters, {:d} operations, {:d} source paragraphs fingerprinted, about {:d} new words{}".format(
+        "{}: {:d} chapters, {:d} operations, {:d} source paragraphs fingerprinted, about "
+        "{:d} new words{}".format(
             jab,
             chapters,
             ops,
@@ -480,7 +487,8 @@ def stats(jab):
         )
     )
     print(
-        "source words quoted: {:d} ({:d} in {:d} anchors, {:d} in the fingerprint table){}; anchors over {:d} words: {:d}".format(
+        "source words quoted: {:d} ({:d} in {:d} anchors, {:d} in the fingerprint table){}; "
+        "anchors over {:d} words: {:d}".format(
             sum(an) + hints,
             sum(an),
             len(an),
@@ -524,15 +532,15 @@ def main():
         chs, wrong, rejects = build(a[1], a[2], a[3], source=source, mapfile=mapfile, accept=accept)
         if mapfile:
             print(
-                "built {:d} chapters into {} from {} through {}; {:d} operations rejected ({})".format(
+                "built {:d} chapters into {} from {} through {}; {:d} operations rejected "
+                "({})".format(
                     len(chs), a[3], source, mapfile, len(rejects), os.path.join(a[3], "REJECTS.txt")
                 )
             )
             if wrong:
                 print(
-                    "chapters that differ from the cover's checksums (expected for another edition): {}".format(
-                        ", ".join(wrong)
-                    )
+                    "chapters that differ from the cover's checksums (expected for another "
+                    "edition): {}".format(", ".join(wrong))
                 )
             elif wrong is not None:
                 print("all chapters match the cover's checksums")

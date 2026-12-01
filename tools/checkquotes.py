@@ -117,14 +117,16 @@ for doc in docs:
                 cited = int(cites[0][0])
                 if cited != pg and (ch != prefer or abs(cited - pg) > 2):
                     print(
-                        f'CHECK   {os.path.basename(doc)}:{n + 1:d}  cites p.{cites[0][0]} but quote found in ch{ch:02d} p.{pg:d}  "{q[:60]}"'
+                        f"CHECK   {os.path.basename(doc)}:{n + 1:d}  cites p.{cites[0][0]} "
+                        f'but quote found in ch{ch:02d} p.{pg:d}  "{q[:60]}"'
                     )
                     continue
                 if cited != pg or cites[0][1]:
                     if cited != pg:
                         moved += 1
                         print(
-                            f'MOVED   {os.path.basename(doc)}:{n + 1:d}  p.{cites[0][0]}{cites[0][1]} -> p.{pg:d}  "{q[:60]}"'
+                            f"MOVED   {os.path.basename(doc)}:{n + 1:d}  "
+                            f'p.{cites[0][0]}{cites[0][1]} -> p.{pg:d}  "{q[:60]}"'
                         )
                     if fix:
                         lines[n] = PAGE.sub(f"p.{pg:d}", line, count=1)

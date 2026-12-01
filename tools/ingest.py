@@ -349,7 +349,8 @@ def read_flat(path, kind, heading, end_pat=None):
     heads = [i for i, (t, h, _) in enumerate(paras) if h and pat.search(t)]
     if not heads:
         sys.exit(
-            f"{path}: no heading matches {heading!r}; give the chapter heading pattern with --heading"
+            f"{path}: no heading matches {heading!r}; give the chapter heading pattern with "
+            f"--heading"
         )
     if heads[0]:
         skipped.append(
@@ -413,7 +414,8 @@ def ingest(src, out, heading=HEADING, end_pat=None):
             f.write(data)
         lines.append(f"{name}\t{paras[0]}\t{len(paras):d}\t{hashlib.sha256(data).hexdigest()}")
         print(
-            f"{name}  {len(paras):4d} paragraphs {sum(len(p.split()) for p in paras):6d} words  {paras[0]}  ({path})"
+            f"{name}  {len(paras):4d} paragraphs {sum(len(p.split()) for p in paras):6d} "
+            f"words  {paras[0]}  ({path})"
         )
     for path, why, k in skipped:
         lines.append(f"skip\t{path}\t{why}\t{k:d}")

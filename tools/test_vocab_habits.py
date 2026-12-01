@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Self-contained checks for tools/vocab.py, habits.py, wordlist.py, metrics.py and stats.py on a temp book.
+"""Self-contained checks for tools/vocab.py, habits.py, wordlist.py, metrics.py and
+stats.py on a temp book.
 
 python3 -I tools/test_vocab_habits.py
 """
@@ -18,34 +19,60 @@ import vocab  # noqa: E402
 fails = []
 
 S = [
-    "Marley was dead to begin with, and there was no doubt whatever about that, for the register of his burial was signed by the clergyman, the clerk, the undertaker and the chief mourner, quietly and solemnly.",
-    "Scrooge knew he was dead, of course he did, for Scrooge and he were partners for many years, and Scrooge was his sole executor, his sole administrator, his sole friend and his only mourner.",
-    "Oh, but he was a tight-fisted hand at the grindstone, Scrooge, a squeezing, wrenching, grasping, scraping, clutching, covetous old sinner, hard and sharp as flint, from which no steel had ever struck out generous fire, sadly and coldly.",
-    "External heat and cold had little influence on Scrooge, for no warmth could warm him and no wintry weather could chill him, and no wind that blew was bitterer than he was, and he didn\u2019t care.",
-    "Nobody ever stopped him in the street to say, with gladsome looks, my dear Scrooge, how are you, and when will you come to see me.",
-    "It was the very thing he liked, to edge his way along the crowded paths of life, warning all human sympathy to keep its distance.",
+    "Marley was dead to begin with, and there was no doubt whatever about that, for the "
+    "register of his burial was signed by the clergyman, the clerk, the undertaker and the "
+    "chief mourner, quietly and solemnly.",
+    "Scrooge knew he was dead, of course he did, for Scrooge and he were partners for many "
+    "years, and Scrooge was his sole executor, his sole administrator, his sole friend and "
+    "his only mourner.",
+    "Oh, but he was a tight-fisted hand at the grindstone, Scrooge, a squeezing, wrenching, "
+    "grasping, scraping, clutching, covetous old sinner, hard and sharp as flint, from "
+    "which no steel had ever struck out generous fire, sadly and coldly.",
+    "External heat and cold had little influence on Scrooge, for no warmth could warm him "
+    "and no wintry weather could chill him, and no wind that blew was bitterer than he was, "
+    "and he didn\u2019t care.",
+    "Nobody ever stopped him in the street to say, with gladsome looks, my dear Scrooge, "
+    "how are you, and when will you come to see me.",
+    "It was the very thing he liked, to edge his way along the crowded paths of life, "
+    "warning all human sympathy to keep its distance.",
 ]
-N1 = "He didn\u2019t say it. She didn\u2019t ask. It wasn\u2019t cold. He\u2019d gone. They\u2019d stayed. Nobody spoke. Then the bell rang and he didn\u2019t answer it, and she wouldn\u2019t either."
-N2 = "The counting-house stood in a narrow court off the main street, where the fog came pouring in at every chink and keyhole, and the houses opposite were mere phantoms, quietly fading."
+N1 = (
+    "He didn\u2019t say it. She didn\u2019t ask. It wasn\u2019t cold. He\u2019d gone. "
+    "They\u2019d stayed. Nobody spoke. Then the bell rang and he didn\u2019t answer it, and "
+    "she wouldn\u2019t either."
+)
+N2 = (
+    "The counting-house stood in a narrow court off the main street, where the fog came "
+    "pouring in at every chink and keyhole, and the houses opposite were mere phantoms, "
+    "quietly fading."
+)
 M1 = (
-    S[4]
-    + " The beggars on the corner knew better than to try, and the dogs pulled their owners into doorways when they saw him."
+    S[4] + " The beggars on the corner knew better than to try, and the dogs pulled their owners "
+    "into doorways when they saw him."
 )
 N3 = "“I don\u2019t know about the bell,” said the clerk."
 N4 = "He didn\u2019t ask."
-N5 = "He paid in new dollars at the twenty-four-hour shop, then in New Dollars at the twenty four hour bank, with 5 coins and five notes in a cold hand."
+N5 = (
+    "He paid in new dollars at the twenty-four-hour shop, then in New Dollars at the "
+    "twenty four hour bank, with 5 coins and five notes in a cold hand."
+)
 DRAFT = "# Ch 01 · Test\n\n" + "\n\n".join([*S[:4], N1, N2, M1, N3, N4, N5]) + "\n"
 LOW = (
     '- **PR-01.1** p.1 CLUNKY LINE — "Nobody ever stopped him in the street" — test.\n'
-    '- **PR-01.2** p.1 DEAD-END MONOLOGUE — "to edge his way along the crowded paths of life" — test.\n'
-    '- **PR-01.3** p.1 WOBBLY — "Marley was dead to begin with" — an undeclared type; see ZZ-3 and LB-2.\n'
+    '- **PR-01.2** p.1 DEAD-END MONOLOGUE — "to edge his way along the crowded paths of '
+    'life" — test.\n'
+    '- **PR-01.3** p.1 WOBBLY — "Marley was dead to begin with" — an undeclared type; see '
+    "ZZ-3 and LB-2.\n"
 )
 GOOD = (
     '[prefix.LB]\nlabel = "lecture budget"\ndefinition = "test"\n\n'
     "[habit.marley]\nlabel = \"Marley\"\npattern = '\\bMarley\\b'\n\n"
     '[habit.bell]\nlabel = "bell"\npattern = \'\\bbell\\b\'\nscope = "narration"\n'
 )
-BAD = '[prefix.PR]\nlabel = "mine"\ndefinition = "x"\n\n[habit.broken]\nlabel = "broken"\npattern = \'(\'\n'
+BAD = (
+    '[prefix.PR]\nlabel = "mine"\ndefinition = "x"\n\n[habit.broken]\nlabel = '
+    "\"broken\"\npattern = '('\n"
+)
 
 
 def run(tool, *args):
@@ -221,7 +248,8 @@ with tempfile.TemporaryDirectory() as t:
     check("metrics: no LB/DZ section", "Lectures and dead zones" not in out, out)
     check("metrics: first event", 'Words before "Scrooge knew"' in out, out)
 
-    # stats.py on a book with no decision log and no side reports: verbatim comes from the scripts' src lines
+    # stats.py on a book with no decision log and no side reports: verbatim comes from
+    # the scripts' src lines
     rc, out = run("stats.py", good)
     check("stats: exit 0 without a decision log", rc == 0, out)
     m = re.search(r"Verbatim from the book, in order: (\d+) words", out)

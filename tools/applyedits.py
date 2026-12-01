@@ -29,8 +29,9 @@ the start of a line or after an operation; blank lines ignored):
   pre "text"                       prepend new text to the current paragraph
 
 Anchors are matched exactly (curly quotes and dashes included; straight
-quotes in an anchor also match curly ones, and a space matches a no-break space). Each must occur once in the
-current paragraph, or the tool stops with an error. In the range forms
+quotes in an anchor also match curly ones, and a space matches a no-break
+space). Each must occur once in the current paragraph, or the tool stops with
+an error. In the range forms
 ("from" .. "to", for cut and swap), "to" is looked for from the start of
 "from" on, and must occur once there. Inside "...", write \\" for a literal
 double quote.
