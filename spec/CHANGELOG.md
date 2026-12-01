@@ -11,6 +11,8 @@ Newest first. Each release's full spec is in `history/`; the current one is `DES
 - added `tools/`: the Python reference implementation, copied from lit-remix
 - added `examples/`: *A Christmas Carol* and *The Tower Treasure*, with three empty cover directories
 - replaced the *Alongside Night* goldens in `test_applyedits.py` with the Carol fixture
+- added `ingest.py --end REGEX`, to stop before a plain text's back matter
+- reformatted the tools with ruff and fixed its findings; every output unchanged
 - added the legendary-taste wiring: justfile, `.mise.toml`, `pyproject.toml`, ruff
 - licensed code Apache-2.0, spec and process CC0
 

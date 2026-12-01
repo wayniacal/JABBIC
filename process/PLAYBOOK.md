@@ -2,9 +2,9 @@
 
 For an agent starting a new book with no memory of earlier sessions. This is the operational layer: what to do at each step, which files to write, the exact commands, and what "done" means. The reasons behind each step are in `literature-remix-process.md` (process v2). The format is JABBIC: `../spec/DESIGN.md`.
 
-**Paths.** `BOOK` is the book's directory. It lives outside this repo: books, their research and their logs belong to the workshop, for example `~/src/lit-remix/BOOK`. The public-domain examples in `../examples/` are the only books inside it. `process-log/` is the workshop's log directory beside it. Every tool runs as `python3 -I ~/src/JABBIC/tools/X.py …`; the templates are in `templates/` next to this file.
+`BOOK` is the book's directory. It lives outside this repo: books, their research and their logs belong to the workshop, for example `~/src/lit-remix/BOOK`. The public-domain examples in `../examples/` are the only books inside it. `process-log/` is the workshop's log directory beside it. Every tool runs as `python3 -I ~/src/JABBIC/tools/X.py …`; the templates are in `templates/` next to this file.
 
-**The case study.** Every step cites *Alongside Night*, made 2026-11-19 to 2026-11-28. It's a private case study: the novel is copyrighted, so its files stay in `~/src/lit-remix/alongside-night/` and never come into this repo. Read them there for the worked example; the public examples are in §Examples.
+Every step cites *Alongside Night*, made 2026-11-19 to 2026-11-28. It's a private case study: the novel is copyrighted, so its files stay in `~/src/lit-remix/alongside-night/` and never come into this repo. Read them there for the worked example; the public examples are in §Examples.
 
 A **cover** is a remix that keeps most of a book's own text. It's built from edit scripts against the source, and shared as a `.jabbic` patch that rebuilds the cover from the reader's own copy.
 
@@ -237,7 +237,7 @@ Each is `python3 -I ~/src/JABBIC/tools/…`, run from the workshop directory tha
 - `tools/compile_low.py BOOK > BOOK/03-low-level.md`: compile the reading notes.
 - `tools/jabbic.py export|build|check|stats …`: the `.jabbic` file (format 0.5; reads 0.1–0.4 too). `build … --map MAP.txt --source OTHER_CANON` builds against another edition, listing what it can't apply in `REJECTS.txt`. `stats` reports the share of the book the file quotes. Superseded versions are in `tools/attic/`.
 - `tools/align.py COVER.jabbic OTHER_CANON -o MAP.txt [--report] [--ask]`: map a cover onto another edition of the book. Check only what `--report` lists; `--ask` walks through it.
-- `tools/ingest.py FILE -o CANON`: EPUB, plain text (Gutenberg included), markdown or HTML to canon.
+- `tools/ingest.py FILE -o CANON [--heading REGEX] [--end REGEX]`: EPUB, plain text (Gutenberg included), markdown or HTML to canon. `--end '^THE END$'` stops before a Gutenberg text's back matter (a publisher's list of the series).
 - `tools/anchors.py report|rewrite BOOK [--chapter NN] [--dry-run]`: shorten every quoted anchor to the shortest unique 3–8 words, verified byte for byte.
 - `tools/cover.py BOOK IN.jabbic OUT.md [--titles]`: the whole cover as one file.
 - `tools/records.py log|review FILE.md [--strict]`: check records against the schema.
@@ -252,17 +252,17 @@ Each is `python3 -I ~/src/JABBIC/tools/…`, run from the workshop directory tha
 
 Public domain, in the repo's `examples/`. Neither has a finished cover yet, so *Alongside Night* stays the worked example until one does.
 
-- ***A Christmas Carol*** (`examples/a-christmas-carol/`), the align fixture.
-  - **Done:** ingest. `work/source/` holds five staves, 28,475 words, from the Standard Ebooks epub in `epub/`. The 2-paragraph preface was skipped.
-  - **Align:** the Gutenberg edition, ingested to `editions/gutenberg/canon/`, is the second edition. `fixture/` is a test cover for it, with no creative intent; see its `align-test.md`. The tests rebuild it.
-  - **The cover is paused** on the human's questions: `00-ideas.md` asks three (which spirits, how evil, Marley's part). Next is step 0, the brief from the human's answers. The book is short, and the transformation is a rule, so steps 3–5 should be one round each.
-- ***The Tower Treasure*** (`examples/the-tower-treasure/`), the shared source for three covers.
-  - **Done:** ingest. `work/source/` is the Standard Ebooks epub (the 1927 first-edition text), 24 chapters; `editions/gutenberg/` is Project Gutenberg #70083, the second edition.
-  - **Three covers to be made,** each in its own book directory with a copy of the canon and no brief yet. Each keeps its log in `BOOK/process-log/`, since there's no workshop around it:
+- *A Christmas Carol* (`examples/a-christmas-carol/`), the align fixture.
+  - Done: ingest. `work/source/` holds five staves, 28,475 words, from the Standard Ebooks epub in `epub/`. The 2-paragraph preface was skipped.
+  - Align: the Gutenberg edition, ingested to `editions/gutenberg/canon/`, is the second edition. `fixture/` is a test cover for it, with no creative intent; see its `align-test.md`. The tests rebuild it.
+  - The cover is paused on the human's questions: `00-ideas.md` asks three (which spirits, how evil, Marley's part). Next is step 0, the brief from the human's answers. The book is short, and the transformation is a rule, so steps 3–5 should be one round each.
+- *The Tower Treasure* (`examples/the-tower-treasure/`), the shared source for three covers.
+  - Done: ingest. `work/source/` is the Standard Ebooks epub (the 1927 first-edition text), 24 chapters; `editions/gutenberg/` is Project Gutenberg #70083, the second edition.
+  - Three covers to be made, each in its own book directory with a copy of the canon and no brief yet. Each keeps its log in `BOOK/process-log/`, since there's no workshop around it:
     - `examples/tardy-boys/`: the Tardy Boys, always late;
     - `examples/pardy-boys/`: the Pardy Boys, party animals;
     - `examples/bardy-boys/`: the Bardy Boys, bards.
-  - **Before anything is published,** read `examples/the-tower-treasure/README.md`: the text is public domain in the US only, and "Hardy Boys" is a live trademark.
+  - Before anything is published, read `examples/the-tower-treasure/README.md`: the text is public domain in the US only, and "Hardy Boys" is a live trademark.
 
 ## Known gaps
 

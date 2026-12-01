@@ -166,19 +166,19 @@ Finish with the current tools. Export the .jabbic in a last pass. An exporter re
 - Q3. **Decided 2026-11-28: beside it.** Review files (side files, decision log, review rounds) live next to the `.jabbic`, and tools read both. The `.jabbic` stays the minimal reproducible artifact.
 - Q4. **Decided 2026-11-28: the repo is `JABBIC`, private for now.** The name is free on crates.io; the phrase "judge a book by its cover" appears in a few unrelated GitHub repos. **License, decided 2026-11-28: Apache-2.0 for the code; CC0 for the spec and the vocabulary**, so anyone can adopt the format without conditions.
 - Q5. **Consolidation: decided 2026-12-01, done the same day.** The human, earlier: "down the line I think actually JABBIC is the whole process and should have the playbook etc, think about if/how you would consolidated". Then, on the LLM's proposal: "lets consolidate. books research and logs stay in the separate … directory … cc0 spec. dont move lit-remix."
-  - **Why:** the format alone is a file nobody can produce without the process, and the *Alongside Night* rounds showed the process (the playbook, the two modes, the revision loop, the prompts) is where most of the value is. JABBIC is three layers in one repo: the spec, the process, and a reference implementation. `~/src/lit-remix` stays the workshop, holding the books, the research and the logs, and keeps its own history; it was copied from, not moved.
-  - **Layout, as built:**
+  - The format alone is a file nobody can produce without the process, and the *Alongside Night* rounds showed the process (the playbook, the two modes, the revision loop, the prompts) is where most of the value is. JABBIC is three layers in one repo: the spec, the process, and a reference implementation. `~/src/lit-remix` stays the workshop, holding the books, the research and the logs, and keeps its own history; it was copied from, not moved.
+  - The layout, as built:
     - `README.md`; `CLAUDE.md`, the entry for a fresh agent (`AGENTS.md` is a symlink to it).
     - `spec/`: this file, `CHANGELOG.md` (the "Changes from" sections), `vocab.toml` (the core vocabulary), `history/`.
     - `process/`: `PLAYBOOK.md`, `lessons.md`, `literature-remix-process.md` and `templates/`.
     - `tools/`: the Python reference implementation and its tests, stdlib only, under the legendary-taste Python lane (ruff in `just check`). A later Rust crate must pass the same conformance fixtures.
     - `examples/`: *A Christmas Carol* (the align fixture), *The Tower Treasure* (canon from Standard Ebooks and Gutenberg), and three empty cover directories for it.
-  - **Licenses:** Apache-2.0 for `tools/`; CC0 for `spec/` (including `vocab.toml`) and `process/`, so anyone can adopt the format and the workflow.
-  - **Left in `lit-remix`:** `alongside-night/`, whose source and cover are copyrighted; the process log; the prior-art research; the blog drafts; the book-specific tools (`extract.py`, `paginate.py` and `where`, written for that book's damaged, paginated epub). The playbook still cites *Alongside Night* as a private case study, by path.
-  - **What remains:**
+  - Licenses: Apache-2.0 for `tools/`; CC0 for `spec/` (including `vocab.toml`) and `process/`, so anyone can adopt the format and the workflow.
+  - Left in `lit-remix`: `alongside-night/`, whose source and cover are copyrighted; the process log; the prior-art research; the blog drafts; the book-specific tools (`extract.py`, `paginate.py` and `where`, written for that book's damaged, paginated epub). The playbook still cites *Alongside Night* as a private case study, by path.
+  - What remains:
     1. Split this file: `format.md` (normative: the `.jabbic` file, fingerprints, the tidy rules, determinism hazards, conformance) and `records.md`, with this file keeping the goals, the rationale and the open questions.
     2. A public worked example. The Carol cover waits on the human's answers in `examples/a-christmas-carol/00-ideas.md`; the three *Tower Treasure* covers have directories and no brief. Whichever finishes first replaces *Alongside Night* as the playbook's example.
-    3. **The test:** a fresh agent makes a cover from this repo alone, in a scratch directory, with the human's brief. Where it stalls is what the docs lack.
+    3. The test: a fresh agent makes a cover from this repo alone, in a scratch directory, with the human's brief. Where it stalls is what the docs lack.
     4. The *Alongside Night* goldens: a check script for `lit-remix` that builds its chapters with this repo's tools. When `lit-remix` switches from its own `tools/` copy is the human's call.
     5. A typing pass (or the Rust port) before pyright strict joins `just check`.
     6. A remote, and whether the repo goes public: the human's call. *The Tower Treasure* is public domain in the US only, and "Hardy Boys" is a trademark (`examples/the-tower-treasure/README.md`).

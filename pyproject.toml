@@ -12,6 +12,7 @@ dev = ["pyright", "ruff"]
 # Not in `just check` yet: the tools need a typing pass first (CLAUDE.md, Gotchas).
 [tool.pyright]
 typeCheckingMode = "strict"
+exclude = ["tools/attic", ".venv"]
 reportMissingTypeStubs = "warning"
 
 [tool.ruff]
