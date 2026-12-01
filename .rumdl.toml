@@ -1,4 +1,4 @@
-# rumdl config for ~/src/lit-remix (project-level; replaces any user-level config wholesale)
+# rumdl config for ~/src/JABBIC and the book directories that copy it (project-level; replaces any user-level config wholesale)
 #
 # Helix runs `rumdl fmt` on every markdown save, so this file decides what saving
 # does to the remix docs. The goal: the formatter may tidy (blank lines around

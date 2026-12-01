@@ -145,6 +145,18 @@ with tempfile.TemporaryDirectory() as t:
     check('text: --heading', code == 0 and 'ch01.txt     2 paragraphs' in log and 'ch02' not in log, log)
     code, log = run('ingest.py', txt, '-o', os.path.join(t, 'c3'), '--heading', r'^Chapter \d')
     check('text: no heading matches, refused', code != 0 and 'no heading matches' in log, log)
+    tail = GUT.replace('He went home.\r\n', 'He went home.\r\n\r\n    THE END\r\n\r\nMORE TINY BOOKS\r\n\r\nTiny Two\r\n')
+    txt2 = os.path.join(t, 'tail.txt')
+    open(txt2, 'wb').write(tail.encode('utf-8'))
+    code, log = run('ingest.py', txt2, '-o', os.path.join(t, 'c4'))
+    check('text: without --end, back matter stays', code == 0 and open(os.path.join(t, 'c4', 'ch02.txt'),
+          encoding='utf-8').read().endswith('He went home.\n\nTHE END\n\nMORE TINY BOOKS\n\nTiny Two\n'), log)
+    code, log = run('ingest.py', txt2, '-o', os.path.join(t, 'c5'), '--end', r'^THE END$')
+    check('text: --end cuts back matter', code == 0 and open(os.path.join(t, 'c5', 'ch02.txt'), encoding='utf-8').read()
+          == 'canon 1\n\nSTAVE II: TWO\n\nHe went home.\n'
+          and 'skipped tail.txt line 35 on: back matter, from --end (3 paragraphs)' in log, log)
+    code, log = run('ingest.py', txt2, '-o', os.path.join(t, 'c6'), '--end', '(')
+    check('text: bad --end refused', code != 0 and '--end' in log, log)
 
     md = os.path.join(t, 'tiny.md')
     open(md, 'w', encoding='utf-8').write('# Tiny\n\nby someone\n\n## One\nIt was *very* dark\nand **cold**.\n\n'

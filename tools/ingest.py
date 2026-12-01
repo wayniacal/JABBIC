@@ -3,8 +3,8 @@
 chapter, one paragraph per line.
 
   python3 -I tools/ingest.py BOOK.epub BOOKDIR
-  python3 -I tools/ingest.py BOOK.txt|.md|.html BOOKDIR [--heading REGEX]
-  python3 -I tools/ingest.py BOOK.(any) -o CANON_DIR [--heading REGEX]
+  python3 -I tools/ingest.py BOOK.txt|.md|.html BOOKDIR [--heading REGEX] [--end REGEX]
+  python3 -I tools/ingest.py BOOK.(any) -o CANON_DIR [--heading REGEX] [--end REGEX]
 
 Writes BOOKDIR/work/source/chNN.txt (or CANON_DIR/chNN.txt), one per body
 chapter in reading order, and MANIFEST.txt beside them. Each chNN.txt is:
@@ -46,7 +46,10 @@ in markdown, an <h1>-<h6> in HTML. The default matches "# " and "## " lines,
 and headings such as "STAVE I:", "Chapter 12", "BOOK ONE". Text before the
 first heading (front matter) and chapters with nothing but their heading
 (a table of contents) are skipped and reported. The heading is the chapter's
-first paragraph, as in an epub.
+first paragraph, as in an epub. With --end, the first heading-like paragraph
+(as for --heading) that matches it ends the book: it and everything after are
+skipped and reported as back matter ("THE END" and a publisher's list of the
+series). Without --end nothing is cut there.
 
 MANIFEST.txt: "epub|text|markdown|html <sha256> <file name>", one
 tab-separated line per chapter (file, title, paragraphs, sha256 of the file),
@@ -233,7 +236,7 @@ def text_paras(data, md):
     return out
 
 
-def read_flat(path, kind, heading):
+def read_flat(path, kind, heading, end_pat=None):
     """A text, markdown or HTML book -> (chapters, skipped), split at headings."""
     with open(path, 'rb') as f:
         data = f.read().decode('utf-8-sig').replace('\r\n', '\n').replace('\r', '\n')
@@ -258,6 +261,11 @@ def read_flat(path, kind, heading):
     if end is not None:
         skipped.append(('%s %s %d on' % (name, unit, paras[end][2]), 'Project Gutenberg footer', len(paras) - end))
         paras = paras[:end]
+    if end_pat:
+        stop = next((i for i, (t, h, _) in enumerate(paras) if h and re.search(end_pat, t)), None)
+        if stop is not None:
+            skipped.append(('%s %s %d on' % (name, unit, paras[stop][2]), 'back matter, from --end', len(paras) - stop))
+            paras = paras[:stop]
     pat = re.compile(heading)
     heads = [i for i, (t, h, _) in enumerate(paras) if h and pat.search(t)]
     if not heads:
@@ -280,7 +288,7 @@ KINDS = {'.epub': 'epub', '.txt': 'text', '.md': 'markdown', '.markdown': 'markd
          '.html': 'html', '.htm': 'html', '.xhtml': 'html'}
 
 
-def ingest(src, out, heading=HEADING):
+def ingest(src, out, heading=HEADING, end_pat=None):
     kind = KINDS.get(os.path.splitext(src)[1].lower())
     if kind is None:
         sys.exit('%s: not one of %s' % (src, ', '.join(sorted(KINDS))))
@@ -297,7 +305,7 @@ def ingest(src, out, heading=HEADING):
                 sys.exit('%s has no "%s" line; not overwriting' % (p, CANON))
     with open(src, 'rb') as f:
         src_sha = hashlib.sha256(f.read()).hexdigest()
-    chapters, skipped = read_epub(src) if kind == 'epub' else read_flat(src, kind, heading)
+    chapters, skipped = read_epub(src) if kind == 'epub' else read_flat(src, kind, heading, end_pat)
     if not chapters:
         sys.exit('%s: no body chapters found' % src)
     if len(chapters) > 99:
@@ -335,10 +343,21 @@ def main():
             re.compile(heading)
         except re.error as e:
             sys.exit('--heading %r: %s' % (heading, e))
+    end_pat = None
+    if '--end' in a:
+        i = a.index('--end')
+        if i + 1 >= len(a):
+            sys.exit('--end needs a regular expression')
+        end_pat = a[i + 1]
+        del a[i:i + 2]
+        try:
+            re.compile(end_pat)
+        except re.error as e:
+            sys.exit('--end %r: %s' % (end_pat, e))
     if len(a) == 3 and a[1] == '-o':
-        ingest(a[0], a[2], heading)
+        ingest(a[0], a[2], heading, end_pat)
     elif len(a) == 2:
-        ingest(a[0], os.path.join(a[1], 'work', 'source'), heading)
+        ingest(a[0], os.path.join(a[1], 'work', 'source'), heading, end_pat)
     else:
         sys.exit(__doc__)
 

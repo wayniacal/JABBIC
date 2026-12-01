@@ -258,7 +258,7 @@ Public domain, in the repo's `examples/`. Neither has a finished cover yet, so *
   - **The cover is paused** on the human's questions: `00-ideas.md` asks three (which spirits, how evil, Marley's part). Next is step 0, the brief from the human's answers. The book is short, and the transformation is a rule, so steps 3–5 should be one round each.
 - ***The Tower Treasure*** (`examples/the-tower-treasure/`), the shared source for three covers.
   - **Done:** ingest. `work/source/` is the Standard Ebooks epub (the 1927 first-edition text), 24 chapters; `editions/gutenberg/` is Project Gutenberg #70083, the second edition.
-  - **Three covers to be made,** each in its own book directory with a copy of the canon and no brief yet:
+  - **Three covers to be made,** each in its own book directory with a copy of the canon and no brief yet. Each keeps its log in `BOOK/process-log/`, since there's no workshop around it:
     - `examples/tardy-boys/`: the Tardy Boys, always late;
     - `examples/pardy-boys/`: the Pardy Boys, party animals;
     - `examples/bardy-boys/`: the Bardy Boys, bards.

@@ -1,0 +1,29 @@
+epub bcd83290880245865cc376508beca4e807dd8087f9315b21d09be9477afd25e6 franklin-w-dixon_the-tower-treasure.epub
+ch01.txt	I: The Speed Demon	41	a81acff48ecde22416d85eb91555fed2ae29e171518b4d0665932dfd8b0de830
+ch02.txt	II: The Stolen Roadster	61	7fed20692e00e645525dd3d4ce42709859e306bede79ea0408c3ccfc9b3ea00b
+ch03.txt	III: Traces of the Thief	66	8b9d082081d4fe8655ada30790c54266cda130f6819e8d40e0e110bcd2d0fe0c
+ch04.txt	IV: The Holdup	58	76be42d8b46542adb9d16e61bef1d94a570d2771c4e5a67406bdae4b88a43943
+ch05.txt	V: Chet’s Auto Horn	93	4b902c51cff0d903ada387d8f83b590436e4c6223d2e938dd3e00d08f7c40437
+ch06.txt	VI: Tire Tracks	54	cbb27ae68dbec0a11a27a7e1028dd16b8bfe5e01c40d6b5d5292c865c82dadd9
+ch07.txt	VII: The Mansion Robbery	57	80d908bce8316ff78d30a9872340f0ad7b1a6065eca63d81f6afea69596d93bb
+ch08.txt	VIII: The Arrest	59	99fa2425c7f34d325681c0fbebfec4c100f20f068b00d89c847e48379896fbde
+ch09.txt	IX: Red Hair	60	f4586fb500d16022d7b14c786b4ff73aa0e16d5e11987c16ee6dadfa4e036d99
+ch10.txt	X: An Important Discovery	96	012ca7aa3849adee49405a6388841406cf5afaae6422c2ebb645518c1cecd240
+ch11.txt	XI: Mr. Hardy Investigates	63	4e47099d6e3de7883e6bef9794f73d849a088ddda03443f864af396cc701120d
+ch12.txt	XII: Days of Waiting	63	31ab6178ed2db37bf067d206d7cd7f1fb761cda4ca0d23249cc78192c843ce3b
+ch13.txt	XIII: In Poor Quarters	78	b6b0fd94c53242f41a79cabc7e0af951b7741c16cf8bf7ca8b2ad8b10de31ade
+ch14.txt	XIV: Red Jackley	109	2137903a91d8d402b88571ac837e30fb7dde41109632dea2e990c4dcb018cd9d
+ch15.txt	XV: The Chief Gets a Bomb	78	cc0605f8fef2146f955e7498f2cbd47773ce0b910a3bb0355b4c0925b384559c
+ch16.txt	XVI: A Confession	56	73dbbc2256e5eb8183f33957d8e10651c1d0299e7eef5e551b36848a111ef4d4
+ch17.txt	XVII: The Search of the Tower	73	4ded43a06aa7645236871ff7356c1df140f8b123eb7dbf83ed877abdc6fa1e34
+ch18.txt	XVIII: The New Tower	62	c7ac6f08c66d0fef495d9a9afa023196f08ebe594d28b34772eb1359d97cd40d
+ch19.txt	XIX: The Mystery Deepens	62	84df9b496c57a2c09edf6077a301fcd0418e45f183453a736a453e6f3b2f50d8
+ch20.txt	XX: The Flash in the Tower	83	e3c2cd01d34b7b5a513990ddba10c22c01fb0e77aa3d2b2250597feeb61c89c6
+ch21.txt	XXI: A New Idea	53	d232392e59c77c1e1e8e734c640eee027595f730904f398cca650d77f157c9e7
+ch22.txt	XXII: The Search	61	48ac93e09457ce04f85684d3069b56a8f64791ff06d66c5cd13e729ce82a42b7
+ch23.txt	XXIII: Adelia Applegate’s Compliment	60	a1f9330b219db3b9f9ef2ff7b9627cd28299d421a772766f5ffd2e9a0428372f
+ch24.txt	XXIV: The Last of the Tower Case	52	1aca23aa1cd9af76f2f2bf13947131a35ee823c84ba64722e1cc5c3b37688755
+skip	epub/text/titlepage.xhtml	no text	0
+skip	epub/text/imprint.xhtml	epub:type frontmatter imprint	5
+skip	epub/text/colophon.xhtml	epub:type backmatter colophon	6
+skip	epub/text/uncopyright.xhtml	epub:type backmatter copyright-page	5
