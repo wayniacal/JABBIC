@@ -7,7 +7,11 @@ strong material becomes ST-NN.k. Re-running is safe as long as notes are only
 appended to (IDs are positional within each section).
 """
 
-import re, sys, glob, os, collections
+import collections
+import glob
+import os
+import re
+import sys
 
 book = sys.argv[1]
 notes = sorted(glob.glob(os.path.join(book, "work", "notes", "ch*.md")))

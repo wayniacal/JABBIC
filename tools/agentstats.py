@@ -8,7 +8,13 @@ The subscription records cost as $0; the price column is what the same tokens
 would cost on the Claude API at list prices (global, standard, 5-minute cache).
 """
 
-import collections, datetime, json, os, re, sqlite3, sys
+import collections
+import datetime
+import json
+import os
+import re
+import sqlite3
+import sys
 
 DB = os.path.expanduser("~/.local/share/opencode/opencode.db")
 # USD per million tokens: input, output, cache write (5m), cache read. List prices 2026-11-09.

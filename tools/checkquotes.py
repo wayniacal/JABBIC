@@ -11,7 +11,10 @@ For each line holding a "double-quoted" string of 3+ words:
 Prints a summary; exit status 1 if any quote is MISSING.
 """
 
-import re, sys, os, glob
+import glob
+import os
+import re
+import sys
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 fix = "--fix" in sys.argv

@@ -22,12 +22,12 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import habits  # noqa: E402
+import habits
 
 TOK = re.compile(r"[A-Za-z0-9]+(?:[-’'][A-Za-z0-9]+)*")
 LINK = {"of", "the", "for", "a", "de", "la", "du", "del", "des", "le", "von", "van", "y"}
-ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
-TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+TENS = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
 MULT = {"hundred": 100, "thousand": 1000, "million": 10**6}
 DIGITS = re.compile(r"(?<![\w.,:-])(\d{1,3}(?:,\d{3})+|\d+)(?![\w,:]|\.\d)")
 
@@ -127,9 +127,7 @@ def coinages(paras):
     for p in paras:
         for t, _, _ in tokens(p):
             t = bare(t)
-            if "-" in t and not all(x.lower() in ONES + TENS for x in t.split("-")):
-                c[t] += 1
-            elif re.search(r"[a-z][A-Z]", t) or re.fullmatch(r"[A-Z]{2,}", t):
+            if ("-" in t and not all(x.lower() in ONES + TENS for x in t.split("-"))) or re.search(r"[a-z][A-Z]", t) or re.fullmatch(r"[A-Z]{2,}", t):
                 c[t] += 1
     low = {t for p in paras for t, _, _ in tokens(p) if not shout(t)}
     # an all-capitals word that is also a plain word ("ACCEPTED" on a sign) is not an acronym

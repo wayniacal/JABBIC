@@ -52,8 +52,8 @@ def kind(x, y):
     if x == y:
         return "same"
     if (
-        al.mfold(x) == al.mfold(y)
-        and x.lower() != y.lower()
+        (al.mfold(x) == al.mfold(y)
+        and x.lower() != y.lower())
         or re.sub(r"\s+", " ", x.translate(jb.FOLD))
         == re.sub(r"\s+", " ", y.translate(jb.FOLD).replace("--", "-"))
     ):

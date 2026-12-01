@@ -29,8 +29,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import habits  # noqa: E402
-import vocab  # noqa: E402
+import habits
+import vocab
 
 
 def opt(a, name):
@@ -421,7 +421,7 @@ def grams(w, n):
 
 
 STOP = set(
-    "the a an of to and in he she it was his her that i you on at for with as is had be but not they him this from by".split()
+    ["the", "a", "an", "of", "to", "and", "in", "he", "she", "it", "was", "his", "her", "that", "i", "you", "on", "at", "for", "with", "as", "is", "had", "be", "but", "not", "they", "him", "this", "from", "by"]
 )
 p("- The book's most repeated phrases (4 words, at least 5 times), book → cover:")
 gb, gc = grams(bw, 4), grams(cw, 4)

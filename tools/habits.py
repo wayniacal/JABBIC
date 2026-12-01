@@ -23,8 +23,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import applyedits  # noqa: E402
-import vocab  # noqa: E402
+import applyedits
+import vocab
 
 FOLD = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'", "—": " - ", "–": "-", "…": "..."})
 WRE = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
