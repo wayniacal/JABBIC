@@ -62,6 +62,7 @@ import re
 import sys
 import textwrap
 import unicodedata
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("jabbic", os.path.join(HERE, "jabbic.py"))
@@ -467,7 +468,7 @@ def side(left, right, w=38):
     a = [l for p in left for l in (textwrap.wrap(p, w) or [""])]
     b = textwrap.wrap(right, w)
     return "\n".join(
-        "  %-*s | %s" % (w, x, y)
+        f"  {x:<{w}} | {y}"
         for x, y in zip(a + [""] * (len(b) - len(a)), b + [""] * (len(a) - len(b)))
     )
 
@@ -558,8 +559,8 @@ def main():
             if fl[r][0] == "human" and r in al.fps:
                 if t is not None and any((t[0], j) not in pos for j in t[1]):
                     sys.exit(
-                        "%s: %d P%d: no paragraph %d P%s in %s"
-                        % (out, *r, t[0], "+P".join(map(str, t[1])), other)
+                        f"{out}: {r[0]:d} P{r[1]:d}: no paragraph {t[0]:d} "
+                        f"P{'+P'.join(map(str, t[1]))} in {other}"
                     )
                 confirmed[r] = tuple(pos[(t[0], j)] for j in t[1]) if t else None
     res = al.run(confirmed)
@@ -587,7 +588,7 @@ def main():
         )
     )
     if "--report" in flags:
-        report(al, res, hashlib.sha256(open(cover, "rb").read()).hexdigest())
+        report(al, res, hashlib.sha256(Path(cover).read_bytes()).hexdigest())
     if "--ask" in flags:
         ask(al, res, confirmed, cover, out)
 

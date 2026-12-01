@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURE = os.path.join(os.path.dirname(HERE), "examples", "a-christmas-carol", "fixture")
@@ -31,17 +32,17 @@ def case(name, source, script, want=None, error=None):
     draft paragraphs (list) or error: substring expected in the error."""
     global fails
     with tempfile.TemporaryDirectory() as d:
-        open(os.path.join(d, "ch01.txt"), "w", encoding="utf-8").write(source)
+        Path(os.path.join(d, "ch01.txt")).write_text(source, encoding="utf-8")
         sp = os.path.join(d, "s.edits")
         out = os.path.join(d, "out.md")
-        open(sp, "w", encoding="utf-8").write("src 1\n" + script)
+        Path(sp).write_text("src 1\n" + script, encoding="utf-8")
         r = run([d, sp, out])
         if error is not None:
             ok = r.returncode != 0 and error in (r.stderr + r.stdout)
             got = (r.stderr + r.stdout).strip()
         else:
             got = (
-                open(out, encoding="utf-8").read().strip().split("\n\n")
+                Path(out).read_text(encoding="utf-8").strip().split("\n\n")
                 if r.returncode == 0
                 else r.stderr.strip()
             )
@@ -220,9 +221,9 @@ case("double spaces collapse", "A  B.\n", "P1\n", ["A B."])
 def report(name, source, script, want_in, want_out=()):
     global fails
     with tempfile.TemporaryDirectory() as d:
-        open(os.path.join(d, "ch01.txt"), "w", encoding="utf-8").write(source)
+        Path(os.path.join(d, "ch01.txt")).write_text(source, encoding="utf-8")
         sp = os.path.join(d, "s.edits")
-        open(sp, "w", encoding="utf-8").write("src 1\n" + script)
+        Path(sp).write_text("src 1\n" + script, encoding="utf-8")
         r = run([d, sp, os.path.join(d, "o.md")])
         ok = all(w in r.stdout for w in want_in) and not any(w in r.stdout for w in want_out)
         print(("ok   " if ok else "FAIL ") + name + ("" if ok else f"\n  stdout: {r.stdout!r}"))
@@ -286,7 +287,7 @@ def _load_applyedits():
 
 
 def _sidediff_join_lines():
-    tree = ast.parse(open(os.path.join(HERE, "sidediff.py"), encoding="utf-8").read())
+    tree = ast.parse(Path(os.path.join(HERE, "sidediff.py")).read_text(encoding="utf-8"))
     fn = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "join_lines"][0]
     ns = {"re": _re, "PAGE": _re.compile(r"\{p\.(\d+)[^}]*\}")}
     exec(compile(ast.Module(body=[fn], type_ignores=[]), "sidediff.py", "exec"), ns)
@@ -297,10 +298,11 @@ ae, jl = _load_applyedits(), _sidediff_join_lines()
 bad = []
 # The Carol canon without its "canon 1" marker, so both tools run their repair rules.
 for path in sorted(glob.glob(os.path.join(FIXTURE, "work", "source", "ch*.txt"))):
-    lines = open(path, encoding="utf-8").readlines()[2:]
+    with open(path, encoding="utf-8") as f:
+        lines = f.readlines()[2:]
     with tempfile.TemporaryDirectory() as d:
         legacy = os.path.join(d, "ch01.txt")
-        open(legacy, "w", encoding="utf-8").writelines(lines)
+        Path(legacy).write_text("".join(lines), encoding="utf-8")
         a = ae.source_paras(legacy)
     b = [t for t, _, _ in jl(lines)]
     norm = lambda t: _re.sub(r"\W+", " ", _re.sub(r"(\w)- ?(\w)", r"\1\2", t)).split()[:6]
@@ -335,7 +337,7 @@ for ed in eds:
         elif r.returncode != 0:
             fails += 1
             print(f"FAIL {name}: {r.stderr.strip()}")
-        elif open(out, "rb").read() != open(md, "rb").read():
+        elif Path(out).read_bytes() != Path(md).read_bytes():
             fails += 1
             print(f"FAIL {name}: rebuild differs from {os.path.basename(md)}")
         else:

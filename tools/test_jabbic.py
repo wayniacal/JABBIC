@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, "jabbic.py")
@@ -72,7 +73,7 @@ with tempfile.TemporaryDirectory() as t:
     book(b)
     code, out = run("export", b, j)
     check("export", code == 0, out)
-    text = open(j, encoding="utf-8").read()
+    text = Path(j).read_text(encoding="utf-8")
     check("header 0.5", text.startswith("jabbic 0.5\nfp sha256-nfc-fold-12\n"), text[:80])
     check("ref words: the source's words, all chapters", "\nref words 34\n" in text, text)
 
@@ -121,15 +122,15 @@ with tempfile.TemporaryDirectory() as t:
 
     # Changed new text builds, but the output checksum catches it.
     bad = os.path.join(t, "bad.jabbic")
-    open(bad, "w", encoding="utf-8").write(
-        text.replace("A new line of cover text.", "A different line.")
+    Path(bad).write_text(
+        text.replace("A new line of cover text.", "A different line."), encoding="utf-8"
     )
     code, out = run("build", b, bad, os.path.join(t, "o4"))
     check("output checksum", code != 0 and "differ from the cover: 01" in out, out)
 
     # An unknown fingerprint method is refused.
     unk = os.path.join(t, "unk.jabbic")
-    open(unk, "w", encoding="utf-8").write(text.replace("fp sha256-nfc-fold-12", "fp md5-9"))
+    Path(unk).write_text(text.replace("fp sha256-nfc-fold-12", "fp md5-9"), encoding="utf-8")
     code, out = run("build", b, unk, os.path.join(t, "o5"))
     check("unknown method", code != 0 and "unknown fingerprint method" in out, out)
 
@@ -137,7 +138,7 @@ with tempfile.TemporaryDirectory() as t:
     old = os.path.join(t, "old.jabbic")
     lines = [l for l in text.split("\n") if not l.startswith(("fp ", "out "))]
     lines[0] = "jabbic 0.1"
-    open(old, "w", encoding="utf-8").write("\n".join(lines))
+    Path(old).write_text("\n".join(lines), encoding="utf-8")
     code, out = run("build", b, old, os.path.join(t, "o6"))
     check("reads 0.1", code == 0 and "no output checksums" in out, out)
 
@@ -146,7 +147,7 @@ with tempfile.TemporaryDirectory() as t:
     lines = [l for l in text.split("\n") if not l.startswith("ref words ")]
     lines[0] = "jabbic 0.3"
     lines = [re.sub(r" sig \S+$", ' "Marley was dead, …"', l) for l in lines]
-    open(v3, "w", encoding="utf-8").write("\n".join(lines))
+    Path(v3).write_text("\n".join(lines), encoding="utf-8")
     code, out = run("build", b, v3, os.path.join(t, "o7"))
     check("reads 0.3", code == 0 and "all match" in out, out)
     code, out = run("stats", v3)
@@ -161,7 +162,7 @@ with tempfile.TemporaryDirectory() as t:
     b, j = os.path.join(t, "book"), os.path.join(t, "c.jabbic")
     book(b)
     run("export", b, j)
-    text = open(j, encoding="utf-8").read()
+    text = Path(j).read_text(encoding="utf-8")
     check("reason tag carries decisions", "# [FIX CR-7 CR-12] test (CR-7, CR-12)" in text, text)
     code, out = run("stats", j)
     check(
@@ -185,7 +186,7 @@ with tempfile.TemporaryDirectory() as t:
     lines = text.split("\n")
     lines[0] = "jabbic 0.4"
     lines = [re.sub(r" sig \S+$", " sig begin,dead,to", l) for l in lines]
-    open(v4, "w", encoding="utf-8").write("\n".join(lines))
+    Path(v4).write_text("\n".join(lines), encoding="utf-8")
     code, out = run("build", b, v4, os.path.join(t, "o8"))
     check("reads 0.4", code == 0 and "all match" in out, out)
     code, out = run("stats", v4)
@@ -197,11 +198,11 @@ with tempfile.TemporaryDirectory() as t:
     # --source: the same canon elsewhere builds the same bytes; a changed copy is refused.
     other = os.path.join(t, "copy")
     os.makedirs(other)
-    open(os.path.join(other, "ch01.txt"), "w", encoding="utf-8").write(SOURCE)
+    Path(os.path.join(other, "ch01.txt")).write_text(SOURCE, encoding="utf-8")
     code, out = run("build", b, j, os.path.join(t, "o9"), "--source", other)
     check("build --source", code == 0 and "all match" in out, out)
-    open(os.path.join(other, "ch01.txt"), "w", encoding="utf-8").write(
-        SOURCE.replace("signed it", "sealed it")
+    Path(os.path.join(other, "ch01.txt")).write_text(
+        SOURCE.replace("signed it", "sealed it"), encoding="utf-8"
     )
     code, out = run("build", b, j, os.path.join(t, "o10"), "--source", other)
     check(
@@ -240,7 +241,7 @@ with tempfile.TemporaryDirectory() as t:
     check(
         "swap range in a .jabbic",
         "The firm was known.\n\nMarley was gone.\n"
-        in open(os.path.join(b, "10-draft", "ch01.md"), encoding="utf-8").read(),
+        in Path(os.path.join(b, "10-draft", "ch01.md")).read_text(encoding="utf-8"),
         "",
     )
 

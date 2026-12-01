@@ -28,6 +28,7 @@ and every legacy entry by name.
 
 import re
 import sys
+from pathlib import Path
 
 STATUS = {"PROPOSED", "OPEN", "ACCEPTED", "REJECTED", "SUPERSEDED", "DEPRECATED"}
 ITEM_STATUS = {"applied", "stet", "superseded", "open"}
@@ -144,7 +145,7 @@ def main():
     args = [a for a in sys.argv[1:] if a != "--strict"]
     if len(args) != 2 or args[0] not in ("log", "review"):
         sys.exit(__doc__)
-    text = open(args[1], encoding="utf-8").read()
+    text = Path(args[1]).read_text(encoding="utf-8")
     if args[0] == "log":
         n, errs, warns = lint_log(text, "--strict" in sys.argv)
     else:

@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -32,10 +33,10 @@ def main():
         )
         if r.returncode:
             sys.exit(r.stdout + r.stderr)
-        title = re.search(r'^title "(.*)"$', open(jab, encoding="utf-8").read(), re.M)
+        title = re.search(r'^title "(.*)"$', Path(jab).read_text(encoding="utf-8"), re.M)
         parts = ["# {}\n".format(title.group(1) if title else os.path.basename(book.rstrip("/")))]
         for i, f in enumerate(sorted(glob.glob(os.path.join(d, "ch*.md"))), 1):
-            t = open(f, encoding="utf-8").read()
+            t = Path(f).read_text(encoding="utf-8")
             m = re.match(r"# Ch \d+ · (.*)\n", t)
             head = "## Chapter {:d}{}\n".format(
                 i, ": " + m.group(1) if m and "--titles" in sys.argv else ""

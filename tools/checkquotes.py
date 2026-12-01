@@ -15,6 +15,7 @@ import glob
 import os
 import re
 import sys
+from pathlib import Path
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 fix = "--fix" in sys.argv
@@ -43,17 +44,18 @@ for f in sorted(
     key = int(mm.group(1)) if mm else PARTS.get(os.path.basename(f)[:-4], 99)
     flat, pages, page = [], [], None
     pos = 0
-    for line in open(f, encoding="utf-8"):
-        m = re.match(r"\{p\.(\d+)", line)
-        if m:
-            page = int(m.group(1))
-            continue
-        t = norm(line)
-        if not t:
-            continue
-        flat.append(t)
-        pages.append((pos, page))
-        pos += len(t) + 1
+    with open(f, encoding="utf-8") as fh:
+        for line in fh:
+            m = re.match(r"\{p\.(\d+)", line)
+            if m:
+                page = int(m.group(1))
+                continue
+            t = norm(line)
+            if not t:
+                continue
+            flat.append(t)
+            pages.append((pos, page))
+            pos += len(t) + 1
     joined = " ".join(flat).lower()
     # collapse the space a line-join leaves after a line-final dash (keeps offsets close enough)
     chapters[key] = (joined.replace("— ", "—"), pages)
@@ -95,7 +97,7 @@ tot = missing = moved = fixed = 0
 for doc in docs:
     m = re.search(r"ch(\d+)", os.path.basename(doc))
     file_ch = int(m.group(1)) if m else None
-    lines = open(doc, encoding="utf-8").read().split("\n")
+    lines = Path(doc).read_text(encoding="utf-8").split("\n")
     for n, line in enumerate(lines):
         quotes = [a or b for a, b in QUOTE.findall(line)]
         quotes = [q for q in quotes if len(q.split()) >= 3]
@@ -128,7 +130,7 @@ for doc in docs:
                         lines[n] = PAGE.sub(f"p.{pg:d}", line, count=1)
                         fixed += 1
     if fix:
-        open(doc, "w", encoding="utf-8").write("\n".join(lines))
+        Path(doc).write_text("\n".join(lines), encoding="utf-8")
 print(
     "\n{:d} quotes checked, {:d} missing (paraphrase or not in source), "
     "{:d} near-miss page cites{}".format(tot, missing, moved, " (rewritten)" if fix else "")

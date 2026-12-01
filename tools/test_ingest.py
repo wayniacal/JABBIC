@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 fails = []
@@ -95,8 +96,8 @@ with tempfile.TemporaryDirectory() as t:
         and "skipped OEBPS/text/titlepage.xhtml: epub:type frontmatter titlepage" in out,
         out,
     )
-    got1 = open(os.path.join(src, "ch01.txt"), encoding="utf-8").read()
-    got2 = open(os.path.join(src, "ch02.txt"), encoding="utf-8").read()
+    got1 = Path(os.path.join(src, "ch01.txt")).read_text(encoding="utf-8")
+    got2 = Path(os.path.join(src, "ch02.txt")).read_text(encoding="utf-8")
     check(
         "ch01: soft hyphen, word joiner, noteref gone; NFC; <br/> a space; NBSP kept",
         got1 == WANT1,
@@ -105,9 +106,9 @@ with tempfile.TemporaryDirectory() as t:
     check("ch02: hgroup is one heading paragraph", got2 == WANT2, repr(got2))
 
     def sha(p):
-        return hashlib.sha256(open(p, "rb").read()).hexdigest()
+        return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
-    man = open(os.path.join(src, "MANIFEST.txt"), encoding="utf-8").read().split("\n")
+    man = Path(os.path.join(src, "MANIFEST.txt")).read_text(encoding="utf-8").split("\n")
     check(
         "manifest",
         man[:5]
@@ -137,7 +138,7 @@ with tempfile.TemporaryDirectory() as t:
         )
     code, out = run("applyedits.py", src, ed, md)
     check("build against canon", code == 0 and "mended" not in out, out)
-    built = open(md, encoding="utf-8").read() if code == 0 else ""
+    built = Path(md).read_text(encoding="utf-8") if code == 0 else ""
     check(
         "canon paragraphs not joined or mended",
         built.split("\n\n")[2:]
@@ -170,14 +171,14 @@ GUT = (
 )
 with tempfile.TemporaryDirectory() as t:
     txt, out = os.path.join(t, "tiny.txt"), os.path.join(t, "canon")
-    open(txt, "wb").write(GUT.encode("utf-8"))
+    Path(txt).write_bytes(GUT.encode("utf-8"))
     code, log = run("ingest.py", txt, "-o", out)
     check(
         "text: ingest -o",
         code == 0 and sorted(os.listdir(out)) == ["MANIFEST.txt", "ch01.txt", "ch02.txt"],
         log,
     )
-    got = open(os.path.join(out, "ch01.txt"), encoding="utf-8").read() if code == 0 else ""
+    got = Path(os.path.join(out, "ch01.txt")).read_text(encoding="utf-8") if code == 0 else ""
     check(
         'text: unwrapped, "--" joined, italics dropped, verse one paragraph',
         got
@@ -190,7 +191,7 @@ with tempfile.TemporaryDirectory() as t:
     check(
         "text: chapter 2, footer gone",
         code == 0
-        and open(os.path.join(out, "ch02.txt"), encoding="utf-8").read()
+        and Path(os.path.join(out, "ch02.txt")).read_text(encoding="utf-8")
         == "canon 1\n\nSTAVE II: TWO\n\nHe went home.\n",
         "",
     )
@@ -202,7 +203,7 @@ with tempfile.TemporaryDirectory() as t:
         and "skipped tiny.txt line 35 on: Project Gutenberg footer (2 paragraphs)" in log,
         log,
     )
-    man = open(os.path.join(out, "MANIFEST.txt"), encoding="utf-8").read() if code == 0 else ""
+    man = Path(os.path.join(out, "MANIFEST.txt")).read_text(encoding="utf-8") if code == 0 else ""
     check(
         "text: manifest names the kind",
         man.startswith("text {} tiny.txt\n".format(hashlib.sha256(GUT.encode("utf-8")).hexdigest()))
@@ -222,13 +223,13 @@ with tempfile.TemporaryDirectory() as t:
         "He went home.\r\n\r\n    THE END\r\n\r\nMORE TINY BOOKS\r\n\r\nTiny Two\r\n",
     )
     txt2 = os.path.join(t, "tail.txt")
-    open(txt2, "wb").write(tail.encode("utf-8"))
+    Path(txt2).write_bytes(tail.encode("utf-8"))
     code, log = run("ingest.py", txt2, "-o", os.path.join(t, "c4"))
     check(
         "text: without --end, back matter stays",
         code == 0
-        and open(os.path.join(t, "c4", "ch02.txt"), encoding="utf-8")
-        .read()
+        and Path(os.path.join(t, "c4", "ch02.txt"))
+        .read_text(encoding="utf-8")
         .endswith("He went home.\n\nTHE END\n\nMORE TINY BOOKS\n\nTiny Two\n"),
         log,
     )
@@ -236,7 +237,7 @@ with tempfile.TemporaryDirectory() as t:
     check(
         "text: --end cuts back matter",
         code == 0
-        and open(os.path.join(t, "c5", "ch02.txt"), encoding="utf-8").read()
+        and Path(os.path.join(t, "c5", "ch02.txt")).read_text(encoding="utf-8")
         == "canon 1\n\nSTAVE II: TWO\n\nHe went home.\n"
         and "skipped tail.txt line 35 on: back matter, from --end (3 paragraphs)" in log,
         log,
@@ -245,14 +246,15 @@ with tempfile.TemporaryDirectory() as t:
     check("text: bad --end refused", code != 0 and "--end" in log, log)
 
     md = os.path.join(t, "tiny.md")
-    open(md, "w", encoding="utf-8").write(
+    Path(md).write_text(
         "# Tiny\n\nby someone\n\n## One\nIt was *very* dark\nand **cold**.\n\n"
-        "## Two\n\nThe _end_.\n"
+        "## Two\n\nThe _end_.\n",
+        encoding="utf-8",
     )
     code, log = run("ingest.py", md, "-o", os.path.join(t, "md"))
     got = (
         [
-            open(os.path.join(t, "md", f), encoding="utf-8").read()
+            Path(os.path.join(t, "md", f)).read_text(encoding="utf-8")
             for f in ("ch01.txt", "ch02.txt", "ch03.txt")
         ]
         if code == 0 and len(os.listdir(os.path.join(t, "md"))) == 4
@@ -270,16 +272,17 @@ with tempfile.TemporaryDirectory() as t:
     )
 
     html = os.path.join(t, "tiny.html")
-    open(html, "w", encoding="utf-8").write(
+    Path(html).write_text(
         "<html><body><p>*** START OF THE PROJECT GUTENBERG EBOOK TINY ***</p><h1>Tiny</h1><h2>Contents</h2>"
         "<p>Stave I</p><h2>Chapter 0</h2><h2>STAVE I</h2><p>It was <i>dark</i>.</p><h2>STAVE II</h2><p>Then light.</p>"
-        "<p>*** END OF THE PROJECT GUTENBERG EBOOK TINY ***</p><p>license</p></body></html>"
+        "<p>*** END OF THE PROJECT GUTENBERG EBOOK TINY ***</p><p>license</p></body></html>",
+        encoding="utf-8",
     )
     code, log = run("ingest.py", html, "-o", os.path.join(t, "h"))
     check(
         "html: headings split chapters, front matter skipped",
         code == 0
-        and open(os.path.join(t, "h", "ch01.txt"), encoding="utf-8").read()
+        and Path(os.path.join(t, "h", "ch01.txt")).read_text(encoding="utf-8")
         == "canon 1\n\nSTAVE I\n\nIt was dark.\n"
         and "front matter, before the first heading (3 paragraphs)" in log
         and "ch02.txt" in log

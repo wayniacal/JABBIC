@@ -9,6 +9,7 @@ import importlib.util
 import io
 import os
 import tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("anchors", os.path.join(HERE, "anchors.py"))
@@ -52,10 +53,10 @@ def run(edits, *opts):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             an.rewrite(d, None, "--dry-run" in opts)
-        new = open(ed, encoding="utf-8").read()
+        new = Path(ed).read_text(encoding="utf-8")
         same = (
             an.build(an.read_lines(ed), os.path.join(d, "work", "source"))
-            == open(os.path.join(d, "10-draft", "ch01.md"), "rb").read()
+            == Path(os.path.join(d, "10-draft", "ch01.md")).read_bytes()
         )
         return edits, new, out.getvalue(), same
 
@@ -153,13 +154,13 @@ check(
 
 with tempfile.TemporaryDirectory() as d:
     ed = book(d, 'src 1\nP1\n  keep-from "three four five six"\n')
-    open(os.path.join(d, "10-draft", "ch01.md"), "w").write("changed by hand\n")
+    Path(os.path.join(d, "10-draft", "ch01.md")).write_text("changed by hand\n")
     o = io.StringIO()
     with contextlib.redirect_stdout(o):
         an.rewrite(d)
     check(
         "a chapter that does not rebuild its .md is skipped",
-        'six"' in open(ed).read() and "skipped" in o.getvalue(),
+        'six"' in Path(ed).read_text() and "skipped" in o.getvalue(),
         o.getvalue(),
     )
 

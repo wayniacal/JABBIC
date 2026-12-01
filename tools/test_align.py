@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 fails = []
@@ -99,7 +100,7 @@ def lines(path):
     return {
         m.group(1): m.group(2)
         for m in re.finditer(
-            r"^(\d+ P\d+) -> (.*?)\s*(?:#.*)?$", open(path, encoding="utf-8").read(), re.M
+            r"^(\d+ P\d+) -> (.*?)\s*(?:#.*)?$", Path(path).read_text(encoding="utf-8"), re.M
         )
     }
 
@@ -109,7 +110,7 @@ with tempfile.TemporaryDirectory() as t:
     canon(os.path.join(book, "work", "source"), REF)
     canon(other, OTHER)
     os.makedirs(os.path.join(book, "10-draft"))
-    open(os.path.join(book, "10-draft", "ch01.edits"), "w", encoding="utf-8").write(EDITS)
+    Path(os.path.join(book, "10-draft", "ch01.edits")).write_text(EDITS, encoding="utf-8")
     code, out = run(
         "applyedits.py",
         os.path.join(book, "work", "source"),
@@ -136,7 +137,7 @@ with tempfile.TemporaryDirectory() as t:
     check(
         "level 1: a moved paragraph is exact, out of order",
         m["1 P3"] == "1 P11 exact 1.00"
-        and "1 P3 -> 1 P11 exact 1.00   # out of order" in open(mp, encoding="utf-8").read(),
+        and "1 P3 -> 1 P11 exact 1.00   # out of order" in Path(mp).read_text(encoding="utf-8"),
         m,
     )
     check(
@@ -155,7 +156,7 @@ with tempfile.TemporaryDirectory() as t:
         m["1 P11"].startswith("1 P13 fuzzy ") and m["1 P11"].endswith("?"),
         m,
     )
-    text = open(mp, encoding="utf-8").read()
+    text = Path(mp).read_text(encoding="utf-8")
     check(
         "ambiguous lines list candidates, commented out",
         re.search(
@@ -204,7 +205,7 @@ with tempfile.TemporaryDirectory() as t:
         code == 0 and "2 operations rejected" in out and "differ" in out,
         out,
     )
-    rej = open(os.path.join(o1, "REJECTS.txt"), encoding="utf-8").read() if code == 0 else ""
+    rej = Path(os.path.join(o1, "REJECTS.txt")).read_text(encoding="utf-8") if code == 0 else ""
     check(
         "REJECTS: chapter, line, operation, reason",
         re.search(
@@ -215,7 +216,7 @@ with tempfile.TemporaryDirectory() as t:
         and re.search(r'^01\t\d+\tswap "whistled at the pier" .*found 0 times$', rej, re.M),
         rej,
     )
-    built = open(os.path.join(o1, "ch01.md"), encoding="utf-8").read() if code == 0 else ""
+    built = Path(os.path.join(o1, "ch01.md")).read_text(encoding="utf-8") if code == 0 else ""
     check(
         "split joined again, its cut applied; exact paragraphs fingerprinted",
         "Echo counted gulls on the breakwater. across the grey bay." in built
@@ -254,7 +255,7 @@ with tempfile.TemporaryDirectory() as t:
     )
     o2 = os.path.join(t, "o2")
     code, out = run("jabbic.py", "build", book, jab, o2, "--map", mp, "--source", other)
-    rej = open(os.path.join(o2, "REJECTS.txt"), encoding="utf-8").read() if code == 0 else ""
+    rej = Path(os.path.join(o2, "REJECTS.txt")).read_text(encoding="utf-8") if code == 0 else ""
     check(
         "unmapped paragraph: its edits rejected, the build goes on",
         code == 0
@@ -263,15 +264,16 @@ with tempfile.TemporaryDirectory() as t:
         and "4 operations rejected" in out,
         out + rej,
     )
-    built = open(os.path.join(o2, "ch01.md"), encoding="utf-8").read() if code == 0 else ""
+    built = Path(os.path.join(o2, "ch01.md")).read_text(encoding="utf-8") if code == 0 else ""
     check(
         "unmapped paragraph left out", "Juliet" not in built and "A new last line." in built, built
     )
 
     # A stale map: "exact" to a paragraph whose fingerprint differs, or made from another copy of the edition.
     bad = os.path.join(t, "bad.txt")
-    open(bad, "w", encoding="utf-8").write(
-        open(mp, encoding="utf-8").read().replace("1 P2 -> 1 P3 exact", "1 P2 -> 1 P4 exact")
+    Path(bad).write_text(
+        Path(mp).read_text(encoding="utf-8").replace("1 P2 -> 1 P3 exact", "1 P2 -> 1 P4 exact"),
+        encoding="utf-8",
     )
     code, out = run(
         "jabbic.py", "build", book, jab, os.path.join(t, "o3"), "--map", bad, "--source", other

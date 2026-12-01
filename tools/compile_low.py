@@ -12,6 +12,7 @@ import glob
 import os
 import re
 import sys
+from pathlib import Path
 
 book = sys.argv[1]
 notes = sorted(glob.glob(os.path.join(book, "work", "notes", "ch*.md")))
@@ -35,7 +36,7 @@ def items(block):
 
 rows, chapters, by_type = [], [], collections.defaultdict(list)
 for path in notes:
-    t = open(path, encoding="utf-8").read()
+    t = Path(path).read_text(encoding="utf-8")
     n = int(re.search(r"ch(\d+)", path).group(1))
     title = t.split("\n", 1)[0].lstrip("# ").strip()
     meta = dict(re.findall(r"^\*\*([^*]+):\*\*\s*(.*)$", t, re.M))

@@ -10,6 +10,7 @@ import importlib.util
 import os
 import re
 import sys
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location(
@@ -59,15 +60,11 @@ def kind(x, y):
 
 def main():
     ref, out = sys.argv[1:3]
-    rej = [
-        l.rstrip("\n").split("\t")
-        for l in open(os.path.join(out, "REJECTS.txt"), encoding="utf-8")
-        if not l.startswith("#")
-    ]
+    with open(os.path.join(out, "REJECTS.txt"), encoding="utf-8") as f:
+        rej = [s.rstrip("\n").split("\t") for s in f if not s.startswith("#")]
     print(f"## Rejected operations: {len(rej):d}\n")
     targets, _, _ = jb.read_map(os.path.join(HERE, "gutenberg.map.txt"))
-    cover = al.read_cover(os.path.join(HERE, "carol-fixture.jabbic"))
-    jab = open(os.path.join(HERE, "carol-fixture.jabbic"), encoding="utf-8").read().split("\n")
+    jab = Path(os.path.join(HERE, "carol-fixture.jabbic")).read_text(encoding="utf-8").split("\n")
     for ch, line, opline, reason in rej:
         m = re.search(r"anchor '(.*)' found (\d+) times", reason)
         # the paragraph the op worked on: the last P line above it
@@ -107,8 +104,8 @@ def table(x, y, name):
     for f in sorted(os.listdir(x)):
         if not f.endswith(".md"):
             continue
-        a = open(os.path.join(x, f), encoding="utf-8").read().split("\n\n")
-        b = open(os.path.join(y, f), encoding="utf-8").read().split("\n\n")
+        a = Path(os.path.join(x, f)).read_text(encoding="utf-8").split("\n\n")
+        b = Path(os.path.join(y, f)).read_text(encoding="utf-8").split("\n\n")
         c = dict.fromkeys(KINDS + ["only in reference", "only in " + name], 0)
         sm = difflib.SequenceMatcher(
             None, [al.mfold(p) for p in a], [al.mfold(p) for p in b], autojunk=False

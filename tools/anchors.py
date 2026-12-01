@@ -29,6 +29,7 @@ import importlib.util
 import os
 import re
 import sys
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("applyedits", os.path.join(HERE, "applyedits.py"))
@@ -68,9 +69,9 @@ def report(book):
     for ed in scripts(book):
         w = [len(a.split()) for _, a in op_anchors(read_lines(ed))]
         row = [len(w), sum(w), sum(1 for x in w if x > MAX), max(w, default=0)]
-        print("%-6s %8d %6d %7d %8d" % (os.path.basename(ed)[2:4], *row))
+        print("{:<6} {:8d} {:6d} {:7d} {:8d}".format(os.path.basename(ed)[2:4], *row))
         tot = [tot[0] + row[0], tot[1] + row[1], tot[2] + row[2], max(tot[3], row[3])]
-    print("%-6s %8d %6d %7d %8d" % ("total", *tot))
+    print("{:<6} {:8d} {:6d} {:7d} {:8d}".format("total", *tot))
 
 
 def prefix(cur, a, s):
@@ -156,7 +157,7 @@ def rewrite(book, chapter=None, dry=False):
         lines = read_lines(ed)
         trace = {}
         got = build(lines, src, lambda n, cur: trace.setdefault(n, cur))
-        want = open(md, "rb").read() if os.path.exists(md) else None
+        want = Path(md).read_bytes() if os.path.exists(md) else None
         if got is None or got != want:
             problems.append(
                 f"{ch}: the script does not rebuild {os.path.basename(md)} as it is; skipped"

@@ -17,6 +17,7 @@ import importlib.util
 import os
 import re
 import sys
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("applyedits", os.path.join(HERE, "applyedits.py"))
@@ -25,7 +26,7 @@ spec.loader.exec_module(ae)
 
 src_dir, script, op = sys.argv[1:4]
 anchor = ae.strings(op, 0)[0]
-lines = open(script, encoding="utf-8").read().split("\n")
+lines = Path(script).read_text(encoding="utf-8").split("\n")
 
 hits = []  # (line index of the P line)
 cur_src, paras = None, None
@@ -56,5 +57,5 @@ j = hits[0] + 1
 while j < len(lines) and lines[j].startswith("  "):
     j += 1
 lines.insert(j, "  " + op.strip())
-open(script, "w", encoding="utf-8").write("\n".join(lines))
+Path(script).write_text("\n".join(lines), encoding="utf-8")
 print(f"added at line {j + 1:d}, under: {lines[hits[0]].strip()}")

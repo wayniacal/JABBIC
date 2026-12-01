@@ -64,6 +64,7 @@ import sys
 import tempfile
 import tomllib
 import unicodedata
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("applyedits", os.path.join(HERE, "applyedits.py"))
@@ -171,7 +172,7 @@ def export(book, out):
         n = int(re.search(r"ch(\d+)\.edits$", ed).group(1))
         body.append(f"chapter {n:02d}")
         cur = None
-        for raw in open(ed, encoding="utf-8").read().split("\n"):
+        for raw in Path(ed).read_text(encoding="utf-8").split("\n"):
             s = ae.strip_comment(raw.strip())
             word = s.split()[0] if s else ""
             if word == "src":
@@ -246,7 +247,7 @@ def read_map(path):
 def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=False):
     """Build every chapter into outdir. Returns (chapters, checksum mismatches or
     None for 0.1, rejects): rejects are (chapter, line, operation, reason), from a map build."""
-    text = open(jab, encoding="utf-8").read().split("\n")
+    text = Path(jab).read_text(encoding="utf-8").split("\n")
     version = text[0].split()[1] if text and text[0].startswith("jabbic ") else None
     if version not in VERSIONS:
         sys.exit("not a jabbic file of version {}".format(", ".join(VERSIONS)))
@@ -272,8 +273,9 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
         unsure = sorted(k for k, (_, q) in flags.items() if q)
         if unsure and not accept:
             sys.exit(
-                '%s: %d lines still marked "?" (first: %d P%d); confirm them in the map, '
-                "or pass --accept-proposals" % (mapfile, len(unsure), *unsure[0])
+                f'{mapfile}: {len(unsure):d} lines still marked "?" '
+                f"(first: {unsure[0][0]:d} P{unsure[0][1]:d}); confirm them in the map, "
+                "or pass --accept-proposals"
             )
     else:
         refs = {
@@ -417,7 +419,7 @@ def stats(jab):
     """Counts from the .jabbic alone: operations by reason and by decision, new words."""
     import collections
 
-    text = open(jab, encoding="utf-8").read().split("\n")
+    text = Path(jab).read_text(encoding="utf-8").split("\n")
     by_tag, by_cr, chapters, newwords, ops = collections.Counter(), collections.Counter(), 0, 0, 0
     ranged = []  # new-text words of each range swap: its old length is in the source, not the file
     inside = False
@@ -547,7 +549,7 @@ def main():
         book = a[1]
         over = [
             (i, w)
-            for i, w in anchors(open(a[2], encoding="utf-8").read().split("\n"))
+            for i, w in anchors(Path(a[2]).read_text(encoding="utf-8").split("\n"))
             if w > MAX_ANCHOR
         ]
         for i, w in over:
@@ -558,8 +560,8 @@ def main():
                 wrong = [
                     c
                     for c in chs
-                    if open(os.path.join(d, f"ch{c}.md"), "rb").read()
-                    != open(os.path.join(book, "10-draft", f"ch{c}.md"), "rb").read()
+                    if Path(os.path.join(d, f"ch{c}.md")).read_bytes()
+                    != Path(os.path.join(book, "10-draft", f"ch{c}.md")).read_bytes()
                 ]
                 against = "10-draft"
             else:

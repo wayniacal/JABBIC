@@ -150,7 +150,7 @@ def matches(text, anchor):
 def find(text, anchor, n):
     hits = matches(text, anchor)
     if len(hits) != 1:
-        die(n, f"anchor {repr(anchor)} found {len(hits):d} times in: {text[:70]}…")
+        die(n, f"anchor {anchor!r} found {len(hits):d} times in: {text[:70]}…")
     return hits[0]
 
 
