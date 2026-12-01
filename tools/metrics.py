@@ -52,7 +52,7 @@ B = args[0]
 VOC, errs = vocab.load(B)
 if errs:
     sys.exit("\n".join("vocab: " + e for e in errs))
-FOLD = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'", "—": " - ", "–": "-", "…": "..."})
+FOLD = str.maketrans({"“": '"', "”": '"', "\u2018": "'", "\u2019": "'", "—": " - ", "\u2013": "-", "…": "..."})
 WRE = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
 SH = 5  # shingle length for "survives verbatim"
 
@@ -286,7 +286,7 @@ if tone:
 pace = read(B + "/06-pacing-map.md", "")
 LB = list(
     re.finditer(
-        r"^\| (LB-\d+) \| (\d+) \| ([\d, –-]+?) \| ([\d,]+) \| ([^|]+) \| ([^|]+) \|", pace, re.M
+        r"^\| (LB-\d+) \| (\d+) \| ([\d, \u2013-]+?) \| ([\d,]+) \| ([^|]+) \| ([^|]+) \|", pace, re.M
     )
 )
 DZ = list(re.finditer(r"^\| (DZ-\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|", pace, re.M))
@@ -329,7 +329,7 @@ if DZ:
     p("- Dead zones (DZ):")
 for m in DZ:
     n = k = 0
-    for ch, a, b in re.findall(r"Ch(\d+) p\.(\d+)(?:–(\d+))?", m.group(2)):
+    for ch, a, b in re.findall(r"Ch(\d+) p\.(\d+)(?:\u2013(\d+))?", m.group(2)):
         x = page_kept(int(ch), int(a), int(b or a))
         n += x[0]
         k += x[1]
@@ -352,7 +352,7 @@ for f in glob.glob(B + "/09-spec/ch*.md"):
         continue
     for line in sec.group(1).splitlines():
         head = line.split(":")[0]
-        for a, b in re.findall(r"(\d{2}\.\d+)(?:[–-](\d{2}\.\d+|\d+))?", head):
+        for a, b in re.findall(r"(\d{2}\.\d+)(?:[\u2013-](\d{2}\.\d+|\d+))?", head):
             ch, i = a.split(".")
             j = b.split(".")[-1] if b else i
             for k in range(int(i), int(j) + 1):

@@ -39,7 +39,7 @@ CH1 = PAGE % (
     """
 <section epub:type="chapter"><h2>Chapter 1</h2>
 <p>It was a won\u00adder\u00adful <em>cafe\u0301</em> in a breezy spot\ufeff—say
-   <abbr>St.</abbr>\u00a0Paul’s.<a href="n.xhtml#1" epub:type="noteref">1</a></p>
+   <abbr>St.</abbr>\u00a0Paul\u2019s.<a href="n.xhtml#1" epub:type="noteref">1</a></p>
 <blockquote><p><span>“God bless you, merry gentleman,</span><br/>
 <span>May nothing you dismay</span></p></blockquote>
 <p>and the singer fled. A word broken ap-</p>
@@ -54,7 +54,7 @@ CH2 = PAGE % (
 )
 WANT1 = (
     "canon 1\n\nChapter 1\n\n"
-    "It was a wonderful caf\u00e9 in a breezy spot—say St.\u00a0Paul’s."
+    "It was a wonderful caf\u00e9 in a breezy spot—say St.\u00a0Paul\u2019s."
     "\n\n"
     "“God bless you, merry gentleman, May nothing you dismay\n\n"
     "and the singer fled. A word broken ap-\n\n"

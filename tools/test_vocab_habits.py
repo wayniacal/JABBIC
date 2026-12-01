@@ -21,18 +21,18 @@ S = [
     "Marley was dead to begin with, and there was no doubt whatever about that, for the register of his burial was signed by the clergyman, the clerk, the undertaker and the chief mourner, quietly and solemnly.",
     "Scrooge knew he was dead, of course he did, for Scrooge and he were partners for many years, and Scrooge was his sole executor, his sole administrator, his sole friend and his only mourner.",
     "Oh, but he was a tight-fisted hand at the grindstone, Scrooge, a squeezing, wrenching, grasping, scraping, clutching, covetous old sinner, hard and sharp as flint, from which no steel had ever struck out generous fire, sadly and coldly.",
-    "External heat and cold had little influence on Scrooge, for no warmth could warm him and no wintry weather could chill him, and no wind that blew was bitterer than he was, and he didn’t care.",
+    "External heat and cold had little influence on Scrooge, for no warmth could warm him and no wintry weather could chill him, and no wind that blew was bitterer than he was, and he didn\u2019t care.",
     "Nobody ever stopped him in the street to say, with gladsome looks, my dear Scrooge, how are you, and when will you come to see me.",
     "It was the very thing he liked, to edge his way along the crowded paths of life, warning all human sympathy to keep its distance.",
 ]
-N1 = "He didn’t say it. She didn’t ask. It wasn’t cold. He’d gone. They’d stayed. Nobody spoke. Then the bell rang and he didn’t answer it, and she wouldn’t either."
+N1 = "He didn\u2019t say it. She didn\u2019t ask. It wasn\u2019t cold. He\u2019d gone. They\u2019d stayed. Nobody spoke. Then the bell rang and he didn\u2019t answer it, and she wouldn\u2019t either."
 N2 = "The counting-house stood in a narrow court off the main street, where the fog came pouring in at every chink and keyhole, and the houses opposite were mere phantoms, quietly fading."
 M1 = (
     S[4]
     + " The beggars on the corner knew better than to try, and the dogs pulled their owners into doorways when they saw him."
 )
-N3 = "“I don’t know about the bell,” said the clerk."
-N4 = "He didn’t ask."
+N3 = "“I don\u2019t know about the bell,” said the clerk."
+N4 = "He didn\u2019t ask."
 N5 = "He paid in new dollars at the twenty-four-hour shop, then in New Dollars at the twenty four hour bank, with 5 coins and five notes in a cold hand."
 DRAFT = "# Ch 01 · Test\n\n" + "\n\n".join(S[:4] + [N1, N2, M1, N3, N4, N5]) + "\n"
 LOW = (
@@ -177,11 +177,11 @@ with tempfile.TemporaryDirectory() as t:
     h = voc["habit"]["contraction-narration"]
     check(
         "narration: quoted contraction not counted",
-        habits.count(h, "“I don’t know,” he said. He didn’t.")[0] == 1,
+        habits.count(h, "“I don\u2019t know,” he said. He didn\u2019t.")[0] == 1,
     )
     check(
         "narration: unclosed quote runs to the end",
-        habits.count(h, "“I don’t know, and I won’t")[0] == 0,
+        habits.count(h, "“I don\u2019t know, and I won\u2019t")[0] == 0,
     )
 
     # seam ranking
@@ -201,7 +201,7 @@ with tempfile.TemporaryDirectory() as t:
     check("habits.py: exit 0", rc == 0, out)
     check(
         "habits.py: first seam",
-        "1. Ch1 new" in out and '"He didn’t say it. She didn’t ask.' in out,
+        "1. Ch1 new" in out and '"He didn\u2019t say it. She didn\u2019t ask.' in out,
         out,
     )
     check(

@@ -259,7 +259,7 @@ check(
 )
 check(
     "signature words: lowercased, NFC, curly apostrophes folded",
-    jb.words("Don’t STOP cafe\u0301 — 1960s") == ["don't", "stop", "café", "1960s"],
+    jb.words("Don\u2019t STOP cafe\u0301 — 1960s") == ["don't", "stop", "café", "1960s"],
 )
 
 print("ALL PASS" if not fails else "{:d} FAILED: {}".format(len(fails), ", ".join(fails)))

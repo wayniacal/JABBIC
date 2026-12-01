@@ -26,14 +26,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import applyedits
 import vocab
 
-FOLD = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'", "—": " - ", "–": "-", "…": "..."})
+FOLD = str.maketrans({"“": '"', "”": '"', "\u2018": "'", "\u2019": "'", "—": " - ", "\u2013": "-", "…": "..."})
 WRE = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
 SH = 5
 KEPT, NEW = 0.9, 0.1
 MIN_WORDS = 10  # 25 missed the clipped voice, which writes short paragraphs (0.5 experiment)
 FEATURES = ("contraction-narration", "ly-adverb", "short-sentence", "withholding", "said-bookism")
 QUOTE = re.compile(r"“[^”]*(?:”|$)")
-SENT = re.compile(r'(?<=[.!?…])[”’"\']?\s+')
+SENT = re.compile(r'(?<=[.!?…])[”\u2019"\']?\s+')
 
 
 def words(s):

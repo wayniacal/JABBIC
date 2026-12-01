@@ -24,7 +24,7 @@ OTHER = os.path.join(HERE, "..", "editions", "gutenberg", "canon")
 
 def why(anchor, text):
     """What keeps anchor from matching text, by the first folding that would find it."""
-    sym = anchor.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    sym = anchor.replace("\u2019", "'").replace("\u2018", "'").replace("“", '"').replace("”", '"')
     if ae.matches(text, sym):
         return "curly quotes in the anchor, straight in the edition"
     dash = sym.replace("—", "--")

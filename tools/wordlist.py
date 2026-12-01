@@ -24,7 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import habits
 
-TOK = re.compile(r"[A-Za-z0-9]+(?:[-’'][A-Za-z0-9]+)*")
+TOK = re.compile(r"[A-Za-z0-9]+(?:[-\u2019'][A-Za-z0-9]+)*")
 LINK = {"of", "the", "for", "a", "de", "la", "du", "del", "des", "le", "von", "van", "y"}
 ONES = [
     "zero",
@@ -59,18 +59,18 @@ def tokens(p):
     out, pos = [], 0
     for m in TOK.finditer(p):
         gap = p[pos : m.start()]
-        start = not out or bool(re.search(r'[.!?…“”"‘:]|—$', gap))
+        start = not out or bool(re.search(r'[.!?…“”"\u2018:]|—$', gap))
         out.append((m.group(), gap, start))
         pos = m.end()
     return out
 
 
 def cap(t):
-    return t[0].isupper() and not re.fullmatch(r"I(['’]\w+)?", t)
+    return t[0].isupper() and not re.fullmatch(r"I(['\u2019]\w+)?", t)
 
 
 def bare(t):
-    return re.sub(r"['’]s$", "", t)
+    return re.sub(r"['\u2019]s$", "", t)
 
 
 def names(paras):
@@ -89,7 +89,7 @@ def names(paras):
                 i += 1
                 continue
             run, j = [t], i + 1
-            while j < len(tk) and tk[j][1] in (" ", " ") and not tk[j][2]:
+            while j < len(tk) and tk[j][1] in (" ", "\u00a0") and not tk[j][2]:
                 if cap(tk[j][0]) or (
                     tk[j][0] in LINK
                     and j + 1 < len(tk)
@@ -200,7 +200,7 @@ def spacing_variants(paras, mid):
             and len(b) >= 3
             and one[a + b]
             and a + b not in out
-            and not re.search("['’]", g)
+            and not re.search("['\u2019]", g)
         ):
             out[a + b] = {a + b: one[a + b], g: v}
     return out

@@ -127,9 +127,9 @@ case(
 )
 case(
     "swap",
-    "the headmaster’s office\n",
-    'P1\n  swap "headmaster’s" => "headmistress’s"\n',
-    ["the headmistress’s office"],
+    "the headmaster\u2019s office\n",
+    'P1\n  swap "headmaster\u2019s" => "headmistress\u2019s"\n',
+    ["the headmistress\u2019s office"],
 )
 case(
     "swap a range",
@@ -198,15 +198,15 @@ case(
 )
 case(
     "apostrophe word keeps its space",
-    "Count ‘em now.\n",
-    'P1\n  swap "Count ‘em" => "Count ’em"\n',
-    ["Count ’em now."],
+    "Count \u2018em now.\n",
+    'P1\n  swap "Count \u2018em" => "Count \u2019em"\n',
+    ["Count \u2019em now."],
 )
 case(
     "apostrophe after a cut keeps its space",
-    "Ask nicely. ’Cause why not.\n",
+    "Ask nicely. \u2019Cause why not.\n",
     'P1\n  cut "nicely. "\n',
-    ["Ask ’Cause why not."],
+    ["Ask \u2019Cause why not."],
 )
 case(
     "ellipsis spacing untouched",

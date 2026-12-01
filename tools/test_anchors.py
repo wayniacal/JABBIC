@@ -108,8 +108,8 @@ case(
 )
 case(
     "swap over 8 words: the range form, new text kept",
-    '  swap "One two three four five six seven eight nine" => "A long new text of the cover’s own, not capped at all."',
-    '  swap "One two three" .. "seven eight nine" => "A long new text of the cover’s own, not capped at all."',
+    '  swap "One two three four five six seven eight nine" => "A long new text of the cover\u2019s own, not capped at all."',
+    '  swap "One two three" .. "seven eight nine" => "A long new text of the cover\u2019s own, not capped at all."',
 )
 case(
     "cut range: both ends shortened",

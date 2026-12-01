@@ -333,7 +333,7 @@ al = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(al)
 check(
     'fold: quotes, dashes, "--", case, spacing',
-    al.mfold("“Spot—say”  St. Paul’s") == al.mfold('"spot--say" st. paul\'s'),
+    al.mfold("“Spot—say”  St. Paul\u2019s") == al.mfold('"spot--say" st. paul\'s'),
 )
 check(
     "partial: an exact substring scores 1",
@@ -349,7 +349,7 @@ check(
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import applyedits as ae  # noqa: E402
 
-t = 'He said "no"--never, Bob’s way.'
+t = 'He said "no"--never, Bob\u2019s way.'
 check(
     'strict build: a curly quote or em dash in the anchor does not find straight or "--"',
     ae.matches(t, "said “no”—never") == [],

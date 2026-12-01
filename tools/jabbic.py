@@ -71,7 +71,7 @@ spec = importlib.util.spec_from_file_location("applyedits", os.path.join(HERE, "
 ae = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ae)
 
-FOLD = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "—": "-", "–": "-"})
+FOLD = str.maketrans({"\u2018": "'", "\u2019": "'", "“": '"', "”": '"', "—": "-", "\u2013": "-"})
 TAGS = {"SPEC", "CUT", "FIX", "SEAM", "EPUB", "STYLE"}
 VERSIONS = ("0.1", "0.2", "0.3", "0.4", "0.5")
 MAX_ANCHOR = 8  # words; DESIGN.md Q2

@@ -44,7 +44,7 @@ for i, raw in enumerate(lines):
             hits.append(i)
         else:
             # straight quotes in the anchor may stand for curly ones
-            pat = re.escape(anchor).replace('"', '["“”]').replace("'", "['‘’]")
+            pat = re.escape(anchor).replace('"', '["“”]').replace("'", "['\u2018\u2019]")
             if any(re.search(pat, paras[n - 1]) for n in nums):
                 hits.append(i)
 if len(hits) != 1:

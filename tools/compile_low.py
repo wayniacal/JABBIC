@@ -47,7 +47,7 @@ for path in notes:
         r"^### (.*?)\n(.*?)(?=^## |\Z)", section(t, "Prose & pacing problems") + "\n", re.S | re.M
     )
     for i, p in enumerate(probs, 1):
-        m = re.match(r"p\.([\d~–\-]+)\s+(.+?)\s+—", p)
+        m = re.match(r"p\.([\d~\u2013\-]+)\s+(.+?)\s+—", p)
         typ = re.split(r"[/(]", m.group(2))[0].strip() if m else "OTHER"
         typ = {"CLUNKY": "CLUNKY LINE", "DEAD-END": "DEAD-END MONOLOGUE"}.get(typ, typ)
         by_type[typ].append((f"PR-{n:02d}.{i:d}", m.group(1) if m else "?"))

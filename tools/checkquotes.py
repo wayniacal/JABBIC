@@ -24,7 +24,7 @@ srcdir, docs = args[0], args[1:]
 
 def norm(s):
     s = s.replace("­", "")
-    s = re.sub(r"[‘’]", "'", s)
+    s = re.sub(r"[\u2018\u2019]", "'", s)
     s = re.sub(r"[“”]", '"', s)
     s = s.replace("…", "...").replace(" ...", "...")
     s = re.sub(r"\s+", " ", s)

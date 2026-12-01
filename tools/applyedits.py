@@ -67,7 +67,7 @@ def source_paras(path):
         # The epub marks some signs, headlines and screen text as headings: keep them.
         text = re.sub(r"^## ", "", line.strip())
         if cur is not None:
-            ends = bool(re.search(r'[.!?]["”’\']?$|:$', cur.rstrip()))
+            ends = bool(re.search(r'[.!?]["”\u2019\']?$|:$', cur.rstrip()))
             if not ends or text[:1].islower():
                 if re.search(r"[a-z]-$", cur):
                     w0 = re.search(r"(\w+)-$", cur).group(1)
@@ -124,7 +124,7 @@ def matches(text, anchor):
     hits = [(m.start(), m.end()) for m in re.finditer(re.escape(anchor), text)]
     if hits:
         return hits
-    pat = re.escape(anchor).replace('"', '["“”]').replace("'", "['‘’]")
+    pat = re.escape(anchor).replace('"', '["“”]').replace("'", "['\u2018\u2019]")
     pat = pat.replace("\\ ", "[ \u00a0\u202f\u200a]")
     hits = [(m.start(), m.end()) for m in re.finditer(pat, text)]
     if hits or not LOOSE:
@@ -136,11 +136,11 @@ def matches(text, anchor):
         '"': '["“”]',
         "“": '["“”]',
         "”": '["“”]',
-        "'": "['‘’]",
-        "‘": "['‘’]",
-        "’": "['‘’]",
-        "—": "(?:—|–|--)",
-        "–": "(?:—|–|--)",
+        "'": "['\u2018\u2019]",
+        "\u2018": "['\u2018\u2019]",
+        "\u2019": "['\u2018\u2019]",
+        "—": "(?:—|\u2013|--)",
+        "\u2013": "(?:—|\u2013|--)",
         " ": "[ \u00a0\u202f\u200a]",
     }
     pat = "".join(fold.get(c, re.escape(c)) for c in anchor)
@@ -200,9 +200,9 @@ def glue(left, right):
 
 def tidy(t):
     t = re.sub(r"[ \t]+", " ", t).strip()
-    # No space before closing punctuation, but keep "a .38" and "Count ’em".
-    t = re.sub(r" ([,;:!?)]|\.(?!\d)|[’”](?![A-Za-z]))", r"\1", t)
-    t = re.sub(r"([(“‘]) ", r"\1", t)
+    # No space before closing punctuation, but keep "a .38" and "Count 'em".
+    t = re.sub(r" ([,;:!?)]|\.(?!\d)|[\u2019”](?![A-Za-z]))", r"\1", t)
+    t = re.sub(r"([(“\u2018]) ", r"\1", t)
     return t
 
 
@@ -212,9 +212,9 @@ LINT = [
     (r"\s\.(?!\d|\.)", "space before a period"),
     (r"[,;:]\s*[,;:.]", "two punctuation marks in a row"),
     (r"(?<!\.)\.\.(?!\.)", "double period"),
-    (r"“\s*”|‘\s*’", "empty quotes"),
+    (r"“\s*”|\u2018\s*\u2019", "empty quotes"),
     (r"—\s*—", "two dashes in a row"),
-    (r"^[,;:.!?)’”]", "paragraph starts with punctuation"),
+    (r"^[,;:.!?)\u2019”]", "paragraph starts with punctuation"),
     (r"^[a-z]", "paragraph starts lowercase"),
     (r"\b(\w+) \1\b", "repeated word"),
 ]

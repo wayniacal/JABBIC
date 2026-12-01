@@ -55,8 +55,8 @@ ae = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ae)
 
 PAGE = re.compile(r"\{p\.(\d+)[^}]*\}")
-TOK = re.compile(r"\w+(?:['’]\w+)*|[^\w\s]")
-QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"'})
+TOK = re.compile(r"\w+(?:['\u2019]\w+)*|[^\w\s]")
+QUOTES = str.maketrans({"\u2018": "'", "\u2019": "'", "“": '"', "”": '"'})
 
 
 def norm_tok(t):
@@ -79,7 +79,7 @@ def join_lines(lines):
         text = re.sub(r"^## ", "", line.strip())
         if cur is not None:
             prev = cur[0]
-            ends = bool(re.search(r'[.!?]["”’\']?$|:$', prev.rstrip()))
+            ends = bool(re.search(r'[.!?]["”\u2019\']?$|:$', prev.rstrip()))
             if not ends or text[:1].islower():
                 cur[0] = prev + ("" if prev.endswith("—") else " ") + text
                 cur[2].append((len(cur[0]) - len(text), page))
@@ -148,7 +148,7 @@ def detok(ts):
     for t in ts:
         if t == "¶":
             s += " /"
-        elif not s or re.fullmatch(r"[.,;:!?)\]’”—-]", t) or s.endswith(("—", "“", "‘", "(", "-")):
+        elif not s or re.fullmatch(r"[.,;:!?)\]\u2019”—-]", t) or s.endswith(("—", "“", "\u2018", "(", "-")):
             s += t
         else:
             s += " " + t
@@ -250,7 +250,7 @@ for n, para in enumerate(paras, 1):
         o for o in ops if not (set(spann[o[1] : o[2]]) | set(dn[o[3] : o[4]])) <= {'"', "'", "¶"}
     ]
     p0, p1 = spages[a0], spages[a1 - 1]
-    pg = at(p0) if p0 == p1 else f" p.{p0}–{p1}"
+    pg = at(p0) if p0 == p1 else f" p.{p0}\u2013{p1}"
     report.append(("para", n, nw, share, swhere[a0], pg, a0, span, dt, ops))
 
 final = []
