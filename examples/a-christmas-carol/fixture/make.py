@@ -86,27 +86,27 @@ def op(kind, t, tag):
 
 
 def script(n):
-    paras = ae.source_paras(os.path.join(SRC, "ch%02d.txt" % n))
+    paras = ae.source_paras(os.path.join(SRC, f"ch{n:02d}.txt"))
     m = len(paras)
     step = max(2, m // 20)
-    out = ["title Stave %d (test fixture)" % n, "src %d" % n]
+    out = [f"title Stave {n:d} (test fixture)", f"src {n:d}"]
     t, k, used, want = 0, 1, 0, 0
     while k <= m:
         if k > 1 and k % 17 == 5:  # cut whole
             k += 1
             continue
         if k % 23 == 7 and k < m:  # two paragraphs joined
-            out.append("P%d P%d" % (k, k + 1))
+            out.append(f"P{k:d} P{k + 1:d}")
             k += 2
             continue
         if k % 29 == 11 and k < m:  # a "+" append
-            out += ["P%d" % k, "+ P%d" % (k + 1)]
+            out += [f"P{k:d}", f"+ P{k + 1:d}"]
             k += 2
             continue
-        out.append("P%d" % k)
+        out.append(f"P{k:d}")
         if k % step == 2 % step:
             want += 1
-        line = op(TYPES[t % len(TYPES)], paras[k - 1], "%d.%d" % (n, k)) if want and k > 1 else None
+        line = op(TYPES[t % len(TYPES)], paras[k - 1], f"{n:d}.{k:d}") if want and k > 1 else None
         if line:  # the type due next, on the first paragraph long enough for it
             out.append(line)
             used, want, t = used + 1, want - 1, t + 1
@@ -118,7 +118,7 @@ def main():
     os.makedirs(os.path.join(HERE, "10-draft"), exist_ok=True)
     for n in range(1, 6):
         lines, used = script(n)
-        ed = os.path.join(HERE, "10-draft", "ch%02d.edits" % n)
+        ed = os.path.join(HERE, "10-draft", f"ch{n:02d}.edits")
         with open(ed, "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
         r = subprocess.run(
@@ -141,12 +141,11 @@ def main():
             w = w + "-range" if w in ("cut", "swap") and '" .. "' in l else w
             kinds[w] = kinds.get(w, 0) + 1
         print(
-            "ch%02d: %d paragraphs touched; %s"
-            % (
+            "ch{:02d}: {:d} paragraphs touched; {}".format(
                 n,
                 used,
                 ", ".join(
-                    "%s %d" % kv
+                    "{} {:d}".format(*kv)
                     for kv in sorted(kinds.items())
                     if not re.fullmatch(r"P\d+|title|src", kv[0])
                 ),

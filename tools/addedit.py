@@ -36,7 +36,7 @@ for i, raw in enumerate(lines):
     word = line.split()[0]
     if word == "src":
         cur_src = int(line.split()[1])
-        paras = ae.source_paras(os.path.join(src_dir, "ch%02d.txt" % cur_src))
+        paras = ae.source_paras(os.path.join(src_dir, f"ch{cur_src:02d}.txt"))
     elif re.fullmatch(r"P\d+", word) or word == "+":
         nums = [int(x) for x in re.findall(r"P(\d+)", line)]
         if any(anchor in paras[n - 1] for n in nums):
@@ -48,12 +48,13 @@ for i, raw in enumerate(lines):
                 hits.append(i)
 if len(hits) != 1:
     sys.exit(
-        "anchor %r is in %d paragraphs used by the script (lines %s)"
-        % (anchor, len(hits), ", ".join(str(h + 1) for h in hits))
+        "anchor {!r} is in {:d} paragraphs used by the script (lines {})".format(
+            anchor, len(hits), ", ".join(str(h + 1) for h in hits)
+        )
     )
 j = hits[0] + 1
 while j < len(lines) and lines[j].startswith("  "):
     j += 1
 lines.insert(j, "  " + op.strip())
 open(script, "w", encoding="utf-8").write("\n".join(lines))
-print("added at line %d, under: %s" % (j + 1, lines[hits[0]].strip()))
+print(f"added at line {j + 1:d}, under: {lines[hits[0]].strip()}")

@@ -49,7 +49,7 @@ for path in notes:
         m = re.match(r"p\.([\d~–\-]+)\s+(.+?)\s+—", p)
         typ = re.split(r"[/(]", m.group(2))[0].strip() if m else "OTHER"
         typ = {"CLUNKY": "CLUNKY LINE", "DEAD-END": "DEAD-END MONOLOGUE"}.get(typ, typ)
-        by_type[typ].append(("PR-%02d.%d" % (n, i), m.group(1) if m else "?"))
+        by_type[typ].append((f"PR-{n:02d}.{i:d}", m.group(1) if m else "?"))
     pages = re.search(r"\(pp?\. ?([^)]*)\)", title)
     rows.append(
         (
@@ -86,15 +86,15 @@ w("## Chapter index\n")
 w("| Ch | Title (working) | Pages | Story time | Words | Beats | Problems |")
 w("|---|---|---|---|---|---|---|")
 for r in rows:
-    w("| %d | %s | %s | %s | %s | %d | %d |" % r)
+    w("| {:d} | {} | {} | {} | {} | {:d} | {:d} |".format(*r))
 w("")
 w("## Problems by type\n")
 for typ, ids in sorted(by_type.items(), key=lambda kv: -len(kv[1])):
-    w("- **%s** (%d): %s" % (typ, len(ids), ", ".join("{} (p.{})".format(*x) for x in ids)))
+    w("- **{}** ({:d}): {}".format(typ, len(ids), ", ".join("{} (p.{})".format(*x) for x in ids)))
 w("")
 for n, title, meta, beats, probs, strong, extra in chapters:
     w("---\n")
-    w("## {}\n".format(title.replace("Chapter %02d" % n, "Chapter %d" % n)))
+    w("## {}\n".format(title.replace(f"Chapter {n:02d}", f"Chapter {n:d}")))
     for k in (
         "Day / time",
         "POV",
@@ -110,12 +110,12 @@ for n, title, meta, beats, probs, strong, extra in chapters:
         w("- " + b)
     w("\n### Prose & pacing problems\n")
     for i, p in enumerate(probs, 1):
-        w("- **PR-%02d.%d** %s" % (n, i, p))
+        w(f"- **PR-{n:02d}.{i:d}** {p}")
     if extra:
         w(f"\n#### {extra.group(1)}\n")
         w(extra.group(2).strip())
     w("\n### Strongest material (protect in any rewrite)\n")
     for i, s in enumerate(strong, 1):
-        w("- **ST-%02d.%d** %s" % (n, i, s))
+        w(f"- **ST-{n:02d}.{i:d}** {s}")
     w("")
 print("\n".join(o))

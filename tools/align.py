@@ -174,7 +174,7 @@ class Aligner:
         return " ".join(self.other[g][2] for g in t)
 
     def name(self, t):
-        return "%d P%s" % (self.other[t[0]][0], "+P".join(str(self.other[g][1]) for g in t))
+        return "{:d} P{}".format(self.other[t[0]][0], "+P".join(str(self.other[g][1]) for g in t))
 
     def score(self, r, t):
         """(score, level, signature share or None, anchor similarity or None) of target t for r."""
@@ -397,11 +397,11 @@ def write_map(al, res, cover, path):
         g, level, s, why, top = res[r]
         tgt = al.name(g) if g is not None else "-"
         if level == "human":
-            line = "%d P%d -> %s human" % (r[0], r[1], tgt)
+            line = f"{r[0]:d} P{r[1]:d} -> {tgt} human"
         elif g is None:
-            line = "%d P%d -> - orphan" % r
+            line = "{:d} P{:d} -> - orphan".format(*r)
         else:
-            line = "%d P%d -> %s %s %.2f" % (r[0], r[1], tgt, level, s)
+            line = f"{r[0]:d} P{r[1]:d} -> {tgt} {level} {s:.2f}"
         if why == "out of order":
             line += "   # out of order"
         elif why:
@@ -409,7 +409,7 @@ def write_map(al, res, cover, path):
         lines.append(line)
         if why and why != "out of order":
             lines += [
-                "#   %d) %s %.2f %s" % (i, al.name(c), cs, snippet(al.text(c)))
+                f"#   {i:d}) {al.name(c)} {cs:.2f} {snippet(al.text(c))}"
                 for i, (c, cs) in enumerate(top, 1)
             ]
     with open(path, "w", encoding="utf-8") as f:
@@ -440,11 +440,11 @@ def anchors_line(al, r):
 
 def report(al, res, seed):
     amb = doubtful(res)
-    print("%d of %d source paragraphs ambiguous, most ambiguous first:" % (len(amb), len(al.refs)))
+    print(f"{len(amb):d} of {len(al.refs):d} source paragraphs ambiguous, most ambiguous first:")
     for r in amb:
-        print("  %d P%d (%s)\n    %s" % (r[0], r[1], res[r][3], anchors_line(al, r)))
+        print(f"  {r[0]:d} P{r[1]:d} ({res[r][3]})\n    {anchors_line(al, r)}")
         for i, (c, cs) in enumerate(res[r][4], 1):
-            print("    %d) %s %.2f %s" % (i, al.name(c), cs, snippet(al.text(c), 160)))
+            print(f"    {i:d}) {al.name(c)} {cs:.2f} {snippet(al.text(c), 160)}")
     rnd = random.Random(seed)
     print("drift checks: two non-exact matches per chapter, at random:")
     for ch in sorted({r[0] for r in al.refs}):
@@ -459,8 +459,7 @@ def report(al, res, seed):
         for r in sorted(rnd.sample(pool, min(2, len(pool)))):
             g, level, s = res[r][:3]
             print(
-                "  %d P%d -> %s %s %.2f\n    %s\n    %s"
-                % (r[0], r[1], al.name(g), level, s, anchors_line(al, r), snippet(al.text(g), 160))
+                f"  {r[0]:d} P{r[1]:d} -> {al.name(g)} {level} {s:.2f}\n    {anchors_line(al, r)}\n    {snippet(al.text(g), 160)}"
             )
 
 
@@ -481,16 +480,16 @@ def ask(al, res, confirmed, cover, out):
             print(
                 "nothing left in doubt"
                 if not skipped
-                else "%d skipped, still ambiguous" % len(skipped)
+                else f"{len(skipped):d} skipped, still ambiguous"
             )
             return
         r = todo[0]
         top = res[r][4]
-        print("\n%d P%d: %s (%d left)" % (r[0], r[1], res[r][3], len(todo)))
+        print(f"\n{r[0]:d} P{r[1]:d}: {res[r][3]} ({len(todo):d} left)")
         if not top:
             print("  no candidate between its neighbours; n leaves it unmapped")
         for i, (c, cs) in enumerate(top, 1):
-            known = ["the .jabbic knows %d P%d" % r] + (
+            known = ["the .jabbic knows {:d} P{:d}".format(*r)] + (
                 [
                     '{} "{}"'.format(
                         "✓"
@@ -504,12 +503,13 @@ def ask(al, res, confirmed, cover, out):
                 ]
                 or ["(no edits: only its fingerprint and hashed signature)"]
             )
-            print("%d) %s, score %.2f\n%s" % (i, al.name(c), cs, side(known, al.text(c))))
+            print(f"{i:d}) {al.name(c)}, score {cs:.2f}\n{side(known, al.text(c))}")
         try:
             a = (
                 input(
-                    "y (= 1)%s / n (none) / s (skip)? "
-                    % (" / 1-%d" % len(top) if len(top) > 1 else "")
+                    "y (= 1){} / n (none) / s (skip)? ".format(
+                        f" / 1-{len(top):d}" if len(top) > 1 else ""
+                    )
                 )
                 .strip()
                 .lower()
@@ -527,7 +527,7 @@ def ask(al, res, confirmed, cover, out):
         elif a.isdigit() and 1 <= int(a) <= len(top):
             confirmed[r] = top[int(a) - 1][0]
         else:
-            print("answer y, 1-%d, n or s" % len(top))
+            print(f"answer y, 1-{len(top):d}, n or s")
             continue
         res = al.run(confirmed)
         write_map(al, res, cover, out)
@@ -576,12 +576,11 @@ def main():
         )
         levels[k] = levels.get(k, 0) + 1
     print(
-        "%s: %d source paragraphs: %s"
-        % (
+        "{}: {:d} source paragraphs: {}".format(
             out,
             len(al.refs),
             ", ".join(
-                "%s %d" % (k, levels[k])
+                f"{k} {levels[k]:d}"
                 for k in ("exact", "sig", "fuzzy", "human", "ambiguous", "orphan")
                 if k in levels
             ),

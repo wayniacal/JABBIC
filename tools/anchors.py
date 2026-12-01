@@ -39,7 +39,7 @@ MIN, MAX = 3, 8
 
 
 def scripts(book, chapter=None):
-    pat = "ch%02d.edits" % int(chapter) if chapter else "ch[0-9][0-9].edits"
+    pat = f"ch{int(chapter):02d}.edits" if chapter else "ch[0-9][0-9].edits"
     return sorted(glob.glob(os.path.join(book, "10-draft", pat)))
 
 
@@ -59,7 +59,11 @@ def op_anchors(lines):
 
 
 def report(book):
-    print("%-6s %8s %6s %7s %8s" % ("ch", "anchors", "words", "over-8", "longest"))
+    print(
+        "{!s:<6} {!s:>8} {!s:>6} {!s:>7} {!s:>8}".format(
+            "ch", "anchors", "words", "over-8", "longest"
+        )
+    )
     tot = [0, 0, 0, 0]
     for ed in scripts(book):
         w = [len(a.split()) for _, a in op_anchors(read_lines(ed))]
@@ -112,14 +116,12 @@ def shorten(raw, cur, n):
     elif len(a[0].split()) > MAX:
         new = [prefix(cur, a[0], s), suffix(cur, a[0], e)]
         if None in new:
-            return None, "no unique %d-%d word %s for a range" % (
-                MIN,
-                MAX,
-                "end" if new[0] else "start",
+            return None, "no unique {:d}-{:d} word {} for a range".format(
+                MIN, MAX, "end" if new[0] else "start"
             )
     else:
         return None, None
-    why = "no unique %d-%d word anchor" % (MIN, MAX) if None in new else None
+    why = f"no unique {MIN:d}-{MAX:d} word anchor" if None in new else None
     new = [x if x is not None else a[i] for i, x in enumerate(new)]
     if any("\\" in x for x in new):
         return None, "a backslash in the anchor"
@@ -166,7 +168,7 @@ def rewrite(book, chapter=None, dry=False):
             if new:
                 todo[n] = new
             if why:
-                problems.append("%s line %d: %s: %s" % (ch, n, lines[n - 1].split()[0], why))
+                problems.append(f"{ch} line {n:d}: {lines[n - 1].split()[0]}: {why}")
         out = list(lines)
         for n, new in todo.items():
             out[n - 1] = new
@@ -180,18 +182,18 @@ def rewrite(book, chapter=None, dry=False):
                     out = trial
                 else:
                     problems.append(
-                        "%s line %d: the chapter rebuilds differently with it; kept as it was"
-                        % (ch, n)
+                        f"{ch} line {n:d}: the chapter rebuilds differently with it; kept as it was"
                     )
         done = sum(1 for x, y in zip(lines, out) if x != y)
         total += done
-        print("%s: %d operations rewritten" % (ch, done))
+        print(f"{ch}: {done:d} operations rewritten")
         if done and not dry:
             with open(ed, "w", encoding="utf-8", newline="") as f:
                 f.write("\n".join(out))
     print(
-        "%d operations rewritten%s; %d problems:"
-        % (total, " (dry run, nothing written)" if dry else "", len(problems))
+        "{:d} operations rewritten{}; {:d} problems:".format(
+            total, " (dry run, nothing written)" if dry else "", len(problems)
+        )
     )
     for p in problems:
         print("  " + p)

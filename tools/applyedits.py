@@ -102,7 +102,7 @@ def strip_comment(line):
 
 
 def die(n, msg):
-    sys.exit("line %d: %s" % (n, msg))
+    sys.exit(f"line {n:d}: {msg}")
 
 
 QUOTED = re.compile(r'"((?:[^"\\]|\\.)*)"')
@@ -150,7 +150,7 @@ def matches(text, anchor):
 def find(text, anchor, n):
     hits = matches(text, anchor)
     if len(hits) != 1:
-        die(n, "anchor %s found %d times in: %s…" % (repr(anchor), len(hits), text[:70]))
+        die(n, f"anchor {repr(anchor)} found {len(hits):d} times in: {text[:70]}…")
     return hits[0]
 
 
@@ -226,14 +226,14 @@ def lint(paras):
         for pat, what in LINT:
             for m in re.finditer(pat, p, flags=re.M | re.I if "repeated" in what else re.M):
                 a = max(0, m.start() - 30)
-                out.append("WARN P%d %s: …%s…" % (i, what, p[a : m.end() + 30]))
+                out.append(f"WARN P{i:d} {what}: …{p[a : m.end() + 30]}…")
         quotes = p.count("“") - p.count("”")
         # A speech that runs on into the next paragraph leaves its quote open,
         # and the next paragraph opens a new one: that's the convention, not a bug.
         if quotes == 1 and i < len(paras) and paras[i].startswith("“"):
             quotes = 0
         if quotes:
-            out.append("WARN P%d unbalanced double quotes (%+d): %s…" % (i, quotes, p[:60]))
+            out.append(f"WARN P{i:d} unbalanced double quotes ({quotes:+d}): {p[:60]}…")
     return out
 
 
@@ -260,7 +260,7 @@ def apply(lines, src_dir, before=None, skip=None):
         if word == "title":
             title = line[6:].strip()
         elif word == "src":
-            paras = source_paras(os.path.join(src_dir, "ch%02d.txt" % int(line.split()[1])))
+            paras = source_paras(os.path.join(src_dir, f"ch{int(line.split()[1]):02d}.txt"))
         elif re.fullmatch(r"P\d+", word) or word == "+":
             if paras is None:
                 die(n, 'no "src" line yet')
@@ -313,10 +313,10 @@ def render(title, draft):
 
 def main():
     if len(sys.argv) == 4 and sys.argv[2] == "--list":
-        paras = source_paras(os.path.join(sys.argv[1], "ch%02d.txt" % int(sys.argv[3])))
+        paras = source_paras(os.path.join(sys.argv[1], f"ch{int(sys.argv[3]):02d}.txt"))
         for i, p in enumerate(paras, 1):
             words = len(p.split())
-            print("P%-3d %4dw  %s%s" % (i, words, p[:70], "…" if len(p) > 70 else ""))
+            print("P{:<3d} {:4d}w  {}{}".format(i, words, p[:70], "…" if len(p) > 70 else ""))
         return
     if len(sys.argv) != 4:
         sys.exit(__doc__)
@@ -325,7 +325,7 @@ def main():
         title, draft = apply(f.read().split("\n"), src_dir)
     with open(out, "w", encoding="utf-8") as f:
         f.write(render(title, draft))
-    print("%s: %d paragraphs, %d words" % (out, len(draft), sum(len(p.split()) for p in draft)))
+    print(f"{out}: {len(draft):d} paragraphs, {sum(len(p.split()) for p in draft):d} words")
     for m in MENDS:
         print(f"mended {m}")
     for w in lint(draft):

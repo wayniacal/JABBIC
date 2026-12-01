@@ -109,30 +109,28 @@ for doc in docs:
             ch, pg = find(q, prefer)
             if ch is None:
                 missing += 1
-                print('MISSING %s:%d  "%s"' % (os.path.basename(doc), n + 1, q[:80]))
+                print(f'MISSING {os.path.basename(doc)}:{n + 1:d}  "{q[:80]}"')
                 continue
             if len(cites) == 1 and len(quotes) == 1:
                 cited = int(cites[0][0])
                 if cited != pg and (ch != prefer or abs(cited - pg) > 2):
                     print(
-                        'CHECK   %s:%d  cites p.%s but quote found in ch%02d p.%d  "%s"'
-                        % (os.path.basename(doc), n + 1, cites[0][0], ch, pg, q[:60])
+                        f'CHECK   {os.path.basename(doc)}:{n + 1:d}  cites p.{cites[0][0]} but quote found in ch{ch:02d} p.{pg:d}  "{q[:60]}"'
                     )
                     continue
                 if cited != pg or cites[0][1]:
                     if cited != pg:
                         moved += 1
                         print(
-                            'MOVED   %s:%d  p.%s%s -> p.%d  "%s"'
-                            % (os.path.basename(doc), n + 1, cites[0][0], cites[0][1], pg, q[:60])
+                            f'MOVED   {os.path.basename(doc)}:{n + 1:d}  p.{cites[0][0]}{cites[0][1]} -> p.{pg:d}  "{q[:60]}"'
                         )
                     if fix:
-                        lines[n] = PAGE.sub("p.%d" % pg, line, count=1)
+                        lines[n] = PAGE.sub(f"p.{pg:d}", line, count=1)
                         fixed += 1
     if fix:
         open(doc, "w", encoding="utf-8").write("\n".join(lines))
 print(
-    "\n%d quotes checked, %d missing (paraphrase or not in source), "
-    "%d near-miss page cites%s" % (tot, missing, moved, " (rewritten)" if fix else "")
+    "\n{:d} quotes checked, {:d} missing (paraphrase or not in source), "
+    "{:d} near-miss page cites{}".format(tot, missing, moved, " (rewritten)" if fix else "")
 )
 sys.exit(1 if missing else 0)

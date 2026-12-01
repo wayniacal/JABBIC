@@ -16,6 +16,9 @@ reportMissingTypeStubs = "warning"
 
 [tool.ruff]
 line-length = 100
+# The tools also run under the system python3 (3.11 on this machine) from book
+# directories outside the repo, so fixes must not use 3.12-only syntax.
+target-version = "py311"
 # Superseded versions, kept byte for byte as they shipped.
 extend-exclude = ["tools/attic"]
 

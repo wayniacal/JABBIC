@@ -261,5 +261,5 @@ check(
     jb.words("Don’t STOP cafe\u0301 — 1960s") == ["don't", "stop", "café", "1960s"],
 )
 
-print("ALL PASS" if not fails else "%d FAILED: %s" % (len(fails), ", ".join(fails)))
+print("ALL PASS" if not fails else "{:d} FAILED: {}".format(len(fails), ", ".join(fails)))
 sys.exit(1 if fails else 0)

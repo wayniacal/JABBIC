@@ -120,35 +120,39 @@ p("")
 p("## The cover")
 p("")
 p(
-    "- Book: %d words in its chapters. Cover: %d words in %d chapters (%d%% of the book)."
-    % (book_words, tot["words"], len(chapters), round(100 * tot["words"] / book_words))
-)
-p(
-    "- Verbatim from the book, in order: %d words, %d%% of the cover."
-    % (tot["verb"], round(100 * tot["verb"] / tot["words"]))
-)
-p(
-    "- Edit-script operations: %d. By reason tag: %s. (OTHER: no tag in the comment; Ch1 was scripted before tags existed, so its reasons are only in ch01.side.md.)"
-    % (
-        tot["ops"],
-        ", ".join("%s %d" % kv for kv in sorted(reasons_tot.items(), key=lambda x: -x[1])),
+    "- Book: {:d} words in its chapters. Cover: {:d} words in {:d} chapters ({:d}% of the book).".format(
+        book_words, tot["words"], len(chapters), round(100 * tot["words"] / book_words)
     )
 )
-p("- New words written in operations (new, add, pre, and swap growth): about %d." % tot["new"])
-p("- Reviewed edits (PD IDs live in the side-by-side reports): %d." % tot["pd"])
+p(
+    "- Verbatim from the book, in order: {:d} words, {:d}% of the cover.".format(
+        tot["verb"], round(100 * tot["verb"] / tot["words"])
+    )
+)
+p(
+    "- Edit-script operations: {:d}. By reason tag: {}. (OTHER: no tag in the comment; Ch1 was scripted before tags existed, so its reasons are only in ch01.side.md.)".format(
+        tot["ops"],
+        ", ".join("{} {:d}".format(*kv) for kv in sorted(reasons_tot.items(), key=lambda x: -x[1])),
+    )
+)
+p(
+    "- New words written in operations (new, add, pre, and swap growth): about {:d}.".format(
+        tot["new"]
+    )
+)
+p("- Reviewed edits (PD IDs live in the side-by-side reports): {:d}.".format(tot["pd"]))
 p("")
 p("## By chapter")
 p("")
 for n, w, verb, ops, neww, pd, reasons in rows:
-    pct = "%d%%" % round(100 * verb / w) if verb is not None and w else "?"
+    pct = f"{round(100 * verb / w):d}%" if verb is not None and w else "?"
     p(
-        "- Ch%s: %d words, %s verbatim, %d operations (%s), ~%d new words, %s reviewed edits."
-        % (
+        "- Ch{}: {:d} words, {} verbatim, {:d} operations ({}), ~{:d} new words, {} reviewed edits.".format(
             n,
             w,
             pct,
             ops,
-            ", ".join("%s %d" % kv for kv in sorted(reasons.items())),
+            ", ".join("{} {:d}".format(*kv) for kv in sorted(reasons.items())),
             neww,
             pd if pd is not None else "?",
         )
@@ -200,17 +204,17 @@ for n, f in sorted(snaps.items()):
                 lean_follow += 1
             else:
                 lean_against += 1
-p("## The owner's review answers (%d chapters)" % len(snaps))
+p(f"## The owner's review answers ({len(snaps):d} chapters)")
 p("")
 p(
-    "- Borderline lines (§2): %d answered; fix %d, keep %d, other %d."
-    % (keep + fix + other2, fix, keep, other2)
+    f"- Borderline lines (§2): {keep + fix + other2:d} answered; fix {fix:d}, keep {keep:d}, other {other2:d}."
 )
 p(
-    "- Questions (§3): %d answered; %s."
-    % (sum(letters.values()), ", ".join("%s %d" % kv for kv in sorted(letters.items())))
+    "- Questions (§3): {:d} answered; {}.".format(
+        sum(letters.values()), ", ".join("{} {:d}".format(*kv) for kv in sorted(letters.items()))
+    )
 )
-p("- Where an LLM lean was marked: followed %d, went against it %d." % (lean_follow, lean_against))
+p(f"- Where an LLM lean was marked: followed {lean_follow:d}, went against it {lean_against:d}.")
 p("")
 
 # --- decisions (if the book has a decision log) ------------------------------
@@ -229,17 +233,21 @@ if os.path.exists(logf):
     p("## Decisions")
     p("")
     p(
-        "- Change requests: %d (%s)."
-        % (sum(stat.values()), ", ".join("%s %d" % kv for kv in sorted(stat.items())))
+        "- Change requests: {:d} ({}).".format(
+            sum(stat.values()), ", ".join("{} {:d}".format(*kv) for kv in sorted(stat.items()))
+        )
     )
     p(
-        "- By verb: {}.".format(", ".join("%s %d" % kv for kv in sorted(verbs.items(), key=lambda x: -x[1])))
+        "- By verb: {}.".format(
+            ", ".join("{} {:d}".format(*kv) for kv in sorted(verbs.items(), key=lambda x: -x[1]))
+        )
     )
     delegated = len(re.findall(r"^\s*- By: LLM \(delegated\)", log, flags=re.M))
-    p("- Decided by the LLM under the human's delegation: %d." % delegated)
+    p(f"- Decided by the LLM under the human's delegation: {delegated:d}.")
     p(
-        "- Snapshots of answered files: %d."
-        % len(glob.glob(os.path.join(root, "work", "history", "*")))
+        "- Snapshots of answered files: {:d}.".format(
+            len(glob.glob(os.path.join(root, "work", "history", "*")))
+        )
     )
 
 text = "\n".join(lines) + "\n"

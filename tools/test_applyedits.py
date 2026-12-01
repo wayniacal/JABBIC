@@ -308,7 +308,11 @@ for path in sorted(glob.glob(os.path.join(FIXTURE, "work", "source", "ch*.txt"))
         bad.append(os.path.basename(path))
 if bad:
     fails += 1
-    print("FAIL paragraph numbering differs between applyedits and sidediff: {}".format(", ".join(bad)))
+    print(
+        "FAIL paragraph numbering differs between applyedits and sidediff: {}".format(
+            ", ".join(bad)
+        )
+    )
 else:
     print(
         "ok   paragraph numbering agrees (applyedits --list = sidediff --from N:a-b), all chapters"
@@ -319,7 +323,7 @@ src = os.path.join(FIXTURE, "work", "source")
 eds = sorted(glob.glob(os.path.join(FIXTURE, "10-draft", "ch*.edits")))
 if len(eds) != 5:
     fails += 1
-    print("FAIL golden: want 5 fixture scripts in %s, found %d" % (FIXTURE, len(eds)))
+    print(f"FAIL golden: want 5 fixture scripts in {FIXTURE}, found {len(eds):d}")
 for ed in eds:
     md = ed[: -len(".edits")] + ".md"
     with tempfile.TemporaryDirectory() as d:
@@ -357,5 +361,5 @@ with tempfile.TemporaryDirectory() as d:
     else:
         print(f"ok   jabbic round trip ({r2.stdout.strip()})")
 
-print("\n%s" % ("ALL PASS" if not fails else "%d FAILED" % fails))
+print("\n{}".format("ALL PASS" if not fails else f"{fails:d} FAILED"))
 sys.exit(1 if fails else 0)

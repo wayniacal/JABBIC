@@ -242,5 +242,5 @@ with tempfile.TemporaryDirectory() as t:
         out,
     )
 
-print("ALL PASS" if not fails else "%d FAILED" % len(fails))
+print("ALL PASS" if not fails else f"{len(fails):d} FAILED")
 sys.exit(1 if fails else 0)

@@ -48,12 +48,9 @@ KINDS = ["same", "quotes and dashes only", "capitals or punctuation", "spelling 
 def kind(x, y):
     if x == y:
         return "same"
-    if (
-        (al.mfold(x) == al.mfold(y)
-        and x.lower() != y.lower())
-        or re.sub(r"\s+", " ", x.translate(jb.FOLD))
-        == re.sub(r"\s+", " ", y.translate(jb.FOLD).replace("--", "-"))
-    ):
+    if (al.mfold(x) == al.mfold(y) and x.lower() != y.lower()) or re.sub(
+        r"\s+", " ", x.translate(jb.FOLD)
+    ) == re.sub(r"\s+", " ", y.translate(jb.FOLD).replace("--", "-")):
         return "quotes and dashes only"
     if re.sub(r"[\W_]", "", x.lower()) == re.sub(r"[\W_]", "", y.lower()):
         return "capitals or punctuation"
@@ -67,7 +64,7 @@ def main():
         for l in open(os.path.join(out, "REJECTS.txt"), encoding="utf-8")
         if not l.startswith("#")
     ]
-    print("## Rejected operations: %d\n" % len(rej))
+    print(f"## Rejected operations: {len(rej):d}\n")
     targets, _, _ = jb.read_map(os.path.join(HERE, "gutenberg.map.txt"))
     cover = al.read_cover(os.path.join(HERE, "carol-fixture.jabbic"))
     jab = open(os.path.join(HERE, "carol-fixture.jabbic"), encoding="utf-8").read().split("\n")
@@ -84,7 +81,7 @@ def main():
         )
         t = targets[(src, int(k))]
         text = " ".join(
-            ae.source_paras(os.path.join(OTHER, "ch%02d.txt" % t[0]))[j - 1] for j in t[1]
+            ae.source_paras(os.path.join(OTHER, f"ch{t[0]:02d}.txt"))[j - 1] for j in t[1]
         )
         print(
             f"- {ch} line {line}, `{opline.split()[0]}`: {why(m.group(1), text) if m else reason}"
@@ -123,12 +120,13 @@ def table(x, y, name):
             c["only in reference"] += i2 - i1 - n
             c["only in " + name] += j2 - j1 - n
         print(
-            "- %s: %d paragraphs; %s"
-            % (f, len(a), ", ".join("%s %d" % kv for kv in c.items() if kv[1]))
+            "- {}: {:d} paragraphs; {}".format(
+                f, len(a), ", ".join("{} {:d}".format(*kv) for kv in c.items() if kv[1])
+            )
         )
         for k, v in c.items():
             tot[k] = tot.get(k, 0) + v
-    print("- total: {}".format(", ".join("%s %d" % kv for kv in tot.items() if kv[1])))
+    print("- total: {}".format(", ".join("{} {:d}".format(*kv) for kv in tot.items() if kv[1])))
 
 
 if __name__ == "__main__":

@@ -96,7 +96,7 @@ def load_source(src_dir, chapters):
     Paragraph numbers are the ones `applyedits.py --list N` prints."""
     toks, pages, where = [], [], []
     for ch, lo, hi in chapters:
-        path = os.path.join(src_dir, "ch%02d.txt" % ch)
+        path = os.path.join(src_dir, f"ch{ch:02d}.txt")
         with open(path, encoding="utf-8") as f:
             lines = f.readlines()
         # Canon (tools/ingest.py) has no pages and needs no repairs: take applyedits' paragraphs.
@@ -202,7 +202,7 @@ def new_id(key):
     k, n = key, 1
     while k in seen:
         n += 1
-        k = "%s#%d" % (key, n)
+        k = f"{key}#{n:d}"
     seen.add(k)
     if k not in idmap:
         idmap[k] = next_id
@@ -230,10 +230,8 @@ for n, para in enumerate(paras, 1):
     share = got / nw if nw else 0
     if not blocks or share < 0.5:
         cls = "NEW"
-        report.append(
-            "- **P%d · NEW** · %d words, %d%% from the book" % (n, nw, round(100 * share))
-        )
-        report.append('  - "%s"' % (para[:160] + ("…" if len(para) > 160 else "")))
+        report.append(f"- **P{n:d} · NEW** · {nw:d} words, {round(100 * share):d}% from the book")
+        report.append('  - "{}"'.format(para[:160] + ("…" if len(para) > 160 else "")))
         counts[cls] = counts.get(cls, 0) + 1
         continue
     a0 = blocks[0].a
@@ -288,8 +286,7 @@ for entry in report:
     counts[cls] = counts.get(cls, 0) + 1
     p1 = None
     final.append(
-        "- **P%d · %s** · %d words, %d%% from the book · ch%02d%s"
-        % (n, cls, nw, round(100 * share), ch, pg)
+        f"- **P{n:d} · {cls}** · {nw:d} words, {round(100 * share):d}% from the book · ch{ch:02d}{pg}"
     )
     for tag, i1, i2, j1, j2 in ops:
         old = detok(span[i1:i2])
@@ -306,14 +303,17 @@ for entry in report:
             words = len([t for t in span[i1:i2] if re.match(r"\w", t)])
             shown = old if len(old) <= 200 else old[:90] + " … " + old[-90:]
             final.append(
-                '  - PD-%02d.%d · CUT (%d words%s): "%s"'
-                % (dch, eid, words, at(page, ", p.%s"), shown)
+                '  - PD-{:02d}.{:d} · CUT ({:d} words{}): "{}"'.format(
+                    dch, eid, words, at(page, ", p.%s"), shown
+                )
             )
         elif tag == "insert":
-            final.append('  - PD-%02d.%d · ADD: "%s"' % (dch, eid, new))
+            final.append(f'  - PD-{dch:02d}.{eid:d} · ADD: "{new}"')
         else:
             final.append(
-                '  - PD-%02d.%d · CHANGE%s: "%s" → "%s"' % (dch, eid, at(page, " (p.%s)"), old, new)
+                '  - PD-{:02d}.{:d} · CHANGE{}: "{}" → "{}"'.format(
+                    dch, eid, at(page, " (p.%s)"), old, new
+                )
             )
 report = final
 
@@ -332,8 +332,7 @@ for i, j in left:
     text = detok(stoks[i:j])
     shown = text if len(text) <= 200 else text[:90] + " … " + text[-90:]
     report.append(
-        '  - PD-%02d.%d · CUT whole paragraph (%d words, ch%02d%s): "%s"'
-        % (dch, eid, nwords(stoks[i:j]), swhere[i], at(spages[i]), shown)
+        f'  - PD-{dch:02d}.{eid:d} · CUT whole paragraph ({nwords(stoks[i:j]):d} words, ch{swhere[i]:02d}{at(spages[i])}): "{shown}"'
     )
 if left:
     k = len(report) - len(left)
@@ -343,18 +342,17 @@ print(
     "# Side by side: {} against source ch{}\n".format(
         os.path.basename(args.draft),
         ", ch".join(
-            "%02d" % c + (":{}-{}".format(lo or "", hi or "") if (lo or hi) else "")
+            f"{c:02d}" + (":{}-{}".format(lo or "", hi or "") if (lo or hi) else "")
             for c, lo, hi in chapters
         ),
     )
 )
 print(
-    "- Draft: %d words in %d paragraphs. Verbatim from the book, in order: %d words (%d%%)."
-    % (total, len(paras), reused, round(100 * reused / total) if total else 0)
+    f"- Draft: {total:d} words in {len(paras):d} paragraphs. Verbatim from the book, in order: {reused:d} words ({round(100 * reused / total) if total else 0:d}%)."
 )
 print(
     "- Paragraphs: "
-    + ", ".join("%s %d" % (k, counts.get(k, 0)) for k in ("VERBATIM", "CUT-ONLY", "EDITED", "NEW"))
+    + ", ".join(f"{k} {counts.get(k, 0):d}" for k in ("VERBATIM", "CUT-ONLY", "EDITED", "NEW"))
     + "."
 )
 if args.ids:
@@ -363,18 +361,17 @@ if args.ids:
     live = sorted(idmap[k] for k in seen)
     retired = sorted(set(idmap.values()) - set(live))
     print(
-        "- Edits: %d. IDs from %s%s.\n"
-        % (
+        "- Edits: {:d}. IDs from {}{}.\n".format(
             pd,
             args.ids,
             (
                 "; retired (edit undone or changed): "
-                + ", ".join("PD-%02d.%d" % (dch, r) for r in retired)
+                + ", ".join(f"PD-{dch:02d}.{r:d}" for r in retired)
             )
             if retired
             else "",
         )
     )
 else:
-    print("- Edits: %d (PD-%02d.1 to PD-%02d.%d).\n" % (pd, dch, dch, pd))
+    print(f"- Edits: {pd:d} (PD-{dch:02d}.1 to PD-{dch:02d}.{pd:d}).\n")
 print("\n".join(report))

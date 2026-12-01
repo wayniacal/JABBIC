@@ -163,5 +163,5 @@ with tempfile.TemporaryDirectory() as d:
         o.getvalue(),
     )
 
-print("ALL PASS" if not fails else "%d FAILED: %s" % (len(fails), ", ".join(fails)))
+print("ALL PASS" if not fails else "{:d} FAILED: {}".format(len(fails), ", ".join(fails)))
 raise SystemExit(1 if fails else 0)

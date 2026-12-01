@@ -133,7 +133,9 @@ def check(book):
         "vocab {}: {}".format(
             voc["version"],
             ", ".join(
-                "%d %s (%d book)" % (sum(n[t].values()), t, sum(n[t].values()) - n[t]["core"])
+                "{:d} {} ({:d} book)".format(
+                    sum(n[t].values()), t, sum(n[t].values()) - n[t]["core"]
+                )
                 for t in TABLES
             ),
         )
@@ -148,12 +150,11 @@ def check(book):
         print("WARN no definition: {}".format(", ".join(nodef)))
     types, prefixes, ex = scan(voc, book)
     for t, c in types.most_common():
-        print("WARN undeclared PR type %r: %d uses" % (t, c))
+        print(f"WARN undeclared PR type {t!r}: {c:d} uses")
     for p, c in prefixes.most_common():
-        print("WARN undeclared ID prefix %s: %d uses (first: %s)" % (p, c, ex[p]))
+        print(f"WARN undeclared ID prefix {p}: {c:d} uses (first: {ex[p]})")
     print(
-        "%d errors, %d undeclared types, %d undeclared prefixes"
-        % (len(errs), len(types), len(prefixes))
+        f"{len(errs):d} errors, {len(types):d} undeclared types, {len(prefixes):d} undeclared prefixes"
     )
     return 1 if errs else 0
 
@@ -165,9 +166,9 @@ def lit(s, lang="en"):
 
 
 def iri(*parts):
-    return "<{}>".format("/".join(
-        re.sub(r"[^A-Za-z0-9._~:-]", lambda m: f"%{ord(m.group()):02X}", p) for p in parts
-    ))
+    return "<{}>".format(
+        "/".join(re.sub(r"[^A-Za-z0-9._~:-]", lambda m: f"%{ord(m.group()):02X}", p) for p in parts)
+    )
 
 
 def skos(voc):
@@ -186,7 +187,9 @@ def skos(voc):
     }
     for t in TABLES:
         out.append(
-            "{} a skos:ConceptScheme ;\n  skos:prefLabel {} ;\n  owl:versionInfo {} .\n".format(iri(t), lit(names[t]), lit(voc["version"], None))
+            "{} a skos:ConceptScheme ;\n  skos:prefLabel {} ;\n  owl:versionInfo {} .\n".format(
+                iri(t), lit(names[t]), lit(voc["version"], None)
+            )
         )
     for t in TABLES:
         for k, v in voc[t].items():
@@ -204,11 +207,13 @@ def skos(voc):
                     c.append(f"skos:altLabel {lit(a)}")
             if v.get("pattern"):
                 c.append(
-                    "skos:note {}".format(lit(
-                        "pattern: "
-                        + v["pattern"]
-                        + ("; scope: " + v["scope"] if "scope" in v else "")
-                    ))
+                    "skos:note {}".format(
+                        lit(
+                            "pattern: "
+                            + v["pattern"]
+                            + ("; scope: " + v["scope"] if "scope" in v else "")
+                        )
+                    )
                 )
             if v.get("layer"):
                 c.append("skos:note {}".format(lit("layer: " + v["layer"])))

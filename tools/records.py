@@ -57,9 +57,9 @@ def lint_log(text, strict=False):
     for line, m, body in es:
         n, status = int(m.group(1)), m.group(2)
         b = "\n".join(body)
-        where = "line %d CR-%d" % (line, n)
+        where = f"line {line:d} CR-{n:d}"
         if n in seen:
-            errs.append("%s: duplicate ID (first at line %d)" % (where, seen[n]))
+            errs.append(f"{where}: duplicate ID (first at line {seen[n]:d})")
         seen[n] = line
         if status not in STATUS:
             errs.append(f"{where}: unknown status {status}")
@@ -75,10 +75,10 @@ def lint_log(text, strict=False):
             for t in map(int, re.findall(r"CR-(\d+)", k)):
                 tb = next(("\n".join(x[2]) for x in es if int(x[1].group(1)) == t), None)
                 if tb is None:
-                    errs.append("%s: supersedes CR-%d, which does not exist" % (where, t))
-                elif not re.search(r"^  - Superseded by: .*\bCR-%d\b" % n, tb, re.M):
+                    errs.append(f"{where}: supersedes CR-{t:d}, which does not exist")
+                elif not re.search(rf"^  - Superseded by: .*\bCR-{n:d}\b", tb, re.M):
                     warns.append(
-                        '%s: supersedes CR-%d, which lacks "Superseded by: CR-%d"' % (where, t, n)
+                        f'{where}: supersedes CR-{t:d}, which lacks "Superseded by: CR-{n:d}"'
                     )
         if status == "SUPERSEDED" and not re.search(r"^  - Superseded by: CR-\d+", b, re.M):
             errs.append(f'{where}: SUPERSEDED with no "Superseded by:"')
@@ -90,22 +90,23 @@ def lint_log(text, strict=False):
             )
     if noyou:
         warns.append(
-            '%d decided entries have no "You" line quoting the human%s'
-            % (
+            '{:d} decided entries have no "You" line quoting the human{}'.format(
                 len(noyou),
-                ": " + ", ".join("CR-%d" % x for x in noyou)
+                ": " + ", ".join(f"CR-{x:d}" for x in noyou)
                 if strict or len(noyou) <= 5
                 else " (legacy before the 0.3 schema; --strict lists them)",
             )
         )
     if nodate and strict:
         warns.append(
-            "%d entries have no date: %s" % (len(nodate), ", ".join("CR-%d" % x for x in nodate))
+            "{:d} entries have no date: {}".format(
+                len(nodate), ", ".join(f"CR-{x:d}" for x in nodate)
+            )
         )
     ids = sorted(seen)
     gaps = [i for i in range(1, ids[-1] + 1) if i not in seen] if ids else []
     if gaps:
-        warns.append("ID gaps: {}".format(", ".join("CR-%d" % g for g in gaps)))
+        warns.append("ID gaps: {}".format(", ".join(f"CR-{g:d}" for g in gaps)))
     return len(es), errs, warns
 
 
@@ -128,15 +129,14 @@ def lint_review(text):
         key = (sec, iid)
         if key in seen:
             warns.append(
-                "line %d %s: ID used twice in one section (first at line %d)"
-                % (line, iid, seen[key])
+                f"line {line:d} {iid}: ID used twice in one section (first at line {seen[key]:d})"
             )
         seen.setdefault(key, line)
         if len(yous) != 1:
-            errs.append('line %d %s: %d "You:" lines (want 1)' % (line, iid, len(yous)))
+            errs.append(f'line {line:d} {iid}: {len(yous):d} "You:" lines (want 1)')
         for s in re.findall(r"^\s*- Status: (\w+)", b, re.M):
             if s not in ITEM_STATUS:
-                errs.append("line %d %s: unknown status %s" % (line, iid, s))
+                errs.append(f"line {line:d} {iid}: unknown status {s}")
     return items, errs, warns
 
 
@@ -153,7 +153,7 @@ def main():
         print("ERROR", e)
     for w in warns:
         print("WARN ", w)
-    print("%s: %d records, %d errors, %d warnings" % (args[1], n, len(errs), len(warns)))
+    print(f"{args[1]}: {n:d} records, {len(errs):d} errors, {len(warns):d} warnings")
     sys.exit(1 if errs else 0)
 
 

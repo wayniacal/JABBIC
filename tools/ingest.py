@@ -318,7 +318,7 @@ def read_flat(path, kind, heading, end_pat=None):
     if start is not None:
         skipped.append(
             (
-                "%s %ss %d-%d" % (name, unit, paras[0][2], paras[start][2]),
+                f"{name} {unit}s {paras[0][2]:d}-{paras[start][2]:d}",
                 "Project Gutenberg header",
                 start + 1,
             )
@@ -328,7 +328,7 @@ def read_flat(path, kind, heading, end_pat=None):
     if end is not None:
         skipped.append(
             (
-                "%s %s %d on" % (name, unit, paras[end][2]),
+                f"{name} {unit} {paras[end][2]:d} on",
                 "Project Gutenberg footer",
                 len(paras) - end,
             )
@@ -339,7 +339,7 @@ def read_flat(path, kind, heading, end_pat=None):
         if stop is not None:
             skipped.append(
                 (
-                    "%s %s %d on" % (name, unit, paras[stop][2]),
+                    f"{name} {unit} {paras[stop][2]:d} on",
                     "back matter, from --end",
                     len(paras) - stop,
                 )
@@ -354,14 +354,14 @@ def read_flat(path, kind, heading, end_pat=None):
     if heads[0]:
         skipped.append(
             (
-                "%s %ss %d-%d" % (name, unit, paras[0][2], paras[heads[0] - 1][2]),
+                f"{name} {unit}s {paras[0][2]:d}-{paras[heads[0] - 1][2]:d}",
                 "front matter, before the first heading",
                 heads[0],
             )
         )
     chapters = []
     for a, b in zip(heads, heads[1:] + [len(paras)]):
-        where = "%s %s %d" % (name, unit, paras[a][2])
+        where = f"{name} {unit} {paras[a][2]:d}"
         body = [re.sub(r"^#+\s*", "", t) if kind == "markdown" else t for t, _, _ in paras[a:b]]
         if len(body) == 1:
             skipped.append((where, "a heading with no text", 1))
@@ -402,29 +402,26 @@ def ingest(src, out, heading=HEADING, end_pat=None):
     if not chapters:
         sys.exit(f"{src}: no body chapters found")
     if len(chapters) > 99:
-        sys.exit("%s: %d chapters; chNN names allow 99" % (src, len(chapters)))
+        sys.exit(f"{src}: {len(chapters):d} chapters; chNN names allow 99")
     for f in glob.glob(os.path.join(out, "ch[0-9][0-9].txt")):
         os.unlink(f)
     lines = [f"{kind} {src_sha} {os.path.basename(src)}"]
     for n, (path, paras) in enumerate(chapters, 1):
-        name = "ch%02d.txt" % n
+        name = f"ch{n:02d}.txt"
         data = (CANON + "\n\n" + "\n\n".join(paras) + "\n").encode("utf-8")
         with open(os.path.join(out, name), "wb") as f:
             f.write(data)
-        lines.append(
-            "%s\t%s\t%d\t%s" % (name, paras[0], len(paras), hashlib.sha256(data).hexdigest())
-        )
+        lines.append(f"{name}\t{paras[0]}\t{len(paras):d}\t{hashlib.sha256(data).hexdigest()}")
         print(
-            "%s  %4d paragraphs %6d words  %s  (%s)"
-            % (name, len(paras), sum(len(p.split()) for p in paras), paras[0], path)
+            f"{name}  {len(paras):4d} paragraphs {sum(len(p.split()) for p in paras):6d} words  {paras[0]}  ({path})"
         )
     for path, why, k in skipped:
-        lines.append("skip\t%s\t%s\t%d" % (path, why, k))
-        print("skipped %s: %s (%d paragraphs)" % (path, why, k))
+        lines.append(f"skip\t{path}\t{why}\t{k:d}")
+        print(f"skipped {path}: {why} ({k:d} paragraphs)")
     with open(os.path.join(out, "MANIFEST.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     words = sum(len(p.split()) for _, ps in chapters for p in ps)
-    print("%s: %d chapters, %d words" % (out, len(chapters), words))
+    print(f"{out}: {len(chapters):d} chapters, {words:d} words")
 
 
 def main():

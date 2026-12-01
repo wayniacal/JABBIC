@@ -33,22 +33,19 @@ def main():
         if r.returncode:
             sys.exit(r.stdout + r.stderr)
         title = re.search(r'^title "(.*)"$', open(jab, encoding="utf-8").read(), re.M)
-        parts = ["# %s\n" % (title.group(1) if title else os.path.basename(book.rstrip("/")))]
+        parts = ["# {}\n".format(title.group(1) if title else os.path.basename(book.rstrip("/")))]
         for i, f in enumerate(sorted(glob.glob(os.path.join(d, "ch*.md"))), 1):
             t = open(f, encoding="utf-8").read()
             m = re.match(r"# Ch \d+ · (.*)\n", t)
-            head = "## Chapter %d%s\n" % (
-                i,
-                ": " + m.group(1) if m and "--titles" in sys.argv else "",
+            head = "## Chapter {:d}{}\n".format(
+                i, ": " + m.group(1) if m and "--titles" in sys.argv else ""
             )
             parts.append(re.sub(r"\A# .*\n", head, t).strip() + "\n")
     text = "\n".join(parts)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(text)
-    print(
-        "%s: %d chapters, %d words; %s" % (out, len(parts) - 1, len(text.split()), r.stdout.strip())
-    )
+    print(f"{out}: {len(parts) - 1:d} chapters, {len(text.split()):d} words; {r.stdout.strip()}")
 
 
 if __name__ == "__main__":

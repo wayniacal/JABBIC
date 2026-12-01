@@ -90,7 +90,7 @@ def fp(text):
 
 
 def src_path(book, n):
-    return os.path.join(book, "work", "source", "ch%02d.txt" % n)
+    return os.path.join(book, "work", "source", f"ch{n:02d}.txt")
 
 
 def words(text):
@@ -169,7 +169,7 @@ def export(book, out):
     srcs = set()
     for ed in sorted(glob.glob(os.path.join(book, "10-draft", "ch[0-9][0-9].edits"))):
         n = int(re.search(r"ch(\d+)\.edits$", ed).group(1))
-        body.append("chapter %02d" % n)
+        body.append(f"chapter {n:02d}")
         cur = None
         for raw in open(ed, encoding="utf-8").read().split("\n"):
             s = ae.strip_comment(raw.strip())
@@ -185,21 +185,23 @@ def export(book, out):
                     k = int(m.group(1))
                     t = paras_cache[cur][k - 1]
                     used[(cur, k)] = t
-                    return "P%d@%s" % (k, fp(t))
+                    return f"P{k:d}@{fp(t)}"
 
                 head = re.sub(r"\bP(\d+)\b", add_fp, ae.strip_comment(raw))
                 raw = head + raw[len(ae.strip_comment(raw)) :]
             body.append(tag_comment(raw))
         body.append("end")
     for n in sorted(srcs):
-        lines.append("ref src %d %s" % (n, sha(src_path(book, n))))
+        lines.append(f"ref src {n:d} {sha(src_path(book, n))}")
     paras = book_paras(book)
-    lines.append("ref words %d" % sum(len(p.split()) for p in paras))
+    lines.append(f"ref words {sum(len(p.split()) for p in paras):d}")
     lines += body
     lines.append("fingerprints")
     sig = signer(paras)
     for (n, k), t in sorted(used.items()):
-        lines.append(("%d P%d %s sig %s" % (n, k, fp(t), ",".join(map(sighash, sig(t))))).rstrip())
+        lines.append(
+            ("{:d} P{:d} {} sig {}".format(n, k, fp(t), ",".join(map(sighash, sig(t))))).rstrip()
+        )
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     # Output checksums: build what was just written, hash each chapter, add 'out' lines.
@@ -231,7 +233,7 @@ def read_map(path):
             continue
         m = re.fullmatch(r"(\d+) P(\d+) -> (?:(\d+) P(\d+(?:\+P\d+)*)|-)((?: \S+)*)", " ".join(s))
         if not m:
-            sys.exit('%s line %d: expected "N Pk -> M Pj LEVEL SCORE" or "N Pk -> -"' % (path, i))
+            sys.exit(f'{path} line {i:d}: expected "N Pk -> M Pj LEVEL SCORE" or "N Pk -> -"')
         key = (int(m.group(1)), int(m.group(2)))
         targets[key] = (
             (int(m.group(3)), tuple(int(j) for j in m.group(4).split("+P"))) if m.group(3) else None
@@ -263,7 +265,9 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
         ]
         if bad:
             sys.exit(
-                "{} was made from a different copy of {}: {}".format(mapfile, src_dir, ", ".join(bad))
+                "{} was made from a different copy of {}: {}".format(
+                    mapfile, src_dir, ", ".join(bad)
+                )
             )
         unsure = sorted(k for k, (_, q) in flags.items() if q)
         if unsure and not accept:
@@ -279,18 +283,20 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
         bad = [
             n
             for n, h in sorted(refs.items())
-            if not os.path.exists(os.path.join(src_dir, "ch%02d.txt" % n))
-            or sha(os.path.join(src_dir, "ch%02d.txt" % n)) != h
+            if not os.path.exists(os.path.join(src_dir, f"ch{n:02d}.txt"))
+            or sha(os.path.join(src_dir, f"ch{n:02d}.txt")) != h
         ]
         if bad and not quiet:
             print(
-                "WARN source chapters differ from the reference edition: {} (fingerprints decide)".format(", ".join(map(str, bad)))
+                "WARN source chapters differ from the reference edition: {} (fingerprints decide)".format(
+                    ", ".join(map(str, bad))
+                )
             )
     paras = {}
 
     def para(n, k):
         if n not in paras:
-            p = os.path.join(src_dir, "ch%02d.txt" % n)
+            p = os.path.join(src_dir, f"ch{n:02d}.txt")
             paras[n] = ae.source_paras(p) if os.path.exists(p) else []
         return paras[n][k - 1] if 1 <= k <= len(paras[n]) else None
 
@@ -321,7 +327,7 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
                 for k, h in refs:
                     t = para(cur_src, k)
                     if t is None or fp(t) != h:
-                        print("ERROR line %d: src %d P%d fingerprint mismatch" % (i, cur_src, k))
+                        print(f"ERROR line {i:d}: src {cur_src:d} P{k:d} fingerprint mismatch")
                         errors += 1
                 ls.append(re.sub(r"\b(P\d+)@[0-9a-f]{12}", r"\1", raw))
                 origin.append((i, s))
@@ -336,21 +342,21 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
                         (
                             cur_ch,
                             i,
-                            "src %d P%d" % (cur_src, k),
+                            f"src {cur_src:d} P{k:d}",
                             "paragraph unmapped"
                             if tgt is None
-                            else "no paragraph %d P%s in the other edition"
-                            % (tgt[0], "+P".join(map(str, tgt[1]))),
+                            else "no paragraph {:d} P{} in the other edition".format(
+                                tgt[0], "+P".join(map(str, tgt[1]))
+                            ),
                         )
                     )
                     continue
                 if flags[(cur_src, k)][0] == "exact" and fp(" ".join(ts)) != h:
                     print(
-                        'ERROR line %d: src %d P%d is mapped "exact" to %d P%d, whose fingerprint differs'
-                        % (i, cur_src, k, tgt[0], tgt[1][0])
+                        f'ERROR line {i:d}: src {cur_src:d} P{k:d} is mapped "exact" to {tgt[0]:d} P{tgt[1][0]:d}, whose fingerprint differs'
                     )
                     errors += 1
-                ls.append("src %d" % tgt[0])
+                ls.append(f"src {tgt[0]:d}")
                 origin.append((i, s))
                 for j in tgt[1]:  # a paragraph the other edition split is joined again
                     ls.append(("+ P%d" if joined else "P%d") % j)
@@ -366,16 +372,16 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
         ls.append(raw)
         origin.append((i, s))
     if errors:
-        sys.exit("%d fingerprint errors; not building" % errors)
+        sys.exit(f"{errors:d} fingerprint errors; not building")
     os.makedirs(outdir, exist_ok=True)
     import shutil
 
     # Canon is NFC: apply against NFC copies of the source, so anchors match as fingerprints do.
     canon = tempfile.mkdtemp()
     for n in sorted(paras):
-        with open(os.path.join(src_dir, "ch%02d.txt" % n), encoding="utf-8") as f:
+        with open(os.path.join(src_dir, f"ch{n:02d}.txt"), encoding="utf-8") as f:
             t = unicodedata.normalize("NFC", f.read())
-        with open(os.path.join(canon, "ch%02d.txt" % n), "w", encoding="utf-8") as f:
+        with open(os.path.join(canon, f"ch{n:02d}.txt"), "w", encoding="utf-8") as f:
             f.write(t)
     for ch, (ls, origin) in sorted(chapters.items()):
 
@@ -396,10 +402,9 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
         rejects.sort(key=lambda r: (r[0], r[1]))
         with open(os.path.join(outdir, "REJECTS.txt"), "w", encoding="utf-8") as f:
             f.write(
-                "# operations not applied to %s through %s: %d\n# chapter\tline\toperation\treason\n"
-                % (src_dir, mapfile, len(rejects))
+                f"# operations not applied to {src_dir} through {mapfile}: {len(rejects):d}\n# chapter\tline\toperation\treason\n"
             )
-            f.writelines("%s\t%d\t%s\t%s\n" % r for r in rejects)
+            f.writelines("{}\t{:d}\t{}\t{}\n".format(*r) for r in rejects)
     if version == "0.1" or not outsums:
         return sorted(chapters), None, rejects
     wrong = [
@@ -458,36 +463,33 @@ def stats(jab):
     )
     total = next((int(l.split()[2]) for l in text if re.match(r"ref words \d+$", l)), None)
     print(
-        "%s: %d chapters, %d operations, %d source paragraphs fingerprinted, about %d new words%s"
-        % (
+        "{}: {:d} chapters, {:d} operations, {:d} source paragraphs fingerprinted, about {:d} new words{}".format(
             jab,
             chapters,
             ops,
             len(fps),
             newwords,
-            " (not netted: %d range swaps, %d words of new text)" % (len(ranged), sum(ranged))
+            f" (not netted: {len(ranged):d} range swaps, {sum(ranged):d} words of new text)"
             if ranged
             else "",
         )
     )
     print(
-        "source words quoted: %d (%d in %d anchors, %d in the fingerprint table)%s; anchors over %d words: %d"
-        % (
+        "source words quoted: {:d} ({:d} in {:d} anchors, {:d} in the fingerprint table){}; anchors over {:d} words: {:d}".format(
             sum(an) + hints,
             sum(an),
             len(an),
             hints,
-            ", %.1f%% of the source's %d" % (100 * (sum(an) + hints) / total, total)
-            if total
-            else "",
+            f", {100 * (sum(an) + hints) / total:.1f}% of the source's {total:d}" if total else "",
             MAX_ANCHOR,
             sum(1 for w in an if w > MAX_ANCHOR),
         )
     )
-    print("by reason: " + ", ".join("%s %d" % kv for kv in by_tag.most_common()))
+    print("by reason: " + ", ".join("{} {:d}".format(*kv) for kv in by_tag.most_common()))
     print(
-        "decisions cited: %d; most cited: %s"
-        % (len(by_cr), ", ".join("%s %d" % kv for kv in by_cr.most_common(8)))
+        "decisions cited: {:d}; most cited: {}".format(
+            len(by_cr), ", ".join("{} {:d}".format(*kv) for kv in by_cr.most_common(8))
+        )
     )
 
 
@@ -512,32 +514,35 @@ def main():
         sys.exit("--map needs --source OTHER_CANON_DIR, the edition the map points into")
     if len(a) == 3 and a[0] == "export":
         n = export(a[1], a[2])
-        print("%s: %d source paragraphs fingerprinted" % (a[2], n))
+        print(f"{a[2]}: {n:d} source paragraphs fingerprinted")
     elif len(a) == 4 and a[0] == "build":
         chs, wrong, rejects = build(a[1], a[2], a[3], source=source, mapfile=mapfile, accept=accept)
         if mapfile:
             print(
-                "built %d chapters into %s from %s through %s; %d operations rejected (%s)"
-                % (len(chs), a[3], source, mapfile, len(rejects), os.path.join(a[3], "REJECTS.txt"))
+                "built {:d} chapters into {} from {} through {}; {:d} operations rejected ({})".format(
+                    len(chs), a[3], source, mapfile, len(rejects), os.path.join(a[3], "REJECTS.txt")
+                )
             )
             if wrong:
                 print(
-                    "chapters that differ from the cover's checksums (expected for another edition): {}".format(", ".join(wrong))
+                    "chapters that differ from the cover's checksums (expected for another edition): {}".format(
+                        ", ".join(wrong)
+                    )
                 )
             elif wrong is not None:
                 print("all chapters match the cover's checksums")
         elif wrong is None:
             print(
-                "built %d chapters into %s (0.1 file: no output checksums to verify)"
-                % (len(chs), a[3])
+                f"built {len(chs):d} chapters into {a[3]} (0.1 file: no output checksums to verify)"
             )
         elif wrong:
             sys.exit(
-                "built %d chapters into %s, but these differ from the cover: %s"
-                % (len(chs), a[3], ", ".join(wrong))
+                "built {:d} chapters into {}, but these differ from the cover: {}".format(
+                    len(chs), a[3], ", ".join(wrong)
+                )
             )
         else:
-            print("built %d chapters into %s; all match the cover's checksums" % (len(chs), a[3]))
+            print(f"built {len(chs):d} chapters into {a[3]}; all match the cover's checksums")
     elif len(a) == 3 and a[0] == "check":
         book = a[1]
         over = [
@@ -546,7 +551,7 @@ def main():
             if w > MAX_ANCHOR
         ]
         for i, w in over:
-            print("WARN line %d: an anchor of %d words (over %d)" % (i, w, MAX_ANCHOR))
+            print(f"WARN line {i:d}: an anchor of {w:d} words (over {MAX_ANCHOR:d})")
         with tempfile.TemporaryDirectory() as d:
             chs, wrong, _ = build(book, a[2], d, source=source)
             if wrong is None:
@@ -560,8 +565,7 @@ def main():
             else:
                 against = "the output checksums"
         print(
-            "%d chapters rebuilt from %s; %s"
-            % (
+            "{:d} chapters rebuilt from {}; {}".format(
                 len(chs),
                 a[2],
                 "all match " + against
