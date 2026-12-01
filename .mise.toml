@@ -1,0 +1,12 @@
+# Pinned toolchains. `mise install` sets up everything; bump deliberately.
+[tools]
+just = "1.52"
+jj = "0.42"
+python = "3.12"
+uv = "0.10"
+"ubi:rvben/rumdl" = { version = "0.3.3", matching = "musl" }   # markdown lint in `just check`
+"aqua:gitleaks/gitleaks" = "8.30"                              # `just audit` (secret-leak scan, --redact)
+"aqua:google/osv-scanner" = "2.7"                              # `just audit` (lockfile CVE scan)
+
+[env]
+_.file = { path = ".env.local", redact = true }

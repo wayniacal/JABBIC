@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(just:*)",
+      "Bash(jj:*)",
+      "Bash(mise:*)",
+      "Bash(cargo check:*)",
+      "Bash(cargo clippy:*)",
+      "Bash(cargo test:*)",
+      "Bash(pnpm exec:*)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm test:*)",
+      "Bash(uv run pyright:*)",
+      "Bash(uv run pytest:*)",
+      "Bash(uv sync:*)",
+      "Bash(ruff:*)",
+      "Bash(biome:*)",
+      "Bash(osv-scanner:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && export PATH=\"$HOME/.local/share/mise/shims:$PATH\" && out=$(just check 2>&1) || { echo \"$out\" >&2; exit 2; }"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+# The Python reference tools: stdlib only, run as `python3 -I tools/X.py`.
+# uv installs the dev tools; never bare pip.
+[project]
+name = "jabbic"
+version = "0.6.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pyright", "ruff"]
+
+# Not in `just check` yet: the tools need a typing pass first (CLAUDE.md, Gotchas).
+[tool.pyright]
+typeCheckingMode = "strict"
+reportMissingTypeStubs = "warning"
+
+[tool.ruff]
+line-length = 100
+# Superseded versions, kept byte for byte as they shipped.
+extend-exclude = ["tools/attic"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
