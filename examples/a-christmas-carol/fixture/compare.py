@@ -91,7 +91,7 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         j = os.path.join(d, "minus.jabbic")
         with open(j, "w", encoding="utf-8") as f:
-            f.write("\n".join(l for i, l in enumerate(jab, 1) if i not in drop))
+            f.write("\n".join(s for i, s in enumerate(jab, 1) if i not in drop))
         jb.build(HERE, j, os.path.join(d, "out"), quiet=True)
         print("\n## What the rejects change: reference against reference without them\n")
         table(ref, os.path.join(d, "out"), "without")
@@ -106,13 +106,13 @@ def table(x, y, name):
             continue
         a = Path(os.path.join(x, f)).read_text(encoding="utf-8").split("\n\n")
         b = Path(os.path.join(y, f)).read_text(encoding="utf-8").split("\n\n")
-        c = dict.fromkeys(KINDS + ["only in reference", "only in " + name], 0)
+        c = dict.fromkeys([*KINDS, "only in reference", "only in " + name], 0)
         sm = difflib.SequenceMatcher(
             None, [al.mfold(p) for p in a], [al.mfold(p) for p in b], autojunk=False
         )
-        for op, i1, i2, j1, j2 in sm.get_opcodes():
+        for _op, i1, i2, j1, j2 in sm.get_opcodes():
             n = min(i2 - i1, j2 - j1)
-            for p, q in zip(a[i1 : i1 + n], b[j1 : j1 + n]):
+            for p, q in zip(a[i1 : i1 + n], b[j1 : j1 + n], strict=False):
                 c[kind(p, q)] += 1
             c["only in reference"] += i2 - i1 - n
             c["only in " + name] += j2 - j1 - n

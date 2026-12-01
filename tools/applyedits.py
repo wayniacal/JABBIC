@@ -56,7 +56,7 @@ def source_paras(path):
         lines = f.readlines()
     if lines and lines[0].rstrip("\n") == CANON:
         # Canon from tools/ingest.py: repairs already made, one paragraph per line.
-        return [l.strip() for l in lines[1:] if l.strip()]
+        return [s.strip() for s in lines[1:] if s.strip()]
     paras, cur = [], None
     for raw in lines:
         line = raw.rstrip("\n")

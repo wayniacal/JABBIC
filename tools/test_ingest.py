@@ -71,7 +71,7 @@ def check(name, ok, detail=""):
 
 def run(tool, *args):
     r = subprocess.run(
-        [sys.executable, "-I", os.path.join(HERE, tool)] + list(args),
+        [sys.executable, "-I", os.path.join(HERE, tool), *args],
         capture_output=True,
         text=True,
     )

@@ -156,7 +156,7 @@ def rewrite(book, chapter=None, dry=False):
         md = ed[: -len(".edits")] + ".md"
         lines = read_lines(ed)
         trace = {}
-        got = build(lines, src, lambda n, cur: trace.setdefault(n, cur))
+        got = build(lines, src, lambda n, cur, trace=trace: trace.setdefault(n, cur))
         want = Path(md).read_bytes() if os.path.exists(md) else None
         if got is None or got != want:
             problems.append(
@@ -185,7 +185,7 @@ def rewrite(book, chapter=None, dry=False):
                     problems.append(
                         f"{ch} line {n:d}: the chapter rebuilds differently with it; kept as it was"
                     )
-        done = sum(1 for x, y in zip(lines, out) if x != y)
+        done = sum(1 for x, y in zip(lines, out, strict=False) if x != y)
         total += done
         print(f"{ch}: {done:d} operations rewritten")
         if done and not dry:

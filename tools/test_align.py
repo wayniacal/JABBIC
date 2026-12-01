@@ -82,7 +82,7 @@ def check(name, ok, detail=""):
 
 def run(tool, *args, stdin=None):
     r = subprocess.run(
-        [sys.executable, "-I", os.path.join(HERE, tool)] + list(args),
+        [sys.executable, "-I", os.path.join(HERE, tool), *args],
         capture_output=True,
         text=True,
         input=stdin,
@@ -283,7 +283,7 @@ with tempfile.TemporaryDirectory() as t:
         code != 0 and 'mapped "exact" to 1 P4' in out,
         out,
     )
-    canon(os.path.join(t, "other2"), OTHER[:-1] + ["Lima walked home."])
+    canon(os.path.join(t, "other2"), [*OTHER[:-1], "Lima walked home."])
     code, out = run(
         "jabbic.py",
         "build",

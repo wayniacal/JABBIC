@@ -10,8 +10,11 @@
    Alongside Night's goldens are copyrighted and run from ~/src/lit-remix.
 """
 
+import ast
 import glob
+import importlib.util
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -24,7 +27,7 @@ fails = 0
 
 
 def run(args):
-    return subprocess.run([sys.executable, "-I", TOOL] + args, capture_output=True, text=True)
+    return subprocess.run([sys.executable, "-I", TOOL, *args], capture_output=True, text=True)
 
 
 def case(name, source, script, want=None, error=None):
@@ -274,9 +277,6 @@ case(
 case("unknown operation is an error", "Text.\n", 'P1\n  delete "Text"\n', error="unknown operation")
 
 # --- sidediff and applyedits number source paragraphs the same way ------------------
-import ast
-import importlib.util
-import re as _re
 
 
 def _load_applyedits():
@@ -288,10 +288,14 @@ def _load_applyedits():
 
 def _sidediff_join_lines():
     tree = ast.parse(Path(os.path.join(HERE, "sidediff.py")).read_text(encoding="utf-8"))
-    fn = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "join_lines"][0]
-    ns = {"re": _re, "PAGE": _re.compile(r"\{p\.(\d+)[^}]*\}")}
+    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "join_lines")
+    ns = {"re": re, "PAGE": re.compile(r"\{p\.(\d+)[^}]*\}")}
     exec(compile(ast.Module(body=[fn], type_ignores=[]), "sidediff.py", "exec"), ns)
     return ns["join_lines"]
+
+
+def norm(t):
+    return re.sub(r"\W+", " ", re.sub(r"(\w)- ?(\w)", r"\1\2", t)).split()[:6]
 
 
 ae, jl = _load_applyedits(), _sidediff_join_lines()
@@ -305,8 +309,7 @@ for path in sorted(glob.glob(os.path.join(FIXTURE, "work", "source", "ch*.txt"))
         Path(legacy).write_text("".join(lines), encoding="utf-8")
         a = ae.source_paras(legacy)
     b = [t for t, _, _ in jl(lines)]
-    norm = lambda t: _re.sub(r"\W+", " ", _re.sub(r"(\w)- ?(\w)", r"\1\2", t)).split()[:6]
-    if len(a) != len(b) or any(norm(x) != norm(y) for x, y in zip(a, b)):
+    if len(a) != len(b) or any(norm(x) != norm(y) for x, y in zip(a, b, strict=False)):
         bad.append(os.path.basename(path))
 if bad:
     fails += 1

@@ -141,7 +141,7 @@ def tag_comment(line):
     m = re.match(r"(\s*#\s*)(SPEC|CUT|FIX|SEAM|STYLE|epub|EPUB)\b[:,]?\s*(.*)", rest)
     if m:
         crs = sorted(set(re.findall(r"\bCR-\d+\b", m.group(3))), key=lambda c: int(c[3:]))
-        return body + m.group(1) + "[{}] ".format(" ".join([m.group(2).upper()] + crs)) + m.group(3)
+        return body + m.group(1) + "[{}] ".format(" ".join([m.group(2).upper(), *crs])) + m.group(3)
     return line
 
 
@@ -151,7 +151,10 @@ def export(book, out):
     if os.path.exists(os.path.join(book, "book.toml")):  # title and author, else the directory name
         with open(os.path.join(book, "book.toml"), "rb") as f:
             meta = tomllib.load(f)
-    q = lambda v: str(v).replace('"', '\\"')
+
+    def q(v):
+        return str(v).replace('"', '\\"')
+
     lines = [
         "jabbic 0.5",
         "fp " + FP,
@@ -182,7 +185,7 @@ def export(book, out):
                     paras_cache[cur] = ae.source_paras(src_path(book, cur))
             elif re.fullmatch(r"P\d+", word) or word == "+":
 
-                def add_fp(m):
+                def add_fp(m, cur=cur):
                     k = int(m.group(1))
                     t = paras_cache[cur][k - 1]
                     used[(cur, k)] = t
@@ -209,7 +212,7 @@ def export(book, out):
     with tempfile.TemporaryDirectory() as d:
         chs, _, _ = build(book, out, d, quiet=True)
         outs = ["out {} {}".format(c, sha(os.path.join(d, f"ch{c}.md"))) for c in chs]
-    k = max(i for i, l in enumerate(lines) if l.startswith("ref ")) + 1
+    k = max(i for i, s in enumerate(lines) if s.startswith("ref ")) + 1
     lines[k:k] = outs
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
@@ -251,7 +254,7 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
     version = text[0].split()[1] if text and text[0].startswith("jabbic ") else None
     if version not in VERSIONS:
         sys.exit("not a jabbic file of version {}".format(", ".join(VERSIONS)))
-    method = next((l.split()[1] for l in text if l.startswith("fp ")), None)
+    method = next((s.split()[1] for s in text if s.startswith("fp ")), None)
     if version != "0.1" and method != FP:
         sys.exit(f"unknown fingerprint method {method!r} (this tool knows {FP})")
     src_dir = source or os.path.join(book, "work", "source")
@@ -387,7 +390,7 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
             f.write(t)
     for ch, (ls, origin) in sorted(chapters.items()):
 
-        def skip(n, why):
+        def skip(n, why, ch=ch, origin=origin):
             rejects.append((ch, origin[n - 1][0], origin[n - 1][1], why))
 
         try:
@@ -448,7 +451,7 @@ def stats(jab):
             newwords += max(0, len(q[1].split()) - len(q[0].split()))
         elif word == "swap" and len(q) == 3:
             ranged.append(len(q[2].split()))
-    fps = [l for l in text if re.match(r"\d+ P\d+ [0-9a-f]{12}( |$)", l)]
+    fps = [s for s in text if re.match(r"\d+ P\d+ [0-9a-f]{12}( |$)", s)]
     # Source words the file quotes: anchors, plus each signature (0.4) or "first … last" hint (0.1-0.3).
     # A 0.5 signature is hashes, and quotes nothing.
     hashed = text[0] == "jabbic 0.5"
@@ -456,14 +459,14 @@ def stats(jab):
     hints = sum(
         0
         if hashed
-        else len(l.split(" sig ", 1)[1].split(","))
-        if " sig " in l
-        else len(l.split('"', 1)[1].rstrip('"').replace("…", "").split())
-        if '"' in l
+        else len(s.split(" sig ", 1)[1].split(","))
+        if " sig " in s
+        else len(s.split('"', 1)[1].rstrip('"').replace("…", "").split())
+        if '"' in s
         else 0
-        for l in fps
+        for s in fps
     )
-    total = next((int(l.split()[2]) for l in text if re.match(r"ref words \d+$", l)), None)
+    total = next((int(s.split()[2]) for s in text if re.match(r"ref words \d+$", s)), None)
     print(
         "{}: {:d} chapters, {:d} operations, {:d} source paragraphs fingerprinted, about {:d} new words{}".format(
             jab,

@@ -26,7 +26,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import applyedits
 import vocab
 
-FOLD = str.maketrans({"“": '"', "”": '"', "\u2018": "'", "\u2019": "'", "—": " - ", "\u2013": "-", "…": "..."})
+FOLD = str.maketrans(
+    {"“": '"', "”": '"', "\u2018": "'", "\u2019": "'", "—": " - ", "\u2013": "-", "…": "..."}
+)
 WRE = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
 SH = 5
 KEPT, NEW = 0.9, 0.1

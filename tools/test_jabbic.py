@@ -36,7 +36,7 @@ EDITS = (
 
 
 def run(*args):
-    r = subprocess.run([sys.executable, "-I", TOOL] + list(args), capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-I", TOOL, *args], capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr
 
 
@@ -136,7 +136,7 @@ with tempfile.TemporaryDirectory() as t:
 
     # A 0.1 file (no fp line, no out lines) still builds.
     old = os.path.join(t, "old.jabbic")
-    lines = [l for l in text.split("\n") if not l.startswith(("fp ", "out "))]
+    lines = [s for s in text.split("\n") if not s.startswith(("fp ", "out "))]
     lines[0] = "jabbic 0.1"
     Path(old).write_text("\n".join(lines), encoding="utf-8")
     code, out = run("build", b, old, os.path.join(t, "o6"))
@@ -144,9 +144,9 @@ with tempfile.TemporaryDirectory() as t:
 
     # A 0.3 file ("first … last" hints, no ref words line) still builds and checks.
     v3 = os.path.join(t, "v3.jabbic")
-    lines = [l for l in text.split("\n") if not l.startswith("ref words ")]
+    lines = [s for s in text.split("\n") if not s.startswith("ref words ")]
     lines[0] = "jabbic 0.3"
-    lines = [re.sub(r" sig \S+$", ' "Marley was dead, …"', l) for l in lines]
+    lines = [re.sub(r" sig \S+$", ' "Marley was dead, …"', s) for s in lines]
     Path(v3).write_text("\n".join(lines), encoding="utf-8")
     code, out = run("build", b, v3, os.path.join(t, "o7"))
     check("reads 0.3", code == 0 and "all match" in out, out)
@@ -185,7 +185,7 @@ with tempfile.TemporaryDirectory() as t:
     v4 = os.path.join(t, "v4.jabbic")
     lines = text.split("\n")
     lines[0] = "jabbic 0.4"
-    lines = [re.sub(r" sig \S+$", " sig begin,dead,to", l) for l in lines]
+    lines = [re.sub(r" sig \S+$", " sig begin,dead,to", s) for s in lines]
     Path(v4).write_text("\n".join(lines), encoding="utf-8")
     code, out = run("build", b, v4, os.path.join(t, "o8"))
     check("reads 0.4", code == 0 and "all match" in out, out)

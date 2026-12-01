@@ -91,9 +91,12 @@ def main(prefix):
     rc = cost(model(root), rt)
     sub_t = sum((v[1] for v in by_kind.values()), collections.Counter())
     sub_c = sum(v[2] for v in by_kind.values())
-    M = lambda n: f"{n / 1e6:.1f}M" if n >= 1e5 else f"{n / 1e3:.0f}K"
+
+    def M(n):
+        return f"{n / 1e6:.1f}M" if n >= 1e5 else f"{n / 1e3:.0f}K"
+
     t0 = datetime.datetime.fromtimestamp(root["time_created"] / 1000)
-    t1 = datetime.datetime.fromtimestamp(max(r["time_updated"] for r in [root] + kids) / 1000)
+    t1 = datetime.datetime.fromtimestamp(max(r["time_updated"] for r in [root, *kids]) / 1000)
 
     out = [
         "# Agent usage",

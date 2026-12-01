@@ -34,7 +34,7 @@ M1 = (
 N3 = "“I don\u2019t know about the bell,” said the clerk."
 N4 = "He didn\u2019t ask."
 N5 = "He paid in new dollars at the twenty-four-hour shop, then in New Dollars at the twenty four hour bank, with 5 coins and five notes in a cold hand."
-DRAFT = "# Ch 01 · Test\n\n" + "\n\n".join(S[:4] + [N1, N2, M1, N3, N4, N5]) + "\n"
+DRAFT = "# Ch 01 · Test\n\n" + "\n\n".join([*S[:4], N1, N2, M1, N3, N4, N5]) + "\n"
 LOW = (
     '- **PR-01.1** p.1 CLUNKY LINE — "Nobody ever stopped him in the street" — test.\n'
     '- **PR-01.2** p.1 DEAD-END MONOLOGUE — "to edge his way along the crowded paths of life" — test.\n'
@@ -50,7 +50,7 @@ BAD = '[prefix.PR]\nlabel = "mine"\ndefinition = "x"\n\n[habit.broken]\nlabel = 
 
 def run(tool, *args):
     r = subprocess.run(
-        [sys.executable, "-I", os.path.join(HERE, tool)] + list(args),
+        [sys.executable, "-I", os.path.join(HERE, tool), *args],
         capture_output=True,
         text=True,
     )

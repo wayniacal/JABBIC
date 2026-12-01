@@ -278,8 +278,8 @@ def text_paras(data, md):
     def end():
         if block:
             t = block[0][1]
-            for _, l in block[1:]:
-                t += l if t.endswith(("--", "—")) else " " + l
+            for _, s in block[1:]:
+                t += s if t.endswith(("--", "—")) else " " + s
             t = clean(unmark(t, md))
             if t:
                 out.append((t, len(block) == 1 and not md, block[0][0]))
@@ -308,7 +308,7 @@ def read_flat(path, kind, heading, end_pat=None):
         ch.feed(data)
         ch.close()
         ch.flush()
-        paras = [(t, h, i) for i, (t, h) in enumerate(zip(ch.paras, ch.heads), 1)]
+        paras = [(t, h, i) for i, (t, h) in enumerate(zip(ch.paras, ch.heads, strict=False), 1)]
         unit = "paragraph"
     else:
         paras = text_paras(data, kind == "markdown")
@@ -360,7 +360,7 @@ def read_flat(path, kind, heading, end_pat=None):
             )
         )
     chapters = []
-    for a, b in zip(heads, heads[1:] + [len(paras)]):
+    for a, b in zip(heads, [*heads[1:], len(paras)], strict=False):
         where = f"{name} {unit} {paras[a][2]:d}"
         body = [re.sub(r"^#+\s*", "", t) if kind == "markdown" else t for t, _, _ in paras[a:b]]
         if len(body) == 1:

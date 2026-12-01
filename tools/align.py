@@ -209,7 +209,7 @@ class Aligner:
     def forced_ok(self, r, t):
         """Enough to take the slot order forces: two thirds of the signature, and the anchors
         (if any) at least the minimum."""
-        sc, level, sig, an = self.score(r, t)
+        _sc, level, sig, an = self.score(r, t)
         return level == "exact" or (
             sig is not None and sig >= 2 / 3 - 1e-9 and (an is None or an >= self.smin)
         )
@@ -348,7 +348,7 @@ class Aligner:
                 continue
             for j in (t[0] - 1, t[-1] + 1):
                 if 0 <= j < n and j not in taken and self.other[j][0] == self.other[t[0]][0]:
-                    u = tuple(sorted(t + (j,)))
+                    u = tuple(sorted((*t, j)))
                     su = self.score(r, u)[0]
                     if su > s + MARGIN:
                         res[r] = (u, level, su, "split in the other edition?", [(u, su), (t, s)])
@@ -465,11 +465,11 @@ def report(al, res, seed):
 
 
 def side(left, right, w=38):
-    a = [l for p in left for l in (textwrap.wrap(p, w) or [""])]
+    a = [s for p in left for s in (textwrap.wrap(p, w) or [""])]
     b = textwrap.wrap(right, w)
     return "\n".join(
         f"  {x:<{w}} | {y}"
-        for x, y in zip(a + [""] * (len(b) - len(a)), b + [""] * (len(a) - len(b)))
+        for x, y in zip(a + [""] * (len(b) - len(a)), b + [""] * (len(a) - len(b)), strict=False)
     )
 
 

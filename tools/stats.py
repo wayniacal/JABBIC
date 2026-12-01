@@ -171,7 +171,7 @@ for f in sorted(
 keep = fix = other2 = 0
 letters = {}
 lean_follow = lean_against = 0
-for n, f in sorted(snaps.items()):
+for _n, f in sorted(snaps.items()):
     t = read(f)
     for m in re.finditer(r"You \(keep / fix\):\s*(.*)", t):
         a = m.group(1).strip().lower()
@@ -227,8 +227,8 @@ if os.path.exists(logf):
         r"^- \*\*CR-\d+ · ([A-Z]+)", log, flags=re.M
     ):  # every record, with or without a verb
         stat[st] = stat.get(st, 0) + 1
-    for _, s, v in crs:
-        for v in re.split(r"\s+and\s+", v.strip().replace("→", "")):
+    for _, _s, vs in crs:
+        for v in re.split(r"\s+and\s+", vs.strip().replace("→", "")):
             verbs[v] = verbs.get(v, 0) + 1
     p("## Decisions")
     p("")

@@ -136,9 +136,9 @@ def main():
         if r.returncode:
             sys.exit(f"{ed}: {r.stderr.strip()}")
         kinds = {}
-        for l in lines:
-            w = l.split()[0]
-            w = w + "-range" if w in ("cut", "swap") and '" .. "' in l else w
+        for s in lines:
+            w = s.split()[0]
+            w = w + "-range" if w in ("cut", "swap") and '" .. "' in s else w
             kinds[w] = kinds.get(w, 0) + 1
         print(
             "ch{:02d}: {:d} paragraphs touched; {}".format(

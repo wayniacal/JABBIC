@@ -62,7 +62,7 @@ def run(edits, *opts):
 
 
 def case(name, op, want, para="P1"):
-    old, new, out, same = run(f"src 1\n{para}\n{op}   # [CUT] why\n")
+    _old, new, out, same = run(f"src 1\n{para}\n{op}   # [CUT] why\n")
     got = new.split("\n")[2]
     check(name, got == want + "   # [CUT] why" and same, (got, out))
 

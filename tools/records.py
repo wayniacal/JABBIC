@@ -117,7 +117,7 @@ def lint_review(text):
         text,
         r"^\s*- \*\*((?:[A-Z]+[0-9]*-)?[0-9]+(?:\.[0-9]+)*[A-Z]?|[A-Z]+-[A-Z0-9]+|Q[0-9]+)\b([^*]*)\*\*",
     )
-    heads = [(i, l) for i, l in enumerate(text.split("\n"), 1) if l.startswith("#")]
+    heads = [(i, s) for i, s in enumerate(text.split("\n"), 1) if s.startswith("#")]
     seen, items = {}, 0
     for line, m, body in es:
         iid = m.group(1)

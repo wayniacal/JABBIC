@@ -130,12 +130,12 @@ def draft_paras(path):
     out = []
     for block in re.split(r"\n\s*\n", text):
         lines = [
-            l
-            for l in block.split("\n")
-            if l.strip() and not l.startswith("#") and not l.startswith(">")
+            s
+            for s in block.split("\n")
+            if s.strip() and not s.startswith("#") and not s.startswith(">")
         ]
         if lines:
-            out.append(" ".join(l.strip() for l in lines))
+            out.append(" ".join(s.strip() for s in lines))
     return out
 
 
@@ -148,7 +148,11 @@ def detok(ts):
     for t in ts:
         if t == "¶":
             s += " /"
-        elif not s or re.fullmatch(r"[.,;:!?)\]\u2019”—-]", t) or s.endswith(("—", "“", "\u2018", "(", "-")):
+        elif (
+            not s
+            or re.fullmatch(r"[.,;:!?)\]\u2019”—-]", t)
+            or s.endswith(("—", "“", "\u2018", "(", "-"))
+        ):
             s += t
         else:
             s += " " + t
