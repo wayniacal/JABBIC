@@ -50,6 +50,7 @@ align runs again. jabbic.py build refuses "?" lines unless --accept-proposals.
             (that candidate), n (none: unmapped), s (skip). Each answer is
             written to MAP.txt as "human", and the rest re-aligned.
 """
+
 import bisect
 import difflib
 import glob
@@ -63,53 +64,53 @@ import textwrap
 import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location('jabbic', os.path.join(HERE, 'jabbic.py'))
+spec = importlib.util.spec_from_file_location("jabbic", os.path.join(HERE, "jabbic.py"))
 jb = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(jb)
 ae = jb.ae
 
 MIN = 0.85
-MARGIN = 0.05   # a second candidate this close to the best makes it a near-tie
+MARGIN = 0.05  # a second candidate this close to the best makes it a near-tie
 
 
 def mfold(t):
-    t = unicodedata.normalize('NFC', t).translate(jb.FOLD).replace('--', '-').replace('_', '')
-    return re.sub(r'\s+', ' ', t).strip().lower()
+    t = unicodedata.normalize("NFC", t).translate(jb.FOLD).replace("--", "-").replace("_", "")
+    return re.sub(r"\s+", " ", t).strip().lower()
 
 
 def read_cover(path):
     """-> (refs, fps, sigs, ev, shown): refs in source order; ev[r] the anchors that
     count as evidence; shown[r] every anchor of the edits on a paragraph holding r."""
-    with open(path, encoding='utf-8') as f:
-        text = f.read().split('\n')
-    version = text[0].split()[1] if text[0].startswith('jabbic ') else None
+    with open(path, encoding="utf-8") as f:
+        text = f.read().split("\n")
+    version = text[0].split()[1] if text[0].startswith("jabbic ") else None
     if version not in jb.VERSIONS:
-        sys.exit('%s: not a jabbic file of version %s' % (path, ', '.join(jb.VERSIONS)))
+        sys.exit("%s: not a jabbic file of version %s" % (path, ", ".join(jb.VERSIONS)))
     fps, sigs = {}, {}
-    for line in text[text.index('fingerprints') + 1:] if 'fingerprints' in text else []:
-        m = re.match(r'(\d+) P(\d+) ([0-9a-f]{12})(?: sig (\S+))?', line)
+    for line in text[text.index("fingerprints") + 1 :] if "fingerprints" in text else []:
+        m = re.match(r"(\d+) P(\d+) ([0-9a-f]{12})(?: sig (\S+))?", line)
         if m:
             r = (int(m.group(1)), int(m.group(2)))
             fps[r] = m.group(3)
-            s = m.group(4).split(',') if m.group(4) else []
-            sigs[r] = s if version == '0.5' else [jb.sighash(w) for w in s]   # 0.4: words
+            s = m.group(4).split(",") if m.group(4) else []
+            sigs[r] = s if version == "0.5" else [jb.sighash(w) for w in s]  # 0.4: words
     ev, shown = {}, {}
     inside, src, members, alone = False, None, [], False
     for i, raw in enumerate(text, 1):
-        if raw.startswith('chapter ') or raw == 'end':
-            inside, members = raw != 'end', []
+        if raw.startswith("chapter ") or raw == "end":
+            inside, members = raw != "end", []
             continue
         s = ae.strip_comment(raw.strip())
-        word = s.split()[0] if s and inside else ''
-        if word == 'src':
+        word = s.split()[0] if s and inside else ""
+        if word == "src":
             src = int(s.split()[1])
-        elif re.fullmatch(r'P\d+@[0-9a-f]+', word) or word == '+':
-            got = [(src, int(k)) for k in re.findall(r'\bP(\d+)@', s)]
-            members = got if word != '+' else members + got
-            alone = word != '+' and len(got) == 1
-        elif word == 'new':
+        elif re.fullmatch(r"P\d+@[0-9a-f]+", word) or word == "+":
+            got = [(src, int(k)) for k in re.findall(r"\bP(\d+)@", s)]
+            members = got if word != "+" else members + got
+            alone = word != "+" and len(got) == 1
+        elif word == "new":
             members = []
-        elif word in ('add', 'pre'):
+        elif word in ("add", "pre"):
             alone = False
         elif word in ae.EDITS:
             a = ae.parse(s, i)[1]
@@ -122,10 +123,14 @@ def read_cover(path):
 
 def read_other(d):
     """-> [(chapter, P, text)] in reading order, and {file name: sha256}."""
-    files = sorted(glob.glob(os.path.join(d, 'ch[0-9][0-9].txt')))
+    files = sorted(glob.glob(os.path.join(d, "ch[0-9][0-9].txt")))
     if not files:
-        sys.exit('%s: no chNN.txt canon files' % d)
-    out = [(int(os.path.basename(f)[2:4]), j, t) for f in files for j, t in enumerate(ae.source_paras(f), 1)]
+        sys.exit("%s: no chNN.txt canon files" % d)
+    out = [
+        (int(os.path.basename(f)[2:4]), j, t)
+        for f in files
+        for j, t in enumerate(ae.source_paras(f), 1)
+    ]
     return out, {os.path.basename(f): jb.sha(f) for f in files}
 
 
@@ -139,7 +144,9 @@ def partial(a, b):
     for i, j, n in difflib.SequenceMatcher(None, b, a, autojunk=False).get_matching_blocks():
         if n:
             s = max(0, min(i - j, len(b) - len(a)))
-            best = max(best, difflib.SequenceMatcher(None, a, b[s:s + len(a)], autojunk=False).ratio())
+            best = max(
+                best, difflib.SequenceMatcher(None, a, b[s : s + len(a)], autojunk=False).ratio()
+            )
     return best
 
 
@@ -155,14 +162,19 @@ class Aligner:
         """(fingerprint, folded text, word hashes, words) of target t, a tuple of other paragraphs."""
         if t not in self.fcache:
             x = self.text(t)
-            self.fcache[t] = (jb.fp(x), mfold(x), set(map(jb.sighash, jb.words(x))), set(jb.words(x)))
+            self.fcache[t] = (
+                jb.fp(x),
+                mfold(x),
+                set(map(jb.sighash, jb.words(x))),
+                set(jb.words(x)),
+            )
         return self.fcache[t]
 
     def text(self, t):
-        return ' '.join(self.other[g][2] for g in t)
+        return " ".join(self.other[g][2] for g in t)
 
     def name(self, t):
-        return '%d P%s' % (self.other[t[0]][0], '+P'.join(str(self.other[g][1]) for g in t))
+        return "%d P%s" % (self.other[t[0]][0], "+P".join(str(self.other[g][1]) for g in t))
 
     def score(self, r, t):
         """(score, level, signature share or None, anchor similarity or None) of target t for r."""
@@ -170,7 +182,7 @@ class Aligner:
             return self.cache[(r, t)]
         ofp, ofold, owords, oplain = self.feats(t)
         if self.fps[r] == ofp:
-            res = (1.0, 'exact', None, None)
+            res = (1.0, "exact", None, None)
         else:
             sig = self.sigs.get(r)
             s = sum(h in owords for h in sig) / len(sig) if sig else None
@@ -186,10 +198,10 @@ class Aligner:
                     tot += len(x)
                 a = num / tot
             if s is None and a is None:
-                res = (0.0, 'fuzzy', None, None)
+                res = (0.0, "fuzzy", None, None)
             else:
                 sc = s if a is None else a if s is None else 0.75 * a + 0.25 * s
-                res = (sc, 'sig' if s == 1 and (a is None or a >= self.smin) else 'fuzzy', s, a)
+                res = (sc, "sig" if s == 1 and (a is None or a >= self.smin) else "fuzzy", s, a)
         self.cache[(r, t)] = res
         return res
 
@@ -197,7 +209,9 @@ class Aligner:
         """Enough to take the slot order forces: two thirds of the signature, and the anchors
         (if any) at least the minimum."""
         sc, level, sig, an = self.score(r, t)
-        return level == 'exact' or (sig is not None and sig >= 2 / 3 - 1e-9 and (an is None or an >= self.smin))
+        return level == "exact" or (
+            sig is not None and sig >= 2 / 3 - 1e-9 and (an is None or an >= self.smin)
+        )
 
     def run(self, confirmed):
         """confirmed {r: target or None}; a target is a tuple of other-paragraph indexes (two or
@@ -212,11 +226,16 @@ class Aligner:
         for r in refs:
             count[self.fps[r]] = count.get(self.fps[r], 0) + 1
         pairs = [(r, confirmed[r], True) for r in refs if confirmed.get(r) is not None]
-        pairs += [(r, (where[self.fps[r]][0],), False) for r in refs if r not in confirmed
-                  and len(where.get(self.fps[r], [])) == 1 and count[self.fps[r]] == 1]
+        pairs += [
+            (r, (where[self.fps[r]][0],), False)
+            for r in refs
+            if r not in confirmed
+            and len(where.get(self.fps[r], [])) == 1
+            and count[self.fps[r]] == 1
+        ]
         pairs.sort()
         # The frame: the heaviest increasing run of targets; a confirmed pair outweighs any number of exact ones.
-        w = [10 ** 6 if c else 1 for _, _, c in pairs]
+        w = [10**6 if c else 1 for _, _, c in pairs]
         best, prev = list(w), [-1] * len(pairs)
         for i in range(len(pairs)):
             for j in range(i):
@@ -228,14 +247,14 @@ class Aligner:
             i = prev[i]
         keys, tgts, taken = [], [], set()
         for i, (r, t, c) in enumerate(pairs):
-            res[r] = (t, 'human' if c else 'exact', 1.0, None if i in frame else 'out of order', [])
+            res[r] = (t, "human" if c else "exact", 1.0, None if i in frame else "out of order", [])
             taken.update(t)
             if i in frame:
                 keys.append(r)
                 tgts.append(t)
         for r in refs:
             if r in confirmed and confirmed[r] is None:
-                res[r] = (None, 'human', 0.0, None, [])
+                res[r] = (None, "human", 0.0, None, [])
 
         def look(r, split=False):
             i = bisect.bisect_left(keys, r)
@@ -243,17 +262,25 @@ class Aligner:
             exp = expect(i, r)
             free = [g for g in range(lo + 1, hi) if g not in taken]
             ts = [(g,) for g in free]
-            if split:   # two neighbouring paragraphs of one chapter, together
-                ts += [(g, g + 1) for g in free if g + 1 in free and self.other[g][0] == self.other[g + 1][0]]
-            cands = sorted(((self.score(r, t), t) for t in ts),
-                           key=lambda x: (-x[0][0], abs(x[1][0] - exp) if exp is not None else 0, x[1]))
+            if split:  # two neighbouring paragraphs of one chapter, together
+                ts += [
+                    (g, g + 1)
+                    for g in free
+                    if g + 1 in free and self.other[g][0] == self.other[g + 1][0]
+                ]
+            cands = sorted(
+                ((self.score(r, t), t) for t in ts),
+                key=lambda x: (-x[0][0], abs(x[1][0] - exp) if exp is not None else 0, x[1]),
+            )
             return lo, hi, cands, exp
 
         def expect(i, r):
             p = keys[i - 1] if i else None
             q = keys[i] if i < len(keys) else None
             if p and q and p[0] == q[0] == r[0]:
-                return tgts[i - 1][-1] + (r[1] - p[1]) * (tgts[i][0] - tgts[i - 1][-1]) / (q[1] - p[1])
+                return tgts[i - 1][-1] + (r[1] - p[1]) * (tgts[i][0] - tgts[i - 1][-1]) / (
+                    q[1] - p[1]
+                )
             if p and p[0] == r[0]:
                 return tgts[i - 1][-1] + r[1] - p[1]
             if q and q[0] == r[0]:
@@ -274,23 +301,23 @@ class Aligner:
         def judge(r, lo, hi, cands, exp):
             """-> (why r is ambiguous or None, the chosen candidate, its level)."""
             if not cands:
-                return 'no candidate between its neighbours', None, None
+                return "no candidate between its neighbours", None, None
             (s, level, _, _), t = cands[0]
             why = None
             if len(t) > 1:
-                why = 'split in the other edition?'
-            elif level != 'exact' and s < self.smin:
-                why = 'below the minimum %.2f' % self.smin
+                why = "split in the other edition?"
+            elif level != "exact" and s < self.smin:
+                why = "below the minimum %.2f" % self.smin
             elif len(cands) > 1 and cands[1][0][0] >= s - MARGIN:
-                why = 'near-tie'
-            elif level != 'exact' and exp is not None and abs(t[0] - exp) > max(5, (hi - lo) // 4):
-                why = 'far from the expected place'
+                why = "near-tie"
+            elif level != "exact" and exp is not None and abs(t[0] - exp) > max(5, (hi - lo) // 4):
+                why = "far from the expected place"
             if why:
                 # Order may still force it: the one slot left, with enough of the signature.
                 f = forced(r)
                 hit = next((c for c, x in cands if x == f), None)
                 if hit and hit[0] >= s - MARGIN and self.forced_ok(r, f):
-                    return None, f, 'exact' if hit[1] == 'exact' else 'sig'
+                    return None, f, "exact" if hit[1] == "exact" else "sig"
             return why, t, level
 
         while True:
@@ -316,105 +343,134 @@ class Aligner:
         # A proposal beside a paragraph nobody took may be half of a split: ask, if the two together score higher.
         for r in refs:
             t, level, s = res.get(r, (None, None, 0))[:3]
-            if level not in ('sig', 'fuzzy'):
+            if level not in ("sig", "fuzzy"):
                 continue
             for j in (t[0] - 1, t[-1] + 1):
                 if 0 <= j < n and j not in taken and self.other[j][0] == self.other[t[0]][0]:
                     u = tuple(sorted(t + (j,)))
                     su = self.score(r, u)[0]
                     if su > s + MARGIN:
-                        res[r] = (u, level, su, 'split in the other edition?', [(u, su), (t, s)])
+                        res[r] = (u, level, su, "split in the other edition?", [(u, su), (t, s)])
                         break
         for r in refs:
             if r not in res:
                 # Still in doubt: a split in the other edition is proposed when it scores clearly better.
                 lo, hi, cands, exp = look(r, split=True)
                 single = [c for c in cands if len(c[1]) == 1]
-                if cands and len(cands[0][1]) > 1 and not (cands[0][0][0] >= self.smin and (
-                        not single or cands[0][0][0] > single[0][0][0] + MARGIN)):
+                if (
+                    cands
+                    and len(cands[0][1]) > 1
+                    and not (
+                        cands[0][0][0] >= self.smin
+                        and (not single or cands[0][0][0] > single[0][0][0] + MARGIN)
+                    )
+                ):
                     cands = single + [c for c in cands if len(c[1]) > 1]
                 top = [(t, c[0]) for c, t in cands[:3]]
-                res[r] = (top[0][0] if top else None, cands[0][0][1] if cands else '-',
-                          cands[0][0][0] if cands else 0.0, judge(r, lo, hi, cands, exp)[0], top)
+                res[r] = (
+                    top[0][0] if top else None,
+                    cands[0][0][1] if cands else "-",
+                    cands[0][0][0] if cands else 0.0,
+                    judge(r, lo, hi, cands, exp)[0],
+                    top,
+                )
         return res
 
 
 def snippet(t, n=80):
-    return t if len(t) <= n else t[:n - 1] + '…'
+    return t if len(t) <= n else t[: n - 1] + "…"
 
 
 def write_map(al, res, cover, path):
-    lines = ['jabbic-map 1', 'cover %s %s' % (os.path.basename(cover), jb.sha(cover))]
-    lines += ['other %s %s' % kv for kv in sorted(al.hashes.items())]
-    lines += ['# One line per source paragraph the cover uses: "src P -> other-edition chapter P, level, score".',
-              '# exact: same fingerprint (proven). sig: every signature hash (two thirds in the one slot order',
-              '# leaves), anchors (if any) at least %.2f.' % al.smin,
-              '# fuzzy: anchors and signature, scored 0-1. human: confirmed by a person. "- orphan": no candidate.',
-              '# A line ending in "?" is ambiguous; its top candidates follow, commented out. To settle one,',
-              '# write the right target (or "-") and replace the rest of the line with "human".',
-              '# jabbic.py build refuses "?" lines unless given --accept-proposals.']
+    lines = ["jabbic-map 1", "cover %s %s" % (os.path.basename(cover), jb.sha(cover))]
+    lines += ["other %s %s" % kv for kv in sorted(al.hashes.items())]
+    lines += [
+        '# One line per source paragraph the cover uses: "src P -> other-edition chapter P, level, score".',
+        "# exact: same fingerprint (proven). sig: every signature hash (two thirds in the one slot order",
+        "# leaves), anchors (if any) at least %.2f." % al.smin,
+        '# fuzzy: anchors and signature, scored 0-1. human: confirmed by a person. "- orphan": no candidate.',
+        '# A line ending in "?" is ambiguous; its top candidates follow, commented out. To settle one,',
+        '# write the right target (or "-") and replace the rest of the line with "human".',
+        '# jabbic.py build refuses "?" lines unless given --accept-proposals.',
+    ]
     for r in al.refs:
         g, level, s, why, top = res[r]
-        tgt = al.name(g) if g is not None else '-'
-        if level == 'human':
-            line = '%d P%d -> %s human' % (r[0], r[1], tgt)
+        tgt = al.name(g) if g is not None else "-"
+        if level == "human":
+            line = "%d P%d -> %s human" % (r[0], r[1], tgt)
         elif g is None:
-            line = '%d P%d -> - orphan' % r
+            line = "%d P%d -> - orphan" % r
         else:
-            line = '%d P%d -> %s %s %.2f' % (r[0], r[1], tgt, level, s)
-        if why == 'out of order':
-            line += '   # out of order'
+            line = "%d P%d -> %s %s %.2f" % (r[0], r[1], tgt, level, s)
+        if why == "out of order":
+            line += "   # out of order"
         elif why:
-            line += (' ?' if g is not None else '') + '   # ' + why
+            line += (" ?" if g is not None else "") + "   # " + why
         lines.append(line)
-        if why and why != 'out of order':
-            lines += ['#   %d) %s %.2f %s' % (i, al.name(c), cs, snippet(al.text(c)))
-                      for i, (c, cs) in enumerate(top, 1)]
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write('\n'.join(lines) + '\n')
+        if why and why != "out of order":
+            lines += [
+                "#   %d) %s %.2f %s" % (i, al.name(c), cs, snippet(al.text(c)))
+                for i, (c, cs) in enumerate(top, 1)
+            ]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
 
 
 def doubtful(res):
     """The ambiguous source paragraphs, most ambiguous first."""
-    amb = [r for r, x in res.items() if x[3] and x[3] != 'out of order']
+    amb = [r for r, x in res.items() if x[3] and x[3] != "out of order"]
 
     def key(r):
         top = res[r][4]
         if not top:
             return (0, 0, 0, r)
         return (1, top[0][1] - (top[1][1] if len(top) > 1 else 0), top[0][1], r)
+
     return sorted(amb, key=key)
 
 
 def anchors_line(al, r):
     a = al.shown.get(r)
-    return ('anchors: ' + ', '.join('"%s"' % x for x in a)) if a else \
-        'no edits: known only by its fingerprint and hashed signature'
+    return (
+        ("anchors: " + ", ".join('"%s"' % x for x in a))
+        if a
+        else "no edits: known only by its fingerprint and hashed signature"
+    )
 
 
 def report(al, res, seed):
     amb = doubtful(res)
-    print('%d of %d source paragraphs ambiguous, most ambiguous first:' % (len(amb), len(al.refs)))
+    print("%d of %d source paragraphs ambiguous, most ambiguous first:" % (len(amb), len(al.refs)))
     for r in amb:
-        print('  %d P%d (%s)\n    %s' % (r[0], r[1], res[r][3], anchors_line(al, r)))
+        print("  %d P%d (%s)\n    %s" % (r[0], r[1], res[r][3], anchors_line(al, r)))
         for i, (c, cs) in enumerate(res[r][4], 1):
-            print('    %d) %s %.2f %s' % (i, al.name(c), cs, snippet(al.text(c), 160)))
+            print("    %d) %s %.2f %s" % (i, al.name(c), cs, snippet(al.text(c), 160)))
     rnd = random.Random(seed)
-    print('drift checks: two non-exact matches per chapter, at random:')
+    print("drift checks: two non-exact matches per chapter, at random:")
     for ch in sorted({r[0] for r in al.refs}):
-        pool = [r for r in al.refs if r[0] == ch and res[r][0] is not None and not res[r][3]
-                and res[r][1] in ('sig', 'fuzzy')]
+        pool = [
+            r
+            for r in al.refs
+            if r[0] == ch
+            and res[r][0] is not None
+            and not res[r][3]
+            and res[r][1] in ("sig", "fuzzy")
+        ]
         for r in sorted(rnd.sample(pool, min(2, len(pool)))):
             g, level, s = res[r][:3]
-            print('  %d P%d -> %s %s %.2f\n    %s\n    %s' % (r[0], r[1], al.name(g), level, s,
-                                                          anchors_line(al, r), snippet(al.text(g), 160)))
+            print(
+                "  %d P%d -> %s %s %.2f\n    %s\n    %s"
+                % (r[0], r[1], al.name(g), level, s, anchors_line(al, r), snippet(al.text(g), 160))
+            )
 
 
 def side(left, right, w=38):
-    a = [l for p in left for l in (textwrap.wrap(p, w) or [''])]
+    a = [l for p in left for l in (textwrap.wrap(p, w) or [""])]
     b = textwrap.wrap(right, w)
-    return '\n'.join('  %-*s | %s' % (w, x, y) for x, y in zip(a + [''] * (len(b) - len(a)),
-                                                               b + [''] * (len(a) - len(b))))
+    return "\n".join(
+        "  %-*s | %s" % (w, x, y)
+        for x, y in zip(a + [""] * (len(b) - len(a)), b + [""] * (len(a) - len(b)))
+    )
 
 
 def ask(al, res, confirmed, cover, out):
@@ -422,34 +478,57 @@ def ask(al, res, confirmed, cover, out):
     while True:
         todo = [r for r in doubtful(res) if r not in skipped]
         if not todo:
-            print('nothing left in doubt' if not skipped else '%d skipped, still ambiguous' % len(skipped))
+            print(
+                "nothing left in doubt"
+                if not skipped
+                else "%d skipped, still ambiguous" % len(skipped)
+            )
             return
         r = todo[0]
         top = res[r][4]
-        print('\n%d P%d: %s (%d left)' % (r[0], r[1], res[r][3], len(todo)))
+        print("\n%d P%d: %s (%d left)" % (r[0], r[1], res[r][3], len(todo)))
         if not top:
-            print('  no candidate between its neighbours; n leaves it unmapped')
+            print("  no candidate between its neighbours; n leaves it unmapped")
         for i, (c, cs) in enumerate(top, 1):
-            known = ['the .jabbic knows %d P%d' % r] + (['%s "%s"' % (
-                '✓' if ae.matches(al.text(c), a) else '~' if partial(mfold(a), al.feats(c)[1]) >= al.smin
-                else '✗', a) for a in al.shown.get(r, [])] or ['(no edits: only its fingerprint and hashed signature)'])
-            print('%d) %s, score %.2f\n%s' % (i, al.name(c), cs, side(known, al.text(c))))
+            known = ["the .jabbic knows %d P%d" % r] + (
+                [
+                    '%s "%s"'
+                    % (
+                        "✓"
+                        if ae.matches(al.text(c), a)
+                        else "~"
+                        if partial(mfold(a), al.feats(c)[1]) >= al.smin
+                        else "✗",
+                        a,
+                    )
+                    for a in al.shown.get(r, [])
+                ]
+                or ["(no edits: only its fingerprint and hashed signature)"]
+            )
+            print("%d) %s, score %.2f\n%s" % (i, al.name(c), cs, side(known, al.text(c))))
         try:
-            a = input('y (= 1)%s / n (none) / s (skip)? ' % (' / 1-%d' % len(top) if len(top) > 1 else '')).strip().lower()
+            a = (
+                input(
+                    "y (= 1)%s / n (none) / s (skip)? "
+                    % (" / 1-%d" % len(top) if len(top) > 1 else "")
+                )
+                .strip()
+                .lower()
+            )
         except EOFError:
             print()
             return
-        if a == 's':
+        if a == "s":
             skipped.add(r)
             continue
-        if a == 'y':
-            a = '1'
-        if a == 'n':
+        if a == "y":
+            a = "1"
+        if a == "n":
             confirmed[r] = None
         elif a.isdigit() and 1 <= int(a) <= len(top):
             confirmed[r] = top[int(a) - 1][0]
         else:
-            print('answer y, 1-%d, n or s' % len(top))
+            print("answer y, 1-%d, n or s" % len(top))
             continue
         res = al.run(confirmed)
         write_map(al, res, cover, out)
@@ -457,14 +536,14 @@ def ask(al, res, confirmed, cover, out):
 
 def main():
     a = sys.argv[1:]
-    flags = {f for f in ('--report', '--ask') if f in a}
+    flags = {f for f in ("--report", "--ask") if f in a}
     a = [x for x in a if x not in flags]
     smin = MIN
-    if '--min' in a:
-        i = a.index('--min')
+    if "--min" in a:
+        i = a.index("--min")
         smin = float(a[i + 1])
-        del a[i:i + 2]
-    if len(a) != 4 or a[2] != '-o':
+        del a[i : i + 2]
+    if len(a) != 4 or a[2] != "-o":
         sys.exit(__doc__)
     cover, other, out = a[0], a[1], a[3]
     al = Aligner(cover, other, smin)
@@ -472,28 +551,49 @@ def main():
     if os.path.exists(out):
         targets, fl, hashes = jb.read_map(out)
         if hashes != al.hashes:
-            sys.exit('%s was made for a different copy of %s; remove it or write elsewhere' % (out, other))
+            sys.exit(
+                "%s was made for a different copy of %s; remove it or write elsewhere"
+                % (out, other)
+            )
         pos = {al.other[g][:2]: g for g in range(len(al.other))}
         for r, t in targets.items():
-            if fl[r][0] == 'human' and r in al.fps:
+            if fl[r][0] == "human" and r in al.fps:
                 if t is not None and any((t[0], j) not in pos for j in t[1]):
-                    sys.exit('%s: %d P%d: no paragraph %d P%s in %s' % (out, *r, t[0], '+P'.join(map(str, t[1])), other))
+                    sys.exit(
+                        "%s: %d P%d: no paragraph %d P%s in %s"
+                        % (out, *r, t[0], "+P".join(map(str, t[1])), other)
+                    )
                 confirmed[r] = tuple(pos[(t[0], j)] for j in t[1]) if t else None
     res = al.run(confirmed)
     write_map(al, res, cover, out)
     levels = {}
     for r in al.refs:
         x = res[r]
-        k = 'orphan' if x[0] is None and x[1] != 'human' else \
-            'ambiguous' if x[3] and x[3] != 'out of order' else x[1]
+        k = (
+            "orphan"
+            if x[0] is None and x[1] != "human"
+            else "ambiguous"
+            if x[3] and x[3] != "out of order"
+            else x[1]
+        )
         levels[k] = levels.get(k, 0) + 1
-    print('%s: %d source paragraphs: %s' % (out, len(al.refs), ', '.join(
-        '%s %d' % (k, levels[k]) for k in ('exact', 'sig', 'fuzzy', 'human', 'ambiguous', 'orphan') if k in levels)))
-    if '--report' in flags:
-        report(al, res, hashlib.sha256(open(cover, 'rb').read()).hexdigest())
-    if '--ask' in flags:
+    print(
+        "%s: %d source paragraphs: %s"
+        % (
+            out,
+            len(al.refs),
+            ", ".join(
+                "%s %d" % (k, levels[k])
+                for k in ("exact", "sig", "fuzzy", "human", "ambiguous", "orphan")
+                if k in levels
+            ),
+        )
+    )
+    if "--report" in flags:
+        report(al, res, hashlib.sha256(open(cover, "rb").read()).hexdigest())
+    if "--ask" in flags:
         ask(al, res, confirmed, cover, out)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -8,6 +8,7 @@ checksums), then joins them under "## Chapter N" headings. Working titles from
 the specs are left out unless --titles is given: they can give the plot away
 to a fresh reader. OUT.md is overwritten; its directory is created.
 """
+
 import glob
 import os
 import re
@@ -19,28 +20,36 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != '--titles']
+    args = [a for a in sys.argv[1:] if a != "--titles"]
     if len(args) != 3:
         sys.exit(__doc__)
     book, jab, out = args
     with tempfile.TemporaryDirectory() as d:
-        r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'jabbic.py'), 'build', book, jab, d],
-                           capture_output=True, text=True)
+        r = subprocess.run(
+            [sys.executable, "-I", os.path.join(HERE, "jabbic.py"), "build", book, jab, d],
+            capture_output=True,
+            text=True,
+        )
         if r.returncode:
             sys.exit(r.stdout + r.stderr)
-        title = re.search(r'^title "(.*)"$', open(jab, encoding='utf-8').read(), re.M)
-        parts = ['# %s\n' % (title.group(1) if title else os.path.basename(book.rstrip('/')))]
-        for i, f in enumerate(sorted(glob.glob(os.path.join(d, 'ch*.md'))), 1):
-            t = open(f, encoding='utf-8').read()
-            m = re.match(r'# Ch \d+ · (.*)\n', t)
-            head = '## Chapter %d%s\n' % (i, ': ' + m.group(1) if m and '--titles' in sys.argv else '')
-            parts.append(re.sub(r'\A# .*\n', head, t).strip() + '\n')
-    text = '\n'.join(parts)
+        title = re.search(r'^title "(.*)"$', open(jab, encoding="utf-8").read(), re.M)
+        parts = ["# %s\n" % (title.group(1) if title else os.path.basename(book.rstrip("/")))]
+        for i, f in enumerate(sorted(glob.glob(os.path.join(d, "ch*.md"))), 1):
+            t = open(f, encoding="utf-8").read()
+            m = re.match(r"# Ch \d+ · (.*)\n", t)
+            head = "## Chapter %d%s\n" % (
+                i,
+                ": " + m.group(1) if m and "--titles" in sys.argv else "",
+            )
+            parts.append(re.sub(r"\A# .*\n", head, t).strip() + "\n")
+    text = "\n".join(parts)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    with open(out, 'w', encoding='utf-8') as f:
+    with open(out, "w", encoding="utf-8") as f:
         f.write(text)
-    print('%s: %d chapters, %d words; %s' % (out, len(parts) - 1, len(text.split()), r.stdout.strip()))
+    print(
+        "%s: %d chapters, %d words; %s" % (out, len(parts) - 1, len(text.split()), r.stdout.strip())
+    )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

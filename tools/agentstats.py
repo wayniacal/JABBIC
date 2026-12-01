@@ -7,91 +7,127 @@ Reads only the session_v2 table (ids, titles, agent, model, token counts, times)
 The subscription records cost as $0; the price column is what the same tokens
 would cost on the Claude API at list prices (global, standard, 5-minute cache).
 """
+
 import collections, datetime, json, os, re, sqlite3, sys
 
-DB = os.path.expanduser('~/.local/share/opencode/opencode.db')
+DB = os.path.expanduser("~/.local/share/opencode/opencode.db")
 # USD per million tokens: input, output, cache write (5m), cache read. List prices 2026-11-09.
 PRICE = {
-    'opus':  (4.00, 20.00, 5.00, 0.20),    # Claude Opus 5.5
-    'haiku': (0.10, 0.50, 0.125, 0.01),    # Claude Haiku 5.5, prompts up to 100K tokens
+    "opus": (4.00, 20.00, 5.00, 0.20),  # Claude Opus 5.5
+    "haiku": (0.10, 0.50, 0.125, 0.01),  # Claude Haiku 5.5, prompts up to 100K tokens
 }
 KINDS = [  # (label, title regex), first match wins
-    ('reading notes on the source', r'^Notes ch'),
-    ('analysis documents', r'Timeline|Pacing map|Ideas-vs-expression'),
-    ('chapter specs', r'^Specs |Audit 24|Apply (SQ|follow-up) answers'),
-    ('drafting chapters', r'^Draft Ch|^Ch\d+ as an edit script'),
-    ('whole-book review passes', r'^Pass'),
-    ('applying review fixes', r'^Apply pass fixes'),
-    ('web research', r'.'),
+    ("reading notes on the source", r"^Notes ch"),
+    ("analysis documents", r"Timeline|Pacing map|Ideas-vs-expression"),
+    ("chapter specs", r"^Specs |Audit 24|Apply (SQ|follow-up) answers"),
+    ("drafting chapters", r"^Draft Ch|^Ch\d+ as an edit script"),
+    ("whole-book review passes", r"^Pass"),
+    ("applying review fixes", r"^Apply pass fixes"),
+    ("web research", r"."),
 ]
+
 
 def kind(title):
     for label, rx in KINDS:
-        if re.search(rx, title or ''):
+        if re.search(rx, title or ""):
             return label
+
 
 def cost(model, t):
     i, o, cw, cr = PRICE[model]
-    return (t['in'] * i + (t['out'] + t['reason']) * o + t['cw'] * cw + t['cr'] * cr) / 1e6
+    return (t["in"] * i + (t["out"] + t["reason"]) * o + t["cw"] * cw + t["cr"] * cr) / 1e6
+
 
 def main(prefix):
-    db = sqlite3.connect('file:%s?mode=ro' % DB, uri=True)
+    db = sqlite3.connect("file:%s?mode=ro" % DB, uri=True)
     db.row_factory = sqlite3.Row
-    rows = [dict(r) for r in db.execute(
-        'select id, parent_id, title, agent, model, tokens_input, tokens_output, tokens_reasoning,'
-        ' tokens_cache_read, tokens_cache_write, time_created, time_updated from session_v2')]
-    root = [r for r in rows if r['id'].startswith(prefix)]
-    assert len(root) == 1, 'prefix must match one session'
+    rows = [
+        dict(r)
+        for r in db.execute(
+            "select id, parent_id, title, agent, model, tokens_input, tokens_output, tokens_reasoning,"
+            " tokens_cache_read, tokens_cache_write, time_created, time_updated from session_v2"
+        )
+    ]
+    root = [r for r in rows if r["id"].startswith(prefix)]
+    assert len(root) == 1, "prefix must match one session"
     root = root[0]
-    kids, todo = [], [root['id']]
+    kids, todo = [], [root["id"]]
     while todo:
         p = todo.pop()
-        k = [r for r in rows if r['parent_id'] == p]
+        k = [r for r in rows if r["parent_id"] == p]
         kids += k
-        todo += [r['id'] for r in k]
+        todo += [r["id"] for r in k]
 
     def tok(r):
-        return collections.Counter({'in': r['tokens_input'] or 0, 'out': r['tokens_output'] or 0,
-                                    'reason': r['tokens_reasoning'] or 0, 'cr': r['tokens_cache_read'] or 0,
-                                    'cw': r['tokens_cache_write'] or 0})
+        return collections.Counter(
+            {
+                "in": r["tokens_input"] or 0,
+                "out": r["tokens_output"] or 0,
+                "reason": r["tokens_reasoning"] or 0,
+                "cr": r["tokens_cache_read"] or 0,
+                "cw": r["tokens_cache_write"] or 0,
+            }
+        )
 
     def model(r):
-        return json.loads(r['model'])['id'] if r['model'] else 'opus'
+        return json.loads(r["model"])["id"] if r["model"] else "opus"
 
     by_kind = collections.OrderedDict((k, [0, collections.Counter(), 0.0]) for k, _ in KINDS)
     by_agent = collections.Counter()
     for r in kids:
-        k = by_kind[kind(r['title'])]
+        k = by_kind[kind(r["title"])]
         t = tok(r)
-        k[0] += 1; k[1] += t; k[2] += cost(model(r), t)
-        by_agent['%s (%s)' % (r['agent'], model(r))] += 1
+        k[0] += 1
+        k[1] += t
+        k[2] += cost(model(r), t)
+        by_agent["%s (%s)" % (r["agent"], model(r))] += 1
     rt = tok(root)
     rc = cost(model(root), rt)
     sub_t = sum((v[1] for v in by_kind.values()), collections.Counter())
     sub_c = sum(v[2] for v in by_kind.values())
-    M = lambda n: '%.1fM' % (n / 1e6) if n >= 1e5 else '%.0fK' % (n / 1e3)
-    t0 = datetime.datetime.fromtimestamp(root['time_created'] / 1000)
-    t1 = datetime.datetime.fromtimestamp(max(r['time_updated'] for r in [root] + kids) / 1000)
+    M = lambda n: "%.1fM" % (n / 1e6) if n >= 1e5 else "%.0fK" % (n / 1e3)
+    t0 = datetime.datetime.fromtimestamp(root["time_created"] / 1000)
+    t1 = datetime.datetime.fromtimestamp(max(r["time_updated"] for r in [root] + kids) / 1000)
 
-    out = ['# Agent usage', '',
-           'Generated by `tools/agentstats.py` from OpenCode\'s session database, %s to %s.' % (t0.strftime('%Y-%m-%d'), t1.strftime('%Y-%m-%d %H:%M')),
-           'The work ran on a subscription, which records $0. Prices are what the same tokens would cost on the Claude API at list prices (Opus 5.5: $4 in, $20 out, $5 cache write, $0.20 cache read per million; Haiku 5.5: $0.10, $0.50, $0.125, $0.01). Reasoning tokens are billed as output. Cache writes are assumed to be 5-minute writes.', '',
-           '## Totals', '',
-           '- Main session (Opus, the one the human talks to): %s output, %s reasoning, %s cache reads, %s cache writes, %s fresh input: **$%.0f**.' % (M(rt['out']), M(rt['reason']), M(rt['cr']), M(rt['cw']), M(rt['in']), rc),
-           '- Subagents: **%d**, none of which spawned their own. %s output, %s reasoning, %s cache reads, %s cache writes: **$%.0f**.' % (len(kids), M(sub_t['out']), M(sub_t['reason']), M(sub_t['cr']), M(sub_t['cw']), sub_c),
-           '- By agent type: ' + '; '.join('%s %d' % (a, n) for a, n in by_agent.most_common()) + '.',
-           '- All together: %s tokens read or written, **about $%.0f** at API prices.' % (M(sum((sub_t + rt).values())), rc + sub_c), '',
-           '## Subagents by task', '']
+    out = [
+        "# Agent usage",
+        "",
+        "Generated by `tools/agentstats.py` from OpenCode's session database, %s to %s."
+        % (t0.strftime("%Y-%m-%d"), t1.strftime("%Y-%m-%d %H:%M")),
+        "The work ran on a subscription, which records $0. Prices are what the same tokens would cost on the Claude API at list prices (Opus 5.5: $4 in, $20 out, $5 cache write, $0.20 cache read per million; Haiku 5.5: $0.10, $0.50, $0.125, $0.01). Reasoning tokens are billed as output. Cache writes are assumed to be 5-minute writes.",
+        "",
+        "## Totals",
+        "",
+        "- Main session (Opus, the one the human talks to): %s output, %s reasoning, %s cache reads, %s cache writes, %s fresh input: **$%.0f**."
+        % (M(rt["out"]), M(rt["reason"]), M(rt["cr"]), M(rt["cw"]), M(rt["in"]), rc),
+        "- Subagents: **%d**, none of which spawned their own. %s output, %s reasoning, %s cache reads, %s cache writes: **$%.0f**."
+        % (len(kids), M(sub_t["out"]), M(sub_t["reason"]), M(sub_t["cr"]), M(sub_t["cw"]), sub_c),
+        "- By agent type: " + "; ".join("%s %d" % (a, n) for a, n in by_agent.most_common()) + ".",
+        "- All together: %s tokens read or written, **about $%.0f** at API prices."
+        % (M(sum((sub_t + rt).values())), rc + sub_c),
+        "",
+        "## Subagents by task",
+        "",
+    ]
     for label, (n, t, c) in by_kind.items():
         if n:
-            out.append('- %s: %d, %s output, $%.0f' % (label, n, M(t['out'] + t['reason']), c))
-    out += ['', '## Every subagent', '']
-    for r in sorted(kids, key=lambda r: r['time_created']):
+            out.append("- %s: %d, %s output, $%.0f" % (label, n, M(t["out"] + t["reason"]), c))
+    out += ["", "## Every subagent", ""]
+    for r in sorted(kids, key=lambda r: r["time_created"]):
         t = tok(r)
-        out.append('- %s · %s · %s · %s · %s out · $%.2f' % (
-            datetime.datetime.fromtimestamp(r['time_created'] / 1000).strftime('%m-%d %H:%M'),
-            r['agent'], model(r), r['title'], M(t['out'] + t['reason']), cost(model(r), t)))
-    print('\n'.join(out))
+        out.append(
+            "- %s · %s · %s · %s · %s out · $%.2f"
+            % (
+                datetime.datetime.fromtimestamp(r["time_created"] / 1000).strftime("%m-%d %H:%M"),
+                r["agent"],
+                model(r),
+                r["title"],
+                M(t["out"] + t["reason"]),
+                cost(model(r), t),
+            )
+        )
+    print("\n".join(out))
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main(sys.argv[1])
