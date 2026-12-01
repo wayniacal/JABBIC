@@ -4,9 +4,10 @@
   python3 -I tools/test_applyedits.py
 
 1. Edge cases, each from a bug found in practice or a format rule.
-2. Golden builds: every alongside-night/10-draft/chNN.edits must rebuild its
-   chNN.md byte for byte. If a draft was changed on purpose, rebuild it first;
-   a mismatch here means the tool changed behavior.
+2. Golden builds: every examples/a-christmas-carol/fixture/10-draft/chNN.edits
+   must rebuild its chNN.md byte for byte, and the fixture must survive a
+   .jabbic export and check. A mismatch means the tool changed behavior.
+   Alongside Night's goldens are copyrighted and run from ~/src/lit-remix.
 """
 import glob
 import os
@@ -15,7 +16,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+FIXTURE = os.path.join(os.path.dirname(HERE), 'examples', 'a-christmas-carol', 'fixture')
 TOOL = os.path.join(HERE, 'applyedits.py')
 fails = 0
 
@@ -147,9 +148,14 @@ def _sidediff_join_lines():
 
 ae, jl = _load_applyedits(), _sidediff_join_lines()
 bad = []
-for path in sorted(glob.glob(os.path.join(ROOT, 'alongside-night', 'work', 'source', 'ch*.txt'))):
-    a = ae.source_paras(path)
-    b = [t for t, _, _ in jl(open(path, encoding='utf-8').readlines())]
+# The Carol canon without its "canon 1" marker, so both tools run their repair rules.
+for path in sorted(glob.glob(os.path.join(FIXTURE, 'work', 'source', 'ch*.txt'))):
+    lines = open(path, encoding='utf-8').readlines()[2:]
+    with tempfile.TemporaryDirectory() as d:
+        legacy = os.path.join(d, 'ch01.txt')
+        open(legacy, 'w', encoding='utf-8').writelines(lines)
+        a = ae.source_paras(legacy)
+    b = [t for t, _, _ in jl(lines)]
     norm = lambda t: _re.sub(r'\W+', ' ', _re.sub(r'(\w)- ?(\w)', r'\1\2', t)).split()[:6]
     if len(a) != len(b) or any(norm(x) != norm(y) for x, y in zip(a, b)):
         bad.append(os.path.basename(path))
@@ -160,8 +166,12 @@ else:
     print('ok   paragraph numbering agrees (applyedits --list = sidediff --from N:a-b), all chapters')
 
 # --- golden builds --------------------------------------------------------------
-src = os.path.join(ROOT, 'alongside-night', 'work', 'source')
-for ed in sorted(glob.glob(os.path.join(ROOT, 'alongside-night', '10-draft', 'ch*.edits'))):
+src = os.path.join(FIXTURE, 'work', 'source')
+eds = sorted(glob.glob(os.path.join(FIXTURE, '10-draft', 'ch*.edits')))
+if len(eds) != 5:
+    fails += 1
+    print('FAIL golden: want 5 fixture scripts in %s, found %d' % (FIXTURE, len(eds)))
+for ed in eds:
     md = ed[:-len('.edits')] + '.md'
     with tempfile.TemporaryDirectory() as d:
         out = os.path.join(d, 'x.md')
@@ -181,7 +191,7 @@ for ed in sorted(glob.glob(os.path.join(ROOT, 'alongside-night', '10-draft', 'ch
 # --- .jabbic round trip: export all scripts, rebuild, compare --------------------
 with tempfile.TemporaryDirectory() as d:
     jab = os.path.join(d, 'cover.jabbic')
-    book = os.path.join(ROOT, 'alongside-night')
+    book = FIXTURE
     r1 = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'jabbic.py'), 'export', book, jab],
                         capture_output=True, text=True)
     r2 = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'jabbic.py'), 'check', book, jab],
