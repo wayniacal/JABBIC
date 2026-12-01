@@ -28,9 +28,9 @@ Numbered, in order. Each beat names the source paragraphs it uses and what chang
 - Entry: what the reader and the characters know, and where everyone is (the previous chapter's exit).
 - Exit: the same at the last line, and the question left open.
 
-## Cuts
+## Cut from the book
 
-- ¶ ranges or phrases, each with its CR. Before a cut, grep the later specs for what they still need.
+- 05.3–05.5: why, with the CR. Beat IDs first on the line, so `metrics.py` can count the planned cuts by tag; then ¶ ranges or phrases. Before a cut, grep the later specs for what they still need.
 
 ## Small fixes
 

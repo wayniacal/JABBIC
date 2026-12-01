@@ -2,9 +2,9 @@
 
 For an agent starting a new book with no memory of earlier sessions. This is the operational layer: what to do at each step, which files to write, the exact commands, and what "done" means. The reasons behind each step are in `literature-remix-process.md` (process v2). The format is JABBIC: `../spec/DESIGN.md`.
 
-`BOOK` is the book's directory. It lives outside this repo: books, their research and their logs belong to the workshop, for example `~/src/lit-remix/BOOK`. The public-domain examples in `../examples/` are the only books inside it. `process-log/` is the workshop's log directory beside it. Every tool runs as `python3 -I ~/src/JABBIC/tools/X.py …`; the templates are in `templates/` next to this file.
+`BOOK` is the book's directory. It lives outside this repo: books, their research and their logs belong to the workshop, for example `~/src/lit-remix/BOOK`, with the log in `process-log/` beside it. The public-domain examples in `../examples/` are the only books inside it, and each keeps its log in `BOOK/process-log/`. Every tool runs as `python3 -I ~/src/JABBIC/tools/X.py …`; the templates are in `templates/` next to this file.
 
-Every step cites *Alongside Night*, made 2026-11-19 to 2026-11-28. It's a private case study: the novel is copyrighted, so its files stay in `~/src/lit-remix/alongside-night/` and never come into this repo. Read them there for the worked example; the public examples are in §Examples.
+The worked examples are the three covers of *The Tower Treasure* (1927) in `../examples/`: `tardy-boys/`, `pardy-boys/` and `bardy-boys/`, each made by a fresh agent in one delegated session on 2026-12-01 from this repo's docs (§Examples). Each step names the template to copy and an example to read. The costs and most lessons come from *Alongside Night* (2026-11-19 to 2026-11-28), a private case study: the novel is copyrighted, so its files stay in `~/src/lit-remix/alongside-night/`, never come into this repo, and are never a template.
 
 A **cover** is a remix that keeps most of a book's own text. It's built from edit scripts against the source, and shared as a `.jabbic` patch that rebuilds the cover from the reader's own copy.
 
@@ -18,7 +18,9 @@ These came from mistakes. `lessons.md`, next to this file, has the stories.
 - **Don't write to a file that's waiting on the human.** Once it's handed over, changes wait until it comes back and is snapshotted.
 - **Format for a terminal editor.** Files the human edits use nested bullets, not tables. Every item that names a character says who they are, because the human hasn't read the book.
 - **Never hand-edit a built chapter** (`10-draft/chNN.md`). Edit `chNN.edits` and rebuild.
-- **Verify every quote** against the source with `checkquotes.py`, including quotes of the human and of the LLM's own notes. LLMs quote loosely, about 2% of the time even when told not to.
+- **Verify every quote** with `checkquotes.py`. LLMs quote loosely, about 2% of the time even when told not to.
+  - Quotes of the book: `checkquotes.py BOOK/work/source FILE.md`, which also checks `¶N` and `p.N` cites.
+  - Quotes of anything else: add `--ref FILE` for each other source. The human's words: `--ref KICKOFF.md` or the answered file's snapshot. The cover (review files, reader notes, applied reports): `--ref` the built cover.
 - **After a decision, grep for the object** (".38", "Monday"), not for the sentences you expect to change.
 - **Give subagents the project's context.** That means:
   - personal use only, with the rights holders to be asked before anything is shared;
@@ -27,8 +29,9 @@ These came from mistakes. `lessons.md`, next to this file, has the stories.
   - "raise a question, don't decide".
 
   Then read their reports for creative decisions phrased as fixes.
-- **Cross-chapter facts go in a work order's "Shared facts"** before parallel drafters start (`~/src/lit-remix/alongside-night/11-pass/r3-workorder.md`).
+- **Cross-chapter facts are written down before parallel drafters start:** in `09-spec/_threads.md` for drafting (`templates/threads.md`), and in a round's "Shared facts" for revision (`examples/bardy-boys/11-pass/review1.md`).
 - **Content limits from the brief are absolute.** For example, no sexual content involving minors. Count such lines in reports; never quote them.
+- **`just check` after every step.** A book inside this repo (`examples/`) is under `just check`: rumdl lints every markdown file in it, the built chapters and the cover included. No hook runs it under OpenCode, so run it yourself. When several covers run in parallel, check your own directory (`rumdl check examples/BOOK`) and expect the other books' failures. A book outside the repo copies `.rumdl.toml` (Setup) and runs `rumdl check BOOK`.
 - **Run the tests after any tool change** (`just test` in `~/src/JABBIC`), and add a test for every bug.
 
 ## Two modes
@@ -54,8 +57,17 @@ Every round runs in one of two modes. The mode is the human's choice, made in wo
     - anything outward-facing: sharing, publishing, sending.
 
     Ask with options, the lean first and marked, the human's earlier words, and what changed since. Ask once, batched; don't stop the round for it. Apply everything else and queue the held item.
-  - **Drafters' "Questions for the human"** are answered by the LLM under delegation, unless one is drastic. Say which lean was taken in the reply to the human.
+  - **Drafters' "Questions for the human"** are answered by the coordinator under delegation, unless one is drastic. Say which lean was taken in the reply to the human.
+  - **Only the coordinator answers `You:` lines,** that is, the session the human started. Subagents leave every `You:` line blank and raise questions instead.
   - **Everything else holds unchanged:** snapshots, quote checks, tests, the log. Delegate mode changes who decides, not how carefully.
+- **A fully delegated cover.** The human may delegate a whole cover in a kickoff file (`examples/tardy-boys/KICKOFF.md`). The scope is steps 0 to 11; step 12 stays the human's.
+  - **Snapshot the kickoff** read-only (`work/history/KICKOFF.as-read.DATE.md`) before step 0. Before the report, check every quote of the human against the live file (`--ref KICKOFF.md`): pardy-boys' kickoff changed during the run, and its CRs quoted the old words until a check caught it.
+  - **Steps 0 and 3 are the LLM's.** The LLM answers every `You:` line, marked: `> **Decided (LLM, delegated):**` in the brief, `You: (LLM, delegated) …` elsewhere. It snapshots each answered file as usual. Every CR's `You` field quotes the delegation, or the human's idea it carries out.
+  - **Steps 3 and 4 merge:** the LLM's tiered review of the maps is the r1 pass, `08-r1-pass.md`.
+  - **The coordinator drafts the model chapter** (step 7), then briefs the drafters.
+  - **Hold for the human** what delegate mode holds (above), and list it in the report.
+  - **The report,** `BOOK/REPORT.md`: the result, where the docs failed, tool bugs and workarounds, decisions held for the human, cost (`agentstats.py`). The three examples' reports are the model.
+  - **In a parallel run** (several covers at once in one repo), never save or commit: no `just save`, jj or git. The human commits.
 
 ## Setup (about 10 minutes)
 
@@ -66,25 +78,27 @@ Every round runs in one of two modes. The mode is the human's choice, made in wo
    - It writes `BOOK/work/source/chNN.txt` (each starting with the `canon 1` marker) and `MANIFEST.txt` (hashes, counts, what it skipped). Read the skip list: front matter such as a preface is skipped by default.
    - *Alongside Night*'s damaged epub needed the book-specific `extract.py` and `paginate.py`, which stayed in `~/src/lit-remix/tools`. A clean epub doesn't.
 4. Make `BOOK/work/history/`, `BOOK/work/notes/` and `process-log/` entries. Append to `process-log/log.md` as you work, with `[human]` and `[LLM]` lines.
-5. Check: `python3 -I ~/src/JABBIC/tools/applyedits.py BOOK/work/source --list 1` shows chapter 1's numbered paragraphs.
+5. Check: `python3 -I ~/src/JABBIC/tools/applyedits.py BOOK/work/source --list 1` shows chapter 1's numbered paragraphs. These numbers are the `¶N` cites everywhere: canon puts a blank line between paragraphs, so a file's line numbers are not paragraph numbers.
 
 ## The steps
 
-Each step gives: who does it, what it writes, the template, how you know it's done, and what it cost on *Alongside Night* (62,000 words, 27 chapters; `process-log/agent-usage.md`).
+Each step gives: who does it, what it writes, the template, how you know it's done, and what it cost on *Alongside Night* (62,000 words, 27 chapters; `process-log/agent-usage.md`). The Tower Treasure covers (41,000 words, 24 chapters) cost $46 to $83 each in all (§Examples).
 
-- **Step 0: Brief** (the human, about 15 minutes, with LLM suggestions).
+- **Step 0: Brief** (the human, about 15 minutes, with LLM suggestions; in a delegated cover, the LLM).
   - Writes `00-brief.md`, from `templates/00-brief.md`.
+  - B6 may set a floor: the share of the cover that's the source's words. Measure it with `stats.py` ("Verbatim from the book, in order"), the figure the examples report.
   - **Done when:** B1–B6 are answered. Without a brief, every keep or cut is judged against a different imaginary book.
 - **Step 1: Read, chapter by chapter, into notes** (LLM subagents, in parallel, about three chapters each).
-  - Writes `work/notes/chNN.md`, from `~/src/lit-remix/alongside-night/work/notes/_TEMPLATE.md`: beats `NN.k` with page or paragraph cites and function tags, problems `PR-NN.k` with exact quotes of 25 words or fewer, strengths `ST-NN.k`.
+  - Writes `work/notes/chNN.md`, from `templates/notes.md`: beats `NN.k` with `¶N` cites and function tags, problems with exact quotes of 25 words or fewer, strengths. Example: `examples/bardy-boys/work/notes/`.
+  - A cover with an idea adds its own section to the notes (where the chapter already holds the idea's material), so the analysis feeds the idea.
   - **Then:** `python3 -I ~/src/JABBIC/tools/checkquotes.py BOOK/work/source BOOK/work/notes/*.md`, and fix every miss.
   - **Cost:** 9 subagents, about $13.
 - **Step 2: Compile the maps** (LLM).
-  - Writes `01-high-level.md` (arcs, characters, premises, themes, scored), `02-medium-level.md` (subplots, minor cast, setpieces, world details, dangling threads), `03-low-level.md` (`python3 -I ~/src/JABBIC/tools/compile_low.py BOOK > BOOK/03-low-level.md`; never hand-edit it), `04-dependency-map.md` (setup→payoff chains, cut impacts), `05-timeline-continuity.md`, `06-pacing-map.md` (tension, the question ledger, dead zones, the lecture budget) and `07-ideas-vs-expression.md`.
-  - **Template:** the *Alongside Night* files, and the ID legend in `~/src/lit-remix/alongside-night/README.md`.
+  - Writes `01-high-level.md` to `07-ideas-vs-expression.md`, from `templates/maps.md`, which says what each holds, the scale (compact maps for a short book), and the table forms `metrics.py` reads. `03-low-level.md` is generated: `python3 -I ~/src/JABBIC/tools/compile_low.py BOOK > BOOK/03-low-level.md`; never hand-edit it.
+  - Examples: `01` to `07` in each of the three covers.
   - **Done when:** every quote checks, and the documents agree with each other. Cross-check counts and dates between them; they disagreed twice on *Alongside Night*.
   - **Cost:** 3 subagents for 05–07, about $8, plus the main session.
-- **Step 3: Tiered review** (the human).
+- **Step 3: Tiered review** (the human; in a delegated cover, the LLM, as part of step 4).
   - Reads about 300 lines: `00`, `01` §0 and §5, and the arcs. Everything else is reference.
   - Writes answers on the `> **You:**` lines. Snapshot them before transcribing.
 - **Step 4: Decision rounds** (human and LLM, as many rounds as the budget allows).
@@ -103,51 +117,46 @@ Each step gives: who does it, what it writes, the template, how you know it's do
   - Writes `08-synopsis-gate.md`: the new book chapter by chapter, with a tension curve, a question ledger and the gaps found (`SG-n`).
   - Reading it as a story finds what change-by-change review misses.
 - **Step 6: Chapter specs** (LLM subagents by act, then an audit).
-  - Writes `09-spec/chNN.md`, one per new chapter. Each is a contract: beats kept, beats cut, CRs applied, must-plant, must-pay, entry and exit state, the open question at chapter end, word budget, lines to keep.
-  - Also `_threads.md` (the setup and payoff ledger and the story calendar), `_style.md` (the bad-writing test and the voice, with a calibration example), and `_questions.md` (spec questions, `SQ-n`, for the human).
-  - **Template:** `~/src/lit-remix/alongside-night/09-spec/`.
+  - Writes `09-spec/chNN.md`, one per new chapter, from `templates/chapter-spec.md`. Each is a contract: beats kept, beats cut, CRs applied, must-plant, must-pay, entry and exit state, the open question at chapter end, word budget, lines to keep.
+  - Also `_threads.md` (`templates/threads.md`: the setup and payoff ledger, the story calendar, decided wording), `_style.md` (`templates/book-style.md`: the bad-writing test and the voice, with a calibration example), and `_questions.md` (spec questions, `SQ-n`, for the human).
+  - Examples: `examples/pardy-boys/09-spec/` (with a README of its conventions) and `bardy-boys/09-spec/`; `tardy-boys/09-spec/` is the short form.
   - **Before splitting the work:** fix the chapter boundaries and exit states.
   - **Cost:** 7 subagents, about $23.
-- **Step 7: Draft by recycling** (LLM: one model chapter first, then subagents).
+- **Step 7: Draft by recycling** (one model chapter first, by the coordinator in delegate mode; then subagents).
   - For each chapter, write `10-draft/chNN.edits`, operations on numbered source paragraphs (`tools/applyedits.py`, whose docstring lists the operations). Then:
     - **build:** `python3 -I ~/src/JABBIC/tools/applyedits.py BOOK/work/source BOOK/10-draft/chNN.edits BOOK/10-draft/chNN.md`;
     - **add one edit:** `python3 -I ~/src/JABBIC/tools/addedit.py BOOK/work/source BOOK/10-draft/chNN.edits 'swap "old" => "new"   # FIX: why (CR-n)'`;
-    - **side-by-side report:** `python3 -I ~/src/JABBIC/tools/sidediff.py BOOK/work/source BOOK/10-draft/chNN.md --from N --ids BOOK/10-draft/chNN.pdids.json`, then write `chNN.side.md` with the borderline lines and questions for the human.
+    - **side-by-side report:** `python3 -I ~/src/JABBIC/tools/sidediff.py BOOK/work/source BOOK/10-draft/chNN.md --from N --ids BOOK/10-draft/chNN.pdids.json`, then write `chNN.side.md` from `templates/side-file.md`: the borderline lines and questions for the human. A bold `ID ·` head is a review item and needs exactly one `You:` line.
+  - **Chapter headings.** Leave the canon's own heading paragraph (P1, "I: The Speed Demon") out of every script, and put the chapter title on the script's `title` line (`title Ch 01 · The Speed Demon`). `cover.py --titles` then prints "## Chapter 1: The Speed Demon" once. Kept as a paragraph, P1 doubles the heading, and a cold reader flagged it (tardy-boys CR-38).
+  - **Verse in built output:** one italic paragraph per stanza, its lines joined by " / " (bardy-boys CR-38). One italic paragraph per line trips rumdl's MD036 when a line ends without punctuation, and `habits.py` reads an italic paragraph as verse, not narration.
   - **Reason tags on every edit:** SPEC, CUT, FIX, SEAM, EPUB or STYLE, plus the CR ID.
-  - **Drafter's brief:** `~/src/lit-remix/alongside-night/10-draft/_drafter-brief.md`.
+  - **Drafter's brief:** `templates/drafter-first.md`. Example: `examples/pardy-boys/10-draft/_drafter-brief.md`.
   - **Payoff check:** every must-pay item has to be found in an earlier *draft*, not an earlier spec.
   - **Done when:** the chapter builds, its side file is answered, and the answers are applied.
   - **Cost:** 23 subagents, about $51, the biggest step.
 - **Step 8: Compile pass** (LLM subagents: one reader per act, plus one for continuity).
   - Reads the whole draft for seams between old and new text, setups cut in one chapter but used in another, and dates across chapters.
-  - Writes `11-pass/actN.md` and `continuity.md`. The LLM gathers them into `11-pass/review.md` for the human, then applies the answers.
-  - Run it twice; the second pass found less.
+  - Writes `11-pass/actN.md` and `continuity.md`. The LLM gathers them into `11-pass/review0.md` for the human, then applies the answers. (The three examples call this file `review.md`.) Revision rounds write `reviewN.md`, N from 1.
+  - Run it twice: the second time after the first pass's fixes are applied, and before the first cold read. On *Alongside Night* the second pass found less; the three examples ran it once.
   - **Cost:** 8 subagents, about $16.
-- **Step 9: Fresh reads** (new sessions, in an isolated directory).
-  - **Build the readable cover:** `python3 -I ~/src/JABBIC/tools/cover.py BOOK BOOK/BOOK.jabbic ~/cold-read/manuscript.md`. The directory should hold nothing else.
-  - **Open a new session there** and paste a prompt from `~/src/lit-remix/alongside-night/cover/fresh-read-prompts.md`:
-    - the **cold** prompt: no brief, and no hint it's a remix;
-    - the **informed** prompt: with the brief and style sheet.
-  - **Run both.** They overlap by only about half. The cold reader finds moral and emotional holes, and the informed one finds brief and continuity problems.
-  - **Triage:**
-    - check every quote against the source, to split our new text from the book's;
-    - merge duplicates;
-    - note what earlier decisions each finding touches;
-    - write `11-pass/reviewN.md` (`templates/review.md`).
-  - After the first fresh reads, rounds follow §The revision loop.
-  - Run another cold read after any big round. The second one on *Alongside Night* mostly reviewed our own fixes.
+- **Step 9: Cold reads** (subagents with nothing else in context, or new sessions; each in an isolated directory). This is the first read of §The revision loop, and it follows that section; what follows here is only what the first read adds.
+  - **Build the manuscript first.** The `.jabbic` is step 11's output, so run those steps now on the draft: write `BOOK/vocab.toml` (step 10), then `anchors.py rewrite`, export, check (step 11). Then `cover.py BOOK BOOK/BOOK.jabbic DIR/manuscript.md --title "TITLE"`, with the bare title: `book.toml`'s says "(a cover of …)" and tells a cold reader it's a remix. Add `--titles` when the cover keeps the source's chapter titles.
+  - **Run the seam detector on that file** (step 10, `habits.py --cover`) and fix what it finds before the read.
+  - **Read it cold, with at least two readers:** `templates/cold-read-prompt.md`, finding IDs `FR<round><letter>` (FR1a-1, FR1b-1).
+  - **Read the original beside the first cold read** (the baseline): `cover.py --source BOOK DIR/manuscript.md --title "SOURCE TITLE"` builds the source from canon, every chapter under its own heading, with no `.jabbic`. The same prompt, with only the path, title, length and IDs changed (FR0a, FR0b). Run in round 1, it costs nothing extra and makes the first grades comparable at once.
+  - **The informed read is optional:** `templates/informed-read-prompt.md`, with the brief and the style sheet beside the manuscript, IDs `FI<round><letter>`. It checks the cover against the brief; the cold reads judge the book. On *Alongside Night* the two overlapped by only about half. None of the three examples ran one.
   - **A checklist primes what it names.** Every *Alongside Night* cold prompt listed VOICE ("sounds like a different writer") as a kind, and Prompt C asked outright, so all four readers reported two voices. Cold read 5 used Prompt D, which never names voice, and its reader didn't raise it. Its four narrator findings were single sentences, three of them the source author's own (CR-181).
-    - Use an unprimed prompt (Prompt D) for verdicts.
+    - Use the unprimed prompt (`templates/cold-read-prompt.md`, Prompt D) for verdicts.
     - Name a defect class only when you want to measure it, and decide in writing before the read what will count as the reader raising it.
   - **A single reader's grade is noisy.** Three readers gave 6, 6, 7. Before acting on a one-point difference, run the same manuscript through two independent sessions.
 - **Step 10: Habits, seams and metrics** (LLM, with the tools; no LLM judgment needed for the counts).
-  - **Declare the book's own terms** in `BOOK/vocab.toml` (template: `~/src/lit-remix/alongside-night/vocab.toml`): extra ID prefixes such as `LB`, and the book's own tics and scans (a character's catchphrase, ethnic tags, period technology). `python3 -I ~/src/JABBIC/tools/vocab.py check BOOK` must show 0 errors and, ideally, 0 undeclared terms.
+  - **Declare the book's own terms** in `BOOK/vocab.toml` (examples: `examples/*-boys/vocab.toml`): extra ID prefixes such as `LB`, and the book's own tics and scans (a character's catchphrase, ethnic tags, period technology). `python3 -I ~/src/JABBIC/tools/vocab.py check BOOK` must show 0 errors and, ideally, 0 undeclared terms. A TOML literal string (`'…'`) can't hold `'`: write a pattern with an apostrophe as a double-quoted string, with doubled backslashes (`pattern = "\\bdidn't\\b"`).
   - **The habit ledger and seam detector:** `python3 -I ~/src/JABBIC/tools/habits.py BOOK --cover COVER.md > process-log/habits.md`.
     - Every habit per 10,000 words, in the source, kept, mixed and new text.
     - The paragraphs whose habits differ most from the kept text's.
-    - **Run it before every fresh read** and fix what it finds. On *Alongside Night*, run on the version the first cold reader saw, 16 of its top 30 paragraphs fell in passages that reader called "two writers" (a random 30 would give about 7). After the fixes the top score fell from 36.6 to 14.3.
-    - It also flags some false alarms: quoted signs and headlines inside narration.
-  - **Metrics:** `python3 -I ~/src/JABBIC/tools/metrics.py BOOK [--cover FILE] [--first "phrase"] > process-log/metrics.md`. It reports which flagged problems and strengths survived (against the baseline share of the book that survives), problems by core type and subtype, lecture and dead-zone survival if `06` has those tables, and every declared habit, book against cover.
+    - **Run it before every cold read** and fix what it finds. On *Alongside Night*, run on the version the first cold reader saw, 16 of its top 30 paragraphs fell in passages that reader called "two writers" (a random 30 would give about 7). After the fixes the top score fell from 36.6 to 14.3.
+    - It also flags some false alarms: quoted signs and headlines inside narration, and short kept paragraphs touched by a rename, which fall under its 5-word runs and count as new (pardy-boys).
+  - **Metrics:** `python3 -I ~/src/JABBIC/tools/metrics.py BOOK [--cover FILE] [--first "phrase"] > process-log/metrics.md`. It reports which flagged problems and strengths survived (against the baseline share of the book that survives), problems by core type and subtype, lecture and dead-zone survival if `06` has those tables (paragraph ranges on canon, printed pages on a paginated source), and every declared habit, book against cover.
   - **The word list:** `python3 -I ~/src/JABBIC/tools/wordlist.py BOOK --cover FILE > process-log/wordlist.md`. Names, coinages, and inconsistent capitals, hyphens and numbers, for the style sheet. It's noisy; read it, don't apply it blindly.
 - **Step 11: Export and check** (LLM).
   - The `.jabbic` header's title and author come from `BOOK/book.toml` (`title = "…"`, `author = "…"`), else the directory name.
@@ -159,17 +168,17 @@ Each step gives: who does it, what it writes, the template, how you know it's do
 
 ## The revision loop
 
-After step 9, the book improves in rounds: read, triage, decide, apply, check, read again. *Alongside Night* ran eight (reviews 1 to 8b). The cold-read grade went 6, 6, then 7 and 6 from two readers of one text. A round with parallel drafters took about an hour of agent time.
+After step 9, the book improves in rounds: read, triage, decide, apply, check, read again. *Alongside Night* ran eight (reviews 1 to 8b). The cold-read grade went 6, 6, then 7 and 6 from two readers of one text. A round with parallel drafters took about an hour of agent time. The Tower Treasure covers ran two or three rounds each.
 
 1. **Build the read.**
-   - Run the seam detector first (step 10).
+   - Run the seam detector first (step 10). It needs `BOOK/vocab.toml` and a cover built from a draft export (step 9).
    - Then, for each reader, make a fresh directory holding exactly two files:
-     - `manuscript.md`, from `cover.py`, with the title line set to the book's title. Check it for project markers (`grep -E 'CR-[0-9]|SPEC:|FIX:'`), and `chmod a-w` it.
-     - `prompt.md`, from `templates/cold-read-prompt.md`, with only the path, title, length and finding-ID prefix filled in.
-   - **Use at least two readers on the same text,** in separate new sessions; one may be a different model. A single reader's grade moves by a point on identical text (*Alongside Night*: 7 and 6, cold reads 5 and 5b).
+     - `manuscript.md`, from `cover.py … --title "TITLE"` (the bare title). Check it for project markers (`grep -E 'CR-[0-9]|SPEC:|FIX:'`), and `chmod a-w` it.
+     - `prompt.md`, from `templates/cold-read-prompt.md`, with only the path, title, length and finding-ID prefix filled in. The prefix is `FR`, the round and the reader's letter: FR2a, FR2b.
+   - **Use at least two readers on the same text,** in separate new sessions or subagents; one may be a different model. A single reader's grade moves by a point on identical text (*Alongside Night*: 7 and 6, cold reads 5 and 5b).
    - **Keep the prompt identical between rounds,** or the grades stop being comparable.
    - **Never name a defect class you're testing for.** If you want to measure one, write down before the read what will count as the reader raising it (the voice test, CR-181).
-2. **Snapshot** each reader's notes read-only into `BOOK/work/history/cold-read-N-notes.DATE.md` before reading them closely. Lint them with `python3 -I ~/src/JABBIC/tools/records.py review`.
+2. **Snapshot** each reader's notes read-only into `BOOK/work/history/cold-read-N<letter>-notes.DATE.md` before reading them closely. Lint them with `python3 -I ~/src/JABBIC/tools/records.py review`.
 3. **Compare the readers:**
    - the grades;
    - which findings two readers share (robust) and which only one has (taste);
@@ -177,10 +186,11 @@ After step 9, the book improves in rounds: read, triage, decide, apply, check, r
    - any criterion written before the read.
 
    Fix the robust findings first. *Alongside Night*'s two read-5 readers shared 7 of 17 findings and two of ten top items.
-4. **Triage into `11-pass/reviewN.md`** (`templates/review.md`):
+4. **Triage into `11-pass/reviewN.md`,** N from 1 (`templates/review.md`):
    - a letter: the grades, and each reader's stated path to the next point;
    - for each finding, one of: fix as suggested, fix differently, keep against the reader, or hold for the human. Say why;
    - **check every finding against the decision log and the last round.** Readers often flag what the last round already fixed, or what the human chose;
+   - **check every quote** a finding makes against the cover (`checkquotes.py … --ref COVER.md`), to split the book's text from ours;
    - **design clusters; don't patch items.** When several findings are one problem, write one account of it (*Alongside Night* review 8: who saw the booth, what Guerdon chose, and why Elliot keeps silent answered three severity-3s at once);
    - **Shared facts:** every fact more than one chapter touches, in the words the chapters must use. For each cut, the keep list of what later chapters use, grep-checked;
    - **cuts:** from the readers' cut lists. Targets are guides; stop at protected text;
@@ -203,7 +213,7 @@ After step 9, the book improves in rounds: read, triage, decide, apply, check, r
    - **Never let two drafters edit one chapter.** Queue late work for the drafter who owns it.
 8. **Check the whole book** (the coordinator, never a drafter):
    - every chapter builds and none is stale (rebuild to `/tmp` and `cmp`);
-   - `just test` passes in `~/src/JABBIC`;
+   - `just test` passes in `~/src/JABBIC`, and `just check` (or `rumdl check BOOK`) is clean;
    - grep every shared fact, and every callback to something cut, across all chapters;
    - read each seam a drafter flagged;
    - the seam detector;
@@ -216,13 +226,14 @@ After step 9, the book improves in rounds: read, triage, decide, apply, check, r
 
 - **Judge a round by two or more readers, never by one grade.**
 - **Stop when the readers' robust findings are fixed or held,** and what's left is one reader's taste, the source's own shape, or the human's keeps. Also stop when two-reader grades don't rise across two rounds.
-- **Then read the original as the baseline:** the source, built from canon with the same prompt (only the path, the length and the ID prefix differ) and two readers if possible. Then step 12.
+- **The baseline:** if it didn't run in round 1 (step 9), read the original now, with the same prompt and two readers. Then step 12.
+- **Say what wasn't read.** A small last round applied after the last cold read leaves text no reader saw; the report says so (all three examples did this).
 
 ## Review files, in practice
 
 - **One file per review round**, from `templates/review.md`. Each item gets an ID, a quote, the problem, options, a lean and one `You:` line. A blank `You:` means accept.
 - **The human gets a short letter at the top:** the overall read and the ranked problems.
-- **Gathering questions:** when drafters raise them, gather the questions into one file (`11-pass/r3-questions.md` is the example) rather than making the human dig through every report.
+- **Gathering questions:** when drafters raise them, gather the questions into one file rather than making the human dig through every report.
 - **Lint:** `python3 -I ~/src/JABBIC/tools/records.py review FILE.md`.
 
 ## Commands
@@ -233,40 +244,40 @@ Each is `python3 -I ~/src/JABBIC/tools/…`, run from the workshop directory tha
 - `tools/applyedits.py SRC --list N`, and `tools/applyedits.py SRC chNN.edits chNN.md`: list source paragraphs; build a chapter.
 - `tools/addedit.py SRC chNN.edits 'OP   # reason'`: insert one operation under the right paragraph.
 - `tools/sidediff.py SRC chNN.md --from N[,M] --ids chNN.pdids.json`: the side-by-side review, with stable edit IDs.
-- `tools/checkquotes.py SRC FILE.md [...] [--fix]`: verify quotes and page cites.
+- `tools/checkquotes.py SRC FILE.md [...] [--fix] [--ref FILE ...]`: verify quotes against the source and any reference file, and check `¶N` and `p.N` cites.
 - `tools/compile_low.py BOOK > BOOK/03-low-level.md`: compile the reading notes.
 - `tools/jabbic.py export|build|check|stats …`: the `.jabbic` file (format 0.5; reads 0.1–0.4 too). `build … --map MAP.txt --source OTHER_CANON` builds against another edition, listing what it can't apply in `REJECTS.txt`. `stats` reports the share of the book the file quotes. Superseded versions are in `tools/attic/`.
 - `tools/align.py COVER.jabbic OTHER_CANON -o MAP.txt [--report] [--ask]`: map a cover onto another edition of the book. Check only what `--report` lists; `--ask` walks through it.
 - `tools/ingest.py FILE -o CANON [--heading REGEX] [--end REGEX]`: EPUB, plain text (Gutenberg included), markdown or HTML to canon. `--end '^THE END$'` stops before a Gutenberg text's back matter (a publisher's list of the series).
 - `tools/anchors.py report|rewrite BOOK [--chapter NN] [--dry-run]`: shorten every quoted anchor to the shortest unique 3–8 words, verified byte for byte.
-- `tools/cover.py BOOK IN.jabbic OUT.md [--titles]`: the whole cover as one file.
+- `tools/cover.py BOOK IN.jabbic OUT.md [--titles] [--title TEXT]`: the whole cover as one file; `--title` sets the first line. `tools/cover.py --source BOOK OUT.md [--title TEXT]`: the source itself, from canon, for the baseline read.
 - `tools/records.py log|review FILE.md [--strict]`: check records against the schema.
 - `tools/vocab.py check|skos BOOK`: the vocabulary (core `spec/vocab.toml` plus `BOOK/vocab.toml`): check it, or export it as SKOS.
 - `tools/habits.py BOOK [--cover FILE] [--top N]`: the habit ledger and seam detector.
 - `tools/wordlist.py BOOK [--cover FILE]`: the copyeditor's word list.
 - `tools/stats.py BOOK [-o FILE]` and `tools/metrics.py BOOK [--cover FILE] [--first PHRASE]`: the numbers.
-- `tools/agentstats.py ROOT_SESSION_PREFIX`: agent usage and API-price estimate, read from OpenCode's session database.
-- **Tests:** `just test` in `~/src/JABBIC` runs `tools/test_applyedits.py`, `test_ingest.py`, `test_jabbic.py`, `test_vocab_habits.py`, `test_anchors.py` and `test_align.py`; each must print ALL PASS. They need nothing outside the repo: the goldens are the Carol fixture. *Alongside Night*'s 24 goldens run from `~/src/lit-remix`.
+- `tools/agentstats.py ROOT_SESSION_PREFIX`: agent usage and API-price estimate, read from OpenCode's session database, with subagents grouped by keywords in their titles.
+- **Tests:** `just test` in `~/src/JABBIC` runs the seven `tools/test_*.py` suites (applyedits, ingest, jabbic and cover, vocab and habits and the numbers, anchors, align, notes and records); each must print ALL PASS. They need nothing outside the repo: the goldens are the Carol fixture. *Alongside Night*'s 24 goldens run from `~/src/lit-remix`.
 
 ## Examples
 
-Public domain, in the repo's `examples/`. Neither has a finished cover yet, so *Alongside Night* stays the worked example until one does.
+Public domain, in the repo's `examples/`.
 
+- *The Tower Treasure* (`examples/the-tower-treasure/`), the shared source: the Standard Ebooks epub (the 1927 first-edition text), 24 chapters, in `work/source/`; Project Gutenberg #70083, the second edition, in `editions/gutenberg/`. Three covers of it, each made 2026-12-01 by a fresh agent in one delegated session, steps 0 to 11, from this repo's docs and a kickoff file. Each directory holds every artifact the steps name, the log in `process-log/`, and `REPORT.md` (the result, where the docs failed, tool bugs, held decisions, cost). Step 12, the human's read, is open for all three.
+  - `examples/tardy-boys/`: the Tardy Boys, always late. 96% of the cover is the source's words in order; two cold readers per round graded it 6 and 5, then 6 and 6, against 5 and 5 for the original under the same prompt.
+  - `examples/pardy-boys/`: the Pardy Boys, party animals. 91% verbatim; grades 6 and 6, 6 and 6, then 7 and 7, against 5 and 5.
+  - `examples/bardy-boys/`: the Bardy Boys, balladeers. 94% verbatim; grades 6 and 6 twice, against 6 and 5.
+  - Before anything is published, read `examples/the-tower-treasure/README.md`: the text is public domain in the US only, and "Hardy Boys" is a live trademark.
 - *A Christmas Carol* (`examples/a-christmas-carol/`), the align fixture.
   - Done: ingest. `work/source/` holds five staves, 28,475 words, from the Standard Ebooks epub in `epub/`. The 2-paragraph preface was skipped.
   - Align: the Gutenberg edition, ingested to `editions/gutenberg/canon/`, is the second edition. `fixture/` is a test cover for it, with no creative intent; see its `align-test.md`. The tests rebuild it.
   - The cover is paused on the human's questions: `00-ideas.md` asks three (which spirits, how evil, Marley's part). Next is step 0, the brief from the human's answers. The book is short, and the transformation is a rule, so steps 3–5 should be one round each.
-- *The Tower Treasure* (`examples/the-tower-treasure/`), the shared source for three covers.
-  - Done: ingest. `work/source/` is the Standard Ebooks epub (the 1927 first-edition text), 24 chapters; `editions/gutenberg/` is Project Gutenberg #70083, the second edition.
-  - Three covers to be made, each in its own book directory with a copy of the canon and no brief yet. Each keeps its log in `BOOK/process-log/`, since there's no workshop around it:
-    - `examples/tardy-boys/`: the Tardy Boys, always late;
-    - `examples/pardy-boys/`: the Pardy Boys, party animals;
-    - `examples/bardy-boys/`: the Bardy Boys, bards.
-  - Before anything is published, read `examples/the-tower-treasure/README.md`: the text is public domain in the US only, and "Hardy Boys" is a live trademark.
 
 ## Known gaps
 
-The roadmap; each gap is also in `~/src/lit-remix/prior-art-pass-02.md` §1.
+The roadmap; the older gaps are also in `~/src/lit-remix/prior-art-pass-02.md` §1.
 
 - **`metrics.py`'s TONE-by-kind and repetition sections** read *Alongside Night*'s free-text notes. New books record `TYPE:subtype` (from the vocabulary) and don't need them.
 - **Align can't repair real wording differences.** A spelling or punctuation change under an anchor rejects that operation; the person fixes it by hand, using `REJECTS.txt`.
+- **`sidediff.py` mis-pairs short renamed paragraphs.** A three-word paragraph that differs by one name ("Mr. Pardy whistled.") can be lined up with a long stretch of neighbouring text and reported as one big change, and whole-paragraph cuts near a new paragraph can be filed under it (bardy-boys Ch5, pardy-boys Ch5). The edits and the build are right; only the report is. `stats.py`'s verbatim share comes from the same alignment, so the fix waits for a test on all three covers' chapters.
+- **Three word counts for one book.** `MANIFEST.txt`, `wc -w` and `stats.py`/`metrics.py` count *The Tower Treasure* as 41,163, 41,211 and 41,337 words: each splits words differently. Quote the tool you used.

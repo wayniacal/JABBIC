@@ -182,7 +182,7 @@ Verbs: `KEEP`, `CUT`, `MERGE→id`, `MOVE→ch`, `REWORK`, `REPLACE`, `ADD`, `PR
 4. **Anti-goal check.** Each proposal is checked against the brief's anti-goals. The LLM names the proposals that come closest to violating one. *LLM-proposed patches are the main source of blockbuster slop*, so they get the hardest scrutiny.
 5. **Pacing delta.** The new word count, the new tension curve, and which dead zones remain.
 
-**4c. Human decision.** Only you set `ACCEPTED` or `REJECTED`. The LLM never edits a status.
+**4c. Human decision.** In human mode, only you set `ACCEPTED` or `REJECTED`, and the LLM never edits a status. In delegate mode the LLM decides within the scope you delegated, and marks each such CR `By: LLM (delegated)` (PLAYBOOK §Two modes).
 
 **4d. Iterate.** High level for as many rounds as the budget allows, then medium level (02) in the same loop. Medium-level CRs may not contradict accepted high-level CRs without an explicit CR that reopens them.
 
