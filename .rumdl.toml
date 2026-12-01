@@ -1,0 +1,30 @@
+# rumdl config for ~/src/lit-remix (project-level; replaces any user-level config wholesale)
+#
+# Helix runs `rumdl fmt` on every markdown save, so this file decides what saving
+# does to the remix docs. The goal: the formatter may tidy (blank lines around
+# lists, a language on code fences) but must never rewrap or rewrite text.
+#
+# Why each setting:
+# - MD013 off (line length, and with it reflow). The docs use one long line per
+#   paragraph or bullet; Helix soft-wraps them. Reflowing would split quoted book
+#   text across lines (tools/checkquotes.py matches quotes line by line), make every
+#   diff against original-2026-11-20/ and work/history/ noisy, and rewrap your own
+#   `You:` notes.
+# - MD063 (heading capitalization) not enabled. The dotfiles config sets it to
+#   all-caps, which would rewrite headings like "### A1 — The rescue".
+# - MD060 (table alignment) not enabled. Padding 300-character table cells makes
+#   raw tables wider, not more readable. Read tables with treemd or tools/view.
+# - Exclusions: read-only snapshots and the book text. `force_exclude` makes them
+#   apply even when a file is named explicitly on the command line.
+
+[global]
+flavor = "standard"
+disable = ["MD013"]
+exclude = [
+    "**/original-*/**",
+    "**/work/history/**",
+    "**/work/source/**",
+    "**/.rumdl_cache/**",
+]
+force_exclude = true
+respect_gitignore = true

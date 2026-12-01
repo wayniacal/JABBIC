@@ -1,0 +1,4 @@
+.env.local
+.rumdl_cache/
+__pycache__/
+*.pyc
