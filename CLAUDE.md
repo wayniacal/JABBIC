@@ -49,14 +49,14 @@ fish: `fish_add_path ~/.local/share/mise/shims`. Any shell, one command:
 - Never hand-edit a built chapter (`10-draft/chNN.md`) or canon (`work/source/`). Edit the `.edits` script and rebuild; re-ingest the source.
 - Build output is the format. A tool change that alters any built byte is a spec change: a new format version or fingerprint method name, and an entry in `spec/CHANGELOG.md`. Otherwise every output stays byte for byte; `just test` and `just run` rebuild the Carol fixture to prove it.
 - The tools are Python stdlib only and must also run under Python 3.11.
-- `tools/attic/` is frozen: superseded tools, kept as they shipped, outside ruff and pyright.
+- `tools/attic/` is frozen: superseded tools, kept as they shipped, outside ruff.
 - Licenses: `tools/` Apache-2.0 (`LICENSE`); `spec/`, `process/` and `spec/vocab.toml` CC0 (`LICENSE-CC0`). Moving a file between them changes its license; say so.
 - No remote, no GitHub repo, nothing published until the human approves (spec/DESIGN.md Q4, Q5).
 
 ## Gotchas
 
 - Book workshops reach these tools through a symlink (`~/src/lit-remix/tools -> ../JABBIC/tools`). Any path that leaves `tools/` (to `spec/`, `examples/`) must start from `os.path.realpath(__file__)`, not `abspath`; `test_vocab_habits.py` checks one such path through a symlink.
-- pyright strict isn't in `just check` yet; the tools need a typing pass (or the Rust port) first; until then ruff is the oracle. On 2026-12-01: 3,075 errors, nearly all `reportUnknown*` and missing parameter types (`uv run pyright tools examples`).
+- pyright isn't used, by the human's decision (2026-12-01): legendary-taste's strict pyright assumes a pure-code repo, and this one is mostly prose and process around a reference prototype. ruff is the oracle.
 - Books call the tools with the system `python3` (3.11 on this machine), not mise's 3.12. ruff's `target-version` is `py311` so its fixes stay 3.11-safe: inside an f-string's braces, use the other quote character.
 - String literals spell `’`, `‘`, `–` and the no-break space as `\u2019`, `\u2018`, `\u2013` and `\u00a0` (ruff RUF001). In raw strings that escape is read by `re`, not by Python, so those raw strings work only as regular expressions.
 - `ingest.py` keeps a Gutenberg text's "THE END" and the publisher's series list inside the last chapter unless given `--end '^THE END$'`.

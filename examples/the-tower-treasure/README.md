@@ -4,6 +4,8 @@ Franklin W. Dixon, 1927: the first Hardy Boys book, ghostwritten by Leslie McFar
 
 ## Rights, before anything is published
 
+**Decided by the human, 2026-12-01: these examples will be published** ("i think we will publish the hardy boys examples regardless"). The points below stay on record; titles use the parody names, never "Hardy Boys".
+
 - The 1927 text is public domain in the US: its copyright expired on 2023-01-01.
 - Leslie McFarlane died in 1977. In countries with a term of life plus 70 years, the text stays in copyright until the end of 2047.
 - "Hardy Boys" is a live trademark. A title, cover or blurb that uses it, or a parody close to it, needs checking before release.

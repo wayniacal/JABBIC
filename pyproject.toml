@@ -7,14 +7,11 @@ requires-python = ">=3.12"
 dependencies = []
 
 [dependency-groups]
-dev = ["pyright", "ruff"]
+dev = [
+ "ruff",
+]
 
 # Not in `just check` yet: the tools need a typing pass first (CLAUDE.md, Gotchas).
-[tool.pyright]
-typeCheckingMode = "strict"
-exclude = ["tools/attic", ".venv"]
-reportMissingTypeStubs = "warning"
-
 [tool.ruff]
 line-length = 100
 # The tools also run under the system python3 (3.11 on this machine) from book
