@@ -1,0 +1,46 @@
+## Rejected operations: 26
+
+- 01 line 37, `swap`: curly quotes in the anchor, straight in the edition
+- 01 line 45, `keep-from`: em dash in the anchor, "--" in the edition
+- 01 line 102, `cut`: text differs: 'used to look;' vs 'used to look: wit'
+- 01 line 151, `keep-from`: curly quotes in the anchor, straight in the edition
+- 01 line 183, `cut`: curly quotes in the anchor, straight in the edition
+- 02 line 217, `swap`: capitals differ: 'hollow, melancholy One.' vs 'hollow, melancholy ONE.'
+- 02 line 236, `keep-to`: curly quotes in the anchor, straight in the edition
+- 02 line 250, `cut`: text differs: 'past? Why was' vs 'past! Why was he'
+- 02 line 293, `swap`: text differs: 'life forevermore; the' vs 'ife for evermore; the flo'
+- 02 line 336, `cut`: text differs: 'Scrooge. “No more!' vs 'Scrooge. "No more. I d'
+- 03 line 368, `swap`: text differs: 'icicles. Its dark-brown' vs 'icicles. Its dark brown cur'
+- 03 line 377, `swap`: text differs: 'I learned a' vs 'I learnt a less'
+- 03 line 382, `keep-from`: text differs: 'potbellied baskets of' vs 'pot-bellied baskets of c'
+- 03 line 396, `keep-to`: curly quotes in the anchor, straight in the edition
+- 03 line 439, `cut`: curly quotes in the anchor, straight in the edition
+- 03 line 487, `split`: curly quotes in the anchor, straight in the edition
+- 03 line 500, `cut`: curly quotes in the anchor, straight in the edition
+- 04 line 537, `swap`: curly quotes in the anchor, straight in the edition
+- 04 line 543, `keep-from`: curly quotes in the anchor, straight in the edition
+- 04 line 569, `cut`: capitals differ: 'Who’s the wiser?' vs "who's the wiser?"
+- 04 line 671, `split`: curly quotes in the anchor, straight in the edition
+- 05 line 708, `swap`: curly quotes in the anchor, straight in the edition
+- 05 line 711, `keep-from`: text differs: 'poulterer’s in the' vs "oulterer's, in the nex"
+- 05 line 720, `split`: text differs: 'directions where to' vs 'direction where to take'
+- 05 line 739, `cut`: text differs: 'hands with him,' vs 'hands with him. "I'
+- 05 line 751, `swap`: text differs: 'in round the' vs 'n, round the doo'
+
+## What the rejects change: reference against reference without them
+
+- ch01.md: 154 paragraphs; same 149, spelling or words 5
+- ch02.md: 136 paragraphs; same 131, spelling or words 5
+- ch03.md: 133 paragraphs; same 125, spelling or words 7, only in reference 1
+- ch04.md: 149 paragraphs; same 144, spelling or words 4, only in reference 1
+- ch05.md: 66 paragraphs; same 60, spelling or words 5, only in reference 1
+- total: same 609, spelling or words 26, only in reference 3
+
+## Edition differences: reference without the rejects against Gutenberg
+
+- ch01.md: 154 paragraphs; same 15, quotes and dashes only 72, capitals or punctuation 56, spelling or words 11
+- ch02.md: 136 paragraphs; same 15, quotes and dashes only 53, capitals or punctuation 57, spelling or words 11
+- ch03.md: 132 paragraphs; same 9, quotes and dashes only 40, capitals or punctuation 62, spelling or words 21
+- ch04.md: 148 paragraphs; same 24, quotes and dashes only 48, capitals or punctuation 61, spelling or words 15
+- ch05.md: 65 paragraphs; same 5, quotes and dashes only 20, capitals or punctuation 34, spelling or words 6
+- total: same 68, quotes and dashes only 233, capitals or punctuation 270, spelling or words 64

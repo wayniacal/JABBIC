@@ -1,0 +1,44 @@
+a-christmas-carol/fixture/gutenberg.map.txt: 671 source paragraphs: exact 297, sig 366, fuzzy 5, ambiguous 3
+3 of 671 source paragraphs ambiguous, most ambiguous first:
+  1 P168 (split in the other edition?)
+    no edits: known only by its fingerprint and hashed signature
+    1) 1 P168+P169 1.00 The apparition walked backward from him; and at every step it took, the window raised itself a little, so that when the spectre reached it, it was wide open. I…
+    2) 1 P169 0.67 It beckoned Scrooge to approach, which he did. When they were within two paces of each other, Marley's Ghost held up its hand, warning him to come no nearer. S…
+    3) 1 P168 0.33 The apparition walked backward from him; and at every step it took, the window raised itself a little, so that when the spectre reached it, it was wide open.
+  2 P51 (below the minimum 0.85)
+    anchors: "was he rejoiced", "past? Why was"
+    1) 2 P51 0.70 The jocund travellers came on; and as they came, Scrooge knew and named them every one. Why was he rejoiced beyond all bounds to see them! Why did his cold eye…
+  2 P93 (below the minimum 0.85)
+    anchors: "old Fezziwig looking", "life forevermore; the"
+    1) 2 P93 0.82 Clear away! There was nothing they wouldn't have cleared away, or couldn't have cleared away, with old Fezziwig looking on. It was done in a minute. Every mova…
+drift checks: two non-exact matches per chapter, at random:
+  1 P136 -> 1 P136 sig 1.00
+    no edits: known only by its fingerprint and hashed signature
+    "Jacob," he said, imploringly. "Old Jacob Marley, tell me more. Speak comfort to me, Jacob!"
+  1 P166 -> 1 P166 sig 1.00
+    no edits: known only by its fingerprint and hashed signature
+    "Expect the second on the next night at the same hour. The third upon the next night when the last stroke of Twelve has ceased to vibrate. Look to see me no mo…
+  2 P81 -> 2 P81 fuzzy 0.92
+    anchors: "and coaches battled"
+    Although they had but that moment left the school behind them, they were now in the busy thoroughfares of a city, where shadowy passengers passed and repassed;…
+  2 P129 -> 2 P129 sig 1.00
+    no edits: known only by its fingerprint and hashed signature
+    "I would gladly think otherwise if I could," she answered, "Heaven knows! When I have learned a Truth like this, I know how strong and irresistible it must be.…
+  3 P63 -> 3 P63 sig 0.67
+    no edits: known only by its fingerprint and hashed signature
+    Hallo! A great deal of steam! The pudding was out of the copper. A smell like a washing-day! That was the cloth. A smell like an eating-house and a pastrycook'…
+  3 P94 -> 3 P94 sig 1.00
+    no edits: known only by its fingerprint and hashed signature
+    Built upon a dismal reef of sunken rocks, some league or so from shore, on which the waters chafed and dashed, the wild year through, there stood a solitary li…
+  4 P10 -> 4 P10 sig 1.00
+    anchors: "he, though he"
+    But Scrooge was all the worse for this. It thrilled him with a vague uncertain horror, to know that behind the dusky shroud, there were ghostly eyes intently f…
+  4 P77 -> 4 P77 sig 1.00
+    no edits: known only by its fingerprint and hashed signature
+    "Ha, ha!" laughed the same woman, when old Joe, producing a flannel bag with money in it, told out their several gains upon the ground. "This is the end of it,…
+  5 P41 -> 5 P41 sig 1.00
+    no edits: known only by its fingerprint and hashed signature
+    "Yes," said Scrooge. "That is my name, and I fear it may not be pleasant to you. Allow me to ask your pardon. And will you have the goodness"--here Scrooge whi…
+  5 P62 -> 5 P62 sig 1.00
+    anchors: "with his door"
+    And he did it; yes, he did! The clock struck nine. No Bob. A quarter past. No Bob. He was full eighteen minutes and a half behind his time. Scrooge sat with hi…

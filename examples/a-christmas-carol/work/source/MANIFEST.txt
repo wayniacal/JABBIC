@@ -1,0 +1,12 @@
+epub 27bfc6ec493e7a0429149643be6489dbba1b01984f9fed0f397c433440489ac4 charles-dickens_a-christmas-carol.epub
+ch01.txt	Stave I: Marley’s Ghost	173	de2ea6efa3338cca5921c4217e03b209d940801001ee1162a6e1f0dc556cbfeb
+ch02.txt	Stave II: The First of the Three Spirits	152	dd1d47fa0c58b2b47ede192458b53eb013a9042172586637770909356825640f
+ch03.txt	Stave III: The Second of the Three Spirits	149	7211ff6d743a61c4ba1b50c2e211f9d5751b1eb0597f61799aa4df51995dbac2
+ch04.txt	Stave IV: The Last of the Spirits	167	1e3615b9feeb79b95a17f6e48e9a0c9d270af05c81d4bbf28bc09539c9f5d932
+ch05.txt	Stave V: The End of It	72	9cda698c6f3c708c0b3d3846845a27f443be7262ae3ba33c85b5e7afeb8d5e81
+skip	epub/text/titlepage.xhtml	no text	0
+skip	epub/text/imprint.xhtml	epub:type frontmatter imprint	5
+skip	epub/text/preface.xhtml	epub:type frontmatter preface	5
+skip	epub/text/halftitlepage.xhtml	epub:type frontmatter halftitlepage	1
+skip	epub/text/colophon.xhtml	epub:type backmatter colophon	6
+skip	epub/text/uncopyright.xhtml	epub:type backmatter copyright-page	5

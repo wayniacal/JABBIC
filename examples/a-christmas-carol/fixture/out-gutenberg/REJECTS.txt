@@ -1,0 +1,28 @@
+# operations not applied to a-christmas-carol/editions/gutenberg/canon through a-christmas-carol/fixture/gutenberg.map.txt: 26
+# chapter	line	operation	reason
+01	37	swap "nephew gaily. “What" .. "right have you to be" => "[fixture range swap 1.18]"	anchor 'nephew gaily. “What' found 0 times
+01	45	keep-from "come round—apart from"	anchor 'come round—apart from' found 0 times
+01	102	cut "used to look;"	anchor 'used to look;' found 0 times
+01	151	keep-from "“I made it"	anchor '“I made it' found 0 times
+01	183	cut "the Ghost, “you" .. "shun the path"	anchor 'the Ghost, “you' found 0 times
+02	217	swap "which it now" .. "hollow, melancholy One." => "[fixture range swap 2.19]"	anchor 'hollow, melancholy One.' found 0 times
+02	236	keep-to "a woman’s hand,"	anchor 'a woman’s hand,' found 0 times
+02	250	cut "was he rejoiced" .. "past? Why was"	anchor 'past? Why was' found 0 times
+02	293	swap "old Fezziwig looking" .. "life forevermore; the" => "[fixture range swap 2.93]"	anchor 'life forevermore; the' found 0 times
+02	336	cut "Scrooge. “No more!" .. "I don’t wish"	anchor 'Scrooge. “No more!' found 0 times
+03	368	swap "icicles. Its dark-brown" => "[fixture swap 3.10]"	anchor 'icicles. Its dark-brown' found 0 times
+03	377	swap "you will. I" .. "I learned a" => "[fixture range swap 3.18]"	anchor 'I learned a' found 0 times
+03	382	keep-from "potbellied baskets of"	anchor 'potbellied baskets of' found 0 times
+03	396	keep-to "“And it comes"	anchor '“And it comes' found 0 times
+03	439	cut "him here. I’d"	anchor 'him here. I’d' found 0 times
+03	487	split "been “Yes;” inasmuch"	anchor 'been “Yes;” inasmuch' found 0 times
+03	500	cut "what I ask,”" .. "robe, “but I"	anchor 'what I ask,”' found 0 times
+04	537	swap "with him?” asked" .. "a vast quantity" => "[fixture range swap 4.20]"	anchor 'with him?” asked' found 0 times
+04	543	keep-from "lunch is provided,”"	anchor 'lunch is provided,”' found 0 times
+04	569	cut "as if you" .. "Who’s the wiser?"	anchor 'Who’s the wiser?' found 0 times
+04	671	split "“But if the"	anchor '“But if the' found 0 times
+05	708	swap "“I haven’t missed" .. "in one night." => "[fixture range swap 5.18]"	anchor '“I haven’t missed' found 0 times
+05	711	keep-from "poulterer’s in the"	anchor 'poulterer’s in the' found 0 times
+05	720	split "directions where to"	anchor 'directions where to' found 0 times
+05	739	cut "hands with him,"	anchor 'hands with him,' found 0 times
+05	751	swap "in round the" .. "was spread out" => "[fixture range swap 5.55]"	anchor 'in round the' found 0 times
