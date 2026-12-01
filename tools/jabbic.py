@@ -140,7 +140,7 @@ def tag_comment(line):
     m = re.match(r"(\s*#\s*)(SPEC|CUT|FIX|SEAM|STYLE|epub|EPUB)\b[:,]?\s*(.*)", rest)
     if m:
         crs = sorted(set(re.findall(r"\bCR-\d+\b", m.group(3))), key=lambda c: int(c[3:]))
-        return body + m.group(1) + "[%s] " % " ".join([m.group(2).upper()] + crs) + m.group(3)
+        return body + m.group(1) + "[{}] ".format(" ".join([m.group(2).upper()] + crs)) + m.group(3)
     return line
 
 
@@ -154,17 +154,17 @@ def export(book, out):
     lines = [
         "jabbic 0.5",
         "fp " + FP,
-        'title "%s"' % q(meta.get("title", os.path.basename(book.rstrip("/")) + " (cover)")),
+        'title "{}"'.format(q(meta.get("title", os.path.basename(book.rstrip("/")) + " (cover)"))),
     ]
     if meta.get("author"):
-        lines.append('author "%s"' % q(meta["author"]))
+        lines.append('author "{}"'.format(q(meta["author"])))
     manifest = os.path.join(book, "work", "source", "MANIFEST.txt")
     epub = glob.glob(os.path.join(book, "*.epub"))
     if os.path.exists(manifest):  # canon from tools/ingest.py names the epub it came from
         with open(manifest, encoding="utf-8") as f:
-            lines.append("ref epub %s" % f.readline().split()[1])
+            lines.append(f"ref epub {f.readline().split()[1]}")
     elif epub:
-        lines.append("ref epub %s" % sha(epub[0]))
+        lines.append(f"ref epub {sha(epub[0])}")
     body = []
     srcs = set()
     for ed in sorted(glob.glob(os.path.join(book, "10-draft", "ch[0-9][0-9].edits"))):
@@ -205,7 +205,7 @@ def export(book, out):
     # Output checksums: build what was just written, hash each chapter, add 'out' lines.
     with tempfile.TemporaryDirectory() as d:
         chs, _, _ = build(book, out, d, quiet=True)
-        outs = ["out %s %s" % (c, sha(os.path.join(d, "ch%s.md" % c))) for c in chs]
+        outs = ["out {} {}".format(c, sha(os.path.join(d, f"ch{c}.md"))) for c in chs]
     k = max(i for i, l in enumerate(lines) if l.startswith("ref ")) + 1
     lines[k:k] = outs
     with open(out, "w", encoding="utf-8") as f:
@@ -221,7 +221,7 @@ def read_map(path):
     with open(path, encoding="utf-8") as f:
         lines = f.read().split("\n")
     if not lines or lines[0] != "jabbic-map 1":
-        sys.exit('%s: not a map (first line "jabbic-map 1")' % path)
+        sys.exit(f'{path}: not a map (first line "jabbic-map 1")')
     for i, raw in enumerate(lines[1:], 2):
         s = raw.split("#", 1)[0].split()
         if not s or s[0] == "cover":
@@ -247,10 +247,10 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
     text = open(jab, encoding="utf-8").read().split("\n")
     version = text[0].split()[1] if text and text[0].startswith("jabbic ") else None
     if version not in VERSIONS:
-        sys.exit("not a jabbic file of version %s" % ", ".join(VERSIONS))
+        sys.exit("not a jabbic file of version {}".format(", ".join(VERSIONS)))
     method = next((l.split()[1] for l in text if l.startswith("fp ")), None)
     if version != "0.1" and method != FP:
-        sys.exit("unknown fingerprint method %r (this tool knows %s)" % (method, FP))
+        sys.exit(f"unknown fingerprint method {method!r} (this tool knows {FP})")
     src_dir = source or os.path.join(book, "work", "source")
     outsums = dict(re.findall(r"^out (\S+) ([0-9a-f]{64})$", "\n".join(text), re.M))
     targets = None
@@ -263,7 +263,7 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
         ]
         if bad:
             sys.exit(
-                "%s was made from a different copy of %s: %s" % (mapfile, src_dir, ", ".join(bad))
+                "{} was made from a different copy of {}: {}".format(mapfile, src_dir, ", ".join(bad))
             )
         unsure = sorted(k for k, (_, q) in flags.items() if q)
         if unsure and not accept:
@@ -284,8 +284,7 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
         ]
         if bad and not quiet:
             print(
-                "WARN source chapters differ from the reference edition: %s (fingerprints decide)"
-                % ", ".join(map(str, bad))
+                "WARN source chapters differ from the reference edition: {} (fingerprints decide)".format(", ".join(map(str, bad)))
             )
     paras = {}
 
@@ -310,7 +309,7 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
             continue
         s = ae.strip_comment(raw.strip())
         word = s.split()[0] if s else ""
-        raw = re.sub(r"#\s*\[(%s)(?: CR-\d+)*\]\s*" % "|".join(TAGS), "# ", raw)
+        raw = re.sub(r"#\s*\[({})(?: CR-\d+)*\]\s*".format("|".join(TAGS)), "# ", raw)
         if word == "src":
             cur_src = int(s.split()[1])
             if targets is not None:
@@ -389,8 +388,8 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
             ae.LOOSE = False
         except SystemExit as e:
             shutil.rmtree(canon)
-            sys.exit("chapter %s: %s" % (ch, e))
-        with open(os.path.join(outdir, "ch%s.md" % ch), "w", encoding="utf-8") as f:
+            sys.exit(f"chapter {ch}: {e}")
+        with open(os.path.join(outdir, f"ch{ch}.md"), "w", encoding="utf-8") as f:
             f.write(ae.render(title, draft))
     shutil.rmtree(canon)
     if targets is not None:
@@ -404,7 +403,7 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
     if version == "0.1" or not outsums:
         return sorted(chapters), None, rejects
     wrong = [
-        c for c in sorted(chapters) if outsums.get(c) != sha(os.path.join(outdir, "ch%s.md" % c))
+        c for c in sorted(chapters) if outsums.get(c) != sha(os.path.join(outdir, f"ch{c}.md"))
     ]
     return sorted(chapters), wrong, rejects
 
@@ -500,7 +499,7 @@ def main():
             return None
         i = a.index(name)
         if i + 1 >= len(a):
-            sys.exit("%s needs a value" % name)
+            sys.exit(f"{name} needs a value")
         v = a[i + 1]
         del a[i : i + 2]
         return v
@@ -523,8 +522,7 @@ def main():
             )
             if wrong:
                 print(
-                    "chapters that differ from the cover's checksums (expected for another edition): %s"
-                    % ", ".join(wrong)
+                    "chapters that differ from the cover's checksums (expected for another edition): {}".format(", ".join(wrong))
                 )
             elif wrong is not None:
                 print("all chapters match the cover's checksums")
@@ -555,8 +553,8 @@ def main():
                 wrong = [
                     c
                     for c in chs
-                    if open(os.path.join(d, "ch%s.md" % c), "rb").read()
-                    != open(os.path.join(book, "10-draft", "ch%s.md" % c), "rb").read()
+                    if open(os.path.join(d, f"ch{c}.md"), "rb").read()
+                    != open(os.path.join(book, "10-draft", f"ch{c}.md"), "rb").read()
                 ]
                 against = "10-draft"
             else:
@@ -568,7 +566,7 @@ def main():
                 a[2],
                 "all match " + against
                 if not wrong
-                else "DIFFER from %s: %s" % (against, ", ".join(wrong)),
+                else "DIFFER from {}: {}".format(against, ", ".join(wrong)),
             )
         )
         sys.exit(1 if wrong else 0)

@@ -97,7 +97,7 @@ for md in chapters:
             frm,
         ]
         if os.path.exists(ids):
-            tmp = "/tmp/stats-ids-%s.json" % n
+            tmp = f"/tmp/stats-ids-{n}.json"
             with open(ids, encoding="utf-8") as f, open(tmp, "w", encoding="utf-8") as g:
                 g.write(f.read())
             cmd += ["--ids", tmp]
@@ -233,8 +233,7 @@ if os.path.exists(logf):
         % (sum(stat.values()), ", ".join("%s %d" % kv for kv in sorted(stat.items())))
     )
     p(
-        "- By verb: %s."
-        % ", ".join("%s %d" % kv for kv in sorted(verbs.items(), key=lambda x: -x[1]))
+        "- By verb: {}.".format(", ".join("%s %d" % kv for kv in sorted(verbs.items(), key=lambda x: -x[1])))
     )
     delegated = len(re.findall(r"^\s*- By: LLM \(delegated\)", log, flags=re.M))
     p("- Decided by the LLM under the human's delegation: %d." % delegated)

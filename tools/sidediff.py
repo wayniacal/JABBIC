@@ -161,7 +161,7 @@ def parse_from(spec):
     for part in spec.split(","):
         m = re.fullmatch(r"(\d+)(?::(\d*)-(\d*))?", part.strip())
         if not m:
-            sys.exit("bad --from part: %r" % part)
+            sys.exit(f"bad --from part: {part!r}")
         out.append(
             (
                 int(m.group(1)),
@@ -252,7 +252,7 @@ for n, para in enumerate(paras, 1):
         o for o in ops if not (set(spann[o[1] : o[2]]) | set(dn[o[3] : o[4]])) <= {'"', "'", "¶"}
     ]
     p0, p1 = spages[a0], spages[a1 - 1]
-    pg = at(p0) if p0 == p1 else " p.%s–%s" % (p0, p1)
+    pg = at(p0) if p0 == p1 else f" p.{p0}–{p1}"
     report.append(("para", n, nw, share, swhere[a0], pg, a0, span, dt, ops))
 
 final = []
@@ -296,8 +296,7 @@ for entry in report:
         new = detok(dt[j1:j2])
         page = spages[a0 + min(i1, len(span) - 1)]
         eid = new_id(
-            "%s|%s|%s"
-            % (
+            "{}|{}|{}".format(
                 tag,
                 " ".join(norm_tok(t) for t in span[i1:i2]),
                 " ".join(norm_tok(t) for t in dt[j1:j2]),
@@ -341,11 +340,10 @@ if left:
     report.insert(k, "\n## Book paragraphs left out\n")
 
 print(
-    "# Side by side: %s against source ch%s\n"
-    % (
+    "# Side by side: {} against source ch{}\n".format(
         os.path.basename(args.draft),
         ", ch".join(
-            "%02d" % c + (":%s-%s" % (lo or "", hi or "") if (lo or hi) else "")
+            "%02d" % c + (":{}-{}".format(lo or "", hi or "") if (lo or hi) else "")
             for c, lo, hi in chapters
         ),
     )

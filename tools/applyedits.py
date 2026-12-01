@@ -72,7 +72,7 @@ def source_paras(path):
                 if re.search(r"[a-z]-$", cur):
                     w0 = re.search(r"(\w+)-$", cur).group(1)
                     w1 = re.match(r"\w*", text).group(0)
-                    MENDS.append("%s- %s → %s%s" % (w0, w1, w0, w1))
+                    MENDS.append(f"{w0}- {w1} → {w0}{w1}")
                     cur = cur[:-1] + text  # "ap-" + "propriate"
                 elif cur.endswith("—"):
                     cur = cur + text
@@ -269,7 +269,7 @@ def apply(lines, src_dir, before=None, skip=None):
                 die(n, "expected paragraph numbers")
             for x in nums:
                 if not 1 <= int(x) <= len(paras):
-                    die(n, "no source paragraph P%s" % x)
+                    die(n, f"no source paragraph P{x}")
             text = " ".join(paras[int(x) - 1] for x in nums)
             if word == "+":
                 if cur is None:
@@ -283,12 +283,12 @@ def apply(lines, src_dir, before=None, skip=None):
             cur = strings(line, n)[0]
         elif word in ("add", "pre"):
             if cur is None:
-                die(n, '"%s" with no current paragraph' % word)
+                die(n, f'"{word}" with no current paragraph')
             t = strings(line, n)[0]
             cur = (cur + " " + t) if word == "add" else (t + " " + cur)
         elif word in EDITS:
             if cur is None:
-                die(n, '"%s" with no current paragraph' % word)
+                die(n, f'"{word}" with no current paragraph')
             if before:
                 before(n, cur)
             try:
@@ -302,13 +302,13 @@ def apply(lines, src_dir, before=None, skip=None):
                 flush()
                 cur = rest
         else:
-            die(n, "unknown operation %r" % word)
+            die(n, f"unknown operation {word!r}")
     flush()
     return title, draft
 
 
 def render(title, draft):
-    return ("# %s\n\n" % title if title else "") + "\n\n".join(draft) + "\n"
+    return (f"# {title}\n\n" if title else "") + "\n\n".join(draft) + "\n"
 
 
 def main():
@@ -327,7 +327,7 @@ def main():
         f.write(render(title, draft))
     print("%s: %d paragraphs, %d words" % (out, len(draft), sum(len(p.split()) for p in draft)))
     for m in MENDS:
-        print("mended %s" % m)
+        print(f"mended {m}")
     for w in lint(draft):
         print(w)
 

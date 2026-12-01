@@ -205,7 +205,7 @@ def numbers(cp):
                 prev = tk[i - 1][0]
                 v = 1 if prev.lower() == "a" else word_value(prev)
                 if v:
-                    words[v * m]["%s %s" % (prev, t)] += 1
+                    words[v * m][f"{prev} {t}"] += 1
                 continue
             v = word_value(t)
             if v is not None and not (

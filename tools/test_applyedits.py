@@ -48,9 +48,9 @@ def case(name, source, script, want=None, error=None):
             ok = got == want
         if not ok:
             fails += 1
-            print("FAIL %s\n  want: %r\n  got:  %r" % (name, want if error is None else error, got))
+            print(f"FAIL {name}\n  want: {want if error is None else error!r}\n  got:  {got!r}")
         else:
-            print("ok   %s" % name)
+            print(f"ok   {name}")
 
 
 # --- source rebuilding ------------------------------------------------------
@@ -225,7 +225,7 @@ def report(name, source, script, want_in, want_out=()):
         open(sp, "w", encoding="utf-8").write("src 1\n" + script)
         r = run([d, sp, os.path.join(d, "o.md")])
         ok = all(w in r.stdout for w in want_in) and not any(w in r.stdout for w in want_out)
-        print(("ok   " if ok else "FAIL ") + name + ("" if ok else "\n  stdout: %r" % r.stdout))
+        print(("ok   " if ok else "FAIL ") + name + ("" if ok else f"\n  stdout: {r.stdout!r}"))
         fails += 0 if ok else 1
 
 
@@ -308,7 +308,7 @@ for path in sorted(glob.glob(os.path.join(FIXTURE, "work", "source", "ch*.txt"))
         bad.append(os.path.basename(path))
 if bad:
     fails += 1
-    print("FAIL paragraph numbering differs between applyedits and sidediff: %s" % ", ".join(bad))
+    print("FAIL paragraph numbering differs between applyedits and sidediff: {}".format(", ".join(bad)))
 else:
     print(
         "ok   paragraph numbering agrees (applyedits --list = sidediff --from N:a-b), all chapters"
@@ -327,15 +327,15 @@ for ed in eds:
         r = run([src, ed, out])
         name = "golden " + os.path.basename(ed)
         if not os.path.exists(md):
-            print("skip %s: no %s yet (a draft in progress)" % (name, os.path.basename(md)))
+            print(f"skip {name}: no {os.path.basename(md)} yet (a draft in progress)")
         elif r.returncode != 0:
             fails += 1
-            print("FAIL %s: %s" % (name, r.stderr.strip()))
+            print(f"FAIL {name}: {r.stderr.strip()}")
         elif open(out, "rb").read() != open(md, "rb").read():
             fails += 1
-            print("FAIL %s: rebuild differs from %s" % (name, os.path.basename(md)))
+            print(f"FAIL {name}: rebuild differs from {os.path.basename(md)}")
         else:
-            print("ok   %s" % name)
+            print(f"ok   {name}")
 
 # --- .jabbic round trip: export all scripts, rebuild, compare --------------------
 with tempfile.TemporaryDirectory() as d:
@@ -353,9 +353,9 @@ with tempfile.TemporaryDirectory() as d:
     )
     if r1.returncode or r2.returncode:
         fails += 1
-        print("FAIL jabbic round trip: %s" % (r1.stderr + r2.stdout + r2.stderr).strip()[-300:])
+        print(f"FAIL jabbic round trip: {(r1.stderr + r2.stdout + r2.stderr).strip()[-300:]}")
     else:
-        print("ok   jabbic round trip (%s)" % r2.stdout.strip())
+        print(f"ok   jabbic round trip ({r2.stdout.strip()})")
 
 print("\n%s" % ("ALL PASS" if not fails else "%d FAILED" % fails))
 sys.exit(1 if fails else 0)

@@ -62,11 +62,11 @@ def lint_log(text, strict=False):
             errs.append("%s: duplicate ID (first at line %d)" % (where, seen[n]))
         seen[n] = line
         if status not in STATUS:
-            errs.append("%s: unknown status %s" % (where, status))
+            errs.append(f"{where}: unknown status {status}")
         if not re.search(r"^  - Change\b[^:\n]*:", b, re.M):
-            errs.append('%s: no "Change:"' % where)
+            errs.append(f'{where}: no "Change:"')
         if not re.search(r"^  - (Why / source|Why|Source|Decided)\b[^:\n]*:", b, re.M):
-            errs.append('%s: no "Why / source:"' % where)
+            errs.append(f'{where}: no "Why / source:"')
         if status not in ("PROPOSED", "OPEN") and not re.search(r"^  - You\b", b, re.M):
             noyou.append(n)
         if not re.search(r"\d{4}-\d{2}-\d{2}", b):
@@ -81,12 +81,12 @@ def lint_log(text, strict=False):
                         '%s: supersedes CR-%d, which lacks "Superseded by: CR-%d"' % (where, t, n)
                     )
         if status == "SUPERSEDED" and not re.search(r"^  - Superseded by: CR-\d+", b, re.M):
-            errs.append('%s: SUPERSEDED with no "Superseded by:"' % where)
+            errs.append(f'{where}: SUPERSEDED with no "Superseded by:"')
         if re.search(r"\b(supersed|amends)\w*\b", b, re.I) and not re.search(
             r"^  - (Supersedes|Superseded by):", b, re.M
         ):
             warns.append(
-                '%s: mentions superseding or amending in prose; add a "Supersedes:" field' % where
+                f'{where}: mentions superseding or amending in prose; add a "Supersedes:" field'
             )
     if noyou:
         warns.append(
@@ -105,7 +105,7 @@ def lint_log(text, strict=False):
     ids = sorted(seen)
     gaps = [i for i in range(1, ids[-1] + 1) if i not in seen] if ids else []
     if gaps:
-        warns.append("ID gaps: %s" % ", ".join("CR-%d" % g for g in gaps))
+        warns.append("ID gaps: {}".format(", ".join("CR-%d" % g for g in gaps)))
     return len(es), errs, warns
 
 

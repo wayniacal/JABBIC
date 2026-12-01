@@ -87,7 +87,7 @@ src = {
     for f in sorted(glob.glob(B + "/work/source/ch*.txt"))
 }
 if not src:
-    sys.exit("%s: no work/source/ch*.txt" % B)
+    sys.exit(f"{B}: no work/source/ch*.txt")
 MARK = re.compile(r"\{p\.(\d+)[^}]*\}")
 if not COVER:
     COVER = next(
@@ -198,7 +198,7 @@ for kind, name in (("PR", "prose problems"), ("ST", "strengths")):
         continue
     it = [x for x in items if x["kind"] == kind and x["fate"]]
     c = collections.Counter(x["fate"] for x in it)
-    p("## %s: flagged %s" % (kind, name) if kind == "PR" else "## ST: flagged strengths")
+    p(f"## {kind}: flagged {name}" if kind == "PR" else "## ST: flagged strengths")
     p("")
     p(
         "- %d flagged; %d have a quote that can be checked. Kept word for word: %d (%s). Partly kept: %d. Gone: %d (%s)."
@@ -280,7 +280,7 @@ for label, rx in KINDS if tone else ():
     )
     if label != "sexualizing the teenage characters":
         for x in xs:
-            p('  - %s %s: "%s"' % (x["id"], x["fate"] or "?", norm(x["quote"] or "")[:90]))
+            p('  - {} {}: "{}"'.format(x["id"], x["fate"] or "?", norm(x["quote"] or "")[:90]))
 if tone:
     p("")
 
@@ -457,23 +457,19 @@ for k in ("kept", "mixed", "new"):
 p("## Habits: kept text against new text (per 10,000 words)")
 p("")
 p(
-    "From tools/habits.py. A cover paragraph is kept when 90%% or more of its words sit inside a 5-word run found in the book, new at 10%% or less, mixed between: %s. Two writers with opposite habits show up as opposite rates. Habits marked (narration) count outside quoted speech, per 10,000 words of narration."
-    % (
-        ", ".join(
+    "From tools/habits.py. A cover paragraph is kept when 90% or more of its words sit inside a 5-word run found in the book, new at 10% or less, mixed between: {}. Two writers with opposite habits show up as opposite rates. Habits marked (narration) count outside quoted speech, per 10,000 words of narration.".format(", ".join(
             "%s %d words" % (k, sum(x["words"] for x in hc if x["cls"] == k))
             for k in ("kept", "mixed", "new")
-        )
-    )
+        ))
 )
 p("")
 for k, row in habits.ledger(VOC, hg).items():
     h = VOC["habit"][k]
     p(
-        "- %s%s: %s"
-        % (
+        "- {}{}: {}".format(
             h["label"],
             " (narration)" if h.get("scope") == "narration" else "",
-            ", ".join("%s %.1f" % (g, a / b * 1e4 if b else 0) for g, (a, b) in row.items()),
+            ", ".join(f"{g} {a / b * 1e4 if b else 0:.1f}" for g, (a, b) in row.items()),
         )
     )
 p("")
@@ -500,13 +496,12 @@ p(
     "- Paragraphs: %d → %d. Of 200 words or more: %d → %d. Of 300 or more: %d → %d. Longest: %d → %d words."
     % (a[0], c[0], a[1], c[1], a[2], c[2], a[3], c[3])
 )
-p("- Average sentence: %.1f → %.1f words." % (sent_len(book), sent_len(cover)))
+p(f"- Average sentence: {sent_len(book):.1f} → {sent_len(cover):.1f} words.")
 if FIRST:
     f = norm(FIRST)
     i, j = book.find(f), cover.find(f)
     p(
-        '- Words before "%s" (the first thing that happens): %s → %s.'
-        % (
+        '- Words before "{}" (the first thing that happens): {} → {}.'.format(
             f,
             len(W(book[:i])) if i >= 0 else "not found",
             len(W(cover[:j])) if j >= 0 else "not found",

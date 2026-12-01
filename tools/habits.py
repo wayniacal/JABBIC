@@ -51,7 +51,7 @@ def sentences(s):
 def source_paras(book):
     fs = sorted(glob.glob(os.path.join(book, "work", "source", "ch*.txt")))
     if not fs:
-        sys.exit("%s: no work/source/ch*.txt" % book)
+        sys.exit(f"{book}: no work/source/ch*.txt")
     return [p for f in fs for p in applyedits.source_paras(f)]
 
 
@@ -62,7 +62,7 @@ def draft_text(book):
         if re.fullmatch(r"ch\d+\.md", os.path.basename(f))
     )
     if not fs:
-        sys.exit("%s: no 10-draft/chNN.md" % book)
+        sys.exit(f"{book}: no 10-draft/chNN.md")
     out = []
     for f in fs:
         with open(f, encoding="utf-8") as fh:
@@ -91,13 +91,13 @@ class Source:
     def __init__(self, paras):
         self.w = [x for p in paras for x in words(p)]
         self.shing = {tuple(self.w[i : i + SH]) for i in range(len(self.w) - SH + 1)}
-        self.joined = " %s " % " ".join(self.w)
+        self.joined = " {} ".format(" ".join(self.w))
 
     def share(self, p):
         """(words, words inside a 5-word run found in the source)."""
         w = words(p)
         if len(w) < SH:  # too short for a shingle: kept if it occurs whole
-            return len(w), len(w) if w and " %s " % " ".join(w) in self.joined else 0
+            return len(w), len(w) if w and " {} ".format(" ".join(w)) in self.joined else 0
         hit = [False] * len(w)
         for i in range(len(w) - SH + 1):
             if tuple(w[i : i + SH]) in self.shing:
@@ -220,8 +220,7 @@ def report(book, cover=None, top=30):
     for k, row in ledger(voc, groups).items():
         h = voc["habit"][k]
         out.append(
-            "| %s%s | %s | %s |"
-            % (
+            "| {}{} | {} | {} |".format(
                 k,
                 " (narration)" if h.get("scope") == "narration" else "",
                 h["origin"],
@@ -237,7 +236,7 @@ def report(book, cover=None, top=30):
         "",
     ]
     for i, (s, x, z) in enumerate(seams(voc, cls, top), 1):
-        drv = ", ".join("%s %+.1f" % (k, v) for k, v in z if abs(v) >= 1) or "none above 1"
+        drv = ", ".join(f"{k} {v:+.1f}" for k, v in z if abs(v) >= 1) or "none above 1"
         out.append(
             '%d. Ch%d %s %.1f: "%s…" (%s)'
             % (i, x["ch"], x["cls"], s, " ".join(x["text"].split()[:15]), drv)

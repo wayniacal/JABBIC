@@ -42,37 +42,37 @@ def load(book=None):
         ext = _read(bpath)
         for t in ext:
             if t not in TABLES:
-                errs.append("%s: unknown table [%s]" % (bpath, t))
+                errs.append(f"{bpath}: unknown table [{t}]")
         for t in TABLES:
             for k, v in ext.get(t, {}).items():
                 if k in voc[t]:
-                    errs.append("%s: [%s.%s] redefines a core term" % (bpath, t, k))
+                    errs.append(f"{bpath}: [{t}.{k}] redefines a core term")
                     continue
                 voc[t][k] = dict(v, origin=name)
     for t in TABLES:
         for k, v in voc[t].items():
             if not v.get("label"):
-                errs.append("[%s.%s] has no label" % (t, k))
+                errs.append(f"[{t}.{k}] has no label")
     for k, v in voc["type"].items():
         subs = v.get("subtypes", [])
         for a in v.get("aliases", []):
             an, _, sub = a.partition(":")
             if sub and sub not in subs:
-                errs.append("[type.%s] alias %r: no subtype %r" % (k, a, sub))
+                errs.append(f"[type.{k}] alias {a!r}: no subtype {sub!r}")
             if an in voc["type"] or an in voc["alias"]:
-                errs.append("[type.%s] alias %r collides with another type or alias" % (k, an))
+                errs.append(f"[type.{k}] alias {an!r} collides with another type or alias")
                 continue
             voc["alias"][an] = (k, sub)
     for k, v in voc["habit"].items():
         try:
             v["re"] = re.compile(v.get("pattern", ""))
         except re.error as e:
-            errs.append("[habit.%s] pattern does not compile: %s" % (k, e))
+            errs.append(f"[habit.{k}] pattern does not compile: {e}")
             v["re"] = None
         if not v.get("pattern"):
-            errs.append("[habit.%s] has no pattern" % k)
+            errs.append(f"[habit.{k}] has no pattern")
         if v.get("scope", "all") not in ("all", "narration"):
-            errs.append('[habit.%s] scope must be "all" or "narration"' % k)
+            errs.append(f'[habit.{k}] scope must be "all" or "narration"')
     return voc, errs
 
 
@@ -120,7 +120,7 @@ def scan(voc, book):
                 continue
             if g not in voc["prefix"]:
                 prefixes[m.group(1)] += 1
-                ex.setdefault(m.group(1), "%s: %s" % (os.path.relpath(f, book), m.group(0)))
+                ex.setdefault(m.group(1), f"{os.path.relpath(f, book)}: {m.group(0)}")
     return types, prefixes, ex
 
 
@@ -130,8 +130,7 @@ def check(book):
         print("ERROR", e)
     n = {t: collections.Counter(v["origin"] for v in voc[t].values()) for t in TABLES}
     print(
-        "vocab %s: %s"
-        % (
+        "vocab {}: {}".format(
             voc["version"],
             ", ".join(
                 "%d %s (%d book)" % (sum(n[t].values()), t, sum(n[t].values()) - n[t]["core"])
@@ -146,7 +145,7 @@ def check(book):
         if not v.get("definition")
     ]
     if nodef:
-        print("WARN no definition: %s" % ", ".join(nodef))
+        print("WARN no definition: {}".format(", ".join(nodef)))
     types, prefixes, ex = scan(voc, book)
     for t, c in types.most_common():
         print("WARN undeclared PR type %r: %d uses" % (t, c))
@@ -162,18 +161,18 @@ def check(book):
 # --- SKOS ------------------------------------------------------------------------
 def lit(s, lang="en"):
     s = s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
-    return '"%s"@%s' % (s, lang) if lang else '"%s"' % s
+    return f'"{s}"@{lang}' if lang else f'"{s}"'
 
 
 def iri(*parts):
-    return "<%s>" % "/".join(
-        re.sub(r"[^A-Za-z0-9._~:-]", lambda m: "%%%02X" % ord(m.group()), p) for p in parts
-    )
+    return "<{}>".format("/".join(
+        re.sub(r"[^A-Za-z0-9._~:-]", lambda m: f"%{ord(m.group()):02X}", p) for p in parts
+    ))
 
 
 def skos(voc):
     out = [
-        "@base <%s> ." % BASE,
+        f"@base <{BASE}> .",
         "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .",
         "@prefix owl: <http://www.w3.org/2002/07/owl#> .",
         "",
@@ -187,51 +186,49 @@ def skos(voc):
     }
     for t in TABLES:
         out.append(
-            "%s a skos:ConceptScheme ;\n  skos:prefLabel %s ;\n  owl:versionInfo %s .\n"
-            % (iri(t), lit(names[t]), lit(voc["version"], None))
+            "{} a skos:ConceptScheme ;\n  skos:prefLabel {} ;\n  owl:versionInfo {} .\n".format(iri(t), lit(names[t]), lit(voc["version"], None))
         )
     for t in TABLES:
         for k, v in voc[t].items():
             c = [
-                "%s a skos:Concept" % iri(t, k),
-                "skos:inScheme %s" % iri(t),
-                "skos:topConceptOf %s" % iri(t),
-                "skos:notation %s" % lit(k, None),
-                "skos:prefLabel %s" % lit(v["label"]),
+                f"{iri(t, k)} a skos:Concept",
+                f"skos:inScheme {iri(t)}",
+                f"skos:topConceptOf {iri(t)}",
+                f"skos:notation {lit(k, None)}",
+                "skos:prefLabel {}".format(lit(v["label"])),
             ]
             if v.get("definition"):
-                c.append("skos:definition %s" % lit(v["definition"]))
+                c.append("skos:definition {}".format(lit(v["definition"])))
             for a in v.get("aliases", []):
                 if ":" not in a:
-                    c.append("skos:altLabel %s" % lit(a))
+                    c.append(f"skos:altLabel {lit(a)}")
             if v.get("pattern"):
                 c.append(
-                    "skos:note %s"
-                    % lit(
+                    "skos:note {}".format(lit(
                         "pattern: "
                         + v["pattern"]
                         + ("; scope: " + v["scope"] if "scope" in v else "")
-                    )
+                    ))
                 )
             if v.get("layer"):
-                c.append("skos:note %s" % lit("layer: " + v["layer"]))
+                c.append("skos:note {}".format(lit("layer: " + v["layer"])))
             if v["origin"] != "core":
-                c.append("skos:editorialNote %s" % lit("extension from " + v["origin"]))
+                c.append("skos:editorialNote {}".format(lit("extension from " + v["origin"])))
             for s in v.get("subtypes", []):
-                c.append("skos:narrower %s" % iri(t, k + ":" + s))
+                c.append("skos:narrower {}".format(iri(t, k + ":" + s)))
             out.append(" ;\n  ".join(c) + " .\n")
             for s in v.get("subtypes", []):
                 c = [
-                    "%s a skos:Concept" % iri(t, k + ":" + s),
-                    "skos:inScheme %s" % iri(t),
-                    "skos:notation %s" % lit(k + ":" + s, None),
-                    "skos:prefLabel %s" % lit(s),
-                    "skos:broader %s" % iri(t, k),
+                    "{} a skos:Concept".format(iri(t, k + ":" + s)),
+                    f"skos:inScheme {iri(t)}",
+                    "skos:notation {}".format(lit(k + ":" + s, None)),
+                    f"skos:prefLabel {lit(s)}",
+                    f"skos:broader {iri(t, k)}",
                 ]
                 for a in v.get("aliases", []):
                     an, _, sub = a.partition(":")
                     if sub == s:
-                        c.append("skos:altLabel %s" % lit(an))
+                        c.append(f"skos:altLabel {lit(an)}")
                 out.append(" ;\n  ".join(c) + " .\n")
     return "\n".join(out)
 

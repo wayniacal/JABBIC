@@ -94,7 +94,7 @@ def suffix(cur, a, e):
 
 
 def quote(s):
-    return '"%s"' % s.replace('"', '\\"')
+    return '"{}"'.format(s.replace('"', '\\"'))
 
 
 def shorten(raw, cur, n):
@@ -157,7 +157,7 @@ def rewrite(book, chapter=None, dry=False):
         want = open(md, "rb").read() if os.path.exists(md) else None
         if got is None or got != want:
             problems.append(
-                "%s: the script does not rebuild %s as it is; skipped" % (ch, os.path.basename(md))
+                f"{ch}: the script does not rebuild {os.path.basename(md)} as it is; skipped"
             )
             continue
         todo = {}

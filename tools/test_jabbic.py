@@ -83,11 +83,11 @@ with tempfile.TemporaryDirectory() as t:
     check(
         "signatures, hashed",
         re.search(
-            r"^1 P1 [0-9a-f]{12} sig %s,%s,%s$" % (h("begin"), h("dead"), h("to")), text, re.M
+            r"^1 P1 [0-9a-f]{{12}} sig {},{},{}$".format(h("begin"), h("dead"), h("to")), text, re.M
         )
         is not None
         and re.search(
-            r"^1 P3 [0-9a-f]{12} sig %s,%s,%s$" % (h("café"), h("it"), h("shut")), text, re.M
+            r"^1 P3 [0-9a-f]{{12}} sig {},{},{}$".format(h("café"), h("it"), h("shut")), text, re.M
         )
         is not None,
         text[-200:],

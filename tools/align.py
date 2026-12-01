@@ -85,7 +85,7 @@ def read_cover(path):
         text = f.read().split("\n")
     version = text[0].split()[1] if text[0].startswith("jabbic ") else None
     if version not in jb.VERSIONS:
-        sys.exit("%s: not a jabbic file of version %s" % (path, ", ".join(jb.VERSIONS)))
+        sys.exit("{}: not a jabbic file of version {}".format(path, ", ".join(jb.VERSIONS)))
     fps, sigs = {}, {}
     for line in text[text.index("fingerprints") + 1 :] if "fingerprints" in text else []:
         m = re.match(r"(\d+) P(\d+) ([0-9a-f]{12})(?: sig (\S+))?", line)
@@ -125,7 +125,7 @@ def read_other(d):
     """-> [(chapter, P, text)] in reading order, and {file name: sha256}."""
     files = sorted(glob.glob(os.path.join(d, "ch[0-9][0-9].txt")))
     if not files:
-        sys.exit("%s: no chNN.txt canon files" % d)
+        sys.exit(f"{d}: no chNN.txt canon files")
     out = [
         (int(os.path.basename(f)[2:4]), j, t)
         for f in files
@@ -307,7 +307,7 @@ class Aligner:
             if len(t) > 1:
                 why = "split in the other edition?"
             elif level != "exact" and s < self.smin:
-                why = "below the minimum %.2f" % self.smin
+                why = f"below the minimum {self.smin:.2f}"
             elif len(cands) > 1 and cands[1][0][0] >= s - MARGIN:
                 why = "near-tie"
             elif level != "exact" and exp is not None and abs(t[0] - exp) > max(5, (hi - lo) // 4):
@@ -382,12 +382,12 @@ def snippet(t, n=80):
 
 
 def write_map(al, res, cover, path):
-    lines = ["jabbic-map 1", "cover %s %s" % (os.path.basename(cover), jb.sha(cover))]
-    lines += ["other %s %s" % kv for kv in sorted(al.hashes.items())]
+    lines = ["jabbic-map 1", f"cover {os.path.basename(cover)} {jb.sha(cover)}"]
+    lines += ["other {} {}".format(*kv) for kv in sorted(al.hashes.items())]
     lines += [
         '# One line per source paragraph the cover uses: "src P -> other-edition chapter P, level, score".',
         "# exact: same fingerprint (proven). sig: every signature hash (two thirds in the one slot order",
-        "# leaves), anchors (if any) at least %.2f." % al.smin,
+        f"# leaves), anchors (if any) at least {al.smin:.2f}.",
         '# fuzzy: anchors and signature, scored 0-1. human: confirmed by a person. "- orphan": no candidate.',
         '# A line ending in "?" is ambiguous; its top candidates follow, commented out. To settle one,',
         '# write the right target (or "-") and replace the rest of the line with "human".',
@@ -432,7 +432,7 @@ def doubtful(res):
 def anchors_line(al, r):
     a = al.shown.get(r)
     return (
-        ("anchors: " + ", ".join('"%s"' % x for x in a))
+        ("anchors: " + ", ".join(f'"{x}"' for x in a))
         if a
         else "no edits: known only by its fingerprint and hashed signature"
     )
@@ -492,8 +492,7 @@ def ask(al, res, confirmed, cover, out):
         for i, (c, cs) in enumerate(top, 1):
             known = ["the .jabbic knows %d P%d" % r] + (
                 [
-                    '%s "%s"'
-                    % (
+                    '{} "{}"'.format(
                         "✓"
                         if ae.matches(al.text(c), a)
                         else "~"
@@ -552,8 +551,7 @@ def main():
         targets, fl, hashes = jb.read_map(out)
         if hashes != al.hashes:
             sys.exit(
-                "%s was made for a different copy of %s; remove it or write elsewhere"
-                % (out, other)
+                f"{out} was made for a different copy of {other}; remove it or write elsewhere"
             )
         pos = {al.other[g][:2]: g for g in range(len(al.other))}
         for r, t in targets.items():

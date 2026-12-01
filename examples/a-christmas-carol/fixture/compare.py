@@ -32,17 +32,14 @@ def why(anchor, text):
             " (and quotes)" if sym != anchor else ""
         )
     if al.mfold(anchor) in al.mfold(text):
-        return "capitals differ: %r vs %r" % (
-            anchor,
-            text[al.mfold(text).index(al.mfold(anchor)) :][: len(anchor)],
-        )
+        return f"capitals differ: {anchor!r} vs {text[al.mfold(text).index(al.mfold(anchor)) :][: len(anchor)]!r}"
     a, t = al.mfold(anchor), al.mfold(text)
     best = max(
         ((al.partial(a, t[i : i + len(a) + 4]), i) for i in range(max(1, len(t) - len(a)))),
         default=(0, 0),
     )
     got = text[best[1] : best[1] + len(anchor) + 4]
-    return "text differs: %r vs %r" % (anchor, got.strip())
+    return f"text differs: {anchor!r} vs {got.strip()!r}"
 
 
 KINDS = ["same", "quotes and dashes only", "capitals or punctuation", "spelling or words"]
@@ -90,8 +87,7 @@ def main():
             ae.source_paras(os.path.join(OTHER, "ch%02d.txt" % t[0]))[j - 1] for j in t[1]
         )
         print(
-            "- %s line %s, `%s`: %s"
-            % (ch, line, opline.split()[0], why(m.group(1), text) if m else reason)
+            f"- {ch} line {line}, `{opline.split()[0]}`: {why(m.group(1), text) if m else reason}"
         )
     # The reference rebuilt without the rejected operations: reference vs that is what the
     # rejects cost; that vs Gutenberg is the editions' own differences.
@@ -132,7 +128,7 @@ def table(x, y, name):
         )
         for k, v in c.items():
             tot[k] = tot.get(k, 0) + v
-    print("- total: %s" % ", ".join("%s %d" % kv for kv in tot.items() if kv[1]))
+    print("- total: {}".format(", ".join("%s %d" % kv for kv in tot.items() if kv[1])))
 
 
 if __name__ == "__main__":

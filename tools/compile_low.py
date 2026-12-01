@@ -18,7 +18,7 @@ notes = sorted(glob.glob(os.path.join(book, "work", "notes", "ch*.md")))
 
 
 def section(text, name):
-    m = re.search(r"^## %s[^\n]*\n(.*?)(?=^## |\Z)" % re.escape(name), text, re.S | re.M)
+    m = re.search(rf"^## {re.escape(name)}[^\n]*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     return m.group(1).strip() if m else ""
 
 
@@ -90,11 +90,11 @@ for r in rows:
 w("")
 w("## Problems by type\n")
 for typ, ids in sorted(by_type.items(), key=lambda kv: -len(kv[1])):
-    w("- **%s** (%d): %s" % (typ, len(ids), ", ".join("%s (p.%s)" % x for x in ids)))
+    w("- **%s** (%d): %s" % (typ, len(ids), ", ".join("{} (p.{})".format(*x) for x in ids)))
 w("")
 for n, title, meta, beats, probs, strong, extra in chapters:
     w("---\n")
-    w("## %s\n" % title.replace("Chapter %02d" % n, "Chapter %d" % n))
+    w("## {}\n".format(title.replace("Chapter %02d" % n, "Chapter %d" % n)))
     for k in (
         "Day / time",
         "POV",
@@ -104,7 +104,7 @@ for n, title, meta, beats, probs, strong, extra in chapters:
         "Part Three epigraph (p.179)",
     ):
         if k in meta:
-            w("- **%s:** %s" % (k, meta[k]))
+            w(f"- **{k}:** {meta[k]}")
     w("\n### Beats\n")
     for b in beats:
         w("- " + b)
@@ -112,7 +112,7 @@ for n, title, meta, beats, probs, strong, extra in chapters:
     for i, p in enumerate(probs, 1):
         w("- **PR-%02d.%d** %s" % (n, i, p))
     if extra:
-        w("\n#### %s\n" % extra.group(1))
+        w(f"\n#### {extra.group(1)}\n")
         w(extra.group(2).strip())
     w("\n### Strongest material (protect in any rewrite)\n")
     for i, s in enumerate(strong, 1):

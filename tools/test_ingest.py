@@ -112,9 +112,9 @@ with tempfile.TemporaryDirectory() as t:
         "manifest",
         man[:5]
         == [
-            "epub %s tiny.epub" % sha(epub),
-            "ch01.txt\tChapter 1\t5\t%s" % sha(os.path.join(src, "ch01.txt")),
-            "ch02.txt\tStave II: The End\t2\t%s" % sha(os.path.join(src, "ch02.txt")),
+            f"epub {sha(epub)} tiny.epub",
+            "ch01.txt\tChapter 1\t5\t{}".format(sha(os.path.join(src, "ch01.txt"))),
+            "ch02.txt\tStave II: The End\t2\t{}".format(sha(os.path.join(src, "ch02.txt"))),
             "skip\tOEBPS/text/titlepage.xhtml\tepub:type frontmatter titlepage\t1",
             "",
         ],
@@ -205,7 +205,7 @@ with tempfile.TemporaryDirectory() as t:
     man = open(os.path.join(out, "MANIFEST.txt"), encoding="utf-8").read() if code == 0 else ""
     check(
         "text: manifest names the kind",
-        man.startswith("text %s tiny.txt\n" % hashlib.sha256(GUT.encode("utf-8")).hexdigest())
+        man.startswith("text {} tiny.txt\n".format(hashlib.sha256(GUT.encode("utf-8")).hexdigest()))
         and "ch01.txt\tSTAVE I: ONE\t3\t" in man,
         man,
     )

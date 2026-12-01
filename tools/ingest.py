@@ -349,8 +349,7 @@ def read_flat(path, kind, heading, end_pat=None):
     heads = [i for i, (t, h, _) in enumerate(paras) if h and pat.search(t)]
     if not heads:
         sys.exit(
-            "%s: no heading matches %r; give the chapter heading pattern with --heading"
-            % (path, heading)
+            f"{path}: no heading matches {heading!r}; give the chapter heading pattern with --heading"
         )
     if heads[0]:
         skipped.append(
@@ -385,7 +384,7 @@ KINDS = {
 def ingest(src, out, heading=HEADING, end_pat=None):
     kind = KINDS.get(os.path.splitext(src)[1].lower())
     if kind is None:
-        sys.exit("%s: not one of %s" % (src, ", ".join(sorted(KINDS))))
+        sys.exit("{}: not one of {}".format(src, ", ".join(sorted(KINDS))))
     os.makedirs(out, exist_ok=True)
     # Refuse to overwrite a source directory that ingest didn't write (hand-repaired text).
     for f in sorted(os.listdir(out)):
@@ -393,20 +392,20 @@ def ingest(src, out, heading=HEADING, end_pat=None):
         if f == "MANIFEST.txt":
             continue
         if not re.fullmatch(r"ch\d\d\.txt", f):
-            sys.exit("%s: not written by ingest (%s); not overwriting" % (out, f))
+            sys.exit(f"{out}: not written by ingest ({f}); not overwriting")
         with open(p, encoding="utf-8") as g:
             if g.readline().rstrip("\n") != CANON:
-                sys.exit('%s has no "%s" line; not overwriting' % (p, CANON))
+                sys.exit(f'{p} has no "{CANON}" line; not overwriting')
     with open(src, "rb") as f:
         src_sha = hashlib.sha256(f.read()).hexdigest()
     chapters, skipped = read_epub(src) if kind == "epub" else read_flat(src, kind, heading, end_pat)
     if not chapters:
-        sys.exit("%s: no body chapters found" % src)
+        sys.exit(f"{src}: no body chapters found")
     if len(chapters) > 99:
         sys.exit("%s: %d chapters; chNN names allow 99" % (src, len(chapters)))
     for f in glob.glob(os.path.join(out, "ch[0-9][0-9].txt")):
         os.unlink(f)
-    lines = ["%s %s %s" % (kind, src_sha, os.path.basename(src))]
+    lines = [f"{kind} {src_sha} {os.path.basename(src)}"]
     for n, (path, paras) in enumerate(chapters, 1):
         name = "ch%02d.txt" % n
         data = (CANON + "\n\n" + "\n\n".join(paras) + "\n").encode("utf-8")
@@ -440,7 +439,7 @@ def main():
         try:
             re.compile(heading)
         except re.error as e:
-            sys.exit("--heading %r: %s" % (heading, e))
+            sys.exit(f"--heading {heading!r}: {e}")
     end_pat = None
     if "--end" in a:
         i = a.index("--end")
@@ -451,7 +450,7 @@ def main():
         try:
             re.compile(end_pat)
         except re.error as e:
-            sys.exit("--end %r: %s" % (end_pat, e))
+            sys.exit(f"--end {end_pat!r}: {e}")
     if len(a) == 3 and a[1] == "-o":
         ingest(a[0], a[2], heading, end_pat)
     elif len(a) == 2:

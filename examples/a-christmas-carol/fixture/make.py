@@ -33,7 +33,7 @@ TYPES = [
 
 
 def q(s):
-    return '"%s"' % s.replace('"', '\\"')
+    return '"{}"'.format(s.replace('"', '\\"'))
 
 
 def grow(t, i, j, right=True, within=None):
@@ -54,26 +54,26 @@ def op(kind, t, tag):
     """One operation line for paragraph t, or None if t is too short for it."""
     w = len(t.split())
     if kind in ("add", "pre"):
-        return "  %s %s" % (kind, q("[fixture %s %s]" % (kind, tag)))
+        return "  {} {}".format(kind, q(f"[fixture {kind} {tag}]"))
     if kind == "new":
-        return "new %s" % q("[fixture new paragraph %s]" % tag)
+        return "new {}".format(q(f"[fixture new paragraph {tag}]"))
     if w < 16:
         return None
     if kind == "cut":
         a = grow(t, w * 2 // 5, 0)
-        return a and "  cut %s" % q(a)
+        return a and f"  cut {q(a)}"
     if kind == "swap":
         a = grow(t, w * 3 // 5, 0)
-        return a and "  swap %s => %s" % (q(a), q("[fixture swap %s]" % tag))
+        return a and "  swap {} => {}".format(q(a), q(f"[fixture swap {tag}]"))
     if kind == "keep-from":
         a = grow(t, w // 4, 0)
-        return a and "  keep-from %s" % q(a)
+        return a and f"  keep-from {q(a)}"
     if kind == "keep-to":
         a = grow(t, 0, w * 3 // 4, right=False)
-        return a and "  keep-to %s" % q(a)
+        return a and f"  keep-to {q(a)}"
     if kind == "split":
         a = grow(t, 0, w // 2, right=False)
-        return a and "  split %s" % q(a)
+        return a and f"  split {q(a)}"
     a = grow(t, w // 5, 0)
     if not a:
         return None
@@ -81,8 +81,8 @@ def op(kind, t, tag):
     if not b:
         return None
     if kind == "cut-range":
-        return "  cut %s .. %s" % (q(a), q(b))
-    return "  swap %s .. %s => %s" % (q(a), q(b), q("[fixture range swap %s]" % tag))
+        return f"  cut {q(a)} .. {q(b)}"
+    return "  swap {} .. {} => {}".format(q(a), q(b), q(f"[fixture range swap {tag}]"))
 
 
 def script(n):
@@ -134,7 +134,7 @@ def main():
             text=True,
         )
         if r.returncode:
-            sys.exit("%s: %s" % (ed, r.stderr.strip()))
+            sys.exit(f"{ed}: {r.stderr.strip()}")
         kinds = {}
         for l in lines:
             w = l.split()[0]
