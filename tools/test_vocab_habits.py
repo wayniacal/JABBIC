@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -257,6 +258,13 @@ with tempfile.TemporaryDirectory() as t:
         "stats: verbatim measured without side reports", m is not None and int(m.group(1)) > 0, out
     )
     check("stats: no decisions section without a log", "## Decisions" not in out, out)
+    so = os.path.join(t, "stats.md")
+    rc, out2 = run("stats.py", good, "-o", so)
+    check(
+        "stats -o: the file only",
+        rc == 0 and out2 == "" and Path(so).read_text(encoding="utf-8") == out[:-1],
+        out2,
+    )
 
     # wordlist.py
     rc, out = run("wordlist.py", good)

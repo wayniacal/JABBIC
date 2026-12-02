@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Count what the remix did, from the artifacts. Reads only; writes nothing
-unless -o is given.
+"""Count what the remix did, from the artifacts. Reads only, and prints the
+report; with -o it writes the report to that file instead.
 
   python3 -I tools/stats.py alongside-night [-o process-log/stats.md]
 
@@ -267,4 +267,5 @@ text = "\n".join(lines) + "\n"
 if out:
     with open(out, "w", encoding="utf-8") as f:
         f.write(text)
-print(text)
+else:
+    print(text)
