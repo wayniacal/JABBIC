@@ -1,0 +1,546 @@
+jabbic 0.6
+compact
+fp sha256-nfc-fold-12
+title "The Bardy Boys (a cover of The Tower Treasure)"
+author "Franklin W. Dixon (cover by JABBIC agents)"
+ref epub bcd83290880245865cc376508beca4e807dd8087f9315b21d09be9477afd25e6
+ref src 1 a81acff48ecde22416d85eb91555fed2ae29e171518b4d0665932dfd8b0de830
+ref src 2 7fed20692e00e645525dd3d4ce42709859e306bede79ea0408c3ccfc9b3ea00b
+ref src 3 8b9d082081d4fe8655ada30790c54266cda130f6819e8d40e0e110bcd2d0fe0c
+ref src 4 76be42d8b46542adb9d16e61bef1d94a570d2771c4e5a67406bdae4b88a43943
+ref src 5 4b902c51cff0d903ada387d8f83b590436e4c6223d2e938dd3e00d08f7c40437
+ref src 6 cbb27ae68dbec0a11a27a7e1028dd16b8bfe5e01c40d6b5d5292c865c82dadd9
+ref src 7 80d908bce8316ff78d30a9872340f0ad7b1a6065eca63d81f6afea69596d93bb
+ref src 8 99fa2425c7f34d325681c0fbebfec4c100f20f068b00d89c847e48379896fbde
+ref src 9 f4586fb500d16022d7b14c786b4ff73aa0e16d5e11987c16ee6dadfa4e036d99
+ref src 10 012ca7aa3849adee49405a6388841406cf5afaae6422c2ebb645518c1cecd240
+ref src 11 4e47099d6e3de7883e6bef9794f73d849a088ddda03443f864af396cc701120d
+ref src 12 31ab6178ed2db37bf067d206d7cd7f1fb761cda4ca0d23249cc78192c843ce3b
+ref src 13 b6b0fd94c53242f41a79cabc7e0af951b7741c16cf8bf7ca8b2ad8b10de31ade
+ref src 14 2137903a91d8d402b88571ac837e30fb7dde41109632dea2e990c4dcb018cd9d
+ref src 15 cc0605f8fef2146f955e7498f2cbd47773ce0b910a3bb0355b4c0925b384559c
+ref src 16 73dbbc2256e5eb8183f33957d8e10651c1d0299e7eef5e551b36848a111ef4d4
+ref src 17 4ded43a06aa7645236871ff7356c1df140f8b123eb7dbf83ed877abdc6fa1e34
+ref src 18 c7ac6f08c66d0fef495d9a9afa023196f08ebe594d28b34772eb1359d97cd40d
+ref src 19 84df9b496c57a2c09edf6077a301fcd0418e45f183453a736a453e6f3b2f50d8
+ref src 20 e3c2cd01d34b7b5a513990ddba10c22c01fb0e77aa3d2b2250597feeb61c89c6
+ref src 21 d232392e59c77c1e1e8e734c640eee027595f730904f398cca650d77f157c9e7
+ref src 22 48ac93e09457ce04f85684d3069b56a8f64791ff06d66c5cd13e729ce82a42b7
+ref src 23 a1f9330b219db3b9f9ef2ff7b9627cd28299d421a772766f5ffd2e9a0428372f
+ref src 24 1aca23aa1cd9af76f2f2bf13947131a35ee823c84ba64722e1cc5c3b37688755
+ref words 41163
+out 01 af189c814bccfcce46806a34b3320ffe968b4a95fc119c42ae9e8ba2bc5b4874
+out 02 3e446cefc8c97319aa8db2b29b33f9e07c409e9b5c7ea8b77a074184dd4bc355
+out 03 1d2b56dffc19b40aff542912871d725c380d18e6773d307458c0554a9d5aef9b
+out 04 155430ccec9f9f03a67322345a01173d952688b951016cf6d51120843e95fb87
+out 05 a7f0ed5edb16e4a06f1a522bcbfd9dbd1e07e6ca6e7536c264ac342463febd1a
+out 06 93860a4e88c84690446363d3ad2bb476815d81f1710b21a9a679402e79cb0080
+out 07 2c8338820d87a4249e3aff27c9e6fce9ddf9954209ae52097adde8af9de149fc
+out 08 32c14d827869c25363f63becb899cf62bb13adb4ef707992f2675fdf2454c046
+out 09 b60498c09c2c1312639e061e84357d27a26805387bc5f20d7ac0b0e27f603711
+out 10 bdfa573d78efec33515a3f55fc4d7c8cf61803dcee0bb5e2caaaa9952113954d
+out 11 a5bb6f81e8bc30106a977db94eb606f1990af00418244b7813222caf24f29d62
+out 12 e2701069bf507345c20991c9da4b8fbcc955b0a469d6b84cd9cc57b8aa5ce494
+out 13 2a4d28a9739b06007baaa955d6ab70ae7f805f4807ff3868cb3f0fa64356bcb2
+out 14 a9f7d639f04385a68172b26d515001ac55163b4f9cf3f14f5c2cd3e17ae4dbd3
+out 15 a472217ba047c26d5a96b4c57527e69cf21d87970e9d5596289946825a4335d4
+out 16 15bf9a3ec401851e7500464a5bb86039acb8671044aa2ba3213a1ff83782cde0
+out 17 a1afd504af2c4758f312d0a879f0107864b91e075d697d2dd69c3c6d3296a17e
+out 18 c59ad5e6c0f429c252c58493d855354f828bc4ed89de2f986e30eb52de95c1b6
+out 19 c36cf25782a88a3cc0ac82e050075427bdc94c236a5c232c9c7f716cd1f4be47
+out 20 a2b543c9ed4ebaed1f106334f416f58ae7dab8366e0dc1678a2db50445e99faa
+out 21 2338842f59ce186373d59cbe3da9769682056f4e94ca8a6a74f629f85be2d65d
+out 22 d7ae866e5baf23f4217ce5b6e61a64c7ad7ef80f8153d1f4bf02d1e344b1842c
+out 23 378fe6c9fdaaa66c11435fb1416fc32a5c7bb3a6f12f72988e0b0967f2f45974
+out 24 6dc773775e641647782a556640a7db64575ce232471279c442e335485650dc93
+chapter 01
+title Ch 01 · The Speed Demon
+src 1
+P2@c88e0165436c
+swap "detectives when we grow up.”" => "detectives when we grow up, and not just a pair of song-makers.”"
+P3..P7@2f147542d6de
+new "Bayport knew them better as the Bardy boys. Chet Morton had given them the name, for there was hardly a fire at the docks or a ball game at the high school that one or the other of them did not turn into a song within the week. Joe made up the quick, comic ones on the spot and sang them to a ukulele, which rode this morning on the carrier of his motorcycle. Frank wrote the long ballads, slowly, in a small black notebook he called his ballad book."
+P8..P9@cfa208174f41
+P10@30d222ad0926
+swap "and the other a lawyer.”" => "and the other a lawyer, and neither of us a ballad singer.”"
+P11..P20@3687e3dac80a
+new "“And our song about the slick bookkeeper got sung all over Bayport for a month,” said Joe. “Even Dad hummed it.”"
+new "“We only sang it after it was finished,” said Frank. “We couldn’t sing the end of it till the fellow confessed. A ballad has to be true, and you can’t sing the last verse till you know how it ends.”"
+P21..P41@588de267b9b2
+end
+chapter 02
+title Ch 02 · The Stolen Roadster
+src 2
+P2..P14@e52d49f1229c
+new "Joe had made a verse about the road hog on the way, and Frank would not let him sing it till he had put in the red hair."
+new "“It’s the one thing we’re sure of,” said Frank."
+new "*Oh, the road hog came a-roaring down / The shore road by the sea, / With a shock of hair as red as flame, / And he never stopped for me!*"
+P15..P59@3d2c82a19b8c
+P60@0608b759376c
+cut " There was only" .. "by this time."
+P61@6fec58236cbe
+end
+chapter 03
+title Ch 03 · Traces of the Thief
+src 3
+P2..P16@5676693b2e19
+new "The word “roadster” was enough to set all four of them arguing among themselves."
+P33..P38@d5b5149ec232
+P39@ada0d62942d2
+swap "drowsy summer morning" => "drowsy spring morning"
+P40..P41@631ba75c2e1d
+P45..P46@d60b6bc7cfc4
+new "Callie knew every song the Hardy boys had made, and was always the first to tell them what was wrong with it."
+P47..P56@47c9a7b75d7c
+P57@656a6189b707
+swap "not ten minutes ago" => "half an hour ago"
+P58..P60@50cffa6b5cb4
+new "“What did he look like, Callie?” asked Frank. “Did you see his hair?”"
+new "“I was watching my cakes, not him,” said Callie."
+new "“That’s going into the road-hog song, all the same,” said Joe."
+new "“Then see that you get my cakes right, Joe Hardy,” said Callie. “That’s more than you did in your last one.”"
+P61..P66@736c538d138a
+end
+chapter 04
+title Ch 04 · The Holdup
+src 4
+P2..P3@4b300f96da2e
+new "The comic papers and the badges had both gone into a song Joe Hardy made last winter, which all Bayport had sung, and the chief had not forgiven him for it."
+P4..P7@dc8505da8235
+P8@84773ee171ba
+swap "What are you boys" => "What are you Bardy boys"
+P9..P58@eed6cac91685
+new "Joe wanted a verse about the holdup for his road-hog song, but Frank would not let him make it. Nor could Frank make it himself, for he did not know whether to give the man red hair or dark."
+end
+chapter 05
+title Ch 05 · Chet’s Auto Horn
+src 5
+P2..P35@7720a1cfe3e0
+P36@0cc65750ce41
+swap "that I met Mr. Norton" => "that I passed Mr. Norton"
+P37..P38@ddaf8d7e0d7d
+new "“And a fellow who makes songs about what he sees,” he added, with a smile, “had better see it first.”"
+P39..P45@6d1989432c23
+P46@d9c8fd2a34c2
+swap "going fishing up near the dam" => "going to spend the day in the woods"
+swap "spend the day in the woods." => "spend the day in the woods, and Slim Robinson’s coming too."
+P47..P56@4bc8ed470cb2
+P57@d33a693bf7bb
+cut " The roadway was" .. "automobile in sight."
+P58@5258c8ad02e8
+P59@bc519813b1df
+keep-to "horn shrieked again."
+P61..P63@54e46f20e59a
+P67..P69@46d8b565315a
+P71@bfdc49d0770d
+P72@b5e240a3c4fc
+swap "He sounded the" .. "attention, he looked" => "Finally he looked"
+P73@b0315b59b0ec
+cut " and hoping his" .. "that evening"
+P74..P77@6b6014bb40cb
+P79..P83@878a02e9ff41
+P84@583e9afa3801
+swap "I looked behind three times" => "I looked behind twice"
+P85..P88@8684d952130b
+P89@d227108c74ef
+cut " He didn’t know what to make of it."
+cut ", while Mr." .. "with their fists"
+P90@c9690a4bff45
+cut ", unable to" .. "and the sedan"
+P91..P93@2dbd25411e50
+new "After supper Joe got out his ukulele, and by bedtime he had a song of it, with Lem Billers’ own words for its chorus."
+new "*Lem Billers heard a horn behind / And pulled his wagon wide; / He looked, and looked, but couldn’t find / A car on either side. / I heard a horn, but I didn’t see no car!*"
+end
+chapter 06
+title Ch 06 · Tire Tracks
+src 6
+P2..P7@9e85142b86b6
+P8@02d4ee01f4a7
+swap "“Everybody’s here." => "“Everybody but Slim, and we can’t wait all day for him."
+P9..P14@573397026846
+new "Joe unslung his ukulele from its cord and sang them the horn song he had made the night before."
+new "“Old Billers will be tickled to death to be in a song,” said Chet. “He stopped me on the road this morning to tell me he’d won that argument.”"
+new "Before they had gone half a mile every fellow in the crowd had the chorus."
+P15@a68e2caf9b5a
+cut " like wild Indians"
+P16..P21@cb435c47b454
+P22@6483e96da1f4
+add "He fixed it in his mind as he would a line of verse he meant to keep."
+P23..P49@01e556f8c083
+P50@ff0bb1dd9120
+swap "He clamored into" => "He clambered into"
+P51@7137bd513ab7
+new "Joe had made the road hog’s last verse on the ride, and as they came in past the first houses of Bayport he struck it up on his ukulele before Frank could stop him, the boys on the running boards roaring it after him."
+new "*Oh, the road hog’s gone from Bayport, / And he’s gone for good, they say; / He left Chet’s roadster in the woods, / And he won’t come back this way!*"
+P52..P54@e79b1f514c31
+end
+chapter 07
+title Ch 07 · The Mansion Robbery
+src 7
+P2..P3@64f6c53eae1c
+P4@35d7179a9eea
+cut " The mansion had" .. "seen much gaiety."
+P5@b89d5211f480
+P6@d9550bcc4229
+cut " The only visitors" .. "of the world."
+P7@45d63d9c5a20
+cut " The records in" .. "to no one."
+cut " She was at" .. "but she dyed.”"
+P8..P12@ac6ce7602b88
+new "“Maybe,” said Joe. “But that look was for the Bardy boys. Mr. Applegate hasn’t had any use for us since we sang about his ‘No Trespassing’ signs.”"
+P13..P35@5f2b2d0d03f2
+P36@e678004cd717
+cut " The reason was now evident."
+P37..P57@76df5aba6fe9
+end
+chapter 08
+title Ch 08 · The Arrest
+src 8
+P2..P46@a3f90a824654
+P47@d4b4ad721f58
+swap "an abrupt and tragic turn." => "an abrupt and tragic turn. Frank found that he had every word of it by heart."
+P48..P59@332b74842648
+end
+chapter 09
+title Ch 09 · Red Hair
+src 9
+P2..P3@0ad81d106602
+new "The next morning Frank took out his ballad book and wrote the first verse of a new ballad, the Ballad of Tower Mansion."
+new "*There is a castle on the hill / With towers two, and high, / And Bayport sees it from the bay / Against the evening sky.*"
+new "Under it he wrote “Henry Robinson—” and stopped. He could not write the next line, for he did not know it yet."
+P4@b22ea1c94b70
+swap " to his brother the next morning." => " to his brother."
+P5..P13@7a4e59a6f885
+P14@a2f0a9d47066
+cut " There were no" .. "notebook he carried."
+P15@2eb13dc5060a
+cut "Perhaps this will give us a clue. Although "
+swap "got Chet’s. It’s" => "got Chet’s,” said Frank. “It’s"
+P16..P27@ffb79c61c6cc
+P28@25e8e58f3c77
+cut " It also served" .. "steamboat ticket office."
+P29..P45@59c6286f8d3d
+P46@dc46a6e863ef
+swap "I was just telling your father" => "Some kids were singing Joe’s road-hog song on Main Street this morning, the verse about the road hog being gone from Bayport for good, and I thought, maybe that’s wrong. Maybe he didn’t go. That’s why I came over. I was just telling your father"
+cut ", and in" .. "forgot about it"
+new "“Then my verse was wrong,” said Joe. “I sang it before I knew.”"
+P47..P60@c82035482a11
+end
+chapter 10
+title Ch 10 · An Important Discovery
+src 10
+P2..P18@908ea2d2f8c2
+P19@f774a7922945
+swap "Dad and the" .. "if they can." => "Dad can’t take the reward, for it’s his case."
+P20@3dd9d186e847
+swap "clearing Mr. Robinson too." => "clearing Mr. Robinson too. Then I’ll have something to write under his name in the ballad book."
+P21@78ef88451931
+P22@52495a9cee5a
+swap "the previous evening" => "the day before"
+P23..P35@b68379e481be
+P36@ec84c4ba7814
+swap "pretty white" => "pretty square"
+P37..P64@ae8b730b5f58
+P69..P96@df60967c4b1f
+end
+chapter 11
+title Ch 11 · Mr. Hardy Investigates
+src 11
+P2..P42@9035a19d6847
+P43@4c7fa42e7fdb
+cut " They were in" .. "to use them."
+P44@ffe09b95be8d
+new "Before they put out the light, Frank opened his ballad book at the verse about the castle on the hill, with the name under it, and for all their luck that day shut it again without adding a line."
+P45..P46@38525e102f90
+P49..P62@29bdd24f8234
+end
+chapter 12
+title Ch 12 · Days of Waiting
+src 12
+P2@8842414ab9ba
+cut " Possession of the" .. "the tangled threads."
+P3..P27@0bc50d000103
+P29..P31@eb288a34c307
+P32@a0e099b32f6f
+cut " It would be" .. "to do so."
+P33..P48@899fa2801960
+P49@7e33ee8adf28
+swap "and tossed the wig over to Morley." => "and told Morley he should have the wig back as soon as the case was closed."
+P50@b14cca8d5049
+swap "and I’m sure" .. "it back again" => "and I’ll be glad to get it back again"
+P51..P58@3c319c52cebf
+P59@7e6ec4e9f3d1
+cut " He sold so" .. "into his store."
+P60..P62@05d380ddce41
+P63@4323c8a74cb3
+cut " in the popular phrase of the day,"
+end
+chapter 13
+title Ch 13 · In Poor Quarters
+src 13
+P2..P7@6d686032e945
+P8@2535c04c4a52
+swap "You used to be full of fun." => "You used to be full of fun. I haven’t had a new song out of you in a week."
+P9..P58@025dacad739b
+new "Then, more quietly, she asked, “Frank, are you and Joe making a song about Papa? I know how your songs get all over Bayport.”"
+new "“Not till we can sing the end of it,” said Frank."
+P59..P78@54b3a0fff33a
+end
+chapter 14
+title Ch 14 · Red Jackley
+src 14
+P2..P55@be435abae08c
+P56@1de617734bb6
+swap "He was once employed by the railroad," => "He was once employed by the Bayport and Coast line, along the right of way near the State road,"
+new "Joe reached for his ukulele. A railroad man in a red wig who had no red hair of his own was a song if ever there was one."
+new "Mr. Hardy shook his head. “And not a word of this in any song until it’s over, boys.”"
+new "Joe laid the ukulele down again."
+P57..P62@af9061e507c3
+P63@88f40b8bbb53
+add " He looked hard at Joe. “Only I don’t want nothin’ that’s said in this room turnin’ up in one of them songs.”"
+P64..P109@c0ebe478929f
+end
+chapter 15
+title Ch 15 · The Chief Gets a Bomb
+src 15
+P2..P10@abd83adcdb4a
+P11@c6ce2980c96a
+swap "“What’s the mattah?”" => "“What’s the matter?”"
+cut ", but he" .. "to his companions"
+swap ", however, and" .. "anyone else did." => "."
+P12..P25@e9c430793a71
+P29@9f2da8edd246
+swap "“Let’s get one" .. "take that train.”" => "“Let’s send the chief a letter, with no name signed to it, warning him not to take that train,” said Chet."
+P30@65f40409afa7
+P31@07786ca16a3b
+swap "Where we get the bomb?" => "Where do we get the bomb?"
+P32..P38@5c07b883380a
+P39@963670cd9b2c
+swap "heard and, like most of his countrymen, he" => "heard, and he"
+swap "heard, and he was of an excitable nature." => "heard."
+swap "presided an Italian" .. "everything he heard" => "presided a man by the name of Rocco. He was a genial soul"
+P40@0e87b82d2039
+P41@2d53b8463e94
+cut ", with much explanatory waving of arms,"
+P42@10e8163d9731
+P43@bd13e6808cb2
+swap "“He no can" .. "is da low.”" => "“He can’t do it!” shrieked Rocco. “My price is the lowest.”"
+swap "explanation of the" .. "a new country." => "defense of them."
+swap "gabbled off prices" => "rattled off prices"
+P44@127f87606dab
+swap "You’ll have the" .. "such high prices" => "There’s been talk of a bomb around here for anybody who charges prices like yours"
+P45@bfa278ca8aa1
+swap "“Poof! W’at do" .. "No frighten me!”" => "“Poof! What do I care for talk? Talk doesn’t frighten me!”"
+P46..P47@9d4753af6181
+P48@7d4b391d2783
+swap "“W’at you t’ink?”" => "“What do you think?”"
+swap "“some boys come" .. "for da fruit.”" => "“some boys came here a while ago and said there was talk of a bomb because I charge too much for my fruit.”"
+swap "snickered the Italian" => "snickered Rocco"
+P49@e05d248da3d0
+P50@9f09893b4347
+swap "“I sella da" .. "da good price.”" => "“I sell good fruit at a good price.”"
+P51@ed3b648ca407
+P52@4463a926c25d
+swap "“Oi! What’s this?”" => "“What’s this?”"
+P53@27663b69aa9f
+swap "“W’at you find?”" => "“What did you find?”"
+P54..P55@2dfba5632238
+P56@597350e92ac9
+swap "“Put heem down!”" => "“Put it down!”"
+P57..P58@ee4cbad3ba85
+P59@206d5e2cab22
+swap "“Bombs! Police! Da Blacka Hand!”" => "“Bombs! Police! Help!”"
+P60@47220285261f
+swap "from the Black Handers who had put" => "from whoever had put"
+P61@0d0723bb6b03
+swap "“Da bomb, she go teek-tock,”" => "“The bomb goes tick-tock,”"
+swap "“She blowa da stand into da little piece!”" => "“It will blow the stand into little pieces!”"
+P62@bd46171df13d
+P64@f6392f643c72
+swap "“She blowa up da fruit stand! Come queeck!”" => "“It will blow up the fruit stand! Come quick!”"
+P65..P66@2cc8caf2cd70
+P67@f241ab0ab9b7
+swap "“Just lika da clock.”" => "“Just like a clock.”"
+P68..P78@1a2b46264de5
+end
+chapter 16
+title Ch 16 · A Confession
+src 16
+P2..P7@016ecd082c39
+P8@8b76570742e0
+swap "“Mebbe she blowa him all to da bits!”" => "“Maybe it will blow him all to bits!”"
+P9..P20@025dc6f11c5e
+new "Chief Collig had not so much as turned toward the station before some boys in the crowd had made a song of it, and it would be all over Bayport by dark. Nobody ever knew who made it."
+new "*Oh, Collig and Smuff and Riley too / Poured water on a clock, / And when they’d soaked it through and through / It only said tick-tock!*"
+new "Passing the Hardy boys at the edge of the crowd, the chief glared at them. “I know who made that song up,” he said."
+new "They had not made it, but they said nothing."
+P21@e569253fa77c
+new "When the crowd had thinned, Frank and Joe went back to the fruit stand and bought every bruised and soaked piece of fruit on it, at full price, out of their own pockets. They ate bananas for a week. Rocco thought them the kindest boys in Bayport, and they did not tell him why."
+P22..P37@7d9f2d6d1625
+new "“Then that was the man Slim saw under the trees!” exclaimed Joe."
+P38..P43@92d33caa0302
+new "“You’ve hit it, Joe,” said Mr. Hardy. “Every one of those stones was described in every pawnshop for miles around, and the numbers of the bonds were printed in the papers. He couldn’t have sold a thing. So he left it where it was, to wait till the hue and cry died down, and he never got the chance to go back for it.”"
+P44@b2fa4906760d
+new "Frank took out his ballad book and wrote the words down just as his father had said them: I hid it in the old tower. A ballad had to have a man’s own words."
+P45..P47@94a416ee3454
+new "Frank thought of his promise to Mrs. Robinson. But a dying man’s word was only a hope; he would bring her the jewels and bonds themselves."
+P48..P56@d7c4f93c039c
+end
+chapter 17
+title Ch 17 · The Search of the Tower
+src 17
+P2..P4@3cc864559b4f
+P5@f31543a68e08
+swap "“Fenton Hardy, the detective? Are you his boys?”" => "“Fenton Hardy’s boys? I remember you. You’re the pair that make up songs about other people’s signs.”"
+P6..P31@d7cf4083ce9e
+new "“And I’ll be bound these are the boys that make up songs about folks, too,” she added. “I’ll have no songs made up about this house.”"
+P32..P73@b44716be8a16
+end
+chapter 18
+title Ch 18 · The New Tower
+src 18
+P2..P12@40e5d3166afa
+P13@5e5d2a2fbd83
+cut ", and he was a notorious criminal"
+swap "railroad handcar" => "railroad speeder"
+P14..P37@6a6a7da2f7cb
+P38@1823e64df2bb
+keep-to "they found nothing"
+add "."
+P39@55d7d5b5cc03
+swap "when two of the tower rooms" => "when one tower room after another"
+P47..P57@b2ce07862323
+new "Frank’s ballad book was in his pocket, and under “Henry Robinson—” there was still nothing; the morning had put the end of it further off than ever."
+P58..P62@0f885c403a0d
+end
+chapter 19
+title Ch 19 · The Mystery Deepens
+src 19
+P2@acd2a3e6488f
+P11@201169c5492a
+swap "careful to say the old tower." => "careful to say the old tower?"
+new "Frank took out his ballad book and looked at the line he had copied there, word for word as his father had said it: I hid it in the old tower. The words would not go into any verse he could make about the mansion, and he could not have said why."
+P12..P22@28c6813eeb73
+P23@c2db9442b22b
+swap "had become common property." => "had become common property, for the hospital had given out the news."
+P24..P37@6ec35681bdad
+P38@1617255189f4
+swap "as soon as Collig had told him" => "as soon as Riley had told him"
+P39..P45@285b42b54372
+P46@05a59643a246
+cut " and carry out" .. "as a missionary"
+new "That night a crowd of small boys gathered in the street under the windows of the Hardy home, and Frank and Joe heard the newest song in Bayport."
+new "*Oh, the Bardy boys went up the tower / To sing the treasure down; / They found a ton of Applegate dust / And the laugh of Bayport town!*"
+new "Joe’s hand went to his ukulele to answer them, and then he took it away again. Not a word of the case in any song until it was over: their father had said so. Frank pulled down the blind."
+P47@dd6fd7ad2616
+swap "In spite of" .. "worthy lady, however," => "In spite of Adelia Applegate’s protestations,"
+swap "The old tower" .. "left the loot." => "The old tower was searched from top to bottom through the greater part of the following morning, and the new tower through the afternoon."
++ P50@cc5192a095cf
+cut ", furniture was" .. "his helpers"
+P51..P62@3332eddba7c0
+end
+chapter 20
+title Ch 20 · The Flash in the Tower
+src 20
+P2..P56@cfbbbb26f6a9
+P57@df82784cf60e
+swap "disspiritedly" => "dispiritedly"
+P58..P68@d1581e51b23c
+P69@39180f11ee59
+swap "the case of The Tower Treasure" => "the Tower case"
+P70..P79@75d2f5306b92
+new "Before they were out of the grounds Joe had half a verse made about Miss Applegate hunting ghosts in the old tower with a flashlight, and he said so. He was pleased with it."
+new "“No,” said Frank. “Not that one, Joe, and not yet, anyway. She’s up there because she wants it found too, the same as we do.”"
+new "Joe did not sing it."
+P80@d5fc5287a0e0
+swap "They smiled when" .. "but their minds" => "Their minds"
+P81..P83@087fb990039a
+end
+chapter 21
+title Ch 21 · A New Idea
+src 21
+P2..P7@c0e2e9dde007
+P8@8198fbf866f0
+swap "“I guess these professional" => "“Let them Bardy boys make up a song about this one, the way they did about the clock. I guess these professional"
+P9..P11@f1617ff5805e
+new "For once Frank and Joe had no song to answer with, and Bayport noticed it."
+P12..P13@8ad272283ff2
+new "“Besides,” he went on, “I’d like to ride out along the Bayport and Coast. That’s the railway Red Jackley used to work for, and his first crime was stealing freight from the road. If there’s ever to be a verse about Jackley it has to be true, and you can’t write a true verse about a railway you’ve never seen.”"
+P14..P21@5898ed8f2892
+P22@6466010d8516
+swap "For more than two hours they rode" => "For the better part of an hour they rode"
+swap "Always on the" .. "country to explore," => "This was the Bayport and Coast, the line they had come to see, and"
+swap "came to a point where" => "came to the Junction, where"
+P23@4383e7ded760
+swap "and the country" .. "of some trees." => "and it’s wooded farther on, so we can have our lunch in the shade too."
+P24@2d37e737523c
+P29@8122fec0edcf
+swap "Mention of Jackley’s" .. "case, and when" => "When"
+P30..P34@ccaed3094e72
+P35@f6aad0cc5b27
+swap "If I remember" .. "that Jackley worked." => "So this is the part of the country where Jackley worked."
+P36@7e32414ff112
+new "Frank had his ballad book open on his knee, at the page where he had copied Jackley’s words: I hid it in the old tower. Under them, where the Jackley verse was to go, the page was still blank."
+new "A ballad had to have a man’s own words, and these were a railroad man’s. Perhaps that was why they would not go into a verse about the mansion. What would a railroad man mean by the old tower?"
+P37@b7481aa46f1f
+pre "Frank looked up from the book. "
+P38..P40@84f6d999dada
+P41@cd8cce5ab69e
+swap "had given him" .. "to his brother." => "had answered his question, and he turned to tell his brother."
+P42..P53@a91030058ea5
+end
+chapter 22
+title Ch 22 · The Search
+src 22
+P2..P56@41d0bdf71ccc
+new "“I could sing it all the way home,” said Joe."
+new "“Not yet,” said Frank. “The last verse waits till Mr. Robinson is free.”"
+P57..P58@27eb7f106920
+P59@ebdc3104d448
+swap "What a lucky" .. "we intended and" => "It wasn’t luck that brought us down this road,” declared Frank. “We came for the Jackley verse. If we had only been out for a ride and"
+P60@a875235d7baf
+swap "And it’s ten" .. "his dying day.”" => "So it was the ballad that brought us,” said Joe, with a grin. “Slow, but sure.”"
+P61@33d821872b65
+end
+chapter 23
+title Ch 23 · Adelia Applegate’s Compliment
+src 23
+P2..P5@17691c880122
+P6@f757cf8a58a9
+cut ", as usual,"
+P7..P21@badf4d56e9d0
+P22@aba584879f71
+swap "this morning." => "today."
+P23@8b83b78ad4a4
+P24@5bc60860a3e4
+add " “I heard Jackley say those words myself, and I missed it. Frank was making a verse of them in Jackley’s own words, and Jackley was a railroad man. That’s how he heard what the rest of us missed.”"
+P25@919333f45f1c
+swap "let them search the old tower" => "let them search the new tower"
+P26..P59@6f3631f3c396
+P60@b37d16fbe3d2
+swap "Thanks to the Hardy boys!" => "Thanks to the Bardy boys!"
+new "That evening Frank and Joe rode out to the little cottage at the far end of that poor street, to keep Frank’s promise to Mrs. Robinson. But Slim had got there first, and they could hear Paula and Tessie from the gate."
+end
+chapter 24
+title Ch 24 · The Last of the Tower Case
+src 24
+P2..P17@f55380205089
+new "Before the others had found their places, Miss Applegate drew Frank and Joe to one side."
+new "“You two saw my light in the old tower that night,” she said. “Don’t tell me you didn’t. And it never turned up in one of your songs. That’s when I made up my mind you were decent boys.”"
+new "The Hardy boys did not know what to say."
+P18@67a15e70bdfc
+pre "Then she turned to the table."
+P19..P44@a21effc77cec
+new "“Then there’s nothing left to keep the last verse back,” said Joe."
+P45@accad8f103d1
+swap "when Hurd Applegate" .. "racket was about" => "when Hurd Applegate came in to see what the racket was about, with Miss Applegate behind him,"
+new "Then Joe unslung the ukulele he had carried up on its cord, and for the first time the Hardy boys sang the Ballad of Tower Mansion all the way through, from the castle on the hill to the end. This was how it ended:"
+new "*“I hid it in the old tower,” / Red Jackley said, and died; / But the old tower was a water tank / Down by the railway side.*"
+new "*So Henry Robinson is free, / His name as clean as rain; / And that’s the end of the Tower song / Till we’ve a case again.*"
+new "The chums had heard it only once, but they roared the last lines back at the singers, and went on singing them long after the Hardy boys had stopped."
+P47..P48@bf6cf82d5326
+P49@03c1a7b25005
+swap "and their chums.”" => "and their chums. And I should like to be in that ballad of yours myself.”"
+P50..P52@4354359a7ea6
+new "By Monday Callie Shaw had heard it from half the school, and she told Frank the rhyme on “rain” was the weakest he had ever made, and that the song was true from end to end, which was more than she could say for most songs."
+end

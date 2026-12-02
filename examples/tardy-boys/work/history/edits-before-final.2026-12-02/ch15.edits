@@ -1,0 +1,86 @@
+# Ch15 edit script. Spec: 09-spec/ch15.md. Chet's "Tardy boys" (CR-13); Tony's dialect trimmed (CR-17); the hoax moves to the police station bench, Rocco and the Black Hand gone (R1-1, CR-33).
+title Ch 15 · The Chief Gets a Bomb
+src 15
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+  swap "approaching. “You wouldn’t" => "approaching. “Here come the Tardy boys! You wouldn’t"   # SPEC: the nickname, by Chet, beside Dixon's "Pikers" (CR-13) (new text)
+P10
+P11
+  swap "mattah" => "matter"   # STYLE: Tony's accent cut (CR-17)
+  cut ", but he" .. "his companions"   # STYLE: the narrator's remark on Tony's accent (CR-17)
+  cut ", however, and" .. "anyone else did"   # STYLE: rests on the cut accent remark (CR-17)
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+# P26–P29 cut: the Black Hand talk (CUT: R1-1, CR-33)
+P30
+  swap "“And if he" .. "old police station.”" => "“I’d like to put a bomb under his old police station,” said Joe."   # CUT + SEAM: R1-1 (CR-33), the Black Hand letter goes; Joe's line becomes the plan
+P31
+  cut " “Where we get the bomb?”"   # STYLE: Tony's dialect line (CR-17)
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+P39
+  swap "Not far from" .. "boldly forward." => "Beside the door of the Bayport police station stood a long wooden bench. Toward it the boys made their way, and they gathered about it, talking loudly of the ball game."   # SPEC: R1-1 (CR-33) (new text), the bench replaces Rocco's stand
++ P43
+  cut "“He no can" .. "high indignation. "   # CUT: R1-1 (CR-33), Rocco's scene goes
+  swap "under the front" .. "gathering about Rocco." => "under the bench. Then the boys moved away."   # SEAM: R1-1 (CR-33); "moved away" from p.44
+# P40–P42, P44–P45 cut: Rocco and the Black Hand warning (CUT: R1-1, CR-33)
+P46
+  swap "Phil Cohen, who" .. "fruit stand again." => "Phil Cohen walked smartly up to the police station again and sat down on the bench, idly swinging his feet."   # SPEC: R1-1 (CR-33) (new text), Phil loiters at the bench
+# P47–P50 cut: Rocco (CUT: R1-1, CR-33)
+P51
+  swap "Phil turned aside" .. "into his pocket." => "Presently the door opened and Chief Collig and Detective Smuff came out, on their way to the train. Phil bent down as though to tie his shoe."   # SPEC: R1-1 (CR-33) (new text), Phil finds it as the police come out
+  cut " Instead, he said:"   # SEAM: Phil's line moves to p.54 (CR-17)
+# P52–P53 cut: Phil's "Oi!" and Rocco's reply (STYLE, CR-17; R1-1, CR-33)
+P54
+  swap "Rocco?" => "Chief?"   # SPEC: R1-1 (CR-33)
+  swap "from in front of the stand" => "from beside the bench"   # SPEC: R1-1 (CR-33)
+  swap "under the counter" => "under the bench"   # SPEC: R1-1 (CR-33)
+P55
+  swap "Rocco stared." => "The chief stared."   # SPEC: R1-1 (CR-33)
+# P56–P57 cut: Rocco's shriek and his flight over the fruit (CUT: R1-1, CR-33); the chief's "A bomb!" follows (p.62)
+P62
+  swap "exclaimed" => "shrieked"   # SEAM: R1-1 (CR-33), the chief takes the shriek of p.56
+P58
+  swap "on top of the counter" => "back on the bench"   # SPEC: R1-1 (CR-33)
+# P59–P61, P63–P64 cut: Rocco's run to the station, his plea, and Smuff's Black Hand line (CUT: R1-1, CR-33)
+P65
+  swap "followed Rocco to the corner" => "retreated hastily to the corner"   # SPEC: R1-1 (CR-33)
+  swap "the deserted fruit" .. "on the counter" => "the deserted bench, with the package on it"   # SPEC: R1-1 (CR-33)
+# P66–P67 cut: the chief's question to Rocco and his answer (CUT: R1-1, CR-33)
+P68
+P69
+P70
+P71
+P72
+P73
+P74
+  swap "on the fruit" .. "danced with impatience" => "on the bench"   # SPEC: R1-1 (CR-33)
+P75
+P76
+P77
+P78

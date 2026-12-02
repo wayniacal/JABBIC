@@ -1,0 +1,80 @@
+# Ch19 edit script (step 7). Spec: 09-spec/ch19.md.
+# Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch19.edits 10-draft/ch19.md
+title Ch 19 · The Mystery Deepens
+src 19
+
+# Beat 1: Fenton dumbfounded. Beat 2, the recap (¶3-¶10), is cut: CR-17
+P1
+P2
+
+# Beat 3: "the old tower"; Frank and the words (CR-22, B-L4)
+P11
+new "Frank took out his ballad book and looked at the line he had copied there, word for word as his father had said it: I hid it in the old tower. The words would not go into any verse he could make about the mansion, and he could not have said why."   # SPEC: CR-22 Frank turns Jackley's words over (B-L4)
+
+# Beats 4-5: Applegate suspects Robinson; the dust
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+
+# Beats 6-9: the papers, Con Riley, the town laughs
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+
+# Beat 10: Collig's "blind" theory
+P37
+P38
+  swap "as soon as Collig had told him" => "as soon as Riley had told him"   # FIX: CR-28 K-3 it was Riley who carried the tale
+P39
+P40
+P41
+P42
+P43
+P44
+P45
+
+# Beat 11: Adelia's threat, without the missionary joke; the town's jingle (CR-12, CR-22)
+P46
+  cut " and carry out" .. "as a missionary"   # CUT: CR-16 the missionary joke
+new "That night a crowd of small boys gathered in the street under the windows of the Hardy home, and Frank and Joe heard the newest song in Bayport."   # SPEC: CR-22 S-F sung at the Hardys' window
+new "*Oh, the Bardy boys went up the tower / To sing the treasure down; / They found a ton of Applegate dust / And the laugh of Bayport town!*"   # SPEC: CR-22 S-F; STYLE: CR-38 one italic paragraph per stanza, lines split by " / "
+new "Joe’s hand went to his ukulele to answer them, and then he took it away again. Not a word of the case in any song until it was over: their father had said so. Frank pulled down the blind."   # SPEC: CR-12 Joe doesn't answer; Dad's ban (CR-26); STYLE: CR-35 an action, not a third "said nothing" (habits.py)
+
+# Beats 12-14: the full search, "A hoax!", the grounds
+P47
+  swap "In spite of" .. "worthy lady, however," => "In spite of Adelia Applegate’s protestations,"   # FIX: CP2-5/CC-4 (CR-33) SEAM: the S-F scene now stands between her threat and this line
+  swap "The old tower" .. "left the loot." => "The old tower was searched from top to bottom through the greater part of the following morning, and the new tower through the afternoon."   # CUT: R1-2 (CR-36) the full search to three sentences; SEAM
+# P48-P49 cut: R1-2 (CR-36) the old tower, then the new, told room by room
++ P50
+  cut ", furniture was" .. "his helpers"   # CUT: CR-17 search summary trim
+P51
+P52
+P53
+P54
+P55
+P56
+P57
+P58
+P59
+P60
+P61
+P62

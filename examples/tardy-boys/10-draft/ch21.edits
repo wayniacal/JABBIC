@@ -23,8 +23,8 @@ P15
 P16
 P17
   swap "After that we" .. "and then home.”" => "After that we’ll cut across country to Chet’s place for lunch, and then home. Chet expects us at noon.”"   # SPEC: R0-1, an appointment at the climax (CR-29) (new text)
-new "“Take this lunch along just the same,” said Mrs. Hardy, “in case you are late for his.”"   # SPEC: R0-1, she packs it anyway (CR-29) (new text)
 P18
+  pre "“Take this lunch along just the same,” said Mrs. Hardy, “in case you are late for his.” "   # SPEC: R0-1, she packs it anyway (CR-29) (new text); FIX: FRFa-20, FRFb-19, joined to her next line, one speaker in one paragraph (CR-46)
 P19
 P20
 P21
@@ -49,6 +49,7 @@ P36
 P37
 P38
 P39
+  swap "railway station, but half a mile" => "railway station. But half a mile"   # FIX: FRFa-21, one sentence held two towers; split so each has its own place (CR-47)
 P40
 P41
 P42

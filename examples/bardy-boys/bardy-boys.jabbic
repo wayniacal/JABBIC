@@ -28,30 +28,30 @@ ref src 22 48ac93e09457ce04f85684d3069b56a8f64791ff06d66c5cd13e729ce82a42b7
 ref src 23 a1f9330b219db3b9f9ef2ff7b9627cd28299d421a772766f5ffd2e9a0428372f
 ref src 24 1aca23aa1cd9af76f2f2bf13947131a35ee823c84ba64722e1cc5c3b37688755
 ref words 41163
-out 01 9569d41d58f40afe1d5b04140d036cb996e8434c5dab849115e5ae82c9e593f3
-out 02 8c992368b7b426841cabe1591cc9ff55b5c7d3441385da660527b33710134a7a
-out 03 47b29d85b2ef9ef7d1d407e11f732912eb9e3be703274d2698e1cc7ee02fc827
-out 04 ff1f8cea174900de7cbdc8a8df4f54ac89a9ec6a09fda847c0a04e75c68ca260
-out 05 b32e4dc7d181fec507aa2a8b6db1837088abcee0d830253b61152d31f24719c3
-out 06 cd247ef83fd8b8dc4052a7eb09f60aae83e8b29978c169e3f7674d9ddc189938
-out 07 0f8d3d7b05f8f94d88e1e7651c387f6622f7127ebe539a5aca379db9c331ccae
-out 08 abf3d632e3131ab7621601c9017d14213e0e340316e71c8e5ea90ba1c7e76880
-out 09 d052d5f5e0d63888909f37de94552079a363f5e50ebf9dce9172d111785381cb
-out 10 ee7c6a841381e5f16b497aaa571db15c0b92fc9dec0906f9ef0d6d336174b3e3
-out 11 cbd3463b6ddf5a4a37dd9a2a7d9364ba1993413b44f3a438d2de0bea3e0bec55
-out 12 a7d68e55b282b726875085a111a5565248344361308284d11ae3270874c04b9b
-out 13 1a94ea715029a051dfc3f8af76d4ff5423f29fb498d3bb5c77d3147340e15c2f
-out 14 e737de291a4f5424549b5dd384f4960ada83d4cd69c97170710a4e4df6ad90f8
-out 15 7ec07239ed99d4b046fa92c3e3c9fce57e9c5c67bf252b27a8e63f64085eeecc
-out 16 d8dc01cf81fe478f0c9ac39a46bec22ef06177e8173ac3bce1ec1912942d8343
-out 17 dfad9fb6fbbe60c2625c9dfec50db7c985e798f5eb6d25ed7c5e232c12c5c2f9
-out 18 123bf71cf6d2f37ddb834fb98ccbe709817ef288432e445a119ac4b23640cab9
-out 19 8b7f38de0fec1bc1289c70d67d3306cfac4405cd56b938e42179b92710be8a2b
-out 20 4f9bb106c681c67e157f5a55cbfb3f03abe41daa4bd99b6f0dc7aab0d9dea62b
-out 21 2b28223b713fa647baadd2bbd433836ceada412b5dff633098872323d934f734
-out 22 ddc2480116bd960d9c86423fc9f4456bf392391add86d34cb51550824664bdbb
-out 23 71ba8d22cedd2b4b45ca4387685e150cd00a6785f79adcc77f93a49ac349bbc2
-out 24 1b4a89f6c1f2e5338eaba4b8c6b6ab09212f52b301ecdabaa11ccd06479b3419
+out 01 af189c814bccfcce46806a34b3320ffe968b4a95fc119c42ae9e8ba2bc5b4874
+out 02 3e446cefc8c97319aa8db2b29b33f9e07c409e9b5c7ea8b77a074184dd4bc355
+out 03 1d2b56dffc19b40aff542912871d725c380d18e6773d307458c0554a9d5aef9b
+out 04 155430ccec9f9f03a67322345a01173d952688b951016cf6d51120843e95fb87
+out 05 a7f0ed5edb16e4a06f1a522bcbfd9dbd1e07e6ca6e7536c264ac342463febd1a
+out 06 93860a4e88c84690446363d3ad2bb476815d81f1710b21a9a679402e79cb0080
+out 07 2c8338820d87a4249e3aff27c9e6fce9ddf9954209ae52097adde8af9de149fc
+out 08 32c14d827869c25363f63becb899cf62bb13adb4ef707992f2675fdf2454c046
+out 09 b60498c09c2c1312639e061e84357d27a26805387bc5f20d7ac0b0e27f603711
+out 10 bdfa573d78efec33515a3f55fc4d7c8cf61803dcee0bb5e2caaaa9952113954d
+out 11 a5bb6f81e8bc30106a977db94eb606f1990af00418244b7813222caf24f29d62
+out 12 e2701069bf507345c20991c9da4b8fbcc955b0a469d6b84cd9cc57b8aa5ce494
+out 13 2a4d28a9739b06007baaa955d6ab70ae7f805f4807ff3868cb3f0fa64356bcb2
+out 14 a9f7d639f04385a68172b26d515001ac55163b4f9cf3f14f5c2cd3e17ae4dbd3
+out 15 a472217ba047c26d5a96b4c57527e69cf21d87970e9d5596289946825a4335d4
+out 16 15bf9a3ec401851e7500464a5bb86039acb8671044aa2ba3213a1ff83782cde0
+out 17 a1afd504af2c4758f312d0a879f0107864b91e075d697d2dd69c3c6d3296a17e
+out 18 c59ad5e6c0f429c252c58493d855354f828bc4ed89de2f986e30eb52de95c1b6
+out 19 c36cf25782a88a3cc0ac82e050075427bdc94c236a5c232c9c7f716cd1f4be47
+out 20 a2b543c9ed4ebaed1f106334f416f58ae7dab8366e0dc1678a2db50445e99faa
+out 21 2338842f59ce186373d59cbe3da9769682056f4e94ca8a6a74f629f85be2d65d
+out 22 d7ae866e5baf23f4217ce5b6e61a64c7ad7ef80f8153d1f4bf02d1e344b1842c
+out 23 378fe6c9fdaaa66c11435fb1416fc32a5c7bb3a6f12f72988e0b0967f2f45974
+out 24 6dc773775e641647782a556640a7db64575ce232471279c442e335485650dc93
 chapter 01
 # Ch1 edit script (step 7, the model chapter). Spec: 09-spec/ch01.md.
 # Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch01.edits 10-draft/ch01.md
@@ -59,7 +59,7 @@ title Ch 01 · The Speed Demon
 src 1
 
 # Beats 1-4: the cold open, the ride, the boys, the family
-P1@a69bead638cf
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@c88e0165436c
   swap "detectives when we grow up.”" => "detectives when we grow up, and not just a pair of song-makers.”"   # [FIX CR-36] R1-9 (CR-36) the first line sells the bards
 P3@fa4fe54ea43c
@@ -120,7 +120,7 @@ title Ch 02 · The Stolen Roadster
 src 2
 
 # Beats 1-3: the near miss and "Road hog!" (CR-23: Dixon's words)
-P1@dcd254adb4cd
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@ed1c39d395e1
 P3@1c336d8a145f
 P4@ee8b822f7c75
@@ -198,7 +198,7 @@ title Ch 03 · Traces of the Thief
 src 3
 
 # Beats 1-2: the yellow car; the hayfield, to "Frank waited."
-P1@7830decc1320
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@732ed1a77953
 P3@dd0209ae2be5
 P4@7678754d17cc
@@ -266,7 +266,7 @@ title Ch 04 · The Holdup
 src 4
 
 # Beat 1: Chief Collig
-P1@a4ac3d514f6e
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@fe8666d766b2
 P3@e8fbd2a47098
 new "The comic papers and the badges had both gone into a song Joe Hardy made last winter, which all Bayport had sung, and the chief had not forgiven him for it."   # [SPEC CR-13] CR-13 Collig's grudge (mentioned, never quoted)
@@ -338,7 +338,7 @@ title Ch 05 · Chet’s Auto Horn
 src 5
 
 # Beats 1-6: Dad's library; the Norton lesson (CR-23: Dixon's words but K-5)
-P1@30b10acf68f0
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@5fb30b1feb10
 P3@c27bfb68074b
 P4@ece96c3a9df3
@@ -452,7 +452,7 @@ title Ch 06 · Tire Tracks
 src 6
 
 # Beats 1-3: the outing, the crossroads, the vote; the horn story (CR-17 keeps ¶13-¶14)
-P1@7b90b5719e48
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@a1319cab2cbf
 P3@60d84b8aa5ef
 P4@fbcb76247a25
@@ -512,6 +512,7 @@ P47@2daafeafedd8
 P48@5cd3247e478a
 P49@97014c6729f8
 P50@ff0bb1dd9120
+  swap "He clamored into" => "He clambered into"   # [FIX CR-45] FRFa-15 (CR-45) typo in the source
 P51@7137bd513ab7
 new "Joe had made the road hog’s last verse on the ride, and as they came in past the first houses of Bayport he struck it up on his ukulele before Frank could stop him, the boys on the running boards roaring it after him."   # [SPEC CR-9 CR-33] CR-9 the lead-in to S-C, sung in public; FIX: CP1-4 (CR-33) Frank would have stopped him
 new "*Oh, the road hog’s gone from Bayport, / And he’s gone for good, they say; / He left Chet’s roadster in the woods, / And he won’t come back this way!*"   # [SPEC CR-9 CR-38] CR-9 road-hog last verse S-C; STYLE: CR-38 one italic paragraph per stanza, lines split by " / "
@@ -529,7 +530,7 @@ title Ch 07 · The Mansion Robbery
 src 7
 
 # Beats 07.1-07.4: the house, the Applegates (history trimmed, CR-16 on Adelia)
-P1@68ed3b83dab0
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@d55c3fdbaa40
 P3@fedfc2550c0e
 P4@35d7179a9eea
@@ -607,7 +608,7 @@ title Ch 08 · The Arrest
 src 8
 
 # Beats 08.1-08.3: Slim and the combination slip
-P1@92c6e675b47e
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@ac661728bec2
 P3@2099a299c959
 P4@ba2d4ab22c57
@@ -680,7 +681,7 @@ title Ch 09 · Red Hair
 src 9
 
 # Beats 09.1-09.2: the town presumes guilt; back to the wreck
-P1@94462beeee0d
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@28542e5297b2
 P3@5cf35a1c36c1
 new "The next morning Frank took out his ballad book and wrote the first verse of a new ballad, the Ballad of Tower Mansion."   # [SPEC CR-1 CR-11 CR-33] CR-1 / CR-11 Frank begins the ballad; FIX: CP1-7 (CR-33) moved before ¶4, so "I’m positive" answers the empty line
@@ -764,7 +765,7 @@ title Ch 10 · An Important Discovery
 src 10
 
 # Beats 10.1-10.4: the crowd, the reward, the resolve
-P1@2ed4f454ec55
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@9b32db6006ee
 P3@f4c1fd249d15
 P4@d5b4674f07eb
@@ -876,7 +877,7 @@ title Ch 11 · Mr. Hardy Investigates
 src 11
 
 # Beats 11.1-11.8: telling Dad; the wig fits; the labels
-P1@99988e1d594e
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@233e40e3df4e
 P3@4272861a3ab0
 P4@f5189298c94b
@@ -953,7 +954,7 @@ title Ch 12 · Days of Waiting
 src 12
 
 # Beat 12.1: Fenton's hopes (trimmed)
-P1@f69cdddb0650
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@8842414ab9ba
   cut " Possession of the" .. "the tangled threads."   # [CUT CR-17] CR-17 Ch12 lightly
 
@@ -1035,7 +1036,7 @@ title Ch 13 · In Poor Quarters
 src 13
 
 # Beats 13.1-13.3: the dead week; Callie taxes Frank
-P1@0b158c8baf6c
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@4ba0c467c056
 P3@ff391b8dfa86
 P4@bbbc577442ca
@@ -1129,7 +1130,7 @@ title Ch 14 · Red Jackley
 src 14
 
 # Beats 14.1-14.12: Dad home; Red Jackley; the chase and the speeder (all Dixon; ¶39 whole)
-P1@244d1e88dcc7
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@6e2a29fe7696
 P3@27c58457ce60
 P4@3473451557c8
@@ -1254,7 +1255,7 @@ title Ch 15 · The Chief Gets a Bomb
 src 15
 
 # Beats 15.1-15.2: the train must be missed; the gang
-P1@45400d52cb5d
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@714a044ac600
 P3@6bb42bda9716
 P4@233b9181c458
@@ -1343,7 +1344,7 @@ P59@206d5e2cab22
 P60@47220285261f
   swap "from the Black Handers who had put" => "from whoever had put"   # [FIX CR-14] CR-14 no Black Hand
 P61@0d0723bb6b03
-  swap "“Da bomb, she go teek-tock,”" => "“The bomb, it goes tick-tock,”"   # [FIX CR-14] CR-14 Rocco speaks plain English; "tick-tock" kept for S-E
+  swap "“Da bomb, she go teek-tock,”" => "“The bomb goes tick-tock,”"   # [FIX CR-14 CR-45] CR-14 Rocco speaks plain English; "tick-tock" kept for S-E; FRFa-11, FRFb-10 (CR-45) no broken-English "it"
   swap "“She blowa da stand into da little piece!”" => "“It will blow the stand into little pieces!”"   # [FIX CR-14] CR-14 Rocco speaks plain English
 P62@bd46171df13d
 P64@f6392f643c72
@@ -1372,7 +1373,7 @@ title Ch 16 · A Confession
 src 16
 
 # Beats 16.1-16.4: Riley and the pail; the alarm clock
-P1@14aad167f657
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@fe010ff8b9b7
 P3@2b7fa9fd9b1e
 P4@7a972fd3faef
@@ -1447,7 +1448,7 @@ title Ch 17 · The Search of the Tower
 src 17
 
 # Beats 17.1-17.4: Hurd at the door; Adelia
-P1@a40ceac2d6ef
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@6b198db05a6e
 P3@ff89fadef286
 P4@7ca7b1649104
@@ -1533,7 +1534,7 @@ title Ch 18 · The New Tower
 src 18
 
 # Beats 18.1-18.2: Frank tells Applegate
-P1@c92faa0210cf
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@7cba721616c2
 P3@a49115a34a44
 P4@15d6e15e0cbc
@@ -1610,11 +1611,12 @@ title Ch 19 · The Mystery Deepens
 src 19
 
 # Beat 1: Fenton dumbfounded. Beat 2, the recap (¶3-¶10), is cut: CR-17
-P1@a378e3d786d3
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@acd2a3e6488f
 
 # Beat 3: "the old tower"; Frank and the words (CR-22, B-L4)
 P11@201169c5492a
+  swap "careful to say the old tower." => "careful to say the old tower?"   # [FIX CR-45] FRFa-15 (CR-45) a question
 new "Frank took out his ballad book and looked at the line he had copied there, word for word as his father had said it: I hid it in the old tower. The words would not go into any verse he could make about the mansion, and he could not have said why."   # [SPEC CR-22] CR-22 Frank turns Jackley's words over (B-L4)
 
 # Beats 4-5: Applegate suspects Robinson; the dust
@@ -1632,6 +1634,7 @@ P22@7971de5535cc
 
 # Beats 6-9: the papers, Con Riley, the town laughs
 P23@c2db9442b22b
+  swap "had become common property." => "had become common property, for the hospital had given out the news."   # [FIX CR-45] FRFa-13, FRFb-14 (CR-45) who told the papers
 P24@065df14278ee
 P25@2a92ce7c3910
 P26@b50602feab3e
@@ -1693,7 +1696,7 @@ title Ch 20 · The Flash in the Tower
 src 20
 
 # Beats 20.1-20.13: Dixon whole (CR-23)
-P1@ce468d6fa2c8
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@daff90b7df68
 P3@531d9c7df513
 P4@fa6191c7957a
@@ -1750,6 +1753,7 @@ P54@da2095bff016
 P55@3827433af4a0
 P56@fa3b16ebaf2c
 P57@df82784cf60e
+  swap "disspiritedly" => "dispiritedly"   # [FIX CR-45] FRFa-15 (CR-45) typo in the source
 P58@068daf009a90
 P59@a1fd0ece017d
 P60@1633e3e8f7e1
@@ -1794,7 +1798,7 @@ title Ch 21 · A New Idea
 src 21
 
 # Beats 21.1-21.3: a week; Robinson held; Collig's song of triumph
-P1@042ec1f0b987
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@dcb0d6532a60
 P3@c431ec197fab
 P4@dc9f4b497255
@@ -1823,6 +1827,7 @@ P21@013710c33949
 P22@6466010d8516
   swap "For more than two hours they rode" => "For the better part of an hour they rode"   # [FIX CR-33] CC-6 (CR-33) the State road is the way to Jackley's line; eases K-14
   swap "Always on the" .. "country to explore," => "This was the Bayport and Coast, the line they had come to see, and"   # [SPEC CR-7] CR-7 the side road is a choice
+  swap "came to a point where" => "came to the Junction, where"   # [FIX CR-45] FRFa-16, FRFb-19 (CR-45) Ch23 names the Junction; name it here
 P23@4383e7ded760
   swap "and the country" .. "of some trees." => "and it’s wooded farther on, so we can have our lunch in the shade too."   # [FIX CR-33] CP2-9 (CR-33) the shade comes second
 P24@2d37e737523c
@@ -1871,7 +1876,7 @@ title Ch 22 · The Search
 src 22
 
 # Beats 22.1-22.12: the race, the climb, the find, the gloat (CR-23: Dixon's words; CR-4: no song)
-P1@f3612f0fec76
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@bb7129bb3f9d
 P3@6e87400e7428
 P4@0d91bc26212c
@@ -1947,7 +1952,7 @@ title Ch 23 · Adelia Applegate’s Compliment
 src 23
 
 # Beats 23.1-23.2: the curtain; the staged surprise
-P1@95bc0769e121
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@b7eedbc42a29
 P3@cd2b8f90b7cf
 P4@5e251f6cf5d3
@@ -2029,7 +2034,7 @@ title Ch 24 · The Last of the Tower Case
 src 24
 
 # Beats 24.1-24.5: the fickle town; the walk up; Adelia's gown; the table
-P1@56c071ae2981
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2@ac48f8ed623d
 P3@d95191f0d4b2
 P4@8bd0d40b62b6
@@ -2100,7 +2105,6 @@ new "By Monday Callie Shaw had heard it from half the school, and she told Frank
 
 end
 fingerprints
-1 P1 a69bead638cf sig bf141e,bbccb9,de7d1b
 1 P2 c88e0165436c sig e6f07d,adca51,2a355d
 1 P3 fa4fe54ea43c sig 50e0d2,79b1bc,1c073a
 1 P4 e9810115c989 sig 2acb9c,623f35,6522cf
@@ -2141,7 +2145,6 @@ fingerprints
 1 P39 3fd959172c4e sig 9e9627,547657,75badb
 1 P40 8fdeb07e6711 sig 7b29fd,c7ce66,b4def8
 1 P41 409d2b81e008 sig c8536f,cc58a5,f4c7ec
-2 P1 dcd254adb4cd sig 5d7f49,823d95,06926a
 2 P2 ed1c39d395e1 sig 67c565,39cb75,929260
 2 P3 1c336d8a145f sig f9e225,b05f35,149d47
 2 P4 ee8b822f7c75 sig 56bcdb,ce0395,a1cb10
@@ -2202,7 +2205,6 @@ fingerprints
 2 P59 030da3cd0fc0 sig bb9c8e,bf33e1,7afbb3
 2 P60 0608b759376c sig 2fe840,7b600e,9e20df
 2 P61 6fec58236cbe sig a33603,a39796,255f26
-3 P1 7830decc1320 sig f5557d,b5ac69,8dd29a
 3 P2 732ed1a77953 sig 6255e1,26c8cc,ba7ff6
 3 P3 dd0209ae2be5 sig 586acb,00fd26,7117ff
 3 P4 7678754d17cc sig fe6d34,ebb1d2,5eb2da
@@ -2249,7 +2251,6 @@ fingerprints
 3 P64 014aca753162 sig d34107,18aa39,22d8ec
 3 P65 995cf6585753 sig 0e9f38,3aada8,09e886
 3 P66 a94e1d218dee sig 0832c0,a20d00,9b4ef3
-4 P1 a4ac3d514f6e sig 0ab306,10007a,b9776d
 4 P2 fe8666d766b2 sig 99d821,d7ebc9,da15ca
 4 P3 e8fbd2a47098 sig 83ad65,7e002e,c01133
 4 P4 ef7a9a3e16fd sig 5823ce,dc2e39,b4c335
@@ -2307,7 +2308,6 @@ fingerprints
 4 P56 b026f42493ce sig 32f88b,6cd6f4,62cc13
 4 P57 1720b6d56820 sig ed7002,49ee5d,d0faf7
 4 P58 537d1e17c7ff sig f29d4d,dd84d5,6dbefb
-5 P1 30b10acf68f0 sig 4c9448,929260,954309
 5 P2 5fb30b1feb10 sig 8e4d45,d70afc,79b1bc
 5 P3 c27bfb68074b sig c1f0e5,4bad2e,1c4cc0
 5 P4 ece96c3a9df3 sig 3bc0a2,522140,faa0f7
@@ -2394,7 +2394,6 @@ fingerprints
 5 P91 a3709c6594d7 sig 459b3f,b2dfe8,724248
 5 P92 6c4c6632220b sig e1ab6e,32f88b,c8e07c
 5 P93 8b918e87abbb sig 5a81ff,e852f2,e87a9c
-6 P1 7b90b5719e48 sig c0ff93,c91e5b,387668
 6 P2 a1319cab2cbf sig 09e886,f64a33,d978e0
 6 P3 60d84b8aa5ef sig 32cdb6,e25f64,2740e5
 6 P4 fbcb76247a25 sig 73cce4,9cb70c,446b97
@@ -2448,7 +2447,6 @@ fingerprints
 6 P52 665e688a7fee sig 1a1d67,ab8261,426d6e
 6 P53 ccc95910d43c sig e0f4f7,1c48f6,10beac
 6 P54 6df94bf41292 sig 34a989,1f58b1,f99d34
-7 P1 68ed3b83dab0 sig c1d290,a27bfb,30de4f
 7 P2 d55c3fdbaa40 sig e08d70,a123a7,beb942
 7 P3 fedfc2550c0e sig 913a53,3c743a,1de511
 7 P4 35d7179a9eea sig b2fd5c,146879,27a011
@@ -2505,7 +2503,6 @@ fingerprints
 7 P55 5dfbbb476be8 sig 98aa66,e793da,e9b72a
 7 P56 725cee2764ae sig 9073ac,ebe413,987939
 7 P57 3296982dd3e9 sig 4c9553,f00eb3,6fe8ec
-8 P1 92c6e675b47e sig bd7b07,7f1c0f,b9776d
 8 P2 ac661728bec2 sig 068015,00cf4c,4bb15d
 8 P3 2099a299c959 sig 51997f,a4d268,80ee6e
 8 P4 ba2d4ab22c57 sig 4c9553,9eace4,3d0922
@@ -2564,7 +2561,6 @@ fingerprints
 8 P57 65bac4d8d28b sig a02e10,35c7b0,8810ad
 8 P58 5953cf9b130e sig 5d3082,242870,665402
 8 P59 14654ce8a68d sig acf6f7,41ab9c,c9b5fc
-9 P1 94462beeee0d sig ed1713,4dc215,b1f51a
 9 P2 28542e5297b2 sig 2d48a2,dd515d,efa1f3
 9 P3 5cf35a1c36c1 sig fde281,254bb9,910adf
 9 P4 b22ea1c94b70 sig e937e0,763cdc,afa6e9
@@ -2624,7 +2620,6 @@ fingerprints
 9 P58 2504c87af074 sig 8044aa
 9 P59 4ab1e18b8a88 sig a6ab9e,a24e10,036fae
 9 P60 a184e095e76c sig 856087,4d3a22,dda71a
-10 P1 2ed4f454ec55 sig 2d7116,34a989,fa4413
 10 P2 9b32db6006ee sig 24c5f5,8ff79c,722310
 10 P3 f4c1fd249d15 sig b22bac,ed93e0,70ac66
 10 P4 d5b4674f07eb sig c354eb,b728b7,d35c41
@@ -2716,7 +2711,6 @@ fingerprints
 10 P94 11a95e62fe67 sig 49a191,ca2ed2,90038b
 10 P95 a0aeb1ed4c16 sig 6d38f6,e862cc,151e58
 10 P96 b95ccb5c1e44 sig fec3b1,749a1a,7e1ddf
-11 P1 99988e1d594e sig a799f0,170570,79032b
 11 P2 233e40e3df4e sig 91c620,80f584,ae448a
 11 P3 4272861a3ab0 sig 15bd52,c66790,ac0b52
 11 P4 f5189298c94b sig bd573a,c44d86,879915
@@ -2776,7 +2770,6 @@ fingerprints
 11 P60 5460324f6861 sig f6002c,102ad2,ada53d
 11 P61 baa3e465bf7c sig 4d1109,68752b,cfd96d
 11 P62 c78a96331f45 sig 2295ff,19fba0,f1abe1
-12 P1 f69cdddb0650 sig cdca5e,80cfa3,ab5100
 12 P2 8842414ab9ba sig f0b496,c9c372,12bb4b
 12 P3 d42aa02dc468 sig 2c038b,6aa7cb,a130dd
 12 P4 cbe2af3bab4f sig 1e1576,7b989f,707ff1
@@ -2838,7 +2831,6 @@ fingerprints
 12 P61 ecdbc17418b8 sig 582a51,a8677d,2e254d
 12 P62 7e5286e1a7d3 sig 24f102,d2c648,c0cea2
 12 P63 4323c8a74cb3 sig 8d53a3,c00062,2c810f
-13 P1 0b158c8baf6c sig 449277,3027b5,4e3795
 13 P2 4ba0c467c056 sig 29a882,22c909,46905d
 13 P3 ff391b8dfa86 sig 35d197,80ee6e,409539
 13 P4 bbbc577442ca sig 0ad2e0,94e822,e06e30
@@ -2916,7 +2908,6 @@ fingerprints
 13 P76 4d5d85d7a7b9 sig c14c1d,8fc2fa,ff0139
 13 P77 aef18603ae43 sig f5b720,82e35a,ca7b73
 13 P78 5dd98d558a05 sig d08e7e,c8fc6b,d6e212
-14 P1 244d1e88dcc7 sig a7bcf9,b1f51a,f8c739
 14 P2 6e2a29fe7696 sig 6df37d,68752b,ae448a
 14 P3 27c58457ce60 sig 2ba137,6dc09a,5d7613
 14 P4 3473451557c8 sig 25a63e,546f04,6c1fd9
@@ -3025,7 +3016,6 @@ fingerprints
 14 P107 210e02684671 sig 81bae8,373cb2,3c4823
 14 P108 95dc9c73a339 sig 15c533,44c506,9337e7
 14 P109 159cb2bc6dcd sig e78c20,80688f,116f54
-15 P1 45400d52cb5d sig 490dde,d3fb71,eb0afd
 15 P2 714a044ac600 sig d6e212,10beac,360f84
 15 P3 6bb42bda9716 sig 80688f,116f54,4137b0
 15 P4 233b9181c458 sig 8044aa,cdc299
@@ -3099,7 +3089,6 @@ fingerprints
 15 P76 546617a2c2c5 sig f9eeb6,45d227,a4a00c
 15 P77 40ebd7e9c58f sig 2998b3,5a7cf4
 15 P78 c0ce68fd9cb0 sig bbebec,73efb8,6fd52c
-16 P1 14aad167f657 sig 55aa2c,ae714c,ca9781
 16 P2 fe010ff8b9b7 sig ed29bc,7fdbf2,277c9f
 16 P3 2b7fa9fd9b1e sig 8e4764,e48510,2bc5ec
 16 P4 7a972fd3faef sig ed29bc,277c9f,0f4168
@@ -3155,7 +3144,6 @@ fingerprints
 16 P54 08d596d5e2d3 sig 9146cf,20e95e,88a188
 16 P55 dd55c34baaea sig 02c855,6c3549,c61717
 16 P56 3196d41723a6 sig e6f07d,0ca0c5,848333
-17 P1 a40ceac2d6ef sig ec9ac1,241932,ad2015
 17 P2 6b198db05a6e sig 6cdfd2,2483f2,617c06
 17 P3 ff89fadef286 sig 72e850,be7854,8ceb7b
 17 P4 7ca7b1649104 sig 823a0d,348c10,29ba0e
@@ -3228,7 +3216,6 @@ fingerprints
 17 P71 98abf0d8013b sig 287598,0576dc,0c87ed
 17 P72 683918d8a67e sig c8f24d,460254,236707
 17 P73 009c8f8b53c0 sig 76f1e4,a99284,d1ce00
-18 P1 c92faa0210cf sig 831d8d,11507a,ad2015
 18 P2 7cba721616c2 sig 3ec3a0,23bec2,14f22c
 18 P3 a49115a34a44 sig 81ebed,c2234e,fa1ead
 18 P4 15d6e15e0cbc sig 18679f,646964,6422b1
@@ -3283,7 +3270,6 @@ fingerprints
 18 P60 ddd25ed028c6 sig 6f6906,b1e474,dc2fc1
 18 P61 90ef0e680bb1 sig c67c12,796e43,b78e58
 18 P62 9cbfb6b6bfd5 sig 73efb8,66883f,ca2ed2
-19 P1 a378e3d786d3 sig bf28bf,a78309,4f0d9e
 19 P2 acd2a3e6488f sig b573e0,322003,5b9f79
 19 P11 201169c5492a sig 624915,af6ee9,5d6799
 19 P12 c78a12a01d91 sig 51755c,5fbffc,6a3dd6
@@ -3335,7 +3321,6 @@ fingerprints
 19 P60 b317a7e7dc84 sig 50cac0,480926,fe5b0b
 19 P61 e5bcf656977f sig 7eed75,8325e5,52c8e0
 19 P62 2fd9fe85d184 sig 598030,3e1181,4f0d9e
-20 P1 ce468d6fa2c8 sig 5dde89,851e43,ad2015
 20 P2 daff90b7df68 sig 64a3d8,b882b8,b1e993
 20 P3 531d9c7df513 sig 54aa7f,8ab27b,d59609
 20 P4 fa6191c7957a sig e3e068,dff066,a7f8c0
@@ -3418,7 +3403,6 @@ fingerprints
 20 P81 4282abd07de1 sig 282cb3,74ae32,57523f
 20 P82 24b8c3fd8597 sig 0497db,9f5841,dc7c81
 20 P83 b8914c4308d3 sig 0ec8b3,879915,dc7c81
-21 P1 042ec1f0b987 sig 7857eb,ae0a9a,11507a
 21 P2 dcb0d6532a60 sig f6e09c,284d1e,6df37d
 21 P3 c431ec197fab sig a2f89e,1b4b65,3f3af1
 21 P4 dc9f4b497255 sig cb8980,8759f9,5a95db
@@ -3467,7 +3451,6 @@ fingerprints
 21 P51 ce7bfcca0579 sig a0b967,f39592,30de4f
 21 P52 09bc3648928b sig 47a2ff,4c424a,f07820
 21 P53 11cc77d64e29 sig 54db45,127652,92b635
-22 P1 f3612f0fec76 sig f4beb3,241932,b9776d
 22 P2 bb7129bb3f9d sig 0df365,f3bb79,a0a44e
 22 P3 6e87400e7428 sig 79c2c0,d0d0c0,54d3d8
 22 P4 0d91bc26212c sig 309fd2,aedd1c,665e4b
@@ -3528,7 +3511,6 @@ fingerprints
 22 P59 ebdc3104d448 sig f62e5b,09e886,db9fbd
 22 P60 a875235d7baf sig a32876,02566e,25609f
 22 P61 33d821872b65 sig 197580,c1ae67,c2b644
-23 P1 95bc0769e121 sig f531cb,5c4fbf,c2234e
 23 P2 b7eedbc42a29 sig 05e884,ffccf7,c8e07c
 23 P3 cd2b8f90b7cf sig 33a1ce,902c3b,a3013c
 23 P4 5e251f6cf5d3 sig 7c44d3,a2a92f,5f7b1e
@@ -3588,7 +3570,6 @@ fingerprints
 23 P58 3ed5e92cba53 sig 070c16,20f65c,f0be1f
 23 P59 7e8f6c7718a1 sig 81d647,37dfcd,4f0d9e
 23 P60 b37d16fbe3d2 sig 36cb04,a6a272,1980d3
-24 P1 56c071ae2981 sig 934134,3547cb,bbfcd4
 24 P2 ac48f8ed623d sig 595f05,6df37d,9602ee
 24 P3 d95191f0d4b2 sig 5f0af5,46dbed,e18602
 24 P4 8bd0d40b62b6 sig ab99e5,16d34b,ec822a

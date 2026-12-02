@@ -61,7 +61,6 @@ P54
 P55
 P56
 P57
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P58
 new "Out on the steps of the police station, Chet was glum. He had already sent word round to the fellows that there would be no party in the barn that night."   # SPEC: CR-17 the barn party put off
 new "“I won’t have a party without my roadster,” he said. “The lanterns can hang in the barn till it comes home.”"   # SPEC: CR-17 the barn party put off

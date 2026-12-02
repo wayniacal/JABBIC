@@ -4,7 +4,7 @@ title Ch 20 · The Flash in the Tower
 src 20
 
 # Beats 20.1-20.13: Dixon whole (CR-23)
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 P3
 P4
@@ -61,6 +61,7 @@ P54
 P55
 P56
 P57
+  swap "disspiritedly" => "dispiritedly"   # FIX: FRFa-15 (CR-45) typo in the source
 P58
 P59
 P60

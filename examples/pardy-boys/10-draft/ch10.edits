@@ -3,7 +3,6 @@ title Ch 10 · An Important Discovery
 src 10
 
 P2
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P3
 P4
 P5
@@ -27,7 +26,6 @@ P20
 P21
 P22
   swap "the previous evening" => "the day before"   # FIX: K2-11 (CR-30) he last saw them Sunday morning
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P23
 P24
 P25
@@ -36,12 +34,10 @@ P27
 P28
 P29
 P30
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P31
 P32
 P33
 P34
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P35
 P36
   cut " You’ve been pretty" .. "all through this—"   # FIX: CR-21 the racial idiom
@@ -56,11 +52,9 @@ P44
 P45
 P46
 P47
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P48
 P49
 P50
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P51
 P52
 P53
@@ -69,12 +63,10 @@ P55
 P56
 P57
 P58
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P59
 P60
 P61
 P62
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P63
   swap "father’s study" => "father’s library"   # FIX: CR-16 K-14, the room every chapter calls the library
 P64
@@ -91,18 +83,15 @@ P74
 P75
 P76
 P77
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P78
 P79
 P80
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P81
 P82
 P83
 P84
 P85
 P86
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P87
 P88
 P89

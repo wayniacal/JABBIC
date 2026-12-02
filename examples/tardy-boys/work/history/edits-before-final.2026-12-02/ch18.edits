@@ -1,0 +1,68 @@
+# Ch18 edit script. Spec: 09-spec/ch18.md. The Jackley recap to Applegate trimmed, Red Jackley still named (CR-22 X7); handcar → speeder (CR-21 D5).
+title Ch 18 · The New Tower
+src 18
+
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+  swap "railroad handcar" => "railroad speeder"   # FIX: D5, Ch14 calls it a speeder (CR-21)
+  cut ", and he was fatally injured"   # CUT: recap, "before he died" carries it (CR-22 X7)
+# P14–P15 cut: "He admitted it? He confessed?" / "He confessed everything." repeat P13 (CUT, CR-22 X7)
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P26
+P27
+P28
+P29
+P30
+P31
+P32
+P33
+P34
+P35
+P36
+P37
+  cut " The new caretaker" .. "on the ceilings."   # CUT: R2-5, the new caretaker and the dust, the triple search compressed (CR-40)
+P38
+  cut ", although they" .. "search was fruitless"   # CUT: R2-5, room by room (CR-40)
+P39
+P40
+P41
+P42
+P43
+P44
+# P45–P46 cut: the third room and "But the loot was not found." (CUT: R2-5, CR-40)
+P47
+P48
+P49
+P50
+P51
+P52
+P53
+P54
+P55
+P56
+P57
+P58
+P59
+P60
+P61
+P62

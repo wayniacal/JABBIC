@@ -51,6 +51,7 @@ P43
 P44
 # P45–P46 cut: the third room and "But the loot was not found." (CUT: R2-5, CR-40)
 P47
+  swap "the rear tower" => "the new tower"   # FIX: FRFa-15, FRFb-13, the towers stand at each end, so "rear" reads as a third (CR-46)
 P48
 P49
 P50

@@ -2,48 +2,49 @@
 
 ## The cover
 
-- Book: 41337 words in its chapters. Cover: 41564 words in 24 chapters (101% of the book).
-- Verbatim from the book, in order: 39166 words, 94% of the cover.
-- Edit-script operations: 173. By reason tag: SPEC 80, FIX 63, CUT 24, SEAM 6. (OTHER: no tag in the comment; Ch1 was scripted before tags existed, so its reasons are only in ch01.side.md.)
-- New words written in operations (new, add, pre, and swap growth): about 2100.
-- Reviewed edits (PD IDs live in the side-by-side reports): 172.
+- Book: 41337 words in its chapters. Cover: 41472 words in 24 chapters (100% of the book).
+- Verbatim from the book, in order: 39062 words, 94% of the cover.
+- Edit-script operations: 178. By reason tag: SPEC 80, FIX 68, CUT 24, SEAM 6. (OTHER: no tag in the comment.)
+- New words written in operations (new, add, pre, and swap growth): about 2108.
+- Reviewed edits (PD IDs live in the side-by-side reports): 201.
 
 ## By chapter
 
-- Ch01: 1727 words, 90% verbatim, 5 operations (FIX 1, SPEC 4), ~166 new words, 2 reviewed edits.
-- Ch02: 1791 words, 96% verbatim, 4 operations (CUT 1, SPEC 3), ~66 new words, 1 reviewed edits.
-- Ch03: 1257 words, 92% verbatim, 8 operations (FIX 2, SEAM 1, SPEC 5), ~91 new words, 21 reviewed edits.
-- Ch04: 1402 words, 95% verbatim, 3 operations (SPEC 3), ~72 new words, 1 reviewed edits.
-- Ch05: 2213 words, 96% verbatim, 14 operations (CUT 7, FIX 4, SPEC 3), ~84 new words, 18 reviewed edits.
-- Ch06: 1826 words, 91% verbatim, 8 operations (FIX 2, SEAM 1, SPEC 5), ~161 new words, 2 reviewed edits.
-- Ch07: 1590 words, 98% verbatim, 6 operations (CUT 4, FIX 1, SPEC 1), ~27 new words, 5 reviewed edits.
-- Ch08: 1281 words, 99% verbatim, 1 operations (SPEC 1), ~11 new words, 1 reviewed edits.
-- Ch09: 1601 words, 92% verbatim, 11 operations (CUT 2, FIX 1, SEAM 2, SPEC 6), ~123 new words, 7 reviewed edits.
-- Ch10: 2021 words, 99% verbatim, 4 operations (FIX 4), ~13 new words, 10 reviewed edits.
-- Ch11: 1807 words, 98% verbatim, 2 operations (CUT 1, SPEC 1), ~39 new words, 4 reviewed edits.
-- Ch12: 1871 words, 99% verbatim, 6 operations (CUT 3, FIX 2, SEAM 1), ~9 new words, 8 reviewed edits.
-- Ch13: 1801 words, 97% verbatim, 3 operations (SPEC 3), ~47 new words, 1 reviewed edits.
-- Ch14: 2570 words, 97% verbatim, 5 operations (SPEC 5), ~86 new words, 2 reviewed edits.
-- Ch15: 1818 words, 94% verbatim, 27 operations (FIX 27), ~4 new words, 25 reviewed edits.
-- Ch16: 1807 words, 85% verbatim, 10 operations (FIX 3, SPEC 7), ~286 new words, 0 reviewed edits.
-- Ch17: 1839 words, 97% verbatim, 2 operations (FIX 1, SPEC 1), ~35 new words, 1 reviewed edits.
-- Ch18: 1368 words, 97% verbatim, 6 operations (CUT 2, FIX 2, SEAM 1, SPEC 1), ~27 new words, 13 reviewed edits.
-- Ch19: 1773 words, 91% verbatim, 9 operations (CUT 3, FIX 2, SPEC 4), ~145 new words, 18 reviewed edits.
-- Ch20: 1897 words, 96% verbatim, 5 operations (FIX 2, SPEC 3), ~64 new words, 3 reviewed edits.
-- Ch21: 1719 words, 88% verbatim, 12 operations (CUT 1, FIX 4, SPEC 7), ~179 new words, 20 reviewed edits.
-- Ch22: 1614 words, 96% verbatim, 4 operations (SPEC 4), ~23 new words, 1 reviewed edits.
-- Ch23: 1502 words, 94% verbatim, 6 operations (FIX 3, SPEC 3), ~80 new words, 4 reviewed edits.
-- Ch24: 1469 words, 81% verbatim, 12 operations (FIX 2, SPEC 10), ~262 new words, 4 reviewed edits.
+- Ch01: 1723 words, 90% verbatim, 5 operations (FIX 1, SPEC 4), ~166 new words, 3 reviewed edits.
+- Ch02: 1787 words, 96% verbatim, 4 operations (CUT 1, SPEC 3), ~66 new words, 2 reviewed edits.
+- Ch03: 1252 words, 92% verbatim, 8 operations (FIX 2, SEAM 1, SPEC 5), ~91 new words, 22 reviewed edits.
+- Ch04: 1399 words, 95% verbatim, 3 operations (SPEC 3), ~72 new words, 2 reviewed edits.
+- Ch05: 2209 words, 96% verbatim, 14 operations (CUT 7, FIX 4, SPEC 3), ~84 new words, 19 reviewed edits.
+- Ch06: 1823 words, 91% verbatim, 9 operations (FIX 3, SEAM 1, SPEC 5), ~161 new words, 4 reviewed edits.
+- Ch07: 1586 words, 98% verbatim, 6 operations (CUT 4, FIX 1, SPEC 1), ~27 new words, 6 reviewed edits.
+- Ch08: 1278 words, 99% verbatim, 1 operations (SPEC 1), ~11 new words, 2 reviewed edits.
+- Ch09: 1598 words, 92% verbatim, 11 operations (CUT 2, FIX 1, SEAM 2, SPEC 6), ~123 new words, 8 reviewed edits.
+- Ch10: 2017 words, 99% verbatim, 4 operations (FIX 4), ~13 new words, 11 reviewed edits.
+- Ch11: 1803 words, 98% verbatim, 2 operations (CUT 1, SPEC 1), ~39 new words, 5 reviewed edits.
+- Ch12: 1867 words, 99% verbatim, 6 operations (CUT 3, FIX 2, SEAM 1), ~9 new words, 9 reviewed edits.
+- Ch13: 1797 words, 97% verbatim, 3 operations (SPEC 3), ~47 new words, 2 reviewed edits.
+- Ch14: 2567 words, 97% verbatim, 5 operations (SPEC 5), ~86 new words, 3 reviewed edits.
+- Ch15: 1811 words, 94% verbatim, 27 operations (FIX 27), ~4 new words, 26 reviewed edits.
+- Ch16: 1804 words, 85% verbatim, 10 operations (FIX 3, SPEC 7), ~286 new words, 1 reviewed edits.
+- Ch17: 1833 words, 97% verbatim, 2 operations (FIX 1, SPEC 1), ~35 new words, 2 reviewed edits.
+- Ch18: 1364 words, 97% verbatim, 6 operations (CUT 2, FIX 2, SEAM 1, SPEC 1), ~27 new words, 14 reviewed edits.
+- Ch19: 1777 words, 91% verbatim, 11 operations (CUT 3, FIX 4, SPEC 4), ~153 new words, 21 reviewed edits.
+- Ch20: 1891 words, 96% verbatim, 6 operations (FIX 3, SPEC 3), ~64 new words, 5 reviewed edits.
+- Ch21: 1715 words, 88% verbatim, 13 operations (CUT 1, FIX 5, SPEC 7), ~179 new words, 22 reviewed edits.
+- Ch22: 1611 words, 96% verbatim, 4 operations (SPEC 4), ~23 new words, 2 reviewed edits.
+- Ch23: 1498 words, 94% verbatim, 6 operations (FIX 3, SPEC 3), ~80 new words, 5 reviewed edits.
+- Ch24: 1462 words, 81% verbatim, 12 operations (FIX 2, SPEC 10), ~262 new words, 5 reviewed edits.
 
 ## The owner's review answers (24 chapters)
 
-- Borderline lines (§2): 84 answered; fix 0, keep 0, other 84.
-- Questions (§3): 71 answered; own words 71.
+- Borderline lines (§2): 84 answered; fix 2, keep 82, other 0.
+- Questions (§3): 71 answered; a 16, own words 55.
 - Where an LLM lean was marked: followed 0, went against it 0.
+- Answered by the LLM under the human's delegation: 155.
 
 ## Decisions
 
-- Change requests: 40 (ACCEPTED 40).
-- By verb: ADD 15, FIX 8, STYLE 7, REWORK 3, CUT 3, PROTECT 2, KEEP 2.
-- Decided by the LLM under the human's delegation: 40.
-- Snapshots of answered files: 36.
+- Change requests: 46 (ACCEPTED 46).
+- By verb: ADD 15, FIX 11, STYLE 7, KEEP 5, REWORK 3, CUT 3, PROTECT 2.
+- Decided by the LLM under the human's delegation: 43.
+- Snapshots of answered files: 41.

@@ -4,7 +4,7 @@ title Ch 18 · The New Tower
 src 18
 
 # Beats 18.1-18.2: Frank tells Applegate
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 P3
 P4

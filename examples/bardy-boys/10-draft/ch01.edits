@@ -4,7 +4,7 @@ title Ch 01 · The Speed Demon
 src 1
 
 # Beats 1-4: the cold open, the ride, the boys, the family
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
   swap "detectives when we grow up.”" => "detectives when we grow up, and not just a pair of song-makers.”"   # FIX: R1-9 (CR-36) the first line sells the bards
 P3

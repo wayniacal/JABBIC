@@ -3,29 +3,22 @@ title Ch 14 · Red Jackley
 src 14
 
 P2
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P3
 P4
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P5
 P6
 P7
 P8
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P9
 P10
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P11
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P12
 P13
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P14
 P15
 P16
 P17
 P18
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P19
 P20
 P21
@@ -43,7 +36,6 @@ P31
 P32
 P33
 P34
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P35
 P36
 P37
@@ -58,16 +50,13 @@ P43
 P44
 P45
 P46
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P47
 P48
 P49
 P50
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P51
 P52
 P53
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P54
   cut " It’s a certainty" .. "he left Bayport."   # CUT: CR-15 recap (Ch9 has told the chain)
 P55
@@ -75,17 +64,13 @@ P56
   swap "employed by the railroad," => "employed by the Bayport and Coast, along the right of way near the State road,"   # FIX: CR-23 Jackley's railway named, for Ch21 P27 and P36
   cut " It was when" .. "have traced him."   # CUT: CR-15 recap (repeats P26 and P28)
 P57
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P58
 P59
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P60
 P61
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P62
 P63
 P64
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P65
 P66
 P67
@@ -95,26 +80,18 @@ P70
 P71
 P72
 P73
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P74
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P75
 P76
 P77
 P78
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P79
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P80
 P81
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P82
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
   swap "the fact that" .. "in the case" => "the credit for solving the case"   # FIX: R3-4 (CR-45) a:FR3-9, b:FR3-8 the police are barred from the reward (Ch10), so the jab is the credit
 P83
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P84
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P85
 P86
 P87
@@ -125,24 +102,18 @@ P91
 P92
 P93
 P94
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P95
 P96
 P97
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P98
 P99
 P100
 P101
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P102
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P103
 P104
 P105
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P106
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P107
 P108
 P109

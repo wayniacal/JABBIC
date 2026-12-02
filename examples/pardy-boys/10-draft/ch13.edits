@@ -3,8 +3,6 @@ title Ch 13 · In Poor Quarters
 src 13
 
 P2
-  swap "the Hardy" => "the Pardy"   # STYLE: the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P3
 P4
 P5
@@ -42,7 +40,7 @@ P35
 P36
 P37
 P38
-new "“And we’re not going empty-handed,” she went on. “Nobody ever moved into a new house without a housewarming, Frank Pardy, and nobody ever went to a housewarming without a present.”"   # SPEC: CR-10 the housewarming
+new "“And we’re not going empty-handed,” she went on. “Nobody ever moved into a new house without a housewarming, Frank Hardy, and nobody ever went to a housewarming without a present.”"   # SPEC: CR-10 the housewarming
 new "At the shops by the car stop she bought a cake with white icing, and Frank, who could think of nothing better, bought a pound of coffee. They were the ordinary gifts that any neighbor might bring."   # SPEC: CR-10 the housewarming
 new "While they waited for the car, Frank told her of the party he and Joe had sworn for the Robinsons on the night of the arrest."   # SPEC: VOW the Ch13 carry; FIX: A2-3 (CR-27) "sworn to" → "sworn for": the family was never told
 new "“This isn’t that party,” said Callie. “That one has to wait for Mr. Robinson. This is only something small, now, until the real one.”"   # SPEC: VOW the Ch13 carry (_threads.md's words)
@@ -77,10 +75,8 @@ P64
 P65
 P66
 P67
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P68
 P69
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P70
 P71
 P72

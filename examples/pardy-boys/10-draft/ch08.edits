@@ -4,7 +4,6 @@ src 8
 
 P2
 P3
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P4
 P5
 P6
@@ -29,7 +28,6 @@ P24
 P25
 P26
 P27
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P28
 P29
 P30
@@ -37,7 +35,6 @@ P31
 P32
 P33
 P34
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P35
 P36
 P37
@@ -48,12 +45,10 @@ P40
 P41
 P42
 P43
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P44
 P45
 P46
 P47
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P48
 P49
 P50
@@ -61,7 +56,6 @@ P51
 P52
   # MOVE: R-3 (CR-29) the hats now come off in Ch7, when Applegate names Robinson; CR-9's swap here is gone
 P53
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P54
 P55
 P56

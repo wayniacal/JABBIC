@@ -1,8 +1,6 @@
 # The Bardy Boys (a cover of The Tower Treasure)
 
-## Chapter 1
-
-I: The Speed Demon
+## Chapter 1: The Speed Demon
 
 “After the help we gave Dad on that forgery case I guess he’ll begin to think we could be detectives when we grow up, and not just a pair of song-makers.”
 
@@ -90,9 +88,7 @@ The driver made no attempt to slacken speed.
 
 The automobile came hurtling toward them!
 
-## Chapter 2
-
-II: The Stolen Roadster
+## Chapter 2: The Stolen Roadster
 
 The auto brakes squealed.
 
@@ -220,9 +216,7 @@ To their disappointment the car bore no license plates.
 
 Thrilling with the excitement of a chase, the boys clambered back onto the motorcycles and within a few moments a cloud of dust rose from the road as the Hardy boys and Chet Morton set out in swift pursuit of the redheaded automobile thief.
 
-## Chapter 3
-
-III: Traces of the Thief
+## Chapter 3: Traces of the Thief
 
 Chet Morton’s roadster was a brilliant yellow, not easily mistaken, and the Hardy boys were confident that it would not be difficult to pick up the trail of the auto thief.
 
@@ -328,9 +322,7 @@ They sped down the main street of Bayport and headed directly to the police stat
 
 But when they reached the police station a further surprise was in wait for them.
 
-## Chapter 4
-
-IV: The Holdup
+## Chapter 4: The Holdup
 
 Chief Ezra Collig, of the Bayport police force, was a burly, red-faced individual, much given to telling long-winded stories.
 
@@ -450,9 +442,7 @@ When they left the office it was with little hope that the thief or the car woul
 
 Joe wanted a verse about the holdup for his road-hog song, but Frank would not let him make it. Nor could Frank make it himself, for he did not know whether to give the man red hair or dark.
 
-## Chapter 5
-
-V: Chet’s Auto Horn
+## Chapter 5: Chet’s Auto Horn
 
 Fenton Hardy, the internationally famous detective, was reading in the library of his home that evening when his sons tapped on the door.
 
@@ -632,9 +622,7 @@ After supper Joe got out his ukulele, and by bedtime he had a song of it, with L
 
 *Lem Billers heard a horn behind / And pulled his wagon wide; / He looked, and looked, but couldn’t find / A car on either side. / I heard a horn, but I didn’t see no car!*
 
-## Chapter 6
-
-VI: Tire Tracks
+## Chapter 6: Tire Tracks
 
 Next day was Saturday, and immediately after breakfast the Hardy boys asked their mother to make up a lunch for them, as they intended to spend the day in the woods with a number of their school chums.
 
@@ -738,7 +726,7 @@ Chet’s delight was boundless. He examined the car with minute care, in every p
 
 “She hasn’t been damaged a bit. All ready to run. The thief just hid the old bus in here and made a getaway. Come on, fellows, we don’t walk back home today. We ride.”
 
-He clamored into the car and in a few seconds the engine roared. There was sufficient room in the clearing to permit him to turn the roadster about, and when he swung the car around and headed up the bypath the boys gave a cheer and hastened to clamber on board.
+He clambered into the car and in a few seconds the engine roared. There was sufficient room in the clearing to permit him to turn the roadster about, and when he swung the car around and headed up the bypath the boys gave a cheer and hastened to clamber on board.
 
 Lurching and swaying, the roadster reached the abandoned road and from there it was an easy run to the main highway. In spite of the fact that it had been left in the bush for probably a week, the roadster was in perfect condition and the engine ran smoothly. Joe was given the seat of honor beside the driver, because he had discovered the tire marks that had led to the recovery of the car, and the other boys distributed themselves as best they could. They clung to the running boards, hung precariously to the back, and one lad even straddled the hood. In this manner the triumphal procession returned to Bayport.
 
@@ -752,9 +740,7 @@ But as the cheering lads came down the main street they noticed that there was a
 
 “I’ve got something more important than stolen cars to worry about,” declared Detective Smuff. “The Tower Mansion has been robbed.”
 
-## Chapter 7
-
-VII: The Mansion Robbery
+## Chapter 7: The Mansion Robbery
 
 Tower Mansion was one of the show places of Bayport. Few people in the city had ever been permitted to enter the place and the admiration the palatial building excited was solely by reason of its exterior appearance, but the first thing a newcomer to Bayport usually asked was, “Who owns that magnificent house on the hill?”
 
@@ -870,9 +856,7 @@ Slim Robinson turned to his two chums.
 
 “My dad is innocent!” he cried.
 
-## Chapter 8
-
-VIII: The Arrest
+## Chapter 8: The Arrest
 
 There was something in Perry Robinson’s tone that made Frank and Joe extremely sorry for their chum, for it seemed that the boy realized that the case looked black against his father.
 
@@ -990,9 +974,7 @@ Mrs. Robinson began to cry, quite silently. Perry went over to his mother and a
 
 Frank and Joe, their hearts too full for utterance, withdrew softly from the room.
 
-## Chapter 9
-
-IX: Red Hair
+## Chapter 9: Red Hair
 
 The arrest of Henry Robinson caused a sensation in Bayport, for the caretaker of Tower Mansion was one of the last men in the city whom one would have suspected of dishonesty. There was a great deal of public sympathy for the family, but little for the accused, as most people seemed to take it for granted that he would not have been arrested if he had not had something to do with the crime.
 
@@ -1120,9 +1102,7 @@ Mr. Hardy nodded.
 
 “Well, you can just bet that if it will clear Slim’s dad we’ll be listening and looking for every clue there is,” Joe assured his father.
 
-## Chapter 10
-
-X: An Important Discovery
+## Chapter 10: An Important Discovery
 
 When the Hardy boys returned from school next afternoon they saw that a crowd had collected about the bulletin board in the post office.
 
@@ -1306,9 +1286,7 @@ It was a wig!
 
 “It couldn’t have been anyone else. He must have disguised himself here and left the wig and things in the bush when he abandoned the car.”
 
-## Chapter 11
-
-XI: Mr. Hardy Investigates
+## Chapter 11: Mr. Hardy Investigates
 
 The Hardy boys looked at one another in growing excitement.
 
@@ -1430,9 +1408,7 @@ But when the Hardy boys arrived home they found that their father had not yet re
 
 “We’ll just have to be patient, I guess,” said Frank. “No news is good news.”
 
-## Chapter 12
-
-XII: Days of Waiting
+## Chapter 12: Days of Waiting
 
 Fenton Hardy had high hopes of a quick solution of the mystery when he went to New York. He had not stated his optimism to the boys, being careful not to arouse their hopes, but in his heart he thought it would be but a matter of hours before he ran the owner of the red wig to earth.
 
@@ -1556,9 +1532,7 @@ It was over a week before he found what he wanted and it came from a chance note
 
 “It won’t be long now,” he remarked, as he went back to his hotel.
 
-## Chapter 13
-
-XIII: In Poor Quarters
+## Chapter 13: In Poor Quarters
 
 In the meantime, the Hardy boys were finding the suspense almost unbearable. They had expected that their father would be away but a day at the most, but when two days dragged by, then three, and finally an entire week, without word from Mr. Hardy further than a brief note from New York stating that he was well and that the case was not as easy of solution as he had hoped, they became depressed.
 
@@ -1718,9 +1692,7 @@ His confidence was contagious. Callie brightened up immediately.
 
 With that she ran lightly into the house.
 
-## Chapter 14
-
-XIV: Red Jackley
+## Chapter 14: Red Jackley
 
 It was another week before Fenton Hardy returned to Bayport.
 
@@ -1944,9 +1916,7 @@ He put back the receiver.
 
 “They’ll just have to miss their train,” said Frank. “Come on, Joe. Let’s see what we can do.”
 
-## Chapter 15
-
-XV: The Chief Gets a Bomb
+## Chapter 15: The Chief Gets a Bomb
 
 “What’s up now?” asked Joe, when the Hardy boys had left the house.
 
@@ -2060,7 +2030,7 @@ Rocco, in his white apron, was dancing about in the middle of the street, yellin
 
 He reached the doorway just as Chief Collig and Detective Smuff were leaving for the train. Panting with fear and excitement, Rocco implored them to save him from whoever had put a bomb under his fruit stand.
 
-“The bomb, it goes tick-tock,” he wailed. “It will blow the stand into little pieces!”
+“The bomb goes tick-tock,” he wailed. “It will blow the stand into little pieces!”
 
 “A bomb!” exclaimed Chief Collig. “Surely not in Bayport!”
 
@@ -2094,9 +2064,7 @@ The worthy officers stared at the package on the fruit stand counter, while Rocc
 
 Smuff departed hastily, glad of the chance to get away from the vicinity of the bomb. He was some time in locating Con Riley, and when at last that minion of the law was escorted back to the chief, seven o’clock had come and gone. So had the train.
 
-## Chapter 16
-
-XVI: A Confession
+## Chapter 16: A Confession
 
 “Riley!” ordered the chief, “see that package on the counter of the fruit stand. Go and get it and pour a pail of water over it.”
 
@@ -2226,9 +2194,7 @@ Their father glanced at them shrewdly.
 
 But the Hardy boys scarcely heard him, so eager were they to begin searching the old tower and so confident were they that the mystery was about to be cleared up.
 
-## Chapter 17
-
-XVII: The Search of the Tower
+## Chapter 17: The Search of the Tower
 
 When the Hardy boys reached Tower Mansion that morning the door was answered by Hurd Applegate himself. The tall, stooped gentleman peered at them through his thick-lensed glasses. In one hand he held a sheet of stamps, for it was his custom to devote the mornings to his collection.
 
@@ -2376,9 +2342,7 @@ Her voice had attracted the attention of Hurd Applegate, who came hobbling out o
 
 “Ah, ha! So you didn’t find anything after all! Heh! Heh!” he began to chuckle, immensely pleased with himself. “I told you so.”
 
-## Chapter 18
-
-XVIII: The New Tower
+## Chapter 18: The New Tower
 
 “They have the audacity to want to go looking through the new tower now,” said Miss Applegate, in high indignation.
 
@@ -2490,13 +2454,11 @@ Back in the hallway they endured the taunts of Adelia Applegate, who cackled jub
 
 Whereupon she escorted the Hardy boys to the door, while Hurd Applegate, muttering sadly, went back to his study with a puzzled air.
 
-## Chapter 19
-
-XIX: The Mystery Deepens
+## Chapter 19: The Mystery Deepens
 
 Fenton Hardy was dumbfounded when his sons returned to him with the news that the loot had been found in neither the old tower nor the new. So implicitly had he believed in the dying confession of Red Jackley that he had not even bothered to join in the search, preferring to let his sons have the satisfaction of recovering the stolen goods that he was positive were hidden in the old tower.
 
-“Strange,” muttered the detective. “I know Jackley wasn’t lying. He had nothing to gain by deceiving me. Absolutely nothing. He was in real earnest if ever a man was. ‘I hid it in the old tower.’ Those were his words. He would have told more if he had been able. And what could he mean but the old tower of Tower Mansion? Why should he be so careful to say the old tower. Everyone knows the mansion has two towers, the old and the new.”
+“Strange,” muttered the detective. “I know Jackley wasn’t lying. He had nothing to gain by deceiving me. Absolutely nothing. He was in real earnest if ever a man was. ‘I hid it in the old tower.’ Those were his words. He would have told more if he had been able. And what could he mean but the old tower of Tower Mansion? Why should he be so careful to say the old tower? Everyone knows the mansion has two towers, the old and the new.”
 
 Frank took out his ballad book and looked at the line he had copied there, word for word as his father had said it: I hid it in the old tower. The words would not go into any verse he could make about the mansion, and he could not have said why.
 
@@ -2522,7 +2484,7 @@ The interview with their father left the Hardy boys feeling far from cheerful, f
 
 “Don’t ask me. I’m just as much in the dark as you are.”
 
-When the boys reached the business section of the city they found that already Jackley’s confession had become common property. People were discussing the deathbed confession on the street corners and newsboys were busy selling copies of papers in which the story of the criminal’s last statement was featured on the front page under black headlines.
+When the boys reached the business section of the city they found that already Jackley’s confession had become common property, for the hospital had given out the news. People were discussing the deathbed confession on the street corners and newsboys were busy selling copies of papers in which the story of the criminal’s last statement was featured on the front page under black headlines.
 
 Policeman Con Riley was ambling along Main Street in the morning sunshine, swinging his club with the air of a man without a care in the world. When he saw the boys he frowned, for there was no love lost between the Hardys and the Bayport police department.
 
@@ -2602,9 +2564,7 @@ The search continued until sundown, and by that time Adelia Applegate was pale w
 
 And there the mystery remained, deeper than it had ever been.
 
-## Chapter 20
-
-XX: The Flash in the Tower
+## Chapter 20: The Flash in the Tower
 
 For two days after the unsuccessful search of Tower Mansion, there were no further developments in the affair of the robbery. But on the third day, Chief Collig took a hand.
 
@@ -2716,7 +2676,7 @@ With that, the boy left. Frank and Joe met him in the hallway and awkwardly trie
 
 “Perhaps something will turn up yet. Joe and I aren’t going to lie down on the job now. There isn’t much we can do, but we’ll have our eyes open for more clues—if there are any.”
 
-Perry Robinson shrugged his shoulders disspiritedly. “I guess there isn’t much use now,” he said. “But I appreciate it of you.”
+Perry Robinson shrugged his shoulders dispiritedly. “I guess there isn’t much use now,” he said. “But I appreciate it of you.”
 
 When he went away, the Hardy boys watched him going down the front walk. His carefree stride was gone, and instead he walked mechanically, as though in a daze.
 
@@ -2776,9 +2736,7 @@ As they walked home, Joe and Frank talked the matter over. Their minds soon went
 
 “We simply have to, I tell you!”
 
-## Chapter 21
-
-XXI: A New Idea
+## Chapter 21: A New Idea
 
 A week passed, and still the loot was not recovered.
 
@@ -2824,7 +2782,7 @@ In a short time they had reached the outskirts of Bayport, and then they turned 
 
 Freight trains shunted back and forth on the railway tracks below the embankment, and now and then a passenger train steamed by, trailing a cloud of black smoke. Like most boys, Frank and Joe could not help but feel the fascination of the railway, although they admitted that they preferred the comparative freedom of their own motorcycles, which were not bound to follow the steel rails and did not have to obey the beck and call of dispatchers.
 
-Out in the open country they put on a little more speed. The highway was like a city pavement beneath them and the cool breeze stung the color into their cheeks. For the better part of an hour they rode, passing through villages and small towns, until at last they came to a point where another railway intersected the line they had been following. Here, a road also ran parallel to the tracks, branching off the main highway. This was the Bayport and Coast, the line they had come to see, and the Hardy boys decided to follow this side road.
+Out in the open country they put on a little more speed. The highway was like a city pavement beneath them and the cool breeze stung the color into their cheeks. For the better part of an hour they rode, passing through villages and small towns, until at last they came to the Junction, where another railway intersected the line they had been following. Here, a road also ran parallel to the tracks, branching off the main highway. This was the Bayport and Coast, the line they had come to see, and the Hardy boys decided to follow this side road.
 
 “It’s off the main stream of traffic,” said Frank, “and it’s wooded farther on, so we can have our lunch in the shade too.”
 
@@ -2884,9 +2842,7 @@ In the eyes of both was the light of a great discovery. They knew that they were
 
 “It would be the natural thing for him to come to his old haunts after the robbery. And if he found he couldn’t get away with the stuff he would hide it somewhere he knew. The old water tower! Why didn’t we think of it before, Joe? Why, that must be the place!”
 
-## Chapter 22
-
-XXII: The Search
+## Chapter 22: The Search
 
 Lunch, motorcycles—everything else was forgotten!
 
@@ -3012,9 +2968,7 @@ They reached the embankment, scrambled over the fence, and made their way up the
 
 The rest of their speculations were drowned by the roar of the motorcycles as the Hardy boys set out on their return to Bayport with the Tower treasure.
 
-## Chapter 23
-
-XXIII: Adelia Applegate’s Compliment
+## Chapter 23: Adelia Applegate’s Compliment
 
 The curtain rolled down on the mystery of the Tower treasure that afternoon in the library of the Applegate home.
 
@@ -3136,9 +3090,7 @@ With that he took out his fountain pen, reached in a drawer of the table for a c
 
 That evening Frank and Joe rode out to the little cottage at the far end of that poor street, to keep Frank’s promise to Mrs. Robinson. But Slim had got there first, and they could hear Paula and Tessie from the gate.
 
-## Chapter 24
-
-XXIV: The Last of the Tower Case
+## Chapter 24: The Last of the Tower Case
 
 The discovery of the Tower Mansion treasure was a Bayport sensation for almost a week—and a week is a long time for any sensation to last, even in Bayport.
 

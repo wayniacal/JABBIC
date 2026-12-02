@@ -6,7 +6,7 @@ Verbs: KEEP, CUT, REWORK, ADD, MOVE, MERGE, RESTORE, STYLE, FIX, REWORD, REPLACE
 
 ## Still waiting on you
 
-- Nothing blocks the cover. Held items are in `REPORT.md` §4.
+- Nothing. The one held item, the family name, was answered on 2026-12-02 (CR-41). B-1's `You:` line was left blank: nothing else is held. Step 12, your read, is still yours.
 
 ## Change requests
 
@@ -37,6 +37,7 @@ Verbs: KEEP, CUT, REWORK, ADD, MOVE, MERGE, RESTORE, STYLE, FIX, REWORD, REPLACE
   - Why / source: `00-brief.md` B5, 2026-12-01; the limits are KICKOFF.md's.
   - You (KICKOFF.md, 2026-12-01): "Content limits are absolute."
   - Superseded by: CR-38 (in part: the verse form)
+  - Superseded by: CR-41 (in part: the family name)
   - By: LLM (delegated)
 - **CR-6 · ACCEPTED** · STYLE · B6
   - Change: departure distance 2: edit scripts over Dixon's paragraphs, short new song paragraphs, a few re-motivated scenes; at least 80% of the cover's words are Dixon's, verbatim.
@@ -252,6 +253,49 @@ Verbs: KEEP, CUT, REWORK, ADD, MOVE, MERGE, RESTORE, STYLE, FIX, REWORD, REPLACE
   - Change: held: Dixon's backstory opening, the Ch12–14 waiting, the three searches (trimmed already), the balance between Frank and Joe at the water towers, and the build's doubled chapter headings.
   - Why / source: `11-pass/review2.md` §2, 2026-12-01: the source's own shape, opposed readers, or a tool format.
   - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book three ways, the BARDY BOYS where they are Bards"
+  - Superseded by: CR-44 (in part: the doubled chapter headings)
+  - By: LLM (delegated)
+
+### Round 10: the human's answers before the final pass (2026-12-02)
+
+The human answered `../hardy-questions.md` on 2026-12-02 (snapshot `work/history/hardy-questions.with-your-answers.2026-12-02.md`). CR-41 to CR-43 are the human's decisions. B-1 ("Nothing else held") was left blank, which that file says accepts the lean.
+
+- **CR-41 · ACCEPTED** · KEEP · H-1, CR-5
+  - Change: the body text keeps Dixon's family name, "Hardy" (282 times in the built chapters). The parody name stays in the title and the nickname: Ch1's sentence where Chet names them, Collig's sneers (Ch4, Ch21), Joe's line about Applegate (Ch7), the town's jingle (Ch19) and Adelia's thanks (Ch23). The cover already did this, so no text changes. The decision is now the human's, and it covers publishing.
+  - Why / source: `../hardy-questions.md` H-1, option (a): keep Dixon's "Hardy" in the body, with the parody name in titles and nicknames. Answered 2026-12-02.
+  - You (../hardy-questions.md H-1, 2026-12-02): "(a)"
+  - Supersedes: CR-5 (in part: the family name)
+  - By: human
+- **CR-42 · ACCEPTED** · FIX · H-2
+  - Change: the final pass applies the human's answers, then one cold read (two readers, the same prompt as rounds 1 and 2), and fixes only clear errors it finds: continuity slips, broken setups, typos, contradictions. No new ideas, no restructuring. This read's grades are the published ones.
+  - Why / source: `../hardy-questions.md` H-2, option (a), answered 2026-12-02; `FINAL-PASS.md` (snapshot `work/history/FINAL-PASS.as-read.2026-12-02.md`).
+  - You (../hardy-questions.md H-2, 2026-12-02): "(a)"
+  - Consequences: the fixes this pass makes are delegated CRs, quoting this answer (CR-44 on).
+  - By: human
+- **CR-43 · ACCEPTED** · KEEP · H-3
+  - Change: the final pass runs in a fresh session working from JABBIC 0.7's docs, one session per cover, as the first run did. Its report says whether 0.7's docs work better than 0.6's did (`REPORT-final.md`).
+  - Why / source: `../hardy-questions.md` H-3, option (a), answered 2026-12-02. The folders the human asked for were set up before this session (`FINAL-PASS.md`).
+  - You (../hardy-questions.md H-3, 2026-12-02): "(a), set up the folders for me please"
+  - By: human
+
+### Round 11: the final pass (2026-12-02)
+
+- **CR-44 · ACCEPTED** · FIX · FRB2-1, R2-14, CR-40
+  - Change: every script leaves out the canon's heading paragraph (P1, "I: The Speed Demon"); the `title` line carries the chapter title, and `cover.py --titles` prints it once ("## Chapter 1: The Speed Demon"). Each chapter loses one line, its doubled heading, and nothing else.
+  - Why / source: a round-2 cold reader flagged the doubled headings (FRB2-1); CR-40 held them as a tool format. JABBIC 0.7's `cover.py --titles` and PLAYBOOK step 7 ("Leave the canon's own heading paragraph (P1 …) out of every script") now fix it, and `FINAL-PASS.md` builds the read with `--titles`. 2026-12-02.
+  - You (../hardy-questions.md H-2, 2026-12-02): "(a)"
+  - Supersedes: CR-40 (in part: the doubled chapter headings)
+  - By: LLM (delegated)
+- **CR-45 · ACCEPTED** · FIX · R3-1 to R3-5, FRFa-11, FRFb-10, FRFa-16, FRFb-19, FRFa-13, FRFb-14, FRFa-15, CR-14
+  - Change: the clear errors the final cold read found. Rocco's last broken-English line becomes "The bomb goes tick-tock," (Ch15; CR-14's rule, missed); the boys reach "the Junction" by name in Ch21, so Ch23's "down at the Junction" has a referent; one clause says the hospital gave out the news of the confession (Ch19); three typos in Dixon's text: "clambered" (Ch6), "dispiritedly" (Ch20), and Fenton's question ends in "?" (Ch19).
+  - Why / source: `11-pass/review3.md` §1, 2026-12-02, from two cold readers (6, 6), notes snapshotted in `work/history/cold-read-F*-notes.2026-12-02.md`.
+  - You (../hardy-questions.md H-2, 2026-12-02): "(a)"
+  - Consequences: about 15 new words.
+  - By: LLM (delegated)
+- **CR-46 · ACCEPTED** · KEEP · R3-6 to R3-12
+  - Change: kept against the readers: Dixon's opening, the hayfield and the horn prank (trimmed already, CR-17, CR-29); the father's offstage chase (Ch12, Ch14) and the three searches (CR-40); Frank's promise (CR-39 gave it its beat); the $900 debtor; who speaks at the climax (the two readers ask for opposite things; CR-40); Callie's cakes, the "rear tower", the British spellings and the rest of the single-reader notes.
+  - Why / source: `11-pass/review3.md` §2, 2026-12-02: restructuring or new material, which this pass doesn't do (CR-42), or the source's own text with no error in it.
+  - You (../hardy-questions.md H-2, 2026-12-02): "(a)"
   - By: LLM (delegated)
 
 ---

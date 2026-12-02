@@ -2,33 +2,33 @@
 
 Cover: cover/bardy-boys-cover.md. A paragraph is kept when 90% or more of its words sit inside a 5-word run found in the source, new at 10% or less, mixed between.
 
-- kept: 1496 paragraphs, 38332 words
-- mixed: 45 paragraphs, 1620 words
-- new: 64 paragraphs, 1489 words
+- kept: 1471 paragraphs, 38177 words
+- mixed: 46 paragraphs, 1684 words
+- new: 64 paragraphs, 1488 words
 
 ## Ledger (per 10,000 words; narration-only habits per 10,000 words of narration)
 
 | habit | origin | source | kept | mixed | new |
 |---|---|---:|---:|---:|---:|
-| ly-adverb | core | 130.4 | 134.4 | 24.7 | 26.9 |
-| said-adverb | core | 9.2 | 9.7 | 6.2 | 0.0 |
-| said-bookism | core | 33.6 | 33.4 | 30.9 | 6.7 |
+| ly-adverb | core | 130.4 | 134.9 | 23.8 | 26.9 |
+| said-adverb | core | 9.2 | 9.7 | 5.9 | 0.0 |
+| said-bookism | core | 33.6 | 33.5 | 29.7 | 6.7 |
 | smile-adverb | core | 1.5 | 1.6 | 0.0 | 0.0 |
 | nod | core | 1.5 | 1.6 | 0.0 | 0.0 |
 | smile | core | 7.3 | 7.6 | 0.0 | 13.4 |
-| head-shake | core | 1.2 | 1.3 | 6.2 | 0.0 |
+| head-shake | core | 1.2 | 1.3 | 5.9 | 0.0 |
 | shrug | core | 1.0 | 1.0 | 0.0 | 0.0 |
-| sigh | core | 3.1 | 2.3 | 6.2 | 0.0 |
+| sigh | core | 3.1 | 2.4 | 5.9 | 0.0 |
 | ellipsis | core | 0.5 | 0.5 | 0.0 | 0.0 |
-| exclamation | core | 73.8 | 74.4 | 67.9 | 60.4 |
-| withholding | core | 0.7 | 0.8 | 6.2 | 6.7 |
-| contraction-narration (narration) | core | 0.5 | 0.0 | 24.6 | 49.1 |
-| short-sentence | core | 46.9 | 47.0 | 30.9 | 47.0 |
-| song-talk | . | 0.2 | 0.3 | 154.3 | 443.3 |
-| bardy | . | 0.0 | 0.0 | 18.5 | 20.1 |
-| chums | . | 9.4 | 9.7 | 12.3 | 6.7 |
+| exclamation | core | 73.8 | 74.7 | 65.3 | 60.5 |
+| withholding | core | 0.7 | 0.8 | 5.9 | 6.7 |
+| contraction-narration (narration) | core | 0.5 | 0.0 | 0.0 | 0.0 |
+| short-sentence | core | 46.9 | 47.1 | 29.7 | 47.0 |
+| song-talk | . | 0.2 | 0.3 | 148.5 | 443.5 |
+| bardy | . | 0.0 | 0.0 | 17.8 | 20.2 |
+| chums | . | 9.4 | 9.7 | 11.9 | 6.7 |
 | ill-say | . | 1.9 | 1.8 | 0.0 | 0.0 |
-| ethnic-tag | . | 6.5 | 0.0 | 6.2 | 0.0 |
+| ethnic-tag | . | 6.5 | 0.0 | 5.9 | 0.0 |
 | spinster | . | 1.5 | 1.0 | 0.0 | 0.0 |
 
 ## Seams: new and mixed paragraphs least like the kept text
@@ -47,21 +47,21 @@ Features: contraction-narration, ly-adverb, short-sentence, withholding, said-bo
 10. Ch11 new 4.4: "Before they put out the light, Frank opened his ballad book at the verse about…" (sentence-length +3.1)
 11. Ch7 new 3.6: "“Maybe,” said Joe. “But that look was for the Bardy boys. Mr. Applegate hasn’t had…" (short-sentence +1.9)
 12. Ch1 mixed 3.5: "“After the help we gave Dad on that forgery case I guess he’ll begin to…" (sentence-length +2.3)
-13. Ch16 new 3.5: "Frank thought of his promise to Mrs. Robinson. But a dying man’s word was only…" (short-sentence +2.0)
-14. Ch4 new 3.4: "The comic papers and the badges had both gone into a song Joe Hardy made…" (sentence-length +2.2)
-15. Ch2 new 3.1: "*Oh, the road hog came a-roaring down / The shore road by the sea, /…" (sentence-length +1.9)
-16. Ch24 new 3.1: "The chums had heard it only once, but they roared the last lines back at…" (sentence-length +1.9)
-17. Ch15 mixed 3.0: "“There’s been talk of a bomb around here for anybody who charges prices like yours—that’s…" (said-bookism +2.1)
-18. Ch2 new 3.0: "Joe had made a verse about the road hog on the way, and Frank would…" (sentence-length +1.8)
-19. Ch6 new 3.0: "*Oh, the road hog’s gone from Bayport, / And he’s gone for good, they say;…" (sentence-length +1.8)
-20. Ch19 mixed 3.0: "That night a crowd of small boys gathered in the street under the windows of…" (sentence-length +1.8)
-21. Ch18 new 2.9: "Frank’s ballad book was in his pocket, and under “Henry Robinson—” there was still nothing;…" (sentence-length +1.7)
-22. Ch19 mixed 2.8: "Frank took out his ballad book and looked at the line he had copied there,…" (sentence-length +1.6)
-23. Ch19 new 2.8: "*Oh, the Bardy boys went up the tower / To sing the treasure down; /…" (sentence-length +1.6)
-24. Ch16 new 2.7: "*Oh, Collig and Smuff and Riley too / Poured water on a clock, / And…" (sentence-length +1.4)
-25. Ch24 mixed 2.7: "*“I hid it in the old tower,” / Red Jackley said, and died; / But…" (sentence-length +1.4)
-26. Ch10 mixed 2.6: "“And we’ll have the satisfaction of clearing Mr. Robinson too. Then I’ll have something to…" (short-sentence +1.1)
-27. Ch5 new 2.5: "After supper Joe got out his ukulele, and by bedtime he had a song of…" (sentence-length +1.3)
-28. Ch21 mixed 2.5: "“It’s off the main stream of traffic,” said Frank, “and it’s wooded farther on, so…" (sentence-length +1.3)
-29. Ch24 new 2.5: "*So Henry Robinson is free, / His name as clean as rain; / And that’s…" (sentence-length +1.3)
-30. Ch15 mixed 2.5: "“Fine idea!” applauded Tony. “Where do we get the bomb?”…" (sentence-length -1.2)
+13. Ch19 mixed 3.5: "When the boys reached the business section of the city they found that already Jackley’s…" (sentence-length +2.3)
+14. Ch16 new 3.5: "Frank thought of his promise to Mrs. Robinson. But a dying man’s word was only…" (short-sentence +2.0)
+15. Ch4 new 3.4: "The comic papers and the badges had both gone into a song Joe Hardy made…" (sentence-length +2.2)
+16. Ch2 new 3.2: "*Oh, the road hog came a-roaring down / The shore road by the sea, /…" (sentence-length +1.9)
+17. Ch24 new 3.2: "The chums had heard it only once, but they roared the last lines back at…" (sentence-length +1.9)
+18. Ch15 mixed 3.0: "“There’s been talk of a bomb around here for anybody who charges prices like yours—that’s…" (said-bookism +2.1)
+19. Ch2 new 3.0: "Joe had made a verse about the road hog on the way, and Frank would…" (sentence-length +1.8)
+20. Ch6 new 3.0: "*Oh, the road hog’s gone from Bayport, / And he’s gone for good, they say;…" (sentence-length +1.8)
+21. Ch19 mixed 3.0: "That night a crowd of small boys gathered in the street under the windows of…" (sentence-length +1.8)
+22. Ch18 new 2.9: "Frank’s ballad book was in his pocket, and under “Henry Robinson—” there was still nothing;…" (sentence-length +1.7)
+23. Ch19 mixed 2.8: "Frank took out his ballad book and looked at the line he had copied there,…" (sentence-length +1.6)
+24. Ch19 new 2.8: "*Oh, the Bardy boys went up the tower / To sing the treasure down; /…" (sentence-length +1.6)
+25. Ch16 new 2.7: "*Oh, Collig and Smuff and Riley too / Poured water on a clock, / And…" (sentence-length +1.4)
+26. Ch24 mixed 2.7: "*“I hid it in the old tower,” / Red Jackley said, and died; / But…" (sentence-length +1.4)
+27. Ch10 mixed 2.6: "“And we’ll have the satisfaction of clearing Mr. Robinson too. Then I’ll have something to…" (short-sentence +1.1)
+28. Ch5 new 2.5: "After supper Joe got out his ukulele, and by bedtime he had a song of…" (sentence-length +1.3)
+29. Ch21 mixed 2.5: "“It’s off the main stream of traffic,” said Frank, “and it’s wooded farther on, so…" (sentence-length +1.3)
+30. Ch24 new 2.5: "*So Henry Robinson is free, / His name as clean as rain; / And that’s…" (sentence-length +1.3)

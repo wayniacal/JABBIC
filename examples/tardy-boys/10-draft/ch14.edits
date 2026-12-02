@@ -84,6 +84,7 @@ P75
 P76
 P77
 P78
+  swap "the offence" => "the offense"   # FIX: FRFa-19, American spelling, as the rest of the book (CR-47)
 P79
 P80
 P81

@@ -2,6 +2,8 @@
 
 Delegate mode for the whole cover. The human delegated it in KICKOFF.md (2026-12-01), so every CR here is decided by the LLM under that delegation (`By: LLM (delegated)`), and its `You` line quotes the human's own words. IDs are never renumbered or reused. A decided CR is never edited to change its meaning: a later CR supersedes it, and both say so. Check with `python3 -I ~/src/JABBIC/tools/records.py log 08-decision-log.md`.
 
+The final pass (2026-12-02): CR-47 to CR-51 are the human's own answers to `../hardy-questions.md` (snapshotted as `work/history/hardy-questions.with-your-answers.2026-12-02.md`), `By: human`. The CRs after them are the LLM's, under the delegation in H-2 and `FINAL-PASS.md`.
+
 The human's words, quoted on every CR below as the delegation:
 
 - The idea: "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
@@ -11,7 +13,7 @@ Verbs: KEEP, CUT, REWORK, ADD, MOVE, MERGE, RESTORE, STYLE, FIX, REWORD, REPLACE
 
 ## Still waiting on you
 
-- CR-46: merge the three tower searches, or not (`11-pass/review3.md` H-1; `REPORT.md` §4). Nothing else blocks the cover.
+- Nothing. CR-46 was answered on 2026-12-02 (CR-50). Step 12, your read of the whole cover, is yours.
 
 ## Change requests
 
@@ -41,11 +43,12 @@ Verbs: KEEP, CUT, REWORK, ADD, MOVE, MERGE, RESTORE, STYLE, FIX, REWORD, REPLACE
   - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
   - Consequences: Ch15 P39–P78 and Ch16 P2–P22 are rebuilt; Rocco leaves the book. Ch20 P29 ("We kept Collig and Smuff from catching that train") still holds.
   - By: LLM (delegated)
-- **CR-6 · ACCEPTED** · STYLE · B5 (form; the family's name)
+- **CR-6 · SUPERSEDED** · STYLE · B5 (form; the family's name)
   - Change: 38,000 to 46,000 words; the source's 24 chapters in order; past tense, the source's narrator; spring 1927, Bayport; all ages; the content limits. The family is Pardy throughout (Frank, Joe, Fenton, Mrs. Pardy), matching the title; everyone else keeps the source's name. Every "Hardy" in the text becomes "Pardy".
   - Why / source: `00-brief.md` B5, 2026-12-01. The title is the human's ("the PARDY BOYS"), and `examples/the-tower-treasure/README.md` says the titles use the parody names, never "Hardy Boys", which is a live trademark.
   - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
   - Consequences: 240 occurrences in about 230 paragraphs, one swap each; generated as each chapter's starting edit script (`10-draft/chNN.edits`), so the drafters write only the party changes.
+  - Superseded by: CR-47
   - By: LLM (delegated)
 - **CR-7 · ACCEPTED** · KEEP · B6, B7 (departure distance; review budget)
   - Change: departure 3, recycled through edit scripts, at least 70% of the cover's words the source's. No human review before step 12; one decision round, the synopsis gate, one compile pass, two or more cold readers a round, up to two revision rounds.
@@ -125,9 +128,10 @@ Verbs: KEEP, CUT, REWORK, ADD, MOVE, MERGE, RESTORE, STYLE, FIX, REWORD, REPLACE
   - Why / source: `07-ideas-vs-expression.md` §3; CR-3.
   - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
   - By: LLM (delegated)
-- **CR-22 · ACCEPTED** · KEEP · chapter titles
+- **CR-22 · SUPERSEDED** · KEEP · chapter titles
   - Change: the source's chapter titles stay, renamed (Ch11 "Mr. Pardy Investigates"); "The Chief Gets a Bomb" still fits the new prank.
   - Why / source: `08-r1-pass.md` §2.
+  - Superseded by: CR-47
   - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
   - By: LLM (delegated)
 - **CR-23 · ACCEPTED** · FIX · K-2, `04` L4.5, L5.6 (plant Jackley's railway)
@@ -193,6 +197,7 @@ Verbs: KEEP, CUT, REWORK, ADD, MOVE, MERGE, RESTORE, STYLE, FIX, REWORD, REPLACE
 - **CR-34 · ACCEPTED** · CUT · R1-4, Ch1, 3, 5, 11, 12, 18, 19 (the middle sags less)
   - Change: Ch18–19's searches compressed; the horn prank and the farmhands trimmed by a third (B2 keeps them); Ch11–12's waiting trimmed; Ch1 P19–P20 cut. Kept against: dramatizing Jackley's chase; merging Ch17–18.
   - Why / source: `11-pass/review1.md` R1-4, from cold reads 1a and 1b (snapshotted `work/history/cold-read-1a-notes.2026-12-01.md`, `cold-read-1b-notes.2026-12-01.md`), 2026-12-01.
+  - Superseded by: CR-53 (in part: Ch19)
   - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
   - By: LLM (delegated)
 - **CR-35 · ACCEPTED** · FIX · R1-5, Ch16, Ch19 (the calendar and school)
@@ -251,9 +256,55 @@ Verbs: KEEP, CUT, REWORK, ADD, MOVE, MERGE, RESTORE, STYLE, FIX, REWORD, REPLACE
   - Why / source: `11-pass/review3.md` §1, from cold reads 3a and 3b (snapshotted `work/history/cold-read-3a-notes.2026-12-01.md`, `cold-read-3b-notes.2026-12-01.md`), 2026-12-01.
   - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book as the PARDY BOYS where they are party animals and so are all of their adventures"
   - By: LLM (delegated)
-- **CR-46 · OPEN** · MERGE · H-1, Ch17–19 (the three tower searches)
+- **CR-46 · SUPERSEDED** · MERGE · H-1, Ch17–19 (the three tower searches)
   - Change: held for the human: (a) keep as now; (b) merge Ch17–19 into two chapters (breaks B5); (c) keep 24 chapters, cut Ch19's search to a paragraph. Lean (c) if the human wants the point.
   - Why / source: `11-pass/review3.md` §3, from cold reads 3a and 3b (snapshotted `work/history/cold-read-3a-notes.2026-12-01.md`, `cold-read-3b-notes.2026-12-01.md`), 2026-12-01.
+  - Superseded by: CR-50
+  - By: LLM (delegated)
+- **CR-47 · ACCEPTED** · STYLE · H-1, B5 (the family's name)
+  - Change: the family is Hardy in the body text again, as in the source: Frank, Joe, Fenton and Mrs. Hardy, and every chapter title as the source has it (Ch11 "Mr. Hardy Investigates"). The parody name stays in the book's title and in nicknames. The rest of CR-6 holds: 38,000 to 46,000 words, the source's 24 chapters in order, past tense, the source's narrator, spring 1927, Bayport, all ages, the content limits.
+  - Why / source: `../hardy-questions.md` H-1, answered 2026-12-02, snapshotted `work/history/hardy-questions.with-your-answers.2026-12-02.md`. Option (a), in that file's words: Keep "Hardy" in the body, as Tardy and Bardy do. The parody name stays in titles and nicknames.
+  - Supersedes: CR-6, CR-22
+  - You (hardy-questions.md H-1, 2026-12-02): "(a)"
+  - Consequences: CR-6's 229 one-word swaps leave the edit scripts; 15 operations whose anchors or new text named the Pardys now say Hardy. How the nickname is placed: CR-52.
+  - By: human
+- **CR-48 · ACCEPTED** · KEEP · H-2 (what the final pass does)
+  - Change: apply the human's answers, then one cold read (two readers, the same prompt), and fix only clear errors it finds. Its grades become the published ones.
+  - Why / source: `../hardy-questions.md` H-2, answered 2026-12-02, snapshotted `work/history/hardy-questions.with-your-answers.2026-12-02.md`; `FINAL-PASS.md`.
+  - You (hardy-questions.md H-2, 2026-12-02): "(a)"
+  - By: human
+- **CR-49 · ACCEPTED** · KEEP · H-3 (who runs the final pass)
+  - Change: a fresh session per cover, working from JABBIC 0.7's docs, with a short kickoff (`FINAL-PASS.md`); its report says whether 0.7's docs work better than 0.6's.
+  - Why / source: `../hardy-questions.md` H-3, answered 2026-12-02, snapshotted `work/history/hardy-questions.with-your-answers.2026-12-02.md`.
+  - You (hardy-questions.md H-3, 2026-12-02): "(a), set up the folders for me please"
+  - By: human
+- **CR-50 · ACCEPTED** · CUT · P-1, CR-46, Ch19 (the three tower searches)
+  - Change: keep 24 chapters, but cut Ch19's full search to a paragraph and give the chapter to the town's ridicule and the gang.
+  - Why / source: `../hardy-questions.md` P-1, answered 2026-12-02, snapshotted `work/history/hardy-questions.with-your-answers.2026-12-02.md`; `11-pass/review3.md` §3.
+  - Supersedes: CR-46
+  - You (hardy-questions.md P-1, 2026-12-02): "(c)"
+  - Consequences: CR-11's Ch19 search party and CR-20's volunteering gang stay, as the chapter's matter instead of the search; CR-34's compression of Ch19 goes further. Ch18 and Ch20 must still meet Ch19 at its edges.
+  - By: human
+- **CR-51 · ACCEPTED** · KEEP · P-2, CR-21, CR-12
+  - Change: keep both as they are: Con Riley's "corned beef and cabbage" line and Kauffman's dialect (CR-21), and the chief's surprise testimonial in place of Dixon's Ch15 prank (CR-12).
+  - Why / source: `../hardy-questions.md` P-2, answered 2026-12-02, snapshotted `work/history/hardy-questions.with-your-answers.2026-12-02.md`.
+  - You (hardy-questions.md P-2, 2026-12-02): "(a)"
+  - By: human
+- **CR-52 · ACCEPTED** · STYLE · H-1, CR-47, Ch1, Ch24 (where the nickname lives)
+  - Change: with the family Hardy again, the parody name needs a place to be a nickname. Ch1's party-animal sentence (CR-8) ends "At school they had long since been nicknamed the Pardy boys." In Ch24, Jerry's toast (Dixon's line) says "We have the Pardy boys to thank for this spread," as tardy-boys' toast does with its own name. Nowhere else.
+  - Why / source: `../hardy-questions.md` H-1, option (a), "The parody name stays in titles and nicknames"; once CR-6's rename left, the cover had no nickname, and a cold reader would meet the title and never the name. `FINAL-PASS.md` step 3.
+  - You (hardy-questions.md H-2, 2026-12-02): "(a)"
+  - By: LLM (delegated)
+- **CR-53 · ACCEPTED** · REWORK · P-1, CR-50, Ch19 (how the chapter goes to the ridicule and the gang)
+  - Change: Ch19 keeps Fenton's talk with the boys and the dust (P2–P26). The town's ridicule gets back the source text CR-15 had cut (Riley's run-up P27–P28, P32's last sentence, Frank's P36), and P33 loses its first clause so the rumor spreads once. New, about 230 words: on Main Street the gang faces down two loafers repeating Riley's joke and volunteers for the next search; Chet will bring the sandwiches; Slim's absence moves here. The search itself is one paragraph built from P47, P49, P50, P59 and P60 (the old tower, the new, the grounds, the sundown tableau), with the gang in a clause. Cut: the gang's Sunday arrival and Adelia's line about them, P51–P58.
+  - Why / source: CR-50; `11-pass/review3.md` §3; `FINAL-PASS.md` step 3.
+  - Supersedes: CR-34 (in part: Ch19's compression)
+  - You (hardy-questions.md P-1, 2026-12-02): "(c)"
+  - By: LLM (delegated)
+- **CR-54 · ACCEPTED** · FIX · R4-1 to R4-3, Ch21, Ch24 (the final read's clear slips)
+  - Change: Ch24 Mrs. Robinson thanks Callie and Frank for the cake and coffee (Frank bought the coffee in Ch13); Ch21 Joe asks "Is this the one?", not which railroad it is; Ch24 the lanterns' wait said once, plainly. Everything else the readers raised is kept, with reasons, in `11-pass/review4.md` §2.
+  - Why / source: `11-pass/review4.md` §1, from cold reads Fa and Fb (snapshotted `work/history/cold-read-Fa-notes.2026-12-02.md`, `cold-read-Fb-notes.2026-12-02.md`), 2026-12-02.
+  - You (hardy-questions.md H-2, 2026-12-02): "(a)"
   - By: LLM (delegated)
 
 ---

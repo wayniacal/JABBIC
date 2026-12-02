@@ -4,7 +4,7 @@ title Ch 15 · The Chief Gets a Bomb
 src 15
 
 # Beats 15.1-15.2: the train must be missed; the gang
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 P3
 P4
@@ -93,7 +93,7 @@ P59
 P60
   swap "from the Black Handers who had put" => "from whoever had put"   # FIX: CR-14 no Black Hand
 P61
-  swap "“Da bomb, she go teek-tock,”" => "“The bomb, it goes tick-tock,”"   # FIX: CR-14 Rocco speaks plain English; "tick-tock" kept for S-E
+  swap "“Da bomb, she go teek-tock,”" => "“The bomb goes tick-tock,”"   # FIX: CR-14 Rocco speaks plain English; "tick-tock" kept for S-E; FRFa-11, FRFb-10 (CR-45) no broken-English "it"
   swap "“She blowa da stand into da little piece!”" => "“It will blow the stand into little pieces!”"   # FIX: CR-14 Rocco speaks plain English
 P62
 P64

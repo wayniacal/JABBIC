@@ -3,9 +3,7 @@ title Ch 06 · Tire Tracks
 src 6
 
 P2
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P3
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
   add "Frank carried their portable phonograph, and Joe a box of records and a bag of paper hats."   # SPEC: CR-17 the picnic party (first sight of the phonograph and hats)
 P4
 P5
@@ -22,10 +20,9 @@ P13
 P14
 P15
   cut " like wild Indians"   # FIX: CR-21
-new "This was no ordinary picnic. In the Pardy boys’ opinion it was a party, and its guest of honor was Chet, who had been glum all week without his roadster. After the first swim Frank set the phonograph on a stump and wound it up, and Joe passed round the paper hats; nobody was allowed to refuse one. When a scratchy record of the Charleston went on, two of the boys danced it on the grass, with more vigor than skill. By the time Mrs. Pardy’s sandwiches and cake came out, with everything the others had brought, Chet was laughing as loudly as any of them."   # SPEC: CR-17 the picnic is a party; FIX: A1-10 (CR-30) drop "For"; A1-11 (CR-30) the games and race are Dixon's to tell next
+new "This was no ordinary picnic. In the Hardy boys’ opinion it was a party, and its guest of honor was Chet, who had been glum all week without his roadster. After the first swim Frank set the phonograph on a stump and wound it up, and Joe passed round the paper hats; nobody was allowed to refuse one. When a scratchy record of the Charleston went on, two of the boys danced it on the grass, with more vigor than skill. By the time Mrs. Hardy’s sandwiches and cake came out, with everything the others had brought, Chet was laughing as loudly as any of them."   # SPEC: CR-17 the picnic is a party; FIX: A1-10 (CR-30) drop "For"; A1-11 (CR-30) the games and race are Dixon's to tell next
 P16
   cut "The day passed" .. "of such days. "   # SEAM: CR-17 the new paragraph made the day unusual
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P17
 P18
 P19
@@ -46,7 +43,6 @@ P33
 P34
 P35
 P36
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P37
 P38
 P39

@@ -6,7 +6,7 @@ The human's words, quoted in every CR below as "the idea": "cover the first hard
 
 ## Still waiting on you
 
-- Nothing blocks the cover. Held items, if any, are in `REPORT.md` §4.
+- Nothing. The human answered every held item on 2026-12-02 (CR-42 to CR-45); the final cold read's fixes are CR-46 and CR-47.
 
 ## Change requests
 
@@ -25,6 +25,7 @@ The human's words, quoted in every CR below as "the idea": "cover the first hard
 - **CR-3 · ACCEPTED** · CUT · B3
   - Change: every scene where the boys arrive in time for the event itself becomes a late arrival with a cost, unless someone else's lateness is the point. Recaps a late arrival makes redundant go. Casual ethnic dialect is trimmed where cutting costs nothing.
   - Why / source: `00-brief.md` B3, 2026-12-01.
+  - Superseded by: CR-42 (in part: the dialect of Ch15–16, the only dialect this cover had trimmed)
   - You (KICKOFF.md, 2026-12-01): "cover the first hardy boys book three ways, the TARDY BOYS, where they are always late"
   - By: LLM (delegated)
 - **CR-4 · ACCEPTED** · PROTECT · B4
@@ -98,12 +99,12 @@ All round-1 CRs quote the delegation and the idea; the pass file has the reasoni
   - Why / source: `08-r1-pass.md` §2 Ch6, §4, §5.
   - You (KICKOFF.md, 2026-12-01): "The mystery still gets solved, which means the lateness has to do work"
   - By: LLM (delegated)
-- **CR-17 · ACCEPTED** · STYLE · Ch15 p.11–63, Ch16 p.8–9 (`07` dated material)
+- **CR-17 · SUPERSEDED** · STYLE · Ch15 p.11–63, Ch16 p.8–9 (`07` dated material)
   - Change: Tony's and Rocco's dialect lines are cut or turned into narration where nothing depends on the wording; the narrator's ethnic asides go; the Black Hand stays as the hoax's lever.
   - Why / source: `00-brief.md` B3; `07`; `08-r1-pass.md` §3.
   - You (KICKOFF.md, 2026-12-01): "Keep most of Dixon's text. That's what a cover is."
   - Consequences: noted for the human in `REPORT.md` §4.
-  - Superseded by: CR-33 (in part: the Black Hand and Rocco as the hoax's target)
+  - Superseded by: CR-33 (in part: the Black Hand and Rocco as the hoax's target); CR-42 (the human restored Dixon's scene as written, dialect included)
   - By: LLM (delegated)
 - **CR-18 · ACCEPTED** · REWORK · Ch9 p.11–25, Ch10 p.85–90 (LA-4, LA-5)
   - Change: Ch9: the scavengers came first and took everything worth money; Frank says, once, that what nobody wanted is what's left. Ch10: Frank answers Joe's "too late" before he finds the wig.
@@ -188,10 +189,11 @@ All round-1 CRs quote the delegation and the idea; the pass file has the reasoni
 
 ### Cold read 1 (`11-pass/review1.md`, 2026-12-01)
 
-- **CR-33 · ACCEPTED** · REWORK · R1-1, Ch15 p.23–60, Ch16 p.2–22
+- **CR-33 · SUPERSEDED** · REWORK · R1-1, Ch15 p.23–60, Ch16 p.2–22
   - Change: the bomb hoax moves off Rocco's fruit stand onto the police: the Black Hand talk and Rocco's scenes are cut; the package goes under the bench by the police station door, where Phil "finds" it ticking as Collig and Smuff come out for the train; Riley soaks it on the station steps. The alarm clock, the soaking and the missed train stay.
   - Why / source: `11-pass/review1.md`, 2026-12-01; cold reads 1a and 1b snapshotted in `work/history/` (both readers, severity 3).
   - Supersedes: CR-17 (in part: the Black Hand and Rocco as the hoax's target)
+  - Superseded by: CR-42 (the human chose to restore Dixon's scene)
   - You (KICKOFF.md, 2026-12-01): "The human delegated this cover fully, from the brief to a finished, checked cover."
   - By: LLM (delegated)
 - **CR-34 · ACCEPTED** · FIX · R1-2, R1-5, R1-10 to R1-14, R1-20 to R1-23
@@ -236,6 +238,48 @@ All round-1 CRs quote the delegation and the idea; the pass file has the reasoni
   - Change: the book ends on a spoken line: one of the boys accepts Hurd's invitation and won't promise to be on time.
   - Why / source: `11-pass/review2.md`, 2026-12-01; cold reads 2a, 2b and baseline reads snapshotted in `work/history/` (FR2a-24; FR1b-29).
   - You (KICKOFF.md, 2026-12-01): "The human delegated this cover fully, from the brief to a finished, checked cover."
+  - By: LLM (delegated)
+
+### The human's answers (`../hardy-questions.md`, 2026-12-02)
+
+The final pass (`FINAL-PASS.md`). These are the human's decisions, not delegated ones. Snapshots: `work/history/hardy-questions.with-your-answers.2026-12-02.md` and `work/history/FINAL-PASS.as-read.2026-12-02.md`.
+
+- **CR-42 · ACCEPTED** · RESTORE · T-1, Ch15 p.11–78, Ch16 p.2–21
+  - Change: Dixon's bomb hoax goes back as he wrote it: Rocco's fruit stand, the Black Hand, Tony's and Rocco's accents and the narrator's asides, kept as period text. Only the lateness hooks stay: Chet's "Tardy boys" (CR-13); the soaking and the missed train are Dixon's own.
+  - Why / source: `../hardy-questions.md` T-1, 2026-12-02. The human asked a question there; the coordinator answered it (the Black Hand was a real extortion racket among Italian immigrants, and Dixon's scene ties it to Italy) and offered options; the human chose "Restore Dixon" (`FINAL-PASS.md` T-1). The final-pass session then asked whether that included CR-17's dialect trims, made before CR-33, and the human chose the whole scene as written.
+  - Supersedes: CR-33; CR-17; CR-3 (in part: the dialect of Ch15–16)
+  - You (`../hardy-questions.md`, 2026-12-02): "i think black hand is like a generic evil organization name not a race comment?"
+  - You (`FINAL-PASS.md`, 2026-12-02): "Restore Dixon"
+  - You (`work/history/T-1-question.with-your-answer.2026-12-02.md`): "Dixon as written (Recommended)"
+  - By: human
+- **CR-43 · ACCEPTED** · KEEP · H-1, B5
+  - Change: the family name stays "Hardy" in the body text; the parody name stays in the title and the nickname. Confirms CR-5 and CR-13; IDEA-1 stays parked.
+  - Why / source: `../hardy-questions.md` H-1, 2026-12-02 (option a).
+  - You (`../hardy-questions.md`, 2026-12-02): "(a)"
+  - By: human
+- **CR-44 · ACCEPTED** · KEEP · T-2, Ch24
+  - Change: the book still ends on Joe's "But we won't promise to be on time!" (CR-41).
+  - Why / source: `../hardy-questions.md` T-2, 2026-12-02 (option a).
+  - You (`../hardy-questions.md`, 2026-12-02): "(a)"
+  - By: human
+- **CR-45 · ACCEPTED** · FIX · H-2, H-3, the final pass
+  - Change: after these answers, one cold read (two readers, the same prompt), and fixes of clear errors only; its grades are the published ones. A fresh session runs it from JABBIC 0.7's docs. The fixes are delegated: each is a CR with `By: LLM (delegated)` quoting H-2.
+  - Why / source: `../hardy-questions.md` H-2 and H-3, 2026-12-02 (option a for both).
+  - You (`../hardy-questions.md`, 2026-12-02): "(a)"
+  - You (`../hardy-questions.md` H-3, 2026-12-02): "(a), set up the folders for me please"
+  - By: human
+
+### Final cold read (`11-pass/review3.md`, 2026-12-02)
+
+- **CR-46 · ACCEPTED** · FIX · R3-2 to R3-5, Ch4, Ch18, Ch19, Ch21
+  - Change: slips both final readers caught: Ch4 Collig also notifies the railway police (the setup for Ch23's line, CR-35, CR-39); Ch18 "the rear tower" is "the new tower"; Ch19 "midday sunshine" beside the afternoon papers (CR-39; K-13); Ch21 Mrs. Hardy's two lines are one paragraph (CR-29).
+  - Why / source: `11-pass/review3.md`, 2026-12-02; final cold reads Fa and Fb snapshotted in `work/history/` (both readers).
+  - You (`../hardy-questions.md` H-2, 2026-12-02): "(a)"
+  - By: LLM (delegated)
+- **CR-47 · ACCEPTED** · FIX · R3-9 to R3-11, Ch14, Ch20, Ch21
+  - Change: one-reader slips: "disspiritedly" spelled right; "skilful", "defence" and "offence" in American spelling, as the rest of the book; Ch21's two water towers split into two sentences, punctuation only.
+  - Why / source: `11-pass/review3.md`, 2026-12-02; final cold reads Fa and Fb snapshotted in `work/history/`.
+  - You (`../hardy-questions.md` H-2, 2026-12-02): "(a)"
   - By: LLM (delegated)
 
 ---

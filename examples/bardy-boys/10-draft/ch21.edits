@@ -4,7 +4,7 @@ title Ch 21 · A New Idea
 src 21
 
 # Beats 21.1-21.3: a week; Robinson held; Collig's song of triumph
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 P3
 P4
@@ -33,6 +33,7 @@ P21
 P22
   swap "For more than two hours they rode" => "For the better part of an hour they rode"   # FIX: CC-6 (CR-33) the State road is the way to Jackley's line; eases K-14
   swap "Always on the" .. "country to explore," => "This was the Bayport and Coast, the line they had come to see, and"   # SPEC: CR-7 the side road is a choice
+  swap "came to a point where" => "came to the Junction, where"   # FIX: FRFa-16, FRFb-19 (CR-45) Ch23 names the Junction; name it here
 P23
   swap "and the country" .. "of some trees." => "and it’s wooded farther on, so we can have our lunch in the shade too."   # FIX: CP2-9 (CR-33) the shade comes second
 P24

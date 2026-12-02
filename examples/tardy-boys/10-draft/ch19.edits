@@ -28,7 +28,8 @@ P21
 P22
 P23
   swap "selling copies of" .. "statement was featured" => "selling the first editions of the afternoon papers, in which the story of the criminal’s last statement, as it had come from the hospital, was featured"   # FIX: R2-3, the afternoon paper, the story from the hospital (CR-39) (new text)
-P24   # K-13 "morning sunshine": no edit reaches it, left (CR-21)
+P24   # K-13 "morning sunshine": left by CR-21; fixed in the final pass (CR-46)
+  swap "in the morning sunshine" => "in the midday sunshine"   # FIX: FRFa-16, FRFb-14, the afternoon papers are out (CR-46; K-13)
 P25
 P26
 P27

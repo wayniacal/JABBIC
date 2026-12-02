@@ -4,7 +4,7 @@ title Ch 06 · Tire Tracks
 src 6
 
 # Beats 1-3: the outing, the crossroads, the vote; the horn story (CR-17 keeps ¶13-¶14)
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 P3
 P4
@@ -64,6 +64,7 @@ P47
 P48
 P49
 P50
+  swap "He clamored into" => "He clambered into"   # FIX: FRFa-15 (CR-45) typo in the source
 P51
 new "Joe had made the road hog’s last verse on the ride, and as they came in past the first houses of Bayport he struck it up on his ukulele before Frank could stop him, the boys on the running boards roaring it after him."   # SPEC: CR-9 the lead-in to S-C, sung in public; FIX: CP1-4 (CR-33) Frank would have stopped him
 new "*Oh, the road hog’s gone from Bayport, / And he’s gone for good, they say; / He left Chet’s roadster in the woods, / And he won’t come back this way!*"   # SPEC: CR-9 road-hog last verse S-C; STYLE: CR-38 one italic paragraph per stanza, lines split by " / "

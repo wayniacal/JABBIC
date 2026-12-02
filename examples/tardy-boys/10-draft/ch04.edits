@@ -63,5 +63,6 @@ P53
 P54
 P55
 P56
+  swap "in other towns too." => "in other towns too, and the railway police."   # FIX: FRFa-24, FRFb-20, plants the railway police that Ch23 pays off (CR-46) (new text)
 P57
 P58

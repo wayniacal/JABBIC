@@ -6,18 +6,12 @@ P2
 P3
 P4
 P5
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P6
 P7
-  swap "Hardy boys," => "Pardy boys,"   # STYLE: the family is Pardy (CR-6)
-  swap "Hardy," => "Pardy,"   # STYLE: the family is Pardy (CR-6)
-  swap "The Hardy" => "The Pardy"   # STYLE: the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
-  add "In the meantime they were already known in another line. There was not a party in Bayport, from a class picnic to a church social, that the Pardy boys had not livened up, and not one that they did not think could have been improved by a little more noise."   # SPEC: CR-8 the party animals; FIX: A1-1 (CR-30) "were already known", not a third "famous"
+  add "In the meantime they were already known in another line. There was not a party in Bayport, from a class picnic to a church social, that the Hardy boys had not livened up, and not one that they did not think could have been improved by a little more noise. At school they had long since been nicknamed the Pardy boys."   # SPEC: CR-8 the party animals; FIX: A1-1 (CR-30) "were already known", not a third "famous"; STYLE: H-1 (CR-47, CR-52) the parody name as the school's nickname
 P8
   cut " Like most boys" .. "of a detective."   # CUT: review2 §2 (CR-44) a:FR2-1, b:FR2-1, the party sentence comes sooner
 P9
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P10
 P11
 P12
@@ -27,7 +21,6 @@ P15
 P16
 P17
 P18
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 # CUT: R1-4 (CR-34) a:FR1-1, P19–P20 go: the forgery recap; P21 (Joe) still answers P18 (Frank)
 P21
 P22
@@ -36,7 +29,6 @@ new "“There’s always Chet’s party,” said Frank. “We promised to be out
 new "“That’s something, anyway,” Joe admitted, brightening. “A party is the next best thing to a mystery.”"   # SPEC: CR-17 the barn party
 P24
 P25
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P26
 P27
 P28

@@ -34,6 +34,8 @@ P28
 P29
 P30
 P31
+  swap "skilful" => "skillful"   # FIX: FRFa-19, American spelling, as the rest of the book (CR-47)
+  swap "his defence" => "his defense"   # FIX: FRFa-19, American spelling, as the rest of the book (CR-47)
 P32
 P33
 P34
@@ -60,6 +62,7 @@ P54
 P55
 P56
 P57
+  swap "disspiritedly" => "dispiritedly"   # FIX: FRFb-18, typo (CR-47)
 P58
 P59
 P60

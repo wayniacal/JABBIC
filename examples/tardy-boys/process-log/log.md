@@ -37,3 +37,20 @@ A cover of *The Tower Treasure* (Franklin W. Dixon, 1927). Book directory: `~/sr
 - [tool] `agentstats.py` sorts subagents by Alongside Night's title patterns; every unmatched title (drafters, readers, maps) lands in "web research".
 - [LLM] 09:50 Session end. Wrote REPORT.md.
 - [LLM] REPORT.md: the readers' verdicts were first quoted from their summary replies, and all 7 missed their notes. Replaced with sentences grep-checked against the notes. Final `jabbic.py check`: 24/24 match.
+
+## 2026-12-02: the final pass
+
+- [human] The final pass's scope and mode, from `FINAL-PASS.md` and the answered `../hardy-questions.md`: H-2 "(a)" (apply the answers, one cold read with two readers, fix only clear errors it finds) and H-3 "(a), set up the folders for me please" (a fresh session from JABBIC 0.7's docs). The fixes after the cold read are delegated for this pass only; the answers themselves are the human's.
+- [LLM] 09:52 Session start. Read `FINAL-PASS.md`, `CLAUDE.md`, `process/PLAYBOOK.md`, `REPORT.md`, `../hardy-questions.md`, the decision log. Snapshotted `FINAL-PASS.md` and `../hardy-questions.md` read-only to `work/history/` (`FINAL-PASS.as-read.2026-12-02.md`, `hardy-questions.with-your-answers.2026-12-02.md`).
+- [LLM] T-1 read two ways: `FINAL-PASS.md` says both "as written, accent and all" and "Restore only what CR-33 changed", but the accents went under CR-17, before CR-33. Asked the human.
+- [human] Chose "Dixon as written (Recommended)": undo CR-33 and CR-17's trims in the hoax scene; keep the lateness hooks.
+- [LLM] CR-42 to CR-45, `By: human`; CR-17 and CR-33 marked SUPERSEDED, CR-3 superseded in part. `records.py log`: 45 records, 0 errors. Edit scripts and built chapters snapshotted to `work/history/edits-before-final.2026-12-02/`.
+- [LLM] Applied CR-42: Ch15's script keeps p.2–78 as Dixon wrote them, with Chet's "Tardy boys" the only change (1,925 words); Ch16 drops its seven CR-17 and CR-33 swaps and keeps Fenton's line (CR-11). Grepped the cover for the bench, the station door, the hoax and the train: no other chapter names where the bomb was (Ch20's "We kept Collig and Smuff from catching that train" fits either). Dated notes added to the two side files and specs.
+- [LLM] Before the read: all 24 chapters rebuild (cmp clean); anchors rewrite (0 ops); export and check 24/24; manuscript built with `cover.py … --titles --title "The Tardy Boys"`, 40,624 words, 0 project markers, read-only. Seam detector top 8.1 (Ch17, short dialogue); nothing to fix.
+- [LLM] Final cold read: two readers (`general`, Opus), `/tmp/opencode/tardy-final{a,b}/`, each holding only `manuscript.md` and `prompt.md`. The prompt diffs from round 2's only in path, length and ID prefix (FRFa, FRFb).
+- [LLM] Grades 6 and 6. Notes snapshotted to `work/history/cold-read-F{a,b}-notes.2026-12-02.md`; `records.py review` reads 25 and 21 records. Both readers put the restored Rocco hoax at severity 3, as all earlier readers of Dixon's version did; it stays (CR-42).
+- [LLM] Review 3 (`11-pass/review3.md`, R3-1 to R3-11): 4 robust slips fixed (three of them this cover's own), 3 one-reader slips fixed, the rest kept against the readers with reasons. CR-46 and CR-47, `By: LLM (delegated)`, quoting H-2. Applied with `addedit.py` (8 edits, Ch4, 14, 18, 19, 20, 21).
+- [LLM] Step 11: anchors rewrite (0 ops); full export and compact export, both `jabbic.py check` 24/24; full 132,008 bytes, compact 23,286 bytes; cover rebuilt (40,634 words). `stats.md`, `metrics.md`, `habits.md`, `wordlist.md` regenerated; 96% verbatim (39,260 of 40,774, `stats.py`). `agent-usage-final.md` from `agentstats.py`. `just test` ALL PASS (7 suites); `rumdl check` clean.
+- [LLM] The final edits (CR-46, CR-47) were not read cold.
+- [LLM] One read-only `git diff --stat` ran by mistake (FINAL-PASS.md says no git); nothing changed.
+- [LLM] Wrote `REPORT-final.md`.

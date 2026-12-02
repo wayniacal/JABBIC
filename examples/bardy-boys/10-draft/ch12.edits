@@ -4,7 +4,7 @@ title Ch 12 · Days of Waiting
 src 12
 
 # Beat 12.1: Fenton's hopes (trimmed)
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
   cut " Possession of the" .. "the tangled threads."   # CUT: CR-17 Ch12 lightly
 

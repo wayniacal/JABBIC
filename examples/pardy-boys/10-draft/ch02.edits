@@ -21,10 +21,8 @@ P16
 P17
   swap "He has often" .. "and see him." => "He said to come as early as we liked."   # SPEC: CR-17 the boys are expected at the barn
 P18
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
   cut " It would make" .. "visiting their chum."   # SEAM: A1-2, K2-9 (CR-30) the visit is expected, not a whim
 P19
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P20
 P21
 P22
@@ -38,7 +36,6 @@ P28
 P30
   cut ", one reason" .. "in almost everything"   # CUT: R3-4 (CR-45) a:FR3-3, b:FR3-3 Chet's popularity explained once (P27 keeps the roadster)
 P31
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P32
 P33
 P34
@@ -58,7 +55,6 @@ P46
 P47
 P48
 P49
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P50
 P51
 P52
@@ -74,5 +70,4 @@ P60
   swap "“And he went on" => "“He went on"   # FIX: A1-4 (CR-30) Chet's line no longer follows Joe's deduction
   cut " There was only" .. "the roadster anyway."   # CUT: a:FR1-2 (CR-38) the low tank is never paid off
 P61
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
   swap "motorcycles and within" => "motorcycles, Chet up behind Joe, a string of paper lanterns that he had quite forgotten still looped round his neck, and within"   # SPEC: R-4 (CR-30) the chase is a party in pursuit

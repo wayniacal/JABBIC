@@ -1,0 +1,661 @@
+jabbic 0.6
+compact
+fp sha256-nfc-fold-12
+title "The Pardy Boys (a cover of The Tower Treasure)"
+author "Franklin W. Dixon (cover by JABBIC agents)"
+ref epub bcd83290880245865cc376508beca4e807dd8087f9315b21d09be9477afd25e6
+ref src 1 a81acff48ecde22416d85eb91555fed2ae29e171518b4d0665932dfd8b0de830
+ref src 2 7fed20692e00e645525dd3d4ce42709859e306bede79ea0408c3ccfc9b3ea00b
+ref src 3 8b9d082081d4fe8655ada30790c54266cda130f6819e8d40e0e110bcd2d0fe0c
+ref src 4 76be42d8b46542adb9d16e61bef1d94a570d2771c4e5a67406bdae4b88a43943
+ref src 5 4b902c51cff0d903ada387d8f83b590436e4c6223d2e938dd3e00d08f7c40437
+ref src 6 cbb27ae68dbec0a11a27a7e1028dd16b8bfe5e01c40d6b5d5292c865c82dadd9
+ref src 7 80d908bce8316ff78d30a9872340f0ad7b1a6065eca63d81f6afea69596d93bb
+ref src 8 99fa2425c7f34d325681c0fbebfec4c100f20f068b00d89c847e48379896fbde
+ref src 9 f4586fb500d16022d7b14c786b4ff73aa0e16d5e11987c16ee6dadfa4e036d99
+ref src 10 012ca7aa3849adee49405a6388841406cf5afaae6422c2ebb645518c1cecd240
+ref src 11 4e47099d6e3de7883e6bef9794f73d849a088ddda03443f864af396cc701120d
+ref src 12 31ab6178ed2db37bf067d206d7cd7f1fb761cda4ca0d23249cc78192c843ce3b
+ref src 13 b6b0fd94c53242f41a79cabc7e0af951b7741c16cf8bf7ca8b2ad8b10de31ade
+ref src 14 2137903a91d8d402b88571ac837e30fb7dde41109632dea2e990c4dcb018cd9d
+ref src 15 cc0605f8fef2146f955e7498f2cbd47773ce0b910a3bb0355b4c0925b384559c
+ref src 16 73dbbc2256e5eb8183f33957d8e10651c1d0299e7eef5e551b36848a111ef4d4
+ref src 17 4ded43a06aa7645236871ff7356c1df140f8b123eb7dbf83ed877abdc6fa1e34
+ref src 18 c7ac6f08c66d0fef495d9a9afa023196f08ebe594d28b34772eb1359d97cd40d
+ref src 19 84df9b496c57a2c09edf6077a301fcd0418e45f183453a736a453e6f3b2f50d8
+ref src 20 e3c2cd01d34b7b5a513990ddba10c22c01fb0e77aa3d2b2250597feeb61c89c6
+ref src 21 d232392e59c77c1e1e8e734c640eee027595f730904f398cca650d77f157c9e7
+ref src 22 48ac93e09457ce04f85684d3069b56a8f64791ff06d66c5cd13e729ce82a42b7
+ref src 23 a1f9330b219db3b9f9ef2ff7b9627cd28299d421a772766f5ffd2e9a0428372f
+ref src 24 1aca23aa1cd9af76f2f2bf13947131a35ee823c84ba64722e1cc5c3b37688755
+ref words 41163
+out 01 0d4e25211ccd994623100980a182235c7f8472e10c93db1266bc6d0bcb364cac
+out 02 6ca5bc6df1b47dc06a282a7dc79003e2b6e7d4817863a0a5a23ce8a5f6280ba2
+out 03 f6e56a848eaa5fa63356214462f3732e9aba56bc77c131ce2d74b0803afd8207
+out 04 910887e649f7459fd5ef5d0d239f3ffb5343af1f5b5a03dea767580c0708976c
+out 05 c331cb0f22a290819686a69dfed274ff82dbd5bf50d91268c15cca9f57ee41d5
+out 06 ebbc23ac2fefdda2be6ffcc241197fefb9c838ac7eb3846d24f7e1780d263a30
+out 07 543b8d82db8b387358454c45757117d77ddf567e812c74aeb311e74b7cccfbd8
+out 08 95c9abe16ba4a484db0e00b5aff4e32b73d61166f0b483f998bf630a1d6e9c1d
+out 09 a757efe64a539857b4fb9a92581fbb95fddbb0e1268eb42222d9861dd59c658b
+out 10 51227b018dcf73180d06e61f6ac689d4a6d79dc47df36cb1fbb41607624bee19
+out 11 dd1be76aaa1ccee4947f2737acc266a058cf4c6961c69ca35e22a4c7efc60a8d
+out 12 d155f92335a709752e4d8a8f4f95e3b4fb06acd8d21d6e4c4eaf5bcdd1ea9ce4
+out 13 90c331b341145fc136b8b01e78226b1d158cc888305da16c2835c58f06b9da68
+out 14 8a4cf588bf686641d216069e217ed6ac00ba8f0d8818eb14ad9043558758f791
+out 15 23d66b0f8a7e903940e4eb43d23ac20cff57226a4a33adec801799feefbfcd76
+out 16 68d3e92f53b7eec6a9677a66eb95fe41b442011fb42b9a6edf54cea031577f79
+out 17 b3109e7b01c9f3feee2e92900fe6ad8571ca9017266b0a996f833d733f759342
+out 18 258fc2b23f582a7a9e7ee3529cdf8a2b7f1b67f73ff648f7ecb6d729264a2834
+out 19 189b046f6ce782d3a828f11836055e64282aa4efe30030024c7cbc571f217153
+out 20 acd825c6212b76fb43f8846034dd8ba84e8d5ac515b7f31e7565d65009c476a8
+out 21 22d23adea2dc5ecafce1be8c09eaefde9915cf284e2746e82d5c8893d1293311
+out 22 ec54ce7bd65ba4ee241635b26d56ea6eb0ecd5118655e05a426a2a59902f28fe
+out 23 d4108066b6ea05efbcc3fe4b5841df6ff7cac62c2758153093892b3d2e295db2
+out 24 98319cff35418e7591ec9fcdb4ee6f0cd8b6339db3540172b73b1188e8b9773f
+chapter 01
+title Ch 01 · The Speed Demon
+src 1
+P2..P6@1ad1a105df0b
+P7@d18ca128e043
+add "In the meantime they were already known in another line. There was not a party in Bayport, from a class picnic to a church social, that the Hardy boys had not livened up, and not one that they did not think could have been improved by a little more noise. At school they had long since been nicknamed the Pardy boys."
+P8@e4f709843fe7
+cut " Like most boys" .. "of a detective."
+P9..P18@a316bc9e4b38
+P21..P23@844003ba01e1
+new "“There’s always Chet’s party,” said Frank. “We promised to be out at the farm by noon to help him get the barn ready. Chet says there’ll be lanterns and a fiddler, and three kinds of cake.”"
+new "“That’s something, anyway,” Joe admitted, brightening. “A party is the next best thing to a mystery.”"
+P24..P41@ce8219857675
+end
+chapter 02
+title Ch 02 · The Stolen Roadster
+src 2
+P2..P15@f69fd889154f
+P16@80900c5c7c46
+swap "What say we" .. "visit Chet Morton?" => "We may as well go straight on to Chet’s and give him a hand with the barn."
+P17@7e35077578f4
+swap "He has often" .. "and see him." => "He said to come as early as we liked."
+P18@dc2c6bcf9f50
+cut " It would make" .. "visiting their chum."
+P19..P27@91d8dbf5687b
+P28@a904dac752a6
+keep-to "said Frank."
+P30@af48ebba49bc
+cut ", one reason" .. "in almost everything"
+P31..P37@1380cab09c60
+P38@1451adaa0056
+swap "He just went in as cool" => "I was up in the barn hanging the lanterns for tonight’s party, and never heard a thing. He just went in as cool"
+P39..P59@26c9b76ddc6d
+new "“First he crashed his own car, and then he crashed Chet’s party,” said Frank. Chet did not laugh."
+P60@0608b759376c
+swap "“And he went on" => "“He went on"
+cut " There was only" .. "the roadster anyway."
+P61@6fec58236cbe
+swap "motorcycles and within" => "motorcycles, Chet up behind Joe, a string of paper lanterns that he had quite forgotten still looped round his neck, and within"
+end
+chapter 03
+title Ch 03 · Traces of the Thief
+src 3
+P2..P6@6e2b8166f226
+P8..P16@0b3a5ae1a98b
+P19..P24@9fce25c06a2f
+P27..P28@ad0f86f9ee86
+P31..P36@3a80ca534828
+P39@ada0d62942d2
+swap "drowsy summer morning" => "drowsy spring morning"
+P40@bd86ccafd071
+P42..P43@56d9b0abc2ec
+P45..P58@d798a3197adf
+P59@9d701c49bb19
+swap "your car was stolen.”" => "your car was stolen. And on the day of your party, too. I was coming out to the barn tonight.”"
+P60..P66@8b84fa50269b
+end
+chapter 04
+title Ch 04 · The Holdup
+src 4
+P2..P25@ea4918924ab5
+new "Warmed by this praise, the chief leaned back in his swivel chair. “That reminds me of a case I had in the winter of nineteen-twelve,” he began. “Or was it nineteen-eleven? Anyhow, it was—”"
+P26@4f6a36ccef04
+swap "said Frank." => "Frank broke in."
+swap "Of course he’s right" => "Of course you’re right, chief"
+P27..P58@aa5a61272b78
+new "Out on the steps of the police station, Chet was glum. He had already sent word round to the fellows that there would be no party in the barn that night."
+new "“I won’t have a party without my roadster,” he said. “The lanterns can hang in the barn till it comes home.”"
+new "“Then the day the roadster comes home,” said Frank, “Joe and I will give you a bigger party than that.”"
+new "Chet brightened a little at that."
+end
+chapter 05
+title Ch 05 · Chet’s Auto Horn
+src 5
+P2@5fb30b1feb10
+swap "that evening when" => "later that night when"
+P3..P35@c4d80a5d98b3
+P36@0cc65750ce41
+swap "that I met" => "that I passed"
+P37..P45@08e0bbf52253
+P46@d9c8fd2a34c2
+swap "fishing up near the dam" => "on a picnic at Willow Grove"
+swap "“Better come with us tomorrow,” suggested Joe." => "“You’re coming with us tomorrow, and no excuses,” said Joe."
+P47..P56@4bc8ed470cb2
+P57@d33a693bf7bb
+cut "Having heard the" .. "automobile would pass. "
+cut " The roadway was clear."
+cut " He did not" .. "of the wagon."
+P58@5258c8ad02e8
+P59@bc519813b1df
+cut " This time it" .. "insistent than before."
+P60..P61@5e8c8e36153a
+P63@016b39d00c0d
+P67..P69@46d8b565315a
+P71..P75@3d401397be3c
+P76@d2d0fa54c694
+cut " He won’t let me pass."
+P77@f16f5cc0a2d2
+P80..P83@9d4a426d451b
+P84@583e9afa3801
+cut "I looked behind three times and "
+P89@d227108c74ef
+cut " He didn’t know what to make of it."
+P90@c9690a4bff45
+new "“It’s the best party Main Street ever had!” gasped Joe."
+P91..P93@2dbd25411e50
+end
+chapter 06
+title Ch 06 · Tire Tracks
+src 6
+P2@a1319cab2cbf
+P3@60d84b8aa5ef
+add "Frank carried their portable phonograph, and Joe a box of records and a bag of paper hats."
+P4..P7@e00db64d07ff
+P8@02d4ee01f4a7
+cut " Where are we going?"
+swap "Everybody’s here." => "Everybody but Slim."
+P10@8fcdb5dfffc9
+swap "All those in favor say" => "All those in favor of Willow Grove say"
+P11..P14@3aacd2ced429
+P15@a68e2caf9b5a
+cut " like wild Indians"
+new "This was no ordinary picnic. In the Hardy boys’ opinion it was a party, and its guest of honor was Chet, who had been glum all week without his roadster. After the first swim Frank set the phonograph on a stump and wound it up, and Joe passed round the paper hats; nobody was allowed to refuse one. When a scratchy record of the Charleston went on, two of the boys danced it on the grass, with more vigor than skill. By the time Mrs. Hardy’s sandwiches and cake came out, with everything the others had brought, Chet was laughing as loudly as any of them."
+P16@953a183a30e1
+cut "The day passed" .. "of such days. "
+P17..P49@aab534473e78
+new "“We said we’d give you a bigger party the day the roadster comes home,” said Frank. “This is the day!”"
+new "Chet answered with a whoop."
+P50@ff0bb1dd9120
+swap "He clamored" => "He clambered"
+P51@7137bd513ab7
+swap "In this manner the triumphal" => "Somebody held the phonograph on his knees and kept it playing, and every boy wore a paper hat. In this manner the triumphal"
+P52..P54@e79b1f514c31
+end
+chapter 07
+title Ch 07 · The Mansion Robbery
+src 7
+P2..P4@909b511f9350
+P5@b89d5211f480
+add "It had known no party since the Major’s day, and the Hardy boys, who knew a party house when they saw one, thought it a pity."
+P6..P9@5a0f5823407c
+P10@9b200422473b
+swap "that evening they met" => "that evening, straight from the parade and still in their paper hats, they met"
+P11..P34@302a3e000b24
+P35@fb87aa34dc1a
+add "Without a word, they took off their paper hats and stuffed them into their pockets."
+P36@e678004cd717
+cut " The reason was now evident."
+P37..P57@76df5aba6fe9
+end
+chapter 08
+title Ch 08 · The Arrest
+src 8
+P2..P36@9822940a37f4
+P37@4a14f9d0ad0b
+cut ", but I wasn’t sure"
+P38..P59@f36eec8fcb72
+new "Outside, the shadows of the two towers lay long across the lawn. Joe pulled a crumpled paper hat out of his pocket, looked at it, and put it back again."
+new "“That’s the first party I ever saw go flat all at once,” he said."
+new "“It isn’t over,” said Frank. “It’s only put off. The day Mr. Robinson is cleared, Slim and his mother and the twins are going to have the biggest party Bayport ever saw.”"
+new "“That’s a promise,” declared Joe."
+new "They shook hands on it, solemnly, there on the driveway of Tower Mansion."
+end
+chapter 09
+title Ch 09 · Red Hair
+src 9
+P2..P7@0ba18780a45c
+P8@8a11adaf28fb
+swap "the shore road toward the place where" => "the country road toward the culvert near the Morton place, where"
+P9..P13@3e28cbc68935
+P14@a2f0a9d47066
+cut ", but Frank" .. "notebook he carried"
+P15@2eb13dc5060a
+cut "Perhaps this will give us a clue. Although "
+P16..P27@ffb79c61c6cc
+P28@25e8e58f3c77
+cut " The clue was" .. "steamboat ticket office."
+P29..P60@fbfa207dc7b6
+end
+chapter 10
+title Ch 10 · An Important Discovery
+src 10
+P2..P18@908ea2d2f8c2
+P19@f774a7922945
+swap "get the money.”" => "get the money. Think of the party a thousand dollars would throw! A brass band on every corner of Bayport!”"
+P20@3dd9d186e847
+swap "“And we’ll" => "“The biggest party Bayport ever saw is spoken for already, and it’s the Robinsons’, money or no money. And we’ll"
+P21@78ef88451931
+P22@52495a9cee5a
+swap "the previous evening" => "the day before"
+P23..P35@b68379e481be
+P36@ec84c4ba7814
+cut " You’ve been pretty" .. "all through this—"
+P37..P62@322e3f5a2bab
+P63@50f47e2e7800
+swap "father’s study" => "father’s library"
+P64..P96@e86ed58b5dbf
+end
+chapter 11
+title Ch 11 · Mr. Hardy Investigates
+src 11
+P2..P10@db6d5b90ab13
+P13@176152617395
+swap "The great detective was frankly" => "He was frankly"
+P14..P45@29670fad394e
+P46@11687a6e4ba5
+cut " I’ve heard Dad" .. "crook at all."
+P49..P63@a9f1e336eb36
+end
+chapter 12
+title Ch 12 · Days of Waiting
+src 12
+P2..P42@727ce91c7c5e
+P43@42d7f642b015
+swap "a couple of others" => "several others"
+P44..P48@81e245b2397f
+P49@7e33ee8adf28
+swap "tossed the wig over to Morley." => "promised Morley that he should have the wig back as soon as the case was closed."
+P50@b14cca8d5049
+swap "glad to get it back again," => "glad to know I’ll get it back,"
+P51..P53@b5d38850759f
+P54@df948f1574aa
+swap "his watch, lying beside the mirror, face up," => "the clock beside the mirror"
+P55@273e0821b6ef
+P56@d041edc78e9c
+add "Behind him he could hear the orchestra tuning up and the house filling, and he was half sorry that he could not stay for the performance. Fenton Hardy liked a good show as well as anyone."
+P57..P58@d53bf95097ab
+P59@7e6ec4e9f3d1
+cut " He sold so" .. "retire, defeated."
+cut " The search ended" .. "coat from him."
+P60@ad2f8a8f7349
+swap "When he found" .. "coat, he doggedly" => "He doggedly"
+P61..P62@7f6bbbbe77aa
+P63@4323c8a74cb3
+cut ", in the popular phrase of the day"
+end
+chapter 13
+title Ch 13 · In Poor Quarters
+src 13
+P2..P12@1a3b93f137bc
+P13@02ea4dedbff6
+swap "to be a lawyer!" => "to go to college!"
+P14..P38@6586add0eff6
+new "“And we’re not going empty-handed,” she went on. “Nobody ever moved into a new house without a housewarming, Frank Hardy, and nobody ever went to a housewarming without a present.”"
+new "At the shops by the car stop she bought a cake with white icing, and Frank, who could think of nothing better, bought a pound of coffee. They were the ordinary gifts that any neighbor might bring."
+new "While they waited for the car, Frank told her of the party he and Joe had sworn for the Robinsons on the night of the arrest."
+new "“This isn’t that party,” said Callie. “That one has to wait for Mr. Robinson. This is only something small, now, until the real one.”"
+P39@ee8eedeed0c1
+swap "and they got on board." => "and they got on board, Frank balancing the cake box on his knees."
+P40..P50@279be4744ff2
+new "Callie gave Mrs. Robinson the cake, and Frank gave her the coffee. “For the housewarming,” said Callie. Mrs. Robinson thanked them simply, as a hostess thanks her guests, and set the gifts on the table, and Tessie lifted the lid of the box to admire the icing."
+P51..P78@3258b17f5b2c
+end
+chapter 14
+title Ch 14 · Red Jackley
+src 14
+P2..P27@8bd5f587e302
+P28@1aca36089bdf
+swap "is well known to the police" => "is noted in his police record"
+P29..P36@a5c19dfaf800
+P37@b9d1b3012e14
+cut " Up to that" .. "the other officers."
+P38@1e630b97a952
+P39@122d19c61f89
+swap "not many miles from here" => "out along the line west of here"
+P40..P53@7d539e0ae023
+P54@2352262a3458
+cut " It’s a certainty" .. "he left Bayport."
+P55@d301702a6d0b
+P56@1de617734bb6
+swap "employed by the railroad," => "employed by the Bayport and Coast, along the right of way near the State road,"
+cut " It was when" .. "have traced him."
+P57..P81@331dc2bba330
+P82@57d4e66706a0
+swap "the fact that" .. "in the case" => "the credit for solving the case"
+P83..P109@15d2a90a5e75
+end
+chapter 15
+title Ch 15 · The Chief Gets a Bomb
+src 15
+P2..P10@abd83adcdb4a
+P11@c6ce2980c96a
+swap "“What’s the mattah?”" => "“What’s the matter?”"
+swap "prosperous Italian building" .. "to his companions." => "prosperous building contractor."
+cut ", however, and" .. "anyone else did"
+P12..P24@4609e6fe9313
+new "“We can’t lay hands on the chief’s watch,” said Frank slowly, “but we might lay hands on the chief. Did any of you fellows ever know Chief Collig to leave a story unfinished?”"
+new "“Only once,” said Joe. “That was the day you broke in on him at the police station. He had just got to a case he had in the winter of nineteen-twelve.”"
+new "“Or was it nineteen-eleven?” said Frank, and the boys grinned. “Give him a crowd, and three cheers, and a present on his own front steps, and he’ll make a speech if every train in the State is waiting for him. We’ll give him a testimonial, fellows. At the police station door, at half past six.”"
+new "The idea was received with a whoop. Tony Prito, who could letter a sign as neatly as any of his father’s painters, was to make a banner. Jerry Gilroy was to get up a band. Biff Hooper, who had the loudest voice in the school, was to lead the cheers, and Phil Cohen was to carry the present."
+new "“What present?” asked Biff."
+P32@7b5a7b265e32
+swap "I’ll get a" .. "chief in town." => "Frank’s got just the thing in the barn."
+P35@166b2be89e32
+swap "lay forth his plan" => "describe his present"
+P36..P37@b112efdcab09
+new "Tony spread an old sheet on the floor and lettered across it in red paint, in capitals a foot high, “BAYPORT’S GREATEST DETECTIVE.” Jerry dug a dozen kazoos out of the Hardy boys’ box of party things. Frank gave the shining object a few turns."
+P38@3e8150b632f3
+swap "the shining object was placed." => "the shining object was placed, with a card that nobody signed."
+swap "carefully wrapped up," => "carefully wrapped up and labeled “From the Citizens of Bayport,”"
+swap "Tony carrying" => "Phil carrying"
+P46@8ed76c2f263b
+swap "Phil Cohen, who" .. "a nearby building." => "the gang drew up before the steps of the police station."
+new "Jerry Gilroy raised his kazoo, and the band struck up a march. It was not a large band, but it made up in noise what it lacked in practice. Tony and Biff held the banner aloft at the foot of the steps. Bayport had never been known to pass a band, and in less than five minutes a crowd had gathered in front of the police station."
+new "Then the door opened, and Chief Collig and Detective Smuff came out to see what the commotion was about. They had not meant to start for the train quite so soon, but the chief could never hear a crowd without wishing to say a word to it."
+new "“Three cheers for Chief Collig!” roared Biff Hooper, and the crowd, which did not know what the occasion was but was willing to cheer anybody, gave them with a will. Detective Smuff, who had read the banner and taken it for himself, looked hurt to hear whose name the crowd was cheering."
+new "Phil Cohen marched up the steps and handed the chief the package. “From the Citizens of Bayport,” he said, and marched down again before anyone could ask him which citizens he meant."
+new "Chief Collig turned very red with pleasure. He read the label twice, set the box down on the top step beside him, and cleared his throat."
+new "“Citizens of Bayport,” he began, “this here is a surprise. I ain’t a man for speeches. But when a man has been doin’ his duty without fear or favor, and the citizens see fit to recognize it, that man has got to say a few words. Now, I remember a case I had in the winter of nineteen-twelve. Or was it nineteen-eleven?”"
+new "It was nineteen-twelve, as it turned out, and the case reminded the chief of another, in nineteen-nine, which had been solved, he said, entirely by himself, and that one reminded him of a third. Each time he paused for breath the band played a few bars of salute, the crowd applauded, and the chief, much gratified, began again. The boys of the gang kept perfectly straight faces. Chet Morton, in the front row, listened with his mouth a little open and his cap over his heart, as though every word were precious to him."
+new "At ten minutes to seven Detective Smuff, watch in hand, plucked at his superior’s sleeve. “Chief,” he whispered, “the train—”"
+new "“There’s trains every day, Smuff,” said the chief, with dignity. “A testimonial don’t come but once. I’ll tell ’em just one more, and then we’ll run for it.” And he went on to the robbery at the feed store in nineteen-fourteen."
+new "At last the chief came to the end of the feed store robbery. He bowed to the citizens and stooped to pick up his present, and in the hush before the applause Detective Smuff, who stood nearest the box, heard a sound. From the inside of the package came a steady tick-tock, tick-tock."
+new "Smuff went white. He backed down two steps at once. “Chief!” he yelled. “Get away from it! It’s a bomb!”"
+new "The crowd fell back in a hurry. Chet tried to say that it was only a present, but nobody listens to a boy when a bomb is on the steps."
+P62@bd46171df13d
+P65@7da3f9ddb25f
+swap "followed Rocco to the corner." => "retreated across the street to the corner."
+swap "fruit stand, with the package on the counter." => "police station steps, with the package on the top step."
+P66@abc948cf5bf1
+P68@db4eba6a28e5
+swap "“Must be a" .. "said Smuff. “" => "“Just like a clock,” said Smuff. “Must be a bomb, all right. "
+P69..P73@dfe2d5a33e57
+P74@c93d102dade1
+swap "on the fruit" .. "danced with impatience." => "on the top step."
+P75..P78@c25085c21535
+end
+chapter 16
+title Ch 16 · A Confession
+src 16
+P2@fe010ff8b9b7
+swap "on the counter of the fruit stand." => "on the top step."
+P3..P6@0459fac274d5
+P7@344116fb654e
+swap "that a bomb" .. "Rocco’s fruit stand" => "that the chief had been given a bomb"
+new "“Maybe it’ll blow him all to bits!” suggested a voice in the crowd fearfully."
+P9..P10@34ebd985afad
+P11@87efafbca07e
+swap "hunted around the fruit stand until" => "hunted around until"
+swap "went back to the fruit stand," => "went back to the steps,"
+P12..P18@7ea72d14e244
+new "In the bottom of the sodden box lay an unsigned card. Smuff read it out before he thought. The clock, it said, was the gift of the Citizens of Bayport, so the chief would never be late again."
+P19@321e7e9b748f
+swap "had been duped" => "had frightened themselves"
+add "Biff Hooper clapped the dripping Con Riley on the back and declared him the bravest man in Bayport."
+P20@b0ad6dbadd6a
+P21@e569253fa77c
+add "Inside, the chief and Smuff spent the evening arguing over whose fault it was, and forgot the hospital altogether."
+add "The chief had his suspicions of a certain kazoo band, but a man cannot very well arrest a band for giving him a present."
+P22@77b5f60ea01f
+P23@324b0a03fd60
+swap "next morning he" => "next morning, which was a Saturday, he"
+P24..P39@c348048664b9
+P40@d624e00f0831
+cut " But he said" .. "the old tower."
+P41..P43@ff585b108c60
+P45@789ea4d20972
+cut "Probably he didn’t hide it very carefully. "
+P46..P56@fc3f353004fe
+end
+chapter 17
+title Ch 17 · The Search of the Tower
+src 17
+new "Joe, for one, had no doubt of the outcome. In the pocket of his coat was a paper bag of confetti, and he meant to empty every scrap of it into the air the moment they found the jewels."
+P2..P4@3cc864559b4f
+P5@f31543a68e08
+swap "Fenton Hardy, the detective? Are you his boys?”" => "Fenton Hardy’s boys, eh?” said Mr. Applegate sourly."
+P6..P20@cc1a59d30611
+P21@373d301fe546
+swap "a faded blonde woman, of thin features," => "a faded woman of thin features and dyed black hair,"
+P22..P56@c565363a30c4
+new "Joe shoved his hands into his coat pockets. His fingers found the paper bag, which had come open on the climb, and as he drew it out a gust of wind caught it and whirled a pinch of confetti away over the roofs of Bayport. Joe screwed the bag shut and put it back. “Not yet,” he muttered."
+P57..P73@f2e14a011382
+end
+chapter 18
+title Ch 18 · The New Tower
+src 18
+P2..P12@40e5d3166afa
+P13@5e5d2a2fbd83
+swap "a railroad handcar" => "a railway gasoline speeder"
+P14..P29@9f39f19c382f
+new "“A search party of three!” Joe whispered to his brother, with a grin."
+P30..P37@519c2df9b48d
+new "At the door of the first room Frank stopped and looked at the floor. The dust lay as smooth as it had in the old tower, without a footprint anywhere. “Nobody has walked in here, either,” he said quietly."
+new "“Never mind the dust,” snapped Hurd Applegate. “He could have tucked the stuff away where nobody walks. We’ll look everywhere.”"
+P38@1823e64df2bb
+P40@904c6fd28ae7
+swap "he muttered" => "Hurd Applegate muttered"
+P45@e16df8f8fed1
+P47@38e4e2e55445
+swap "the rear tower" => "the new tower"
+P48..P56@888454e2345d
+P57@9b83fe2c0ba3
+cut " They realized that" .. "with the theft."
+P58..P62@0f885c403a0d
+end
+chapter 19
+title Ch 19 · The Mystery Deepens
+src 19
+P2..P3@f5dad3ac142f
+P8@fcab525f207b
+new "“And there wasn’t a footprint in the dust of either tower,” Joe put in."
+P11@201169c5492a
+swap "say the old tower." => "say the old tower?"
+new "In Bayport, “the old tower” had never meant anything but the old tower of Tower Mansion, to Fenton Hardy any more than to the rest of the town."
+P12..P14@6d9547033475
+P15@2829c2e54b3a
+swap "It does look rather bad,”" => "It will look rather bad to the chief,”"
+P16@a033d0a7815a
+P17@e01b19cc0049
+swap "either. But sometimes," => "either. If no one has walked in the dust of either tower, then Robinson never went in after the stuff. But Collig will say that sometimes,"
+swap "gives in. I’d" .. "Robinson, but if" => "gives in, and if"
+swap "tower I’ll have to admit" => "tower, Applegate will say"
+swap "mixed up in it.”" => "mixed up in it. Dust won’t convince either of them, or a jury. Only the stuff itself will do that. If Jackley hid it in the tower, it is somewhere a man could reach without walking across the floor, and we must find it.”"
+P18..P19@3288a73b73b5
+P20@d5d5cbaa9dc1
+swap "in weeks. Why," => "in weeks,” said Joe. “Why,"
+swap "in weeks," => "in months,"
+P21..P32@03ea1643ec62
+P33@c44b6b70ac8e
+swap "Highly colored" .. "the day they" => "Throughout the day the boys"
+P34..P36@22a845d7846c
+new "It was their chums who stood by them. Late that afternoon, as the boys passed the drug store on Main Street, a pair of loafers on the corner who had heard Con Riley’s tale greeted them with a loud “Ho! Ho! The stuff wasn’t there!” Before Frank could reply, the door of the store swung open and out came Biff Hooper, with Chet Morton, Jerry Gilroy, Phil Cohen and Tony Prito at his heels."
+new "“Who’s laughing?” said Biff, looking the loafers over, and the loafers discovered that they had business farther down the street."
+new "“Don’t mind them,” said Chet. “Half of Bayport is laughing at you today, and the other half will be laughing tomorrow, when it hears. But we’re not. Is there going to be another search?”"
+new "“If Dad can get Mr. Applegate to agree,” said Frank. “He wants to go through both towers from top to bottom, floors and walls and all.”"
+new "“Then count us in,” said Biff. “Every one of us.”"
+new "“And I’ll bring the sandwiches,” said Chet. “Somebody has to think of these things.”"
+new "Slim Robinson was not with them. He had told Chet that he would not set foot in Tower Mansion while his father was under suspicion there, and nobody blamed him. But the others meant every word, and the Hardy boys went on their way in better spirits than they had been in all day."
+P37@515dd8db7334
+P38@1617255189f4
+swap "as soon as Collig had told him" => "as soon as Riley had told him"
+P39..P46@9a1ac52b6679
+P47@dd6fd7ad2616 P49@9169e7487640 P50@cc5192a095cf P59@794f80f8d9dc P60@b317a7e7dc84
+swap "the search was carried out." => "the search was carried out, and the gang came to it as they had promised."
+swap "“Nothing left" .. "over, and throughout" => "Throughout"
+cut " But as the" .. "lost his temper."
+swap "So the grounds" => "Then the grounds"
+cut " The shrubbery was inspected but to no avail."
+swap "continued until sundown," => "continued until sundown, long after Chet’s sandwiches were gone,"
+swap "As for the boys," => "As for the Hardy boys,"
+P61..P62@8a12ae06a168
+end
+chapter 20
+title Ch 20 · The Flash in the Tower
+src 20
+P2..P18@80330f3a62e3
+P19@25096c0d5f99
+swap "It looks bad. The thief said" => "It looks bad. That’s the chief’s case: the thief said"
+P20@601da290b894
+P21@042d11e68442
+swap "easy to convince.”" => "easy to convince. Who is going to believe a couple of boys about dust?”"
+P22..P29@ec59b1e57b55
+P30@ee69885364f4
+swap "facing a stone wall" => "at a standstill"
+P31..P34@e2b67eb78550
+P35@e53f1942b30f
+cut ", but, as" .. "a stone wall"
+P36@50c49b4dd67e
+swap "I’ve done all I can" => "I’m doing all I can"
+cut " If Red Jackley’s" .. "nothing else could."
+P37..P38@1165bce888c1
+P39@e8a04b5df84e
+cut " But you must" .. "face the worst."
+P42..P43@5aaca36d0e61
+P46@ee57758472b5
+P47@b0b1738a71c4
+swap "I have exhausted" .. "has been done." => "I have come up against a stone wall in this case. I have been pushing at it every day since Jackley died, and I shall go on pushing. But I can promise nothing."
+P48..P56@72790298091d
+P57@df82784cf60e
+swap "disspiritedly" => "dispiritedly"
+P58..P65@0d46267d25a3
+new "Neither of them had said a word for a long time. “Do you know, Frank,” said Joe at last, “I haven’t felt like a party in days.”"
+new "Frank had not felt like one either."
+P66..P68@4ec4dbe8e107
+P69@39180f11ee59
+swap "Will the case" .. "ever be solved?" => "Will this Tower case ever be solved?"
+P70..P83@9ba8bd013b3b
+end
+chapter 21
+title Ch 21 · A New Idea
+src 21
+P2..P7@c0e2e9dde007
+P11..P12@d8444eebb4b0
+P13@c754efc57df0
+swap "forgotten how to play" => "forgotten how to have a party"
+P14@e642f2e2925f
+swap "some lunch.”" => "some lunch. A picnic for two is better than no picnic at all.”"
+new "“And I know where we can eat it,” said Frank. “Remember what Dad told us? Jackley was once employed by the Bayport and Coast, along the right of way near the State road. Nobody walked in the dust of either tower, Joe. If he didn’t mean the mansion, the answer may lie out on his own old ground. Let’s take our lunch out there and look it over.”"
+new "“Look for what?”"
+new "“I don’t know,” Frank admitted. “But it won’t hurt to look.”"
+P15..P16@0d6318696fad
+P17@dfac992c39f9
+cut " After that we" .. "and then home."
+P18..P20@0e341542806f
+P22@6466010d8516
+swap "Always on the" .. "this side road." => "Frank had been watching for just such a crossing."
+P24@2d37e737523c
+cut "This appeared to" .. "public affair. "
+swap "Accordingly, the boys" => "The boys"
+P25@db5d817ef740
+swap "asked Frank" => "asked Joe"
+swap "What railroad is this, anyway?" => "Is this the one?"
+P26@ed818b18d51d
+P27@1ccc6d5fabf3
+swap "The Bayport and" .. "from the road." => "Then we’re on Jackley’s old ground."
+P29@8122fec0edcf
+P30@4dc922e311fe
+swap "roastbeef" => "roast-beef"
+P33..P34@9eeb0482eaf6
+P37..P40@6022b8b42b45
+P41@cd8cce5ab69e
+swap "The sight of" .. "to his brother." => "Jackley’s old ground ran for miles of track, but here, perhaps, was the very place they had come out to look for."
+P42..P52@b136e3a77784
+P53@11cc77d64e29
+cut " Why didn’t we think of it before, Joe?"
+end
+chapter 22
+title Ch 22 · The Search
+src 22
+P2..P16@fc60b44622fc
+P17@9b7908cf14a3
+swap "rungs than there" => "rungs when there"
+P18..P50@93af06fd81d6
+new "Before they started down, Joe pulled the paper bag out of his coat pocket and untwisted the top. “The mansion’s tower got the first pinch,” he said. “This one gets the rest.” He shook the bag out into the wind, and every scrap of confetti went whirling away over the tracks and the fields until the last of it was gone."
+P51@a1361b0c3e01
+swap "themselves up than they" => "themselves up when they"
+P52..P58@7ff418bd53f5
+P61@33d821872b65
+end
+chapter 23
+title Ch 23 · Adelia Applegate’s Compliment
+src 23
+P2@b7eedbc42a29
+P3@cd2b8f90b7cf
+add "Frank and Joe, for their part, had fetched Slim from the grocery and Mrs. Robinson and the twins, Paula and Tessie, from home, while Chet Morton rounded up the gang."
+P4@5e251f6cf5d3
+P5@2a669a1d39c2
+add "Nor did he notice that the heavy curtains at the end of the library bulged a little. Behind them waited Mrs. Robinson, the twins and Slim, with Chet, Biff, Jerry, Phil and Tony, who for once were keeping very quiet."
+P6..P18@78804096aa73
+P19@663badb492ac
+swap "went on Mr. Hardy" => "said Frank"
+swap ", down at the Junction," => " on the Bayport and Coast,"
+new "“Jackley was the stranger Slim saw under the trees, two days before the robbery,” said Joe. “That night he must have crept up to the library window and watched Mr. Applegate work the dial.”"
+new "“And then he was stuck with the stuff,” said Frank. “With the jewel list in every pawnshop he couldn’t sell it, and he didn’t dare be caught on a train with the bonds. So he took it down his old line, on foot and by freight, and hid it where he knew nobody ever went.”"
+P20..P21@d42d69698928
+P22@aba584879f71
+swap "this morning." => "today."
+P23..P24@f17c2ed7c5a8
+P25@919333f45f1c
+swap "search the old tower" => "search the new tower"
+swap "spoke crossly to them." => "spoke crossly to them. I went up the old tower myself one night with a flashlight, and never found a thing."
+P26..P37@3f0f08a1683c
+new "Hurd Applegate took the caretaker’s hand and shook it warmly. At that moment the heavy curtains at the end of the library parted, and out came Mrs. Robinson on Slim’s arm, with Paula and Tessie close behind her, and behind them Chet Morton and the gang. Biff Hooper called for three cheers for Mr. Robinson, and they were given with a will. Mrs. Robinson went straight to her husband, and Slim stood beside them both."
+new "Chief Collig stared at the curtains as though he expected the rest of Bayport to come out from behind them. Smuff only stared."
+P38@010a70d41695
+swap "he asked." => "asked Mr. Robinson, his wife’s hand in his."
+P39..P46@342511b9544c
+P47@f0c49d5a8e17
+swap "to my wife and daughters—and to Perry. He’ll" => "to all of us—and Perry will"
+P48..P60@b89c313c8147
+end
+chapter 24
+title Ch 24 · The Last of the Tower Case
+src 24
+P2@ac48f8ed623d
+P3@d95191f0d4b2
+swap "of the theft, and went" => "of the theft, and, now that he was free and back at his post at Tower Mansion, went"
+P4..P7@ad8517a0353a
+P8@360b2578f709
+swap "A mighty nice start" => "What’s left after we pay the Bayport band will be a mighty nice start"
+P9..P12@6b427864f4c2
+P13@9abae4a4f71f
+add "Frank and Joe had asked her whether it might be the Robinsons’ party, in honor of their good name, and she had declared, shrilly, that it was exactly what she had meant it to be."
+P14@1fc382f335f3
+swap "So Slim Robinson, Chet" => "So Slim Robinson, the guest of honor, and Chet"
+add "Mr. and Mrs. Robinson and the twins had been invited as well, for it was their party, and so had Callie Shaw and Iola Morton. This was the real one, and Callie had waited for it."
+new "Frank and Joe heard the band before they reached the gates. On the lawn between the two towers the Bayport band was playing a march, loud enough to be heard all over the city. It had been paid for out of the reward. Joe had once wanted a brass band on every corner of Bayport, but one would have to do."
+P15..P16@185f8687f1e3
+P17@0e44a728f22a
+swap "prepared for the boys" => "prepared for them all"
+P18@67a15e70bdfc
+new "From the ceiling hung Chet Morton’s paper lanterns, the very ones that had hung unlit in his barn since the day his roadster was stolen. The roadster had come home on the afternoon the news of the Tower robbery broke, and nobody had felt like a party since. Tonight every one of them was lit. In the middle of the table was the place of honor for Slim, with places beside it for his father and mother and the twins."
+new "Mrs. Robinson stopped beside Callie on the way to her place. “You and Frank brought us our first party, Callie, a cake and a pound of coffee,” she said. “I shan’t forget it.”"
+new "“That was only something small,” said Callie."
+new "“And this is the real one,” said Frank. “We kept you waiting long enough for it.”"
+P19..P20@b4898d5b42fb
+P21@edfaf8d68fbf
+swap "the Hardy boys and their chums" => "the Hardy boys and their guests"
+swap "the last boy sank back in his chair" => "the last guest sank back"
+P22@0f4fc5aebec9
+P23@8bb1073b58f1
+swap "Hardy boys to thank" => "Pardy boys to thank"
+P24..P39@b76752898b7a
+new "Mr. Robinson, at Slim’s side, half rose and bowed to them, as red as his son. “Thank you, boys,” he said. “A man finds out who his friends are when he is in trouble, and I have found out.”"
+new "Slim looked down at his father, and Mr. Robinson, whose promise it was, nodded to him to tell it."
+P41..P43@90cf420f28ca
+P44@50b75d9cb2a9
+swap "And when my Dad" => "He’s paid them both now, and Dad is free to tell it. And when my Dad"
+swap "paid Dad, so he made" => "paid Dad. He was a sick man with a family, and a lawsuit would have ruined them all. So he made"
+new "“A Hardy keeps his promises, too,” Joe whispered to his brother. Frank looked down the long table at Slim and grinned."
+P45@accad8f103d1
+swap "The boys looked" => "The other boys looked"
+P47..P52@dc0087998147
+new "Out on the lawn the band struck up again, and above it every window in the two towers was lit, so that all Bayport could see that Tower Mansion was having a party at last."
+end

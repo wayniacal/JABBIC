@@ -4,11 +4,12 @@ title Ch 19 · The Mystery Deepens
 src 19
 
 # Beat 1: Fenton dumbfounded. Beat 2, the recap (¶3-¶10), is cut: CR-17
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 
 # Beat 3: "the old tower"; Frank and the words (CR-22, B-L4)
 P11
+  swap "careful to say the old tower." => "careful to say the old tower?"   # FIX: FRFa-15 (CR-45) a question
 new "Frank took out his ballad book and looked at the line he had copied there, word for word as his father had said it: I hid it in the old tower. The words would not go into any verse he could make about the mansion, and he could not have said why."   # SPEC: CR-22 Frank turns Jackley's words over (B-L4)
 
 # Beats 4-5: Applegate suspects Robinson; the dust
@@ -26,6 +27,7 @@ P22
 
 # Beats 6-9: the papers, Con Riley, the town laughs
 P23
+  swap "had become common property." => "had become common property, for the hospital had given out the news."   # FIX: FRFa-13, FRFb-14 (CR-45) who told the papers
 P24
 P25
 P26

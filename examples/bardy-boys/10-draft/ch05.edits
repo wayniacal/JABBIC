@@ -4,7 +4,7 @@ title Ch 05 · Chet’s Auto Horn
 src 5
 
 # Beats 1-6: Dad's library; the Norton lesson (CR-23: Dixon's words but K-5)
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 P3
 P4

@@ -440,7 +440,7 @@ Detective Smuff looked blankly at the chief and the chief looked blankly at ever
 
 “It was!”
 
-“Stop it!” commanded Chief Collig. “I don’t think either of you know what kind of hair he had. Probably he was bald-headed. But I’ll send word out to keep a watch for the yellow roadster. I’ll notify the police in other towns too. I guess that’s all that can be done now.”
+“Stop it!” commanded Chief Collig. “I don’t think either of you know what kind of hair he had. Probably he was bald-headed. But I’ll send word out to keep a watch for the yellow roadster. I’ll notify the police in other towns too, and the railway police. I guess that’s all that can be done now.”
 
 And with that, the Hardy boys and Chet Morton had to be content.
 
@@ -1798,7 +1798,7 @@ Chief Collig opened his mouth, then closed it again. He took out his handkerchie
 
 “What do you think of it, Detective Smuff?”
 
-“I think—I think—” Detective Smuff groped for an expression that would encompass the magnitude of the offence, “I think Mr. Hardy is guilty of obstructin’ the cause of justice,” he said grandly.
+“I think—I think—” Detective Smuff groped for an expression that would encompass the magnitude of the offense, “I think Mr. Hardy is guilty of obstructin’ the cause of justice,” he said grandly.
 
 “Obstructing fiddlesticks!” said Mr. Hardy. “I’m minding my own business. Which is more than some police officers seem capable of doing.”
 
@@ -1882,7 +1882,7 @@ The Hardy boys walked along the street in silence. They realized that the situat
 
 “We had something more important on our minds,” replied Frank. “We need your help.”
 
-“What’s the matter?” asked Tony Prito. Tony was the son of a prosperous Italian building contractor. He was quick and good-natured.
+“What’s the mattah?” asked Tony Prito. Tony was the son of a prosperous Italian building contractor, but he had not yet been in America long enough to talk the language without an accent, and his attempts were frequently the cause of much amusement to his companions. He was quick and good-natured, however, and laughed as much at his own errors as anyone else did.
 
 “Chief Collig and Detective Smuff are butting into one of Dad’s cases,” said Frank. “We can’t tell you much more about it than that. But the whole thing is that they mustn’t catch the seven o’clock train.”
 
@@ -1912,9 +1912,17 @@ Phil Cohen suggested putting the chief’s watch an hour ahead. That plan, as Fr
 
 Chet Morton thought it would be a good idea to start a fight in front of the police station just as Collig and Smuff were about to leave for the train. The possibility that they might all land in jail as a result made this suggestion unpopular.
 
-“I’d like to put a bomb under his old police station,” said Joe.
+“If we were in Italy we could get the Black Hand to help,” said Tony Prito.
 
-“Fine idea!” applauded Tony.
+“The Black Hand!” declared Chet. “That’s a good idea!”
+
+“We got no Black Hand society in Bayport,” objected Tony.
+
+“Let’s get one up. Send the chief a Black Hand letter warning him not to take that train.”
+
+“And if he ever found who wrote it, we’d all be up to our necks in trouble,” pointed out Joe. “I’d like to put a bomb under his old police station.”
+
+“Fine idea!” applauded Tony. “Where we get the bomb?”
 
 “Leave it to me,” announced Chet Morton mysteriously. “I’ll get a bomb. I’ll guarantee to keep the chief in town.”
 
@@ -1930,21 +1938,63 @@ In the rear of the house were a garage and an old barn. In the barn was a gymnas
 
 An old box was quickly produced, and in it the shining object was placed. The box was then carefully wrapped up, and in a few minutes the boys left the barn, Tony carrying the package under one arm.
 
-Beside the door of the Bayport police station stood a long wooden bench. Toward it the boys made their way, and they gathered about it, talking loudly of the ball game. In the meantime, Tony Prito made good use of his time to shove the mysterious package under the bench. Then the boys moved away.
+Not far from the Bayport police station was a fruit stand over which presided an Italian by the name of Rocco. He was a simple, genial soul, who believed almost everything he heard and, like most of his countrymen, he was of an excitable nature. Toward Rocco’s fruit stand the boys made their way. Rocco was sorting over his oranges when they approached. Tony, with the box under his arm, hung in the background, while Chet stepped boldly forward.
 
-It was now after six o’clock, and the boys decided that in the interests of their plan they would have to brook the parental wrath by being late for supper. Frank had assumed that Chief Collig and Detective Smuff would be leaving to catch the train at about ten minutes to seven, so shortly after six-thirty, Phil Cohen walked smartly up to the police station again and sat down on the bench, idly swinging his feet. The others were viewing the scene from around the corner of a nearby building.
+“How much are your oranges, Rocco?” he asked.
 
-Presently the door opened and Chief Collig and Detective Smuff came out, on their way to the train. Phil bent down as though to tie his shoe. But Phil did not get up at once.
+Rocco, with much explanatory waving of arms, recited the prices of the various grades of oranges.
 
-“What’s this, Chief?” Phil rose from beside the bench, with the package in his hands. “I found this under the bench.”
+“Too much. There’s a fellow at another fruit stand on the next street sells them a nickel a dozen cheaper.”
 
-The chief stared. His mouth opened in dismay. For, sounding clearly from the inside of the package, came a steady tick-tock, tick-tock.
+“He no can do!” shrieked Rocco. “My price is da low.” Then, angered by this reflection on the prices of his wares, he burst into a lengthy explanation of the struggles confronting a poor Italian trying to get along in a new country. He grabbed Chet by the coat collar, dragged him to a corner of the fruit stall, bade him inspect the fruit, gabbled off prices, and generally worked himself into a state of high indignation. In the meantime, Tony Prito made good use of his time to shove the mysterious package under the front of the stall. Then he joined the other boys who had screened his movements by gathering about Rocco.
 
-“A bomb!” shrieked Chief Collig. “Surely not in Bayport!”
+“You’ll have the Black Hand after you if you keep on charging such high prices—that’s all I can say!” declared Chet, as the boys moved away.
 
-Phil, with a fine imitation of fright, put the package back on the bench and fled.
+“Poof! W’at do I care for da Blacka Hand. No frighten me!” said Rocco bravely, but he gulped when he said it and there was no doubt that the shot had gone home.
 
-Chief Collig and Detective Smuff retreated hastily to the corner. Then they peeped around until they could see the deserted bench, with the package on it.
+It was now after six o’clock, and the boys decided that in the interests of their plan they would have to brook the parental wrath by being late for supper. Frank had assumed that Chief Collig and Detective Smuff would be leaving to catch the train at about ten minutes to seven, so shortly after six-thirty, Phil Cohen, who had remained in the background during the interview with Rocco, walked smartly up to the fruit stand again. The others were viewing the scene from around the corner of a nearby building.
+
+“Banana,” said Phil briefly, tossing a nickel on the counter. When he had received the fruit he began to eat it, at the same time chatting with Rocco.
+
+“W’at you t’ink?” snickered the Italian, “some boys come here a while ago and say da Blacka Hand t’ink I charga too much for da fruit.”
+
+“Well, you do charge too much, Rocco. Everybody says so.”
+
+“I sella da good fruit at da good price.”
+
+Phil turned aside and at the same time accidentally knocked an apple to the ground. He bent to pick it up, Rocco eyeing him narrowly in case he tried to slip it into his pocket. But Phil did not get up at once. Instead, he said:
+
+“Oi! What’s this?”
+
+“W’at you find?”
+
+“What’s this, Rocco?” Phil rose from in front of the stand, with the package in his hands. “I found this under the counter.”
+
+Rocco stared. His mouth opened in dismay. For, sounding clearly from the inside of the package, came a steady tick-tock, tick-tock.
+
+“A bomb!” he shrieked. “Put heem down!”
+
+Thereupon he scrambled wildly over the array of fruit at the back of the stand, knocked over a tray of oranges, and went sprawling over the opposite counter, roaring, “Police!” at the top of his lungs.
+
+Phil, with a fine imitation of fright, put the package on top of the counter and fled.
+
+Rocco, in his white apron, was dancing about in the middle of the street, yelling, “Bombs! Police! Da Blacka Hand!” Then, suddenly fearing that the supposed bomb might explode at any moment, he whirled rapidly about and raced down the street away from the stand, in the general direction of the police station.
+
+He reached the doorway just as Chief Collig and Detective Smuff were leaving for the train. Panting with fear and excitement, Rocco implored them to save him from the Black Handers who had put a bomb under his fruit stand.
+
+“Da bomb, she go teek-tock,” he wailed. “She blowa da stand into da little piece!”
+
+“A bomb!” exclaimed Chief Collig. “Surely not in Bayport!”
+
+“I always thought there was Black Handers around here,” said Smuff.
+
+“She blowa up da fruit stand! Come queeck!”
+
+Chief Collig and Detective Smuff followed Rocco to the corner. Then they peeped around until they could see the deserted fruit stand, with the package on the counter.
+
+“You say it goes tick-tock?”
+
+“Just lika da clock.”
 
 “Must be a bomb, all right,” said Smuff. “They run by clockwork.”
 
@@ -1958,7 +2008,7 @@ Chief Collig and Detective Smuff retreated hastily to the corner. Then they peep
 
 “Coward!” said the chief. “I’d do it myself, only it wouldn’t be right, seein’ I’m your superior officer. Bad for discipline.”
 
-The worthy officers stared at the package on the bench. Neither Collig nor Smuff dared approach closer, but they realized something must be done.
+The worthy officers stared at the package on the fruit stand counter, while Rocco danced with impatience. Neither Collig nor Smuff dared approach closer, but they realized something must be done.
 
 “Where’s Riley?” asked the chief at last.
 
@@ -1970,7 +2020,7 @@ Smuff departed hastily, glad of the chance to get away from the vicinity of the 
 
 ## Chapter 16: A Confession
 
-“Riley!” ordered the chief, “see that package on the bench by the station door. Go and pour a pail of water over it.”
+“Riley!” ordered the chief, “see that package on the counter of the fruit stand. Go and get it and pour a pail of water over it.”
 
 “Huh?” exclaimed Riley, gaping.
 
@@ -1980,15 +2030,15 @@ Riley took off his helmet and scratched his head. He began to wonder if his chie
 
 “Don’t stand there staring at me!” snapped Collig. “Hurry up and obey orders.”
 
-“This is the meanest job I ever got,” observed Con Riley. But he ambled back to the station, wondering why a crowd of people had collected—for word had quickly spread that a bomb had been found under the bench by the police station door—and when he reached the package he inspected it wonderingly.
+“This is the meanest job I ever got,” observed Con Riley. But he ambled across the street, wondering why a crowd of people had collected—for word had quickly spread that a bomb had been found under Rocco’s fruit stand—and when he reached the package he inspected it wonderingly.
 
-“Maybe it’ll blow him all to bits!” suggested a man in the crowd fearfully.
+“Mebbe she blowa him all to da bits!” suggested Rocco fearfully.
 
 “He has insurance,” consoled the chief.
 
 “We’ll give him a good funeral,” observed Smuff.
 
-Con Riley hunted around the station until he found a pail, and then he went up the street until he located a tap. Finally, with the pail full of water, he went back to the station steps, dumped the water over the package, and stood awaiting further orders.
+Con Riley hunted around the fruit stand until he found a pail, and then he went up the street until he located a tap. Finally, with the pail full of water, he went back to the fruit stand, dumped the water over the package, and stood awaiting further orders.
 
 “Soak it again!” roared the chief, who was taking no chances.
 
@@ -2008,7 +2058,7 @@ The Hardy boys and their chums, mingling with the crowd, roared with laughter, a
 
 “An alarm clock!” roared someone. “They thought an alarm clock was a bomb. Pouring water over an alarm clock!”
 
-Chief Collig and Smuff went back into the police station with all the dignity they could muster under the circumstances. The crowd howled and whooped with laughter.
+Chief Collig and Smuff returned to the police station with all the dignity they could muster under the circumstances. The crowd howled and whooped with laughter.
 
 The Hardy boys went home smiling. The seven o’clock train had left half an hour before. Their father was making the trip to the city without the interference of the chief and his assistant, Smuff.
 
@@ -2308,7 +2358,7 @@ Hurd Applegate, being a quick-tempered man, fell back into his old mood. The boy
 
 “Haven’t we hunted carefully enough?” Hurd Applegate snapped.
 
-When at last they emerged through the trapdoor in the roof, out on top of the rear tower, and found it to be bare and empty, Applegate could not disguise his chagrin.
+When at last they emerged through the trapdoor in the roof, out on top of the new tower, and found it to be bare and empty, Applegate could not disguise his chagrin.
 
 “Wild-goose chase!” he snorted. “Adelia was right. I’ve been made a fool of.”
 
@@ -2386,7 +2436,7 @@ The interview with their father left the Hardy boys feeling far from cheerful, f
 
 When the boys reached the business section of the city they found that already Jackley’s confession had become common property. People were discussing the deathbed confession on the street corners and newsboys were busy selling the first editions of the afternoon papers, in which the story of the criminal’s last statement, as it had come from the hospital, was featured on the front page under black headlines.
 
-Policeman Con Riley was ambling along Main Street in the morning sunshine, swinging his club with the air of a man without a care in the world. When he saw the boys he frowned, for there was no love lost between the Hardys and the Bayport police department.
+Policeman Con Riley was ambling along Main Street in the midday sunshine, swinging his club with the air of a man without a care in the world. When he saw the boys he frowned, for there was no love lost between the Hardys and the Bayport police department.
 
 “Well,” he grunted, “I hear you got the stuff back.”
 
@@ -2510,7 +2560,7 @@ The boys discussed the situation from all angles and racked their brains for som
 
 So, reluctantly enough, the boys were forced to admit that they were facing a stone wall. This also was the conclusion of Fenton Hardy, when they talked to him at lunch that day.
 
-“There’s nothing to be done,” said the detective. “Robinson has been arrested, and while he might be cleared by a skilful lawyer, he hasn’t any money to spend on his defence. Whether he is cleared or not, his reputation is ruined.”
+“There’s nothing to be done,” said the detective. “Robinson has been arrested, and while he might be cleared by a skillful lawyer, he hasn’t any money to spend on his defense. Whether he is cleared or not, his reputation is ruined.”
 
 “Unless the loot is found,” put in Joe.
 
@@ -2562,7 +2612,7 @@ With that, the boy left. Frank and Joe met him in the hallway and awkwardly trie
 
 “Perhaps something will turn up yet. Joe and I aren’t going to lie down on the job now. There isn’t much we can do, but we’ll have our eyes open for more clues—if there are any.”
 
-Perry Robinson shrugged his shoulders disspiritedly. “I guess there isn’t much use now,” he said. “But I appreciate it of you.”
+Perry Robinson shrugged his shoulders dispiritedly. “I guess there isn’t much use now,” he said. “But I appreciate it of you.”
 
 When he went away, the Hardy boys watched him going down the front walk. His carefree stride was gone, and instead he walked mechanically, as though in a daze.
 
@@ -2650,9 +2700,7 @@ Mrs. Hardy, who was in the kitchen with the cook, smiled when they made known t
 
 “We’ll be back in time for supper, mother,” Frank promised. “We’re just going to follow the highway along the railroad. After that we’ll cut across country to Chet’s place for lunch, and then home. Chet expects us at noon.”
 
-“Take this lunch along just the same,” said Mrs. Hardy, “in case you are late for his.”
-
-“Take care of yourself,” she warned. “No speeding.”
+“Take this lunch along just the same,” said Mrs. Hardy, “in case you are late for his.” “Take care of yourself,” she warned. “No speeding.”
 
 “We’ll be careful,” they promised, as Joe stowed the lunch basket on the carrier of his machine. Then, with a sputtering roar, the motorcycles sped out along the driveway and soon the boys were on the concrete highway leading out of the city.
 
@@ -2696,7 +2744,7 @@ Both boys gazed down the two lines of railway tracks that gleamed in the sun. Fa
 
 The land along the right of way was thickly wooded. It was an attractive part of the country and here and there the wooded spaces were broken by green fields and meadows. The boys were at the top of a slope, and they had a view of a wide expanse of country below them.
 
-In the far distance, along the tracks, they could see a little red railway station, and back of that the roofs and spires of a village. Nearer still they could see the spindly legs and squat bulk of a water tank, painted a bright scarlet. This water tank was not far from the railway station, but half a mile down the track, and only a few hundred yards from the place where the Hardy boys were seated, rose the bulk of another water station.
+In the far distance, along the tracks, they could see a little red railway station, and back of that the roofs and spires of a village. Nearer still they could see the spindly legs and squat bulk of a water tank, painted a bright scarlet. This water tank was not far from the railway station. But half a mile down the track, and only a few hundred yards from the place where the Hardy boys were seated, rose the bulk of another water station.
 
 But this tower—one of the old style built before the modern tanks came into use—was not freshly painted. It had been allowed to fall into a state of disrepair. Some of the rungs were missing from the ladder that led up the side, and the tower itself had a forlorn and weather-beaten aspect, as though it had been deserted. This, indeed, was the case. The new tower tank closer to the station had been erected to replace it, and although the old structure had not been torn down, it was not now used.
 

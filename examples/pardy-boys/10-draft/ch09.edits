@@ -4,7 +4,6 @@ src 9
 
 P2
 P3
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P4
 P5
 P6
@@ -35,25 +34,19 @@ P26
 P27
 P28
   cut " The clue was" .. "steamboat ticket office."   # CUT: CR-15 recap
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P29
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P30
 P31
 P32
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P33
 P34
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P35
 P36
 P37
 P38
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P39
 P40
 P41
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P42
 P43
 P44
@@ -66,12 +59,10 @@ P50
 P51
 P52
 P53
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P54
 P55
 P56
 P57
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P58
 P59
 P60

@@ -4,7 +4,7 @@ title Ch 09 · Red Hair
 src 9
 
 # Beats 09.1-09.2: the town presumes guilt; back to the wreck
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 P3
 new "The next morning Frank took out his ballad book and wrote the first verse of a new ballad, the Ballad of Tower Mansion."   # SPEC: CR-1 / CR-11 Frank begins the ballad; FIX: CP1-7 (CR-33) moved before ¶4, so "I’m positive" answers the empty line

@@ -3,17 +3,13 @@ title Ch 15 · The Chief Gets a Bomb
 src 15
 
 P2
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P3
 P4
 P5
 P6
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P7
 P8
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P9
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P10
 P11
   swap "“What’s the mattah?”" => "“What’s the matter?”"   # FIX: CR-21 Tony's accent
@@ -42,11 +38,9 @@ P32
   swap "I’ll get a" .. "chief in town." => "Frank’s got just the thing in the barn."   # SPEC: CR-12 the present, not a bomb (no scare planned); FIX: R1-6 (CR-36), b:FR1-16, the clock is Frank's, from his barn
 P35
   swap "lay forth his plan" => "describe his present"   # FIX: A2-4 (CR-28) the plan is Frank's; Chet has only the present
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P36
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P37
-new "Tony spread an old sheet on the floor and lettered across it in red paint, in capitals a foot high, “BAYPORT’S GREATEST DETECTIVE.” Jerry dug a dozen kazoos out of the Pardy boys’ box of party things. Frank gave the shining object a few turns."   # SPEC: CR-12 the barn; FIX: A2-5 (CR-28) "held it to his ear, and nodded with satisfaction" cut: a present readied, not a scare tested
+new "Tony spread an old sheet on the floor and lettered across it in red paint, in capitals a foot high, “BAYPORT’S GREATEST DETECTIVE.” Jerry dug a dozen kazoos out of the Hardy boys’ box of party things. Frank gave the shining object a few turns."   # SPEC: CR-12 the barn; FIX: A2-5 (CR-28) "held it to his ear, and nodded with satisfaction" cut: a present readied, not a scare tested
 P38
   swap "the shining object was placed." => "the shining object was placed, with a card that nobody signed."   # SPEC: CR-12 the unsigned card
   swap "carefully wrapped up," => "carefully wrapped up and labeled “From the Citizens of Bayport,”"   # SPEC: CR-12 the label

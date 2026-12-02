@@ -28,30 +28,30 @@ ref src 22 48ac93e09457ce04f85684d3069b56a8f64791ff06d66c5cd13e729ce82a42b7
 ref src 23 a1f9330b219db3b9f9ef2ff7b9627cd28299d421a772766f5ffd2e9a0428372f
 ref src 24 1aca23aa1cd9af76f2f2bf13947131a35ee823c84ba64722e1cc5c3b37688755
 ref words 41163
-out 01 8bb0c7e8d05f1b76e6e380b6a82ed7970d45c5e4e42dc3964893e3a46a95da0f
-out 02 58ac419f3a0e0225f61fc1ed8bc6d1b08ff4fc4b6c37e23f25289c0855576737
-out 03 b8da8a513aa01d3575408d0bfbc2b98e3fbfbe7129914e572543183b7d0a9701
-out 04 ba6a301330134adbe0ebfdd7a1e46761bcc172dda2c17831f16a039b5e8e65b2
-out 05 a254a6fee61ddb87162c540ae919c05fd795e42e28d1efca5b89ae25837adfa7
-out 06 f251fe2d9d5d31b12cca265379ab8ecff07a353342eebc7dfb7378425407f216
-out 07 720ed15a74985d0b3f7439750d79bb6f6ada1aa18c9fde14b2289fd4c447952e
-out 08 2798af4ab2999f6905b987fb4755dc8cf4f6ca5d52eddbbdad443d8d20ab4f7d
-out 09 63e9589ed595f5d314aab0eaf5b2c6fdce8f99070c495630eba6ac3bfabbd0cb
-out 10 d495ee2e293bb0d61cedc1a69b8cc754fa1a07779598d42b4f10ad63e48394ff
-out 11 0979288b9b201beb1cd0fb4bc4dd45d59f6a5f0d42dad733534954ea8048459a
-out 12 97c0c090c8cef61b3f890759df1df530e732b4da44e599f0f4d82b67f443ae96
-out 13 a445af8b33f47352193fdc0c0cb906e626f3c750b85ff2e590e4aed57363d57b
-out 14 31a0b7bbebbc17d4f02377ccf93ffa2f5be0dd0123b8adf36695b96b5071c111
-out 15 ce3a96e2bd3f0cd5800d6c47f95b50e69fbb7713b8bf2b419b33be30fa2acd90
-out 16 1f1be84cf8ffda413e3b547099d286c4ddb26e069e7e8d61e960b0f1ae3bfaa3
-out 17 1776ed50be8f2c67e955cfdf6ace871913e90e8dd9787da97063220bd17569f4
-out 18 2b61eb9f38a7c0adf8addb7cb3e82559c6ccc3f442ccf41b6d42879bb2b5a9bb
-out 19 6f809ba639b0ea8aece584fb5530e75df740388fa12f600b7b412d3594cb4a05
-out 20 c7e4de6d766a121aabff922e54feac7fc5197ef2670fc1825e040f288d18284f
-out 21 bbabbc594426d96c98e194e65df6304369cc837194d06c7833e0cdac098edea8
-out 22 a960b438a4d8a9a9c1ec2d7f7380b7c37dea34b5f5ab0b35dd6298328ba65b27
-out 23 8b3bac3d9946d9c6e00f23188c885cfd2e2fea7c31c44a396c9511398cccd975
-out 24 6d017f0726d201bb153163502923f89bdd0b984305cdcead42de42eba97503ac
+out 01 0d4e25211ccd994623100980a182235c7f8472e10c93db1266bc6d0bcb364cac
+out 02 6ca5bc6df1b47dc06a282a7dc79003e2b6e7d4817863a0a5a23ce8a5f6280ba2
+out 03 f6e56a848eaa5fa63356214462f3732e9aba56bc77c131ce2d74b0803afd8207
+out 04 910887e649f7459fd5ef5d0d239f3ffb5343af1f5b5a03dea767580c0708976c
+out 05 c331cb0f22a290819686a69dfed274ff82dbd5bf50d91268c15cca9f57ee41d5
+out 06 ebbc23ac2fefdda2be6ffcc241197fefb9c838ac7eb3846d24f7e1780d263a30
+out 07 543b8d82db8b387358454c45757117d77ddf567e812c74aeb311e74b7cccfbd8
+out 08 95c9abe16ba4a484db0e00b5aff4e32b73d61166f0b483f998bf630a1d6e9c1d
+out 09 a757efe64a539857b4fb9a92581fbb95fddbb0e1268eb42222d9861dd59c658b
+out 10 51227b018dcf73180d06e61f6ac689d4a6d79dc47df36cb1fbb41607624bee19
+out 11 dd1be76aaa1ccee4947f2737acc266a058cf4c6961c69ca35e22a4c7efc60a8d
+out 12 d155f92335a709752e4d8a8f4f95e3b4fb06acd8d21d6e4c4eaf5bcdd1ea9ce4
+out 13 90c331b341145fc136b8b01e78226b1d158cc888305da16c2835c58f06b9da68
+out 14 8a4cf588bf686641d216069e217ed6ac00ba8f0d8818eb14ad9043558758f791
+out 15 23d66b0f8a7e903940e4eb43d23ac20cff57226a4a33adec801799feefbfcd76
+out 16 68d3e92f53b7eec6a9677a66eb95fe41b442011fb42b9a6edf54cea031577f79
+out 17 b3109e7b01c9f3feee2e92900fe6ad8571ca9017266b0a996f833d733f759342
+out 18 258fc2b23f582a7a9e7ee3529cdf8a2b7f1b67f73ff648f7ecb6d729264a2834
+out 19 189b046f6ce782d3a828f11836055e64282aa4efe30030024c7cbc571f217153
+out 20 acd825c6212b76fb43f8846034dd8ba84e8d5ac515b7f31e7565d65009c476a8
+out 21 22d23adea2dc5ecafce1be8c09eaefde9915cf284e2746e82d5c8893d1293311
+out 22 ec54ce7bd65ba4ee241635b26d56ea6eb0ecd5118655e05a426a2a59902f28fe
+out 23 d4108066b6ea05efbcc3fe4b5841df6ff7cac62c2758153093892b3d2e295db2
+out 24 98319cff35418e7591ec9fcdb4ee6f0cd8b6339db3540172b73b1188e8b9773f
 chapter 01
 # Ch1 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch01.edits 10-draft/ch01.md
 title Ch 01 · The Speed Demon
@@ -61,18 +61,12 @@ P2@c88e0165436c
 P3@fa4fe54ea43c
 P4@e9810115c989
 P5@8e26c8989b2c
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P6@ab0bceca6f5e
 P7@d18ca128e043
-  swap "Hardy boys," => "Pardy boys,"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "Hardy," => "Pardy,"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "The Hardy" => "The Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  add "In the meantime they were already known in another line. There was not a party in Bayport, from a class picnic to a church social, that the Pardy boys had not livened up, and not one that they did not think could have been improved by a little more noise."   # [SPEC CR-8 CR-30] CR-8 the party animals; FIX: A1-1 (CR-30) "were already known", not a third "famous"
+  add "In the meantime they were already known in another line. There was not a party in Bayport, from a class picnic to a church social, that the Hardy boys had not livened up, and not one that they did not think could have been improved by a little more noise. At school they had long since been nicknamed the Pardy boys."   # [SPEC CR-8 CR-30 CR-47 CR-52] CR-8 the party animals; FIX: A1-1 (CR-30) "were already known", not a third "famous"; STYLE: H-1 (CR-47, CR-52) the parody name as the school's nickname
 P8@e4f709843fe7
   cut " Like most boys" .. "of a detective."   # [CUT CR-44] review2 §2 (CR-44) a:FR2-1, b:FR2-1, the party sentence comes sooner
 P9@c6fd651a05b2
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P10@30d222ad0926
 P11@49a02503cc04
 P12@739131777945
@@ -82,7 +76,6 @@ P15@3bde4e5520f3
 P16@2eee1c3d71af
 P17@cac41401f00d
 P18@ae3535eee2e5
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 # [CUT CR-34] R1-4 (CR-34) a:FR1-1, P19–P20 go: the forgery recap; P21 (Joe) still answers P18 (Frank)
 P21@07e3514c05bd
 P22@ceadfeb6746a
@@ -91,7 +84,6 @@ new "“There’s always Chet’s party,” said Frank. “We promised to be out
 new "“That’s something, anyway,” Joe admitted, brightening. “A party is the next best thing to a mystery.”"   # [SPEC CR-17] CR-17 the barn party
 P24@10bca7abc298
 P25@c0c195ea97b7
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P26@0452d14693fb
 P27@3b7eed658f44
 P28@e9b279445315
@@ -134,10 +126,8 @@ P16@80900c5c7c46
 P17@7e35077578f4
   swap "He has often" .. "and see him." => "He said to come as early as we liked."   # [SPEC CR-17] CR-17 the boys are expected at the barn
 P18@dc2c6bcf9f50
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   cut " It would make" .. "visiting their chum."   # [SEAM CR-30] A1-2, K2-9 (CR-30) the visit is expected, not a whim
 P19@71f7f14832a2
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P20@7c90513d88de
 P21@4c68b5179c1a
 P22@3c8c5a96e9b9
@@ -151,7 +141,6 @@ P28@a904dac752a6
 P30@af48ebba49bc
   cut ", one reason" .. "in almost everything"   # [CUT CR-45] R3-4 (CR-45) a:FR3-3, b:FR3-3 Chet's popularity explained once (P27 keeps the roadster)
 P31@07cf7071faab
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P32@7c77a31fe707
 P33@5751df09eb57
 P34@879787221a7c
@@ -171,7 +160,6 @@ P46@437cfa843c19
 P47@5b1aeaeda842
 P48@52e63ea43697
 P49@a0eec1b6d877
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P50@fb11ddeafef5
 P51@ff3e8d6580eb
 P52@ee50a3b1f787
@@ -187,7 +175,6 @@ P60@0608b759376c
   swap "“And he went on" => "“He went on"   # [FIX CR-30] A1-4 (CR-30) Chet's line no longer follows Joe's deduction
   cut " There was only" .. "the roadster anyway."   # [CUT CR-38] a:FR1-2 (CR-38) the low tank is never paid off
 P61@6fec58236cbe
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "motorcycles and within" => "motorcycles, Chet up behind Joe, a string of paper lanterns that he had quite forgotten still looped round his neck, and within"   # [SPEC CR-30] R-4 (CR-30) the chase is a party in pursuit
 
 end
@@ -197,7 +184,6 @@ title Ch 03 · Traces of the Thief
 src 3
 
 P2@732ed1a77953
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P3@dd0209ae2be5
 P4@7678754d17cc
 P5@6e1d4a7c3927
@@ -325,7 +311,6 @@ P54@44f2f6fd7de5
 P55@58d73f0c537f
 P56@b026f42493ce
 P57@1720b6d56820
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P58@537d1e17c7ff
 new "Out on the steps of the police station, Chet was glum. He had already sent word round to the fellows that there would be no party in the barn that night."   # [SPEC CR-17] CR-17 the barn party put off
 new "“I won’t have a party without my roadster,” he said. “The lanterns can hang in the barn till it comes home.”"   # [SPEC CR-17] CR-17 the barn party put off
@@ -339,28 +324,21 @@ title Ch 05 · Chet’s Auto Horn
 src 5
 
 P2@5fb30b1feb10
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "that evening when" => "later that night when"   # [FIX CR-30] K2-10 (CR-30) Ch4 ends that night; no step back to evening
 P3@c27bfb68074b
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P4@ece96c3a9df3
 P5@4f0cf408ec06
 P6@46d5de861d72
 P7@e478d1d30bd3
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P8@3f04f9aab503
 P9@247b7578f27d
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P10@b68544c695fb
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P11@d2c123e97a6f
 P12@d490b0070e21
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P13@f7550ae5d858
 P14@5da0a1bb6ee0
 P15@a4e89e9b6bf1
 P16@99ee370713a1
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P17@4164696bf50b
 P18@15798fb1fbd1
 P19@f784ce69026f
@@ -374,7 +352,6 @@ P26@f4492ea4bda3
 P27@d064aa0f9a1f
 P28@36569d6d940b
 P29@292555cfd724
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P30@3ee3e1b92662
 P31@a0a6ad3bf6d0
 P32@e2d1b56679a5
@@ -385,13 +362,11 @@ P36@0cc65750ce41
   swap "that I met" => "that I passed"   # [FIX CR-38] a:FR1-4, b:FR1-5 (CR-38) he has only passed Norton in the street (P34)
 P37@c6f982b7b5c1
 P38@d1192d09a4b2
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P39@faeed6da311e
 P40@d0746f7b9b61
 P41@7f476c15e2e0
 P42@04bd58a19710
 P43@97a168d5f131
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P44@e8d54bbc1284
 P45@5f6dd165d9c9
 P46@d9c8fd2a34c2
@@ -404,12 +379,10 @@ P50@13d0d15bc69a
 P51@27e657601209
 P52@c7dc4906fbc1
 P53@1b3ac912ddcd
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P54@34259535f282
 P55@b90a13bcf8a0
 P56@95187a65ad21
 P57@d33a693bf7bb
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   cut "Having heard the" .. "automobile would pass. "   # [CUT CR-34] R1-4 (CR-34) a:FR1-5, b:FR1-6, P56 has shown it; "But when" follows P56
   cut " The roadway was clear."   # [CUT CR-34] R1-4 (CR-34) a:FR1-5, b:FR1-6, "not an automobile in sight" says it
   cut " He did not" .. "of the wagon."   # [CUT CR-34] R1-4 (CR-34) a:FR1-5, b:FR1-6, P53 hid him behind the flour
@@ -448,7 +421,6 @@ new "“It’s the best party Main Street ever had!” gasped Joe."   # [SPEC CR
 P91@a3709c6594d7
 P92@6c4c6632220b
 P93@8b918e87abbb
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 
 end
 chapter 06
@@ -457,9 +429,7 @@ title Ch 06 · Tire Tracks
 src 6
 
 P2@a1319cab2cbf
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P3@60d84b8aa5ef
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   add "Frank carried their portable phonograph, and Joe a box of records and a bag of paper hats."   # [SPEC CR-17] CR-17 the picnic party (first sight of the phonograph and hats)
 P4@fbcb76247a25
 P5@2285fe5ce2af
@@ -476,10 +446,9 @@ P13@33a2e3a9bf14
 P14@3a8204454502
 P15@a68e2caf9b5a
   cut " like wild Indians"   # [FIX CR-21] CR-21
-new "This was no ordinary picnic. In the Pardy boys’ opinion it was a party, and its guest of honor was Chet, who had been glum all week without his roadster. After the first swim Frank set the phonograph on a stump and wound it up, and Joe passed round the paper hats; nobody was allowed to refuse one. When a scratchy record of the Charleston went on, two of the boys danced it on the grass, with more vigor than skill. By the time Mrs. Pardy’s sandwiches and cake came out, with everything the others had brought, Chet was laughing as loudly as any of them."   # [SPEC CR-17 CR-30] CR-17 the picnic is a party; FIX: A1-10 (CR-30) drop "For"; A1-11 (CR-30) the games and race are Dixon's to tell next
+new "This was no ordinary picnic. In the Hardy boys’ opinion it was a party, and its guest of honor was Chet, who had been glum all week without his roadster. After the first swim Frank set the phonograph on a stump and wound it up, and Joe passed round the paper hats; nobody was allowed to refuse one. When a scratchy record of the Charleston went on, two of the boys danced it on the grass, with more vigor than skill. By the time Mrs. Hardy’s sandwiches and cake came out, with everything the others had brought, Chet was laughing as loudly as any of them."   # [SPEC CR-17 CR-30] CR-17 the picnic is a party; FIX: A1-10 (CR-30) drop "For"; A1-11 (CR-30) the games and race are Dixon's to tell next
 P16@953a183a30e1
   cut "The day passed" .. "of such days. "   # [SEAM CR-17] CR-17 the new paragraph made the day unusual
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P17@7f5f1189b5fc
 P18@631240b5af6e
 P19@cd5ebfbd0173
@@ -500,7 +469,6 @@ P33@1f795bc6d86e
 P34@a0654245ce5a
 P35@6ac3dcbff0d6
 P36@78fd4fe39db8
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P37@61a65d1fd763
 P38@e74d94dd681b
 P39@a07f7e9d15a8
@@ -534,26 +502,21 @@ P2@d55c3fdbaa40
 P3@fedfc2550c0e
 P4@35d7179a9eea
 P5@b89d5211f480
-  add "It had known no party since the Major’s day, and the Pardy boys, who knew a party house when they saw one, thought it a pity."   # [SPEC CR-8 CR-30] CR-8 / SG-2 the mansion's lost gaiety; MOVE: A1-13 (CR-30) after the decline, so Dixon's "But" follows "much gaiety"
+  add "It had known no party since the Major’s day, and the Hardy boys, who knew a party house when they saw one, thought it a pity."   # [SPEC CR-8 CR-30] CR-8 / SG-2 the mansion's lost gaiety; MOVE: A1-13 (CR-30) after the decline, so Dixon's "But" follows "much gaiety"
 P6@d9550bcc4229
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P7@45d63d9c5a20
 P8@bce682be1349
 P9@9c8f9fc8770f
 P10@9b200422473b
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "that evening they met" => "that evening, straight from the parade and still in their paper hats, they met"   # [SPEC CR-8] CR-8 / SG-2 the boys in party trim
 P11@2656b5024171
 P12@e5f8ed2ea49d
 P13@66945a080f3d
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P14@a0810e0e56eb
 P15@b1e80141a569
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P16@3aa5f4df172f
 P17@87b34f79bd9b
 P18@251e691918b5
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P19@35b58a81436f
 P20@12d2551dc34e
 P21@941c99237584
@@ -562,21 +525,15 @@ P23@609a0193d540
 P24@66958a0584c8
 P25@06e39ad03ab7
 P26@da3e7236e20c
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P27@bc7b3794faf6
 P28@2841df8626ae
-  swap "the Hardy" => "the Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P29@aec525589387
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P30@44a7ddf85494
 P31@89c7305d26b2
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P32@1b1dd1e0f726
 P33@62ec59c703a1
 P34@bade9e2356fa
 P35@fb87aa34dc1a
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   add "Without a word, they took off their paper hats and stuffed them into their pockets."   # [SPEC CR-29] R-3 (CR-29) the party stops the moment the Robinsons' trouble starts
 P36@e678004cd717
   cut " The reason was now evident."   # [CUT CR-38] a:FR1-6 (CR-38) the theft was found near noon, after the ten o'clock picnic; Slim's absence stays unexplained
@@ -584,24 +541,18 @@ P37@beb656a1dacc
 P38@10514f8236a8
 P39@390431473384
 P40@ce49b231d342
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P41@da6427bd980c
 P42@f4b0ebc79757
 P43@e0aab0d29737
 P44@d0a94e010d54
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P45@6080034a1480
 P46@48cb4a48e757
 P47@6447d50b61a8
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P48@375feb7464e6
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P49@ad0d7bbf1446
 P50@198e0dabf0d4
 P51@7074dcdb78de
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P52@b2575efda253
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P53@759ee0928cd0
 P54@619dfed83e73
 P55@5dfbbb476be8
@@ -616,7 +567,6 @@ src 8
 
 P2@ac661728bec2
 P3@2099a299c959
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P4@ba2d4ab22c57
 P5@09df0c60fd25
 P6@42d39ef0a06a
@@ -641,7 +591,6 @@ P24@128a47fe6149
 P25@1e3418857e73
 P26@cddd4427783f
 P27@d04d8562f47e
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P28@7c88b86f40e3
 P29@64601ce6786e
 P30@49d099085940
@@ -649,7 +598,6 @@ P31@444f090ee320
 P32@2d97a74fd928
 P33@24e08ea5a665
 P34@220f65accf37
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P35@fded35e68d80
 P36@74c553d4184b
 P37@4a14f9d0ad0b
@@ -660,12 +608,10 @@ P40@04354b87f88e
 P41@f3b521d6f0c6
 P42@f4d9d373e5a6
 P43@cf4b18a97aaf
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P44@f51e61a91849
 P45@6a8264e3a7dc
 P46@6eef05702e4c
 P47@d4b4ad721f58
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P48@62c07194fa82
 P49@a70687330b17
 P50@0c6a0101935a
@@ -673,7 +619,6 @@ P51@db3dcbe919df
 P52@cb67444fb09f
   # MOVE: R-3 (CR-29) the hats now come off in Ch7, when Applegate names Robinson; CR-9's swap here is gone
 P53@0dc220df0e10
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P54@f8dc932bc418
 P55@ca38dbfd0f36
 P56@d8a383dca8f9
@@ -694,7 +639,6 @@ src 9
 
 P2@28542e5297b2
 P3@5cf35a1c36c1
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P4@b22ea1c94b70
 P5@0e5cfb7e7045
 P6@5fc3885c959f
@@ -725,25 +669,19 @@ P26@8779dc300e65
 P27@63c76541146f
 P28@25e8e58f3c77
   cut " The clue was" .. "steamboat ticket office."   # [CUT CR-15] CR-15 recap
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P29@fa504a3f5f81
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P30@01ec401cbde8
 P31@07d714b6eea0
 P32@91265ad77fff
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P33@1190d677133c
 P34@952481043a57
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P35@17c9a7e7bcde
 P36@01cc888d5a9f
 P37@f5af6f5ef20a
 P38@41a8130faa77
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P39@c69e20050125
 P40@040dd30021e1
 P41@b1e80141a569
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P42@afba5e4b0543
 P43@6c308fd6c648
 P44@26667223254c
@@ -756,12 +694,10 @@ P50@d7616d89581f
 P51@2f48e8d0ce98
 P52@a06fcf42f646
 P53@ec70958859e7
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P54@37f7db53297c
 P55@80bbbab01989
 P56@a29eedef6756
 P57@ab9225e266e6
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P58@2504c87af074
 P59@4ab1e18b8a88
 P60@a184e095e76c
@@ -773,7 +709,6 @@ title Ch 10 · An Important Discovery
 src 10
 
 P2@9b32db6006ee
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P3@f4c1fd249d15
 P4@d5b4674f07eb
 P5@3d166917aa33
@@ -797,7 +732,6 @@ P20@3dd9d186e847
 P21@78ef88451931
 P22@52495a9cee5a
   swap "the previous evening" => "the day before"   # [FIX CR-30] K2-11 (CR-30) he last saw them Sunday morning
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P23@c5ec306a6bdd
 P24@001900899400
 P25@161167dc44b4
@@ -806,12 +740,10 @@ P27@f34600142fad
 P28@7f6d04652936
 P29@9bb9035d86d8
 P30@7d69142112eb
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P31@eafda548617a
 P32@a379150667d8
 P33@8860405996d4
 P34@c70c800194c2
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P35@3bce3ed676cd
 P36@ec84c4ba7814
   cut " You’ve been pretty" .. "all through this—"   # [FIX CR-21] CR-21 the racial idiom
@@ -826,11 +758,9 @@ P44@7171bb770cb1
 P45@acf4b0e5317c
 P46@81cee87fa972
 P47@8c9198b326c8
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P48@a3cc0d53a54b
 P49@69e1b7f31afb
 P50@fb87aa34dc1a
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P51@2ccbfa0010d1
 P52@ce578caccc78
 P53@e9892667e74b
@@ -839,12 +769,10 @@ P55@49de1072bbb1
 P56@c824f2f6ad06
 P57@04f1bc6c6c0d
 P58@2075d61eadb2
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P59@28e92d1e6872
 P60@4a626e0b40f6
 P61@636f01aa145b
 P62@2f61b59bb0da
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P63@50f47e2e7800
   swap "father’s study" => "father’s library"   # [FIX CR-16] CR-16 K-14, the room every chapter calls the library
 P64@2f72a894b038
@@ -861,18 +789,15 @@ P74@0470ccd68fba
 P75@c3089257bc03
 P76@c119f7f27521
 P77@5ba46c8292ee
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P78@3ea0223ff568
 P79@865c1ee20704
 P80@f59dc1f38abf
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P81@38b1fac875b0
 P82@e0d935d6d91a
 P83@dfa70db7cdca
 P84@8679750706ce
 P85@b76e45bbf065
 P86@3d034c310e71
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P87@f90127bc23fb
 P88@a8483ec00378
 P89@2de1bbb5b728
@@ -887,11 +812,10 @@ P96@b95ccb5c1e44
 end
 chapter 11
 # Ch11 edit script. Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch11.edits 10-draft/ch11.md
-title Ch 11 · Mr. Pardy Investigates
+title Ch 11 · Mr. Hardy Investigates
 src 11
 
 P2@233e40e3df4e
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P3@4272861a3ab0
 P4@f5189298c94b
 P5@0ef7f230288d
@@ -899,11 +823,9 @@ P6@98b2bfd2d8f9
 P7@4fea7eb1fec9
 P8@c1d890f1ffea
 P9@a2f52c623f47
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P10@643a159b3b66
 # P11–P12 cut: CR-15 recap (the hunch and the theory again)
 P13@176152617395
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "The great detective was frankly" => "He was frankly"   # [FIX CR-38] b:FR1-9 (CR-38), the great-detective tic; "He", not review1's "Mr. Pardy", which would open two sentences running
 P14@ff57ac3dec04
 P15@e41e9969ddec
@@ -911,38 +833,30 @@ P16@05d458248014
 P17@f8f83d1bb82c
 P18@343bb8a24c42
 P19@8892b8b4d8a5
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P20@f982839e15a9
 P21@e79b56758219
 P22@a31602c1767e
 P23@9e1992a86622
 P24@a60cca28a508
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P25@cdbabfac703d
 P26@268c17598aad
 P27@1ceaeeaf5c35
 P28@e6801b3e69ca
 P29@cfd72cbc5fb8
 P30@def048ec8f32
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P31@67f624c58515
 P32@989bf8ff4070
 P33@7df3777d7e02
 P34@926f421914f5
 P35@5303836c57c4
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P36@c20fd81f9a6a
 P37@d6ee0bcf72b5
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P38@2ad5457bc5b9
 P39@c6c0e6d6d48e
 P40@5f63870fdcea
 P41@f3bbfef11986
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P42@a36b09e6a680
 P43@4c7fa42e7fdb
-  swap "Hardy picked" => "Pardy picked"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P44@ffe09b95be8d
 P45@b7d88542ca3d
 P46@11687a6e4ba5
@@ -950,13 +864,9 @@ P46@11687a6e4ba5
 # P47–P48 cut: R1-4 (CR-34), the bedtime talk trimmed ("slippery customer")
 P49@211b0ed13ab7
 P50@12d8b5a26338
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P51@7cf56244974d
-  swap "The Hardy" => "The Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 # [FIX CR-8 CR-38] a:FR1-11 and b:FR1-10 (CR-38), the spring dance cut whole (it never comes back); CR-8's swap after "far afield." removed
 P52@c78c5ad7758a
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P53@41f9ad0ff93c
 P54@0aa618f577c3
 P55@9875869635ba
@@ -966,10 +876,8 @@ P58@2e4fca3bbf87
 P59@15ff8f1176c4
 P60@5460324f6861
 P61@baa3e465bf7c
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P62@c78a96331f45
 P63@fcbc7d0fb5e4
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 
 end
 chapter 12
@@ -978,17 +886,13 @@ title Ch 12 · Days of Waiting
 src 12
 
 P2@8842414ab9ba
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P3@d42aa02dc468
 P4@cbe2af3bab4f
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P5@aaa1e0b0c13d
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P6@2ab1afc08f2f
 P7@ab721537d387
 P8@a97328ace1ea
 P9@426d42afb9f4
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P10@2573cd0f3b18
 P11@2bd5f27cb3d0
 P12@cd54641fb059
@@ -1003,30 +907,22 @@ P20@65486fae5b70
 P21@9b067907f788
 P22@f13167b3044c
 P23@905ce09f9917
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P24@2622d2836b4c
 P25@032272400474
 P26@16918af335d8
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P27@e6de6692fa23
 P28@97d8cb78ff1e
 P29@9f88794b5319
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P30@7f0547e3ee7d
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P31@89d71c0e9d5b
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P32@a0e099b32f6f
 P33@2608af56cfdb
 P34@17b29471188f
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P35@5714ff4226a4
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P36@6445414153bb
 P37@7ccdc69b3589
 P38@e204fa3d9cc9
 P39@646dbbeeebc5
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P40@15e9bf44b5dc
 P41@26114d5632d1
 P42@499f097cf704
@@ -1038,34 +934,26 @@ P46@1c0690a78e4b
 P47@7b07d999d1c0
 P48@d322d16fbeaa
 P49@7e33ee8adf28
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "tossed the wig over to Morley." => "promised Morley that he should have the wig back as soon as the case was closed."   # [FIX CR-38 CR-45] R3-4 (CR-45) a:FR3-8, b:FR3-9 Fenton keeps his evidence and promises it back (revises CR-38's loan)
 P50@b14cca8d5049
   swap "glad to get it back again," => "glad to know I’ll get it back,"   # [SEAM CR-45] R3-4 (CR-45) a:FR3-8 Morley thanks him for the promise, not the wig
 P51@9f511721afbe
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P52@8babc62937a9
 P53@6fe9bb053ace
 P54@df948f1574aa
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "his watch, lying beside the mirror, face up," => "the clock beside the mirror"   # [FIX CR-16] CR-16 K-7, Morley's watch was stolen
 P55@273e0821b6ef
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P56@d041edc78e9c
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  add "Behind him he could hear the orchestra tuning up and the house filling, and he was half sorry that he could not stay for the performance. Fenton Pardy liked a good show as well as anyone."   # [SPEC CR-8] CR-8 the theater, a party Fenton enjoys
+  add "Behind him he could hear the orchestra tuning up and the house filling, and he was half sorry that he could not stay for the performance. Fenton Hardy liked a good show as well as anyone."   # [SPEC CR-8] CR-8 the theater, a party Fenton enjoys
 P57@66983e4ca4cc
 P58@2046404db1fd
 P59@7e6ec4e9f3d1
   cut " He sold so" .. "retire, defeated."   # [CUT CR-15] CR-15 compress the waiting
-  swap "Hardy a" => "Pardy a"   # [STYLE CR-6] the family is Pardy (CR-6)
   cut " The search ended" .. "coat from him."   # [CUT CR-34] R1-4 (CR-34), the hat-and-coat tracing trimmed
 P60@ad2f8a8f7349
   swap "When he found" .. "coat, he doggedly" => "He doggedly"   # [CUT CR-15] CR-15 compress the waiting; SEAM: joins the cut
 P61@ecdbc17418b8
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P62@7e5286e1a7d3
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P63@4323c8a74cb3
   cut ", in the popular phrase of the day"   # [FIX CR-38] b:FR1-12 (CR-38), the narrator steps outside the period
 
@@ -1076,8 +964,6 @@ title Ch 13 · In Poor Quarters
 src 13
 
 P2@4ba0c467c056
-  swap "the Hardy" => "the Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P3@ff391b8dfa86
 P4@bbbc577442ca
 P5@091393c1aadd
@@ -1115,7 +1001,7 @@ P35@10dbf395cb8f
 P36@7e0bd3e35993
 P37@2a835ef18e2a
 P38@50fcea1e60b2
-new "“And we’re not going empty-handed,” she went on. “Nobody ever moved into a new house without a housewarming, Frank Pardy, and nobody ever went to a housewarming without a present.”"   # [SPEC CR-10] CR-10 the housewarming
+new "“And we’re not going empty-handed,” she went on. “Nobody ever moved into a new house without a housewarming, Frank Hardy, and nobody ever went to a housewarming without a present.”"   # [SPEC CR-10] CR-10 the housewarming
 new "At the shops by the car stop she bought a cake with white icing, and Frank, who could think of nothing better, bought a pound of coffee. They were the ordinary gifts that any neighbor might bring."   # [SPEC CR-10] CR-10 the housewarming
 new "While they waited for the car, Frank told her of the party he and Joe had sworn for the Robinsons on the night of the arrest."   # [SPEC CR-27] VOW the Ch13 carry; FIX: A2-3 (CR-27) "sworn to" → "sworn for": the family was never told
 new "“This isn’t that party,” said Callie. “That one has to wait for Mr. Robinson. This is only something small, now, until the real one.”"   # [SPEC] VOW the Ch13 carry (_threads.md's words)
@@ -1150,10 +1036,8 @@ P64@a7c01ed0984c
 P65@9c91eb650e51
 P66@06976f8e1ecd
 P67@d00d3e68d9dd
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P68@8761db953a32
 P69@7727dd74da88
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P70@9f15b84a6795
 P71@3aad21851b7d
 P72@521f9e106121
@@ -1171,29 +1055,22 @@ title Ch 14 · Red Jackley
 src 14
 
 P2@6e2a29fe7696
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P3@27c58457ce60
 P4@3473451557c8
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P5@64326855e351
 P6@09727d8707fb
 P7@1a7c64a343fc
 P8@ca368d0a1d34
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P9@4a1f0ef0ca31
 P10@d8332cc7742b
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P11@fa777043b5e4
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P12@4e38dc9e0e77
 P13@6628a9b8e8bb
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P14@31b1dc31b79a
 P15@75ee90b59b53
 P16@ed294e64d232
 P17@4dfa1bf11e5c
 P18@3a1508121196
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P19@28934da558b4
 P20@86ef7f340bd5
 P21@7df8ebd98212
@@ -1211,7 +1088,6 @@ P31@d1a09e91a55b
 P32@24076504b579
 P33@4a07d3dc5bdc
 P34@247b7578f27d
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P35@d682abf4b1ef
 P36@339715e8736e
 P37@b9d1b3012e14
@@ -1226,16 +1102,13 @@ P43@37389dbad335
 P44@e92e7fed06f5
 P45@fbdc6f7d43a1
 P46@bd1465c83f8a
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P47@8e4f8b1d70f1
 P48@3aac8343d1a6
 P49@251ced160c1c
 P50@d46fc50549d8
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P51@549e67763646
 P52@b505049906db
 P53@b5b2464aed8c
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P54@2352262a3458
   cut " It’s a certainty" .. "he left Bayport."   # [CUT CR-15] CR-15 recap (Ch9 has told the chain)
 P55@d301702a6d0b
@@ -1243,17 +1116,13 @@ P56@1de617734bb6
   swap "employed by the railroad," => "employed by the Bayport and Coast, along the right of way near the State road,"   # [FIX CR-23] CR-23 Jackley's railway named, for Ch21 P27 and P36
   cut " It was when" .. "have traced him."   # [CUT CR-15] CR-15 recap (repeats P26 and P28)
 P57@2f1dec604789
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P58@343815db9631
 P59@ad519bd2813a
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P60@58f87bc40386
 P61@810d6fb7d7ec
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P62@070900d5ee3a
 P63@88f40b8bbb53
 P64@3feaefd2f92c
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P65@f376f277d33b
 P66@c9778ff52faa
 P67@1a0372bd8457
@@ -1263,26 +1132,18 @@ P70@61153c1fa8ad
 P71@acb3f65da15e
 P72@5df6688b6c40
 P73@4ca9474e6f21
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P74@307904a8407d
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P75@f84be7c73b96
 P76@a2294374ca2d
 P77@58713b878b56
 P78@76fe96da63ae
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P79@22a53893e9b7
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P80@ae9b9d00a706
 P81@4211114a4fc6
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P82@57d4e66706a0
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "the fact that" .. "in the case" => "the credit for solving the case"   # [FIX CR-45] R3-4 (CR-45) a:FR3-9, b:FR3-8 the police are barred from the reward (Ch10), so the jab is the credit
 P83@8f0fa3180686
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P84@7652c3681e5c
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P85@76d69f679e02
 P86@fc907a6a8f1d
 P87@1da0a297d516
@@ -1293,24 +1154,18 @@ P91@650f9bca6280
 P92@680e207b7180
 P93@44240655e08c
 P94@9c1e50b140b9
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P95@0d6193050c5e
 P96@ce405cbfeb2c
 P97@91582652ee80
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P98@ab2083567c57
 P99@4ad50dd86e7d
 P100@52f2dd8891fe
 P101@14ca23331a42
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P102@5567679031ec
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P103@39cf520c53ba
 P104@11da470aa20f
 P105@693b8e47c7a3
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P106@4391da61ac88
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P107@210e02684671
 P108@95dc9c73a339
 P109@159cb2bc6dcd
@@ -1322,17 +1177,13 @@ title Ch 15 · The Chief Gets a Bomb
 src 15
 
 P2@714a044ac600
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P3@6bb42bda9716
 P4@233b9181c458
 P5@061a24ec7787
 P6@aa2932cfd30a
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P7@52ea80c573a1
 P8@a6ad894b7720
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P9@e74e288e26cf
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P10@f989f26f9efe
 P11@c6ce2980c96a
   swap "“What’s the mattah?”" => "“What’s the matter?”"   # [FIX CR-21] CR-21 Tony's accent
@@ -1361,11 +1212,9 @@ P32@7b5a7b265e32
   swap "I’ll get a" .. "chief in town." => "Frank’s got just the thing in the barn."   # [SPEC CR-12 CR-36] CR-12 the present, not a bomb (no scare planned); FIX: R1-6 (CR-36), b:FR1-16, the clock is Frank's, from his barn
 P35@166b2be89e32
   swap "lay forth his plan" => "describe his present"   # [FIX CR-28] A2-4 (CR-28) the plan is Frank's; Chet has only the present
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P36@cc12a1e18202
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P37@a0a33fe0e500
-new "Tony spread an old sheet on the floor and lettered across it in red paint, in capitals a foot high, “BAYPORT’S GREATEST DETECTIVE.” Jerry dug a dozen kazoos out of the Pardy boys’ box of party things. Frank gave the shining object a few turns."   # [SPEC CR-12 CR-28] CR-12 the barn; FIX: A2-5 (CR-28) "held it to his ear, and nodded with satisfaction" cut: a present readied, not a scare tested
+new "Tony spread an old sheet on the floor and lettered across it in red paint, in capitals a foot high, “BAYPORT’S GREATEST DETECTIVE.” Jerry dug a dozen kazoos out of the Hardy boys’ box of party things. Frank gave the shining object a few turns."   # [SPEC CR-12 CR-28] CR-12 the barn; FIX: A2-5 (CR-28) "held it to his ear, and nodded with satisfaction" cut: a present readied, not a scare tested
 P38@3e8150b632f3
   swap "the shining object was placed." => "the shining object was placed, with a card that nobody signed."   # [SPEC CR-12] CR-12 the unsigned card
   swap "carefully wrapped up," => "carefully wrapped up and labeled “From the Citizens of Bayport,”"   # [SPEC CR-12] CR-12 the label
@@ -1435,7 +1284,6 @@ P17@1736a7fb781b
 P18@202ba036871f
 new "In the bottom of the sodden box lay an unsigned card. Smuff read it out before he thought. The clock, it said, was the gift of the Citizens of Bayport, so the chief would never be late again."   # [SPEC CR-12] CR-12 the card
 P19@321e7e9b748f
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "had been duped" => "had frightened themselves"   # [FIX CR-28] A2-9 (CR-28) nobody tricked them; the scare was Smuff's own
   add "Biff Hooper clapped the dripping Con Riley on the back and declared him the bravest man in Bayport."   # [FIX CR-28] A2-7 (CR-28) the joke stays off the constable
 P20@b0ad6dbadd6a
@@ -1443,25 +1291,19 @@ P21@e569253fa77c
   add "Inside, the chief and Smuff spent the evening arguing over whose fault it was, and forgot the hospital altogether."   # [FIX CR-16 CR-28] CR-16 K-11 why no later train; FIX: A2-10, K2-3 (CR-28) the chief and Smuff, not the crowd, and no hunt for the sender (Shared facts)
   add "The chief had his suspicions of a certain kazoo band, but a man cannot very well arrest a band for giving him a present."   # [FIX CR-28 CR-43] R2-5 (CR-43) a:FR2-10, the fallout: he suspects the gang and can't act (still no hunt, CR-28)
 P22@77b5f60ea01f
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P23@324b0a03fd60
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "next morning he" => "next morning, which was a Saturday, he"   # [FIX CR-35] R1-5 (CR-35), a:FR1-21 and b:FR1-20, no school for the tower searches of Ch17–19 (Shared facts)
 P24@820910a83a13
-  swap "Mrs. Hardy" => "Mrs. Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P25@2fe40a3bcb65
 P26@5ae65878f266
 P27@3cb438fb91ce
 P28@5586302d7531
 P29@1e0fdf50afc1
 P30@55a852e504c1
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P31@7d243879934d
 P32@7196514b70c1
 P33@3be265c199ff
 P34@72c33cf85bef
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P35@dc8a4c04f0e2
 P36@c2685d950b4d
 P37@197de0fb10ab
@@ -1471,7 +1313,6 @@ P40@d624e00f0831
   cut " But he said" .. "the old tower."   # [CUT CR-15] CR-15 the dying words told again
 P41@1e00a8ec853f
 P42@7c27336f9cd7
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P43@0697494eaeab
 # P44 cut: CR-15 the dying words a third time.
 P45@789ea4d20972
@@ -1479,18 +1320,14 @@ P45@789ea4d20972
 P46@428950433a09
 P47@5a57453270ca
 P48@8ec22726ccbb
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P49@90d8764eafd0
 P50@2500b585bf51
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P51@33772350c73a
 P52@c5ed7601fa67
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P53@dbea1180379d
 P54@08d596d5e2d3
 P55@dd55c34baaea
 P56@3196d41723a6
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 
 end
 chapter 17
@@ -1500,12 +1337,10 @@ src 17
 
 new "Joe, for one, had no doubt of the outcome. In the pocket of his coat was a paper bag of confetti, and he meant to empty every scrap of it into the air the moment they found the jewels."   # [SPEC CR-11 CR-30] CR-11 the confetti. FIX: A3-1, K2-13 (CR-30) it flies at the find (Ch22), and the jewels are Adelia's
 P2@6b198db05a6e
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P3@ff89fadef286
 P4@7ca7b1649104
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P5@f31543a68e08
-  swap "Fenton Hardy, the detective? Are you his boys?”" => "Fenton Pardy’s boys, eh?” said Mr. Applegate sourly."   # [FIX CR-6 CR-38] a:FR1-18 (CR-38) he drove them to the mansion in Ch7; he knows them, sourly. STYLE: Pardy (CR-6)
+  swap "Fenton Hardy, the detective? Are you his boys?”" => "Fenton Hardy’s boys, eh?” said Mr. Applegate sourly."   # [FIX CR-38] a:FR1-18 (CR-38) he drove them to the mansion in Ch7; he knows them, sourly.
 P6@38f5f7e95fda
 P7@af5fd600bda4
 P8@5e61c86fbaea
@@ -1513,7 +1348,6 @@ P9@08ba4cab1acd
 P10@b9fb162e6ba6
 P11@2a1e9ac43135
 P12@75f51b7e0d64
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P13@da3fc71f168e
 P14@b6949231dab9
 P15@167b4a3111f8
@@ -1533,7 +1367,6 @@ P27@1df64570c519
 P28@7c228e2c5518
 P29@c1ffbab8413c
 P30@5176f66e901b
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P31@ae92173cea6b
 P32@4b4d35e66543
 P33@0770c58d2b58
@@ -1546,7 +1379,6 @@ P39@ca88b883d1b1
 P40@ab5492ac6753
 P41@10a4c5a6663d
 P42@d6df1670ed12
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P43@35d0a0ff73a0
 P44@98ccfdf857c9
 P45@5f0d8d2a8247
@@ -1554,13 +1386,11 @@ P46@3c20422c8f05
 P47@d36054cd2d32
 P48@01d5b9e8fee6
 P49@3000e30499bc
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P50@5d81e9f2d14d
 P51@6c1fce813314
 P52@994d38e4ac10
 P53@48abe4c7647f
 P54@6f07c49d3a78
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P55@507ce0bdb02e
 P56@15164782b6dd
 new "Joe shoved his hands into his coat pockets. His fingers found the paper bag, which had come open on the climb, and as he drew it out a gust of wind caught it and whirled a pinch of confetti away over the roofs of Bayport. Joe screwed the bag shut and put it back. “Not yet,” he muttered."   # [SPEC CR-11] CR-11 the confetti on the roof
@@ -1573,7 +1403,6 @@ P62@a751481c0fa9
 P63@92932142f811
 P64@b630994e3ade
 P65@b2f7cad563c8
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P66@0e1b1beaa484
 P67@966b2516a954
 P68@3e8945c29476
@@ -1655,7 +1484,6 @@ P59@6f68881b6020
 P60@ddd25ed028c6
 P61@90ef0e680bb1
 P62@9cbfb6b6bfd5
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 
 end
 chapter 19
@@ -1664,7 +1492,6 @@ title Ch 19 · The Mystery Deepens
 src 19
 
 P2@acd2a3e6488f
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P3@e784a5a1dd11
 # [CUT CR-15] CR-15 recap, P4–P7 (the search retold to Fenton)
 P8@fcab525f207b
@@ -1672,13 +1499,11 @@ new "“And there wasn’t a footprint in the dust of either tower,” Joe put i
 # [CUT CR-15] CR-15 recap, P9–P10
 P11@201169c5492a
   swap "say the old tower." => "say the old tower?"   # [FIX CR-45] R3-1 (CR-45) a:FR3-12 the question wants its question mark
-new "In Bayport, “the old tower” had never meant anything but the old tower of Tower Mansion, to Fenton Pardy any more than to the rest of the town."   # [FIX CR-45] R3-1 (CR-45) a:FR3-12, b:FR3-13 the reason he never looks past the mansion
+new "In Bayport, “the old tower” had never meant anything but the old tower of Tower Mansion, to Fenton Hardy any more than to the rest of the town."   # [FIX CR-45] R3-1 (CR-45) a:FR3-12, b:FR3-13 the reason he never looks past the mansion
 P12@c78a12a01d91
 P13@cbb488cf4c27
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P14@6b28530d5291
 P15@2829c2e54b3a
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "It does look rather bad,”" => "It will look rather bad to the chief,”"   # [FIX CR-39] R2-1 (CR-39) a:FR2-11, the case against Robinson is Collig's and Applegate's, not Fenton's (Shared facts)
 P16@a033d0a7815a
 P17@e01b19cc0049
@@ -1687,7 +1512,6 @@ P17@e01b19cc0049
   swap "tower I’ll have to admit" => "tower, Applegate will say"   # [FIX CR-39] R2-1 (CR-39) what Applegate will say, not what Fenton thinks
   swap "mixed up in it.”" => "mixed up in it. Dust won’t convince either of them, or a jury. Only the stuff itself will do that. If Jackley hid it in the tower, it is somewhere a man could reach without walking across the floor, and we must find it.”"   # [FIX CR-24 CR-39] R2-1 (CR-39) a:FR2-11, b:FR2-12, why search on: a hiding place that needs no walking (CR-24's "where nobody walks", Ch18)
 P18@59766260cae4
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P19@c821e38c0893
 P20@d5d5cbaa9dc1
   swap "in weeks. Why," => "in weeks,” said Joe. “Why,"   # [FIX CR-16] CR-16 K-21 the line is Joe's; the tag says so
@@ -1696,59 +1520,46 @@ P21@e10ef11d7ad5
 P22@7971de5535cc
 P23@c2db9442b22b
 P24@065df14278ee
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P25@2a92ce7c3910
 P26@b50602feab3e
-# [CUT CR-15] CR-15 P27–P28, Riley's run-up
+P27@b93c8d711a32   # RESTORE: P-1 (CR-50) the town's ridicule is the chapter now; Riley's run-up back (CR-15 had cut it)
+P28@4323d5d650fe
 P29@7c0cfeef2204
 P30@82a5ce9c7b2c
 P31@0336b515a6af
-P32@fe63dbb25f6c
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  cut " It was not" .. "a false confession."   # [CUT CR-15] CR-15 the rumor told twice; P33 carries it
+P32@fe63dbb25f6c   # RESTORE: P-1 (CR-50) its last sentence back: the town laughs at Fenton (CR-15 had cut it)
 P33@c44b6b70ac8e
+  swap "Highly colored" .. "the day they" => "Throughout the day the boys"   # [CUT CR-50] P-1 (CR-50) P32 now tells the rumor spreading; once is enough
 P34@c860fdaf2c21
 P35@30b297d0afa6
-# [CUT CR-15] CR-15 P36
+P36@1880fe9ea3ba   # RESTORE: P-1 (CR-50) Frank's answer back (CR-15 had cut it); the gang answers it next
+new "It was their chums who stood by them. Late that afternoon, as the boys passed the drug store on Main Street, a pair of loafers on the corner who had heard Con Riley’s tale greeted them with a loud “Ho! Ho! The stuff wasn’t there!” Before Frank could reply, the door of the store swung open and out came Biff Hooper, with Chet Morton, Jerry Gilroy, Phil Cohen and Tony Prito at his heels."   # [SPEC CR-20 CR-50] P-1 (CR-50) the gang's answer to the town; CR-20 the gang's work
+new "“Who’s laughing?” said Biff, looking the loafers over, and the loafers discovered that they had business farther down the street."   # [SPEC CR-50] P-1 (CR-50)
+new "“Don’t mind them,” said Chet. “Half of Bayport is laughing at you today, and the other half will be laughing tomorrow, when it hears. But we’re not. Is there going to be another search?”"   # [SPEC CR-50] P-1 (CR-50)
+new "“If Dad can get Mr. Applegate to agree,” said Frank. “He wants to go through both towers from top to bottom, floors and walls and all.”"   # [SPEC CR-50] P-1 (CR-50) Fenton's plan, P17
+new "“Then count us in,” said Biff. “Every one of us.”"   # [SPEC CR-11 CR-20 CR-50] P-1 (CR-50) CR-11, CR-20 the gang volunteers
+new "“And I’ll bring the sandwiches,” said Chet. “Somebody has to think of these things.”"   # [SPEC CR-50] P-1 (CR-50) Chet's basket, moved here from the old Sunday scene
+new "Slim Robinson was not with them. He had told Chet that he would not set foot in Tower Mansion while his father was under suspicion there, and nobody blamed him. But the others meant every word, and the Hardy boys went on their way in better spirits than they had been in all day."   # [SPEC CR-35 CR-50] P-1 (CR-50) Slim's absence, moved from the search (R1-5, CR-35)
 P37@515dd8db7334
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P38@1617255189f4
   swap "as soon as Collig had told him" => "as soon as Riley had told him"   # [FIX CR-16] CR-16 K-21 Riley carried the tale (P32)
 P39@74b3bc5adfb0
 P40@c3457d4ac2aa
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P41@40d0e0ecfbc5
 P42@e04f252aa545
 P43@05975ca0e915
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P44@f64eebe58e95
 P45@31ca29befa38
 P46@05a59643a246
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-P47@dd6fd7ad2616
-# [CUT CR-34] R1-4 (CR-34) P48, the old tower's empty result; P49 says it
-new "Toward noon there was a clatter of feet on the drive, and the Pardy boys’ chums arrived, unasked. Chet Morton carried a basket of sandwiches, and behind him came Biff Hooper, Jerry Gilroy, Phil Cohen and Tony Prito, with their sleeves already rolled up. The whole city had been laughing at the Pardys, and this was the gang’s answer."   # [SPEC CR-11 CR-20 CR-35] CR-11, CR-20 the gang volunteers. FIX: R1-5 (CR-35) "Toward noon" again: the search is the Sunday, undoing A3-4's "After school"
-new "“We heard there was a hunt on,” said Chet, setting down the basket. “We want to be in on it.”"   # [SPEC CR-20] CR-20 the gang volunteers
-new "Fenton Pardy looked at the eager faces and put them to work. Hurd Applegate raised no objection, for the more hands the better, he said. But Adelia Applegate met the newcomers in the hall, and her wrath grew visibly."   # [SPEC CR-11] CR-11 Adelia's wrath
-new "“A pack of boys tramping through my house!” she cried. “Dust on every stair and crumbs in every room! I never heard the like!”"   # [SPEC CR-11 CR-30] CR-11 Adelia's wrath. FIX: A3-5 (CR-30) "A houseful of boys" became "A pack of boys": one "house"
-new "Slim Robinson was not among them. He had told Chet that he would not set foot in Tower Mansion while his father was under suspicion there. The newcomers went at the search as if it were a game; the Pardy boys, who had been at it since breakfast, went at it grimly."   # [SPEC CR-20 CR-35] CR-20 Slim's absence; the boys grim. FIX: R1-5 (CR-35) a Sunday, so no grocery: Slim stays away by his own choice, the one reason
-P49@9169e7487640
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  cut " when the search was over,"   # [SEAM] the gang's arrival now sits between the old tower and this line
-P50@cc5192a095cf
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-# [CUT CR-34] R1-4 (CR-34) P51–P54, the "hoax" quarrel again (P42–P44 had it); P55 carries the point
-P55@1f5b918eaeae
-  swap "Robinson?”" => "Robinson?” he demanded."   # [SEAM CR-34] R1-4 (CR-34) the cut took the speaker's lines before it
-# [CUT CR-39 CR-45] R3-4 (CR-45) a:FR3-13, b:FR3-14 P56, "To this, Mr. Pardy was silent." (he speaks in P58); R2-1 (CR-39) had already cut its second sentence
-# [CUT CR-34] R1-4 (CR-34) P57, the chief's theory again (P43)
-P58@eadf1e365f63
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-# [CUT CR-34] R1-4 (CR-34) P59, the grounds searched; P60's "until sundown" covers it
-P60@b317a7e7dc84
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  pre "By then the gang were dusty to the eyebrows and Chet’s sandwiches were long gone."   # [SPEC CR-20 CR-30] CR-20 the gang in the sundown tableau. FIX: A3-7 (CR-30) its own sentence, so Dixon's list stands
-  swap "As for the boys," => "As for the Pardy boys,"   # [SEAM] the gang is in the tableau too
+# [CUT CR-34 CR-50] P-1 (CR-50) the full search cut to one paragraph from Dixon's own sentences: P48 (CR-34 had cut it), the gang's Sunday arrival (the gang now volunteers on Main Street), P51–P58 (the hoax quarrel, Fenton's doubt, P58's line), P59's shrubbery and P50's lost temper
+P47@dd6fd7ad2616 P49@9169e7487640 P50@cc5192a095cf P59@794f80f8d9dc P60@b317a7e7dc84
+  swap "the search was carried out." => "the search was carried out, and the gang came to it as they had promised."   # [SPEC CR-50] P-1 (CR-50) the gang at the search, in a clause
+  swap "“Nothing left" .. "over, and throughout" => "Throughout"   # [CUT CR-50] P-1 (CR-50) one paragraph, no dialogue
+  cut " But as the" .. "lost his temper."   # [CUT CR-50] P-1 (CR-50) his rage is told at sundown
+  swap "So the grounds" => "Then the grounds"   # [SEAM CR-50] P-1 (CR-50) P58, which sent them there, is cut
+  cut " The shrubbery was inspected but to no avail."   # [CUT CR-50] P-1 (CR-50)
+  swap "continued until sundown," => "continued until sundown, long after Chet’s sandwiches were gone,"   # [SPEC CR-20 CR-50] P-1 (CR-50) the gang in the sundown tableau (was CR-20's "dusty to the eyebrows" sentence)
+  swap "As for the boys," => "As for the Hardy boys,"   # [SEAM] the gang is in the tableau too
 P61@e5bcf656977f
 P62@2fd9fe85d184
 
@@ -1760,8 +1571,6 @@ src 20
 
 P2@daff90b7df68
 P3@531d9c7df513
-  swap "the Hardy" => "the Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P4@fa6191c7957a
 P5@07deb6b20ce9
 P6@0891b0b8e319
@@ -1769,13 +1578,11 @@ P7@799603f24e88
 P8@78f4e73c8ba0
 P9@90bc8f798c51
 P10@d93f0c17bf9d
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P11@b3f5dfa8e8fe
 P12@4142358fea19
 P13@48b458d93737
 P14@4554b2fbe0af
 P15@7f38a662915a
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P16@dc5ba9ecb2d0
 P17@a150dfcc0593
 P18@5972fcf5082a
@@ -1794,15 +1601,12 @@ P27@9f43652cd927
 P28@ca75b404634f
 P29@b36f83a8604d
 P30@ee69885364f4
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "facing a stone wall" => "at a standstill"   # [FIX CR-45] R3-4 (CR-45) a:FR3-14, b:FR3-16 "stone wall" kept once, in Fenton's words to Perry (P47)
 P31@df2fbebffc6f
 P32@306f10c3eb92
 P33@6be8176db5e3
 P34@49d6afe367b3
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P35@e53f1942b30f
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   cut ", but, as" .. "a stone wall"   # [CUT CR-45] R3-4 (CR-45) a:FR3-14, b:FR3-16 "stone wall" kept once (P47)
 P36@50c49b4dd67e
   swap "I’ve done all I can" => "I’m doing all I can"   # [SPEC CR-31] R1-1 (CR-31) he is still at work on the case (b:FR1-23)
@@ -1814,16 +1618,12 @@ P39@e8a04b5df84e
 # [CUT CR-3] CR-3 slack, P40–P41 (Perry's scene circles one idea)
 P42@6a8b417a5322
 P43@d7d198b71615
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 # [CUT CR-3] CR-3 slack, P44–P45
 P46@ee57758472b5
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P47@b0b1738a71c4
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "I have exhausted" .. "has been done." => "I have come up against a stone wall in this case. I have been pushing at it every day since Jackley died, and I shall go on pushing. But I can promise nothing."   # [SPEC CR-31] R1-1 (CR-31) the stone wall he's still pushing at (b:FR1-23)
 P48@92e0d42650b6
 P49@adff5cb6660e
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P50@941105f0df39
 P51@d15f1edc0c0b
 P52@a24e45b76847
@@ -1834,7 +1634,6 @@ P56@fa3b16ebaf2c
 P57@df82784cf60e
   swap "disspiritedly" => "dispiritedly"   # [FIX CR-16] CR-16 typo
 P58@068daf009a90
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P59@a1fd0ece017d
 P60@1633e3e8f7e1
 P61@4913a6262de9
@@ -1873,13 +1672,10 @@ src 21
 P2@dcb0d6532a60
 P3@c431ec197fab
 P4@dc9f4b497255
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P5@d4a430510d1c
 P6@3d9dd54b524f
 P7@d45172f09ad4
 P11@286d390ee297   # [CUT CR-3] CR-3 P8–P10, the chief and Smuff's echo act; P6–P7 keep the joke
-  swap "Fenton Hardy" => "Fenton Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P12@457cef4725ec
 P13@c754efc57df0
   swap "forgotten how to play" => "forgotten how to have a party"   # [SPEC CR-9] VOW carry (CR-9), the wording of _threads.md
@@ -1889,7 +1685,6 @@ new "“And I know where we can eat it,” said Frank. “Remember what Dad told
 new "“Look for what?”"   # [SPEC CR-31] R1-1 (CR-31) they don't know what they're looking for
 new "“I don’t know,” Frank admitted. “But it won’t hurt to look.”"   # [SPEC CR-31] R1-1 (CR-31)
 P15@02f7efe2ca7b
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P16@24f9ce2a1267
 P17@dfac992c39f9
   cut " After that we" .. "and then home."   # [SPEC CR-31] R1-1 (CR-31) the plan Ch22's "lucky chance" turned on; both go
@@ -1897,7 +1692,6 @@ P18@82930e4ed39f
 P19@6c3e47399cab
 P20@8eb71e73cc49
 P22@6466010d8516   # [CUT CR-3] CR-3 P21, the railway musing
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "Always on the" .. "this side road." => "Frank had been watching for just such a crossing."   # [SPEC CR-31] R1-1 (CR-31) the side road taken because it follows Jackley's line; P24 turns them down it
 # [CUT CR-31] R1-1 (CR-31) P23, the shade as the reason for the side road; the reason is now Jackley's line
 P24@2d37e737523c
@@ -1905,6 +1699,7 @@ P24@2d37e737523c
   swap "Accordingly, the boys" => "The boys"   # [SEAM] the reason it followed is cut
 P25@db5d817ef740
   swap "asked Frank" => "asked Joe"   # [SPEC CR-31] R1-1 (CR-31) Frank knows the line; Joe asks
+  swap "What railroad is this, anyway?" => "Is this the one?"   # [FIX CR-54] a:FRFa-13 (CR-54) Joe knows where they are going; he asks if they are there
 P26@ed818b18d51d
 P27@1ccc6d5fabf3
   swap "The Bayport and" .. "from the road." => "Then we’re on Jackley’s old ground."   # [SPEC CR-31 CR-40] R2-2 (CR-40), R1-1 (CR-31) a plain statement: Frank planned the ride; no surprise
@@ -1918,7 +1713,6 @@ P34@9c7e2624294f
 P37@b7481aa46f1f
 P38@91419ba2162f
 P39@b89429283b03
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P40@e199ffa53c42
 P41@cd8cce5ab69e
   swap "The sight of" .. "to his brother." => "Jackley’s old ground ran for miles of track, but here, perhaps, was the very place they had come out to look for."   # [SPEC CR-40 CR-45] R2-2 (CR-40) the towers confirm the plan; "too absurd for consideration" goes. CUT: R3-2 (CR-45) b:FR3-17, a:FR3-15 "The sight of the two water stations had given him an idea." goes too: the idea is Frank's from the start, and the shared look (P43–P45) stays
@@ -1948,7 +1742,6 @@ P4@0d91bc26212c
 P5@4afcec7f80dc
 P6@a11621fd1f8c
 P7@4cf965d856ca
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P8@0c38e86c3d11
 P9@a7e16cc255ba
 P10@ffe76a8c25c6
@@ -1965,7 +1758,6 @@ P19@2739a94a13fa
 P20@67e736dd5d62
 P21@6dbe78bab540
 P22@fcd6f3c77ac7
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P23@51a25b4212bb
 P24@e858d553c3d8
 P25@60a012c0c2e0
@@ -2003,11 +1795,9 @@ P54@4d51fa00c470
 P55@5aab7707c1e6
 P56@3069f59ec75a
 P57@02f91a27d60c
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P58@e96672ed3bf4
 # [CUT CR-31] R1-1 (CR-31) P59–P60, "What a lucky chance for us": the ride along Jackley's line was on purpose (Ch21)
 P61@33d821872b65
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 
 end
 chapter 23
@@ -2017,13 +1807,9 @@ src 23
 
 P2@b7eedbc42a29
 P3@cd2b8f90b7cf
-  swap "The Hardy" => "The Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "Hardy had" => "Pardy had"   # [STYLE CR-6] the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   add "Frank and Joe, for their part, had fetched Slim from the grocery and Mrs. Robinson and the twins, Paula and Tessie, from home, while Chet Morton rounded up the gang."   # [SPEC CR-13 CR-25] CR-13, CR-25 the surprise party, who comes
 P4@5e251f6cf5d3
 P5@2a669a1d39c2
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   add "Nor did he notice that the heavy curtains at the end of the library bulged a little. Behind them waited Mrs. Robinson, the twins and Slim, with Chet, Biff, Jerry, Phil and Tony, who for once were keeping very quiet."   # [SPEC CR-13 CR-20 CR-25 CR-30] CR-13, CR-20, CR-25 the guests behind the curtains. FIX: A3-9 (CR-30) "for once" is the gang's, not the family's (B4)
 P6@f757cf8a58a9
 P7@a501a35ccc39
@@ -2035,7 +1821,6 @@ P12@65421589c7fb
 P13@1344a4551495
 P14@6d30ef9ff51b
 P15@29aa7d104f4f
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P16@a43fcbd8f96c
 P17@e19ba6f2e05b
 P18@55cd463cbb16
@@ -2047,16 +1832,13 @@ new "“And then he was stuck with the stuff,” said Frank. “With the jewel l
 P20@77d6a2faf08d
 P21@47a5f526e1f6
 P22@aba584879f71
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   swap "this morning." => "today."   # [FIX CR-16] CR-16 K-13, they found it at lunch
 P23@8b83b78ad4a4
 P24@5bc60860a3e4
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P25@919333f45f1c
   swap "search the old tower" => "search the new tower"   # [FIX CR-45] R3-4 (CR-45) a:FR3-16 she let them into the old tower (Ch17) and objected to the new (Ch18)
   swap "spoke crossly to them." => "spoke crossly to them. I went up the old tower myself one night with a flashlight, and never found a thing."   # [SPEC CR-16 CR-45] CR-16 K-20 Adelia's flashlight (Ch20). SEAM: R3-4 (CR-45) "up there" became "up the old tower", where Ch20 puts her flashlight, now that the sentence before names the new
 P26@539e1c7ee8b3
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P27@b502259f0f14
 P28@bfa357c293be
 P29@27cfbb88e6b9
@@ -2067,7 +1849,6 @@ P33@911bd051ea14
 P34@ba46b84e9a83
 P35@51d368e7c02e
 P36@558fdd785783
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P37@318314b21b15
 new "Hurd Applegate took the caretaker’s hand and shook it warmly. At that moment the heavy curtains at the end of the library parted, and out came Mrs. Robinson on Slim’s arm, with Paula and Tessie close behind her, and behind them Chet Morton and the gang. Biff Hooper called for three cheers for Mr. Robinson, and they were given with a will. Mrs. Robinson went straight to her husband, and Slim stood beside them both."   # [SPEC CR-13 CR-25 CR-32] CR-13, CR-25 the surprise party. SPEC: R1-2 (CR-32) "The party … had begun" goes: this is only the start; Ch24 is the promised party
 new "Chief Collig stared at the curtains as though he expected the rest of Bayport to come out from behind them. Smuff only stared."   # [SPEC CR-13] CR-13 the police may only stare
@@ -2075,7 +1856,6 @@ P38@010a70d41695
   swap "he asked." => "asked Mr. Robinson, his wife’s hand in his."   # [SEAM CR-30] the speaker after the new paragraphs. FIX: A3-10 (CR-30) he has seen his wife come in
 P39@4972f1b0a9e9
 P40@e5f3dce95112
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P41@10101f06f107
 P42@4def89768ba7
 P43@15048dc0eb40
@@ -2085,9 +1865,7 @@ P46@b28498cb00be
 P47@f0c49d5a8e17
   swap "to my wife and daughters—and to Perry. He’ll" => "to all of us—and Perry will"   # [FIX CR-30] K2-16 (CR-30) his family stands beside him since the curtains parted
 P48@3f7506b1d0a1
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P49@a813bc74d6a0
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P50@9d65a76bd544
 P51@e99f3f496338
 P52@740dfab73321
@@ -2099,7 +1877,6 @@ P57@26070b30d226
 P58@3ed5e92cba53
 P59@7e8f6c7718a1
 P60@b37d16fbe3d2
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 
 end
 chapter 24
@@ -2111,7 +1888,6 @@ P2@ac48f8ed623d
 P3@d95191f0d4b2
   swap "of the theft, and went" => "of the theft, and, now that he was free and back at his post at Tower Mansion, went"   # [SPEC CR-16] CR-16 K-19 Robinson freed
 P4@8bd0d40b62b6
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P5@20f87694be6b
 P6@dd5770cf1cb0
 P7@993c4f435a1c
@@ -2122,32 +1898,29 @@ P10@c55273667fed
 P11@99a821bb20b2
 P12@3480e2316116
 P13@9abae4a4f71f
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
   add "Frank and Joe had asked her whether it might be the Robinsons’ party, in honor of their good name, and she had declared, shrilly, that it was exactly what she had meant it to be."   # [SPEC CR-14 CR-32] CR-14 VOW paid. SPEC: R1-2 (CR-32) the boys asked Adelia to make it the Robinsons'
 P14@1fc382f335f3
   swap "So Slim Robinson, Chet" => "So Slim Robinson, the guest of honor, and Chet"   # [SPEC CR-27] R-1 (CR-27) Slim named the guest of honor (A3-12)
   add "Mr. and Mrs. Robinson and the twins had been invited as well, for it was their party, and so had Callie Shaw and Iola Morton. This was the real one, and Callie had waited for it."   # [SPEC CR-32] R1-2 (CR-32) the whole family, Callie and Iola (a:FR1-15, b:FR1-13, b:FR1-22); answers Callie's "until the real one" (Ch13)
 new "Frank and Joe heard the band before they reached the gates. On the lawn between the two towers the Bayport band was playing a march, loud enough to be heard all over the city. It had been paid for out of the reward. Joe had once wanted a brass band on every corner of Bayport, but one would have to do."   # [SPEC CR-32] R1-2 (CR-32) the band on the lawn, out of the reward; Joe's "brass band" (Ch10)
 P15@56ad93d94060
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P16@a0a2a2adda55
 P17@0e44a728f22a
   swap "prepared for the boys" => "prepared for them all"   # [SPEC CR-32] R1-2 (CR-32) the table is the whole party's
 P18@67a15e70bdfc
 # [FIX CR-45] R3-4 (CR-45) a:FR3-17, the next line: "The picnic had come first, and then the Tower affair" became the plain reason: the robbery broke the afternoon the roadster came home (Ch4: the lanterns hang "till it comes home")
-new "From the ceiling hung Chet Morton’s paper lanterns, the very ones that had hung unlit in his barn since the day his roadster was stolen. The roadster had come home from the picnic on the same afternoon the Tower robbery broke, and Chet had saved them for a party worth them. Tonight every one of them was lit. In the middle of the table was the place of honor for Slim, with places beside it for his father and mother and the twins."   # [SPEC CR-32 CR-44] R1-2 (CR-32) Chet's lanterns (Ch4, b:FR1-4); the Robinsons at the table from the start. SPEC: R2-6 (CR-44) a:FR2-6, why the lanterns waited past the roadster's homecoming (Ch6's picnic); Ch4 stays
-new "Mrs. Robinson stopped beside Callie on the way to her place. “You brought us our first party, Callie, a cake and a pound of coffee,” she said. “I shan’t forget it.”"   # [SPEC CR-42] R2-4 (CR-42) a:FR2-18, b:FR2-20: Mrs. Robinson's beat, Ch13's housewarming gifts
+new "From the ceiling hung Chet Morton’s paper lanterns, the very ones that had hung unlit in his barn since the day his roadster was stolen. The roadster had come home on the afternoon the news of the Tower robbery broke, and nobody had felt like a party since. Tonight every one of them was lit. In the middle of the table was the place of honor for Slim, with places beside it for his father and mother and the twins."   # [SPEC CR-32 CR-44 CR-54] R1-2 (CR-32) Chet's lanterns (Ch4, b:FR1-4); the Robinsons at the table from the start. SPEC: R2-6 (CR-44) a:FR2-6, why the lanterns waited past the roadster's homecoming (Ch6's picnic); Ch4 stays; FIX: a:FRFa-16, b:FRFb-17 (CR-54) the wait said once, plainly
+new "Mrs. Robinson stopped beside Callie on the way to her place. “You and Frank brought us our first party, Callie, a cake and a pound of coffee,” she said. “I shan’t forget it.”"   # [SPEC CR-42 CR-54] R2-4 (CR-42) a:FR2-18, b:FR2-20: Mrs. Robinson's beat, Ch13's housewarming gifts; FIX: a:FRFa-17 (CR-54) Frank bought the coffee (Ch13)
 new "“That was only something small,” said Callie."   # [SPEC CR-42] R2-4 (CR-42) a:FR2-17, b:FR2-21: Callie's Ch13 words
 new "“And this is the real one,” said Frank. “We kept you waiting long enough for it.”"   # [SPEC CR-42] R2-4 (CR-42) a:FR2-17, b:FR2-21: Frank answers Ch13's "until the real one"
 P19@61757cd5b37d
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P20@dc0f1433f69e
 P21@edfaf8d68fbf
-  swap "the Hardy boys and their chums" => "the Pardy boys and their guests"   # [STYLE CR-6 CR-42] the family is Pardy (CR-6). SPEC: R2-4 (CR-42) a:FR2-18, the Robinsons and Callie are at the table
+  swap "the Hardy boys and their chums" => "the Hardy boys and their guests"   # [SPEC CR-42] R2-4 (CR-42) a:FR2-18, the Robinsons and Callie are at the table
   swap "the last boy sank back in his chair" => "the last guest sank back"   # [SPEC CR-42] R2-4 (CR-42) a:FR2-18, the Robinsons and Callie are at the table
 P22@0f4fc5aebec9
 P23@8bb1073b58f1
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
+  swap "Hardy boys to thank" => "Pardy boys to thank"   # [STYLE CR-47 CR-52] H-1 (CR-47, CR-52) the nickname, in Jerry's toast
 P24@67693edf0ce9
 P25@d2ce4bbc91c3
 P26@e4dd7af36b68
@@ -2158,7 +1931,6 @@ P30@05799a3d60a5
 P31@174fa11aaf94
 P32@ab719fcbf3d0
 P33@d3b2d85d0ccb
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P34@30352b35a056
 P35@638dea00c42c
 P36@ce4401504f79
@@ -2174,16 +1946,14 @@ P43@cbc3cdefb1d2
 P44@50b75d9cb2a9
   swap "And when my Dad" => "He’s paid them both now, and Dad is free to tell it. And when my Dad"   # [SPEC CR-16] CR-16 K-3 the promise is done
   swap "paid Dad, so he made" => "paid Dad. He was a sick man with a family, and a lawsuit would have ruined them all. So he made"   # [SPEC CR-37] R1-7 (CR-37) the promise costs Robinson something admirable (b:FR1-28)
-new "“A Pardy keeps his promises, too,” Joe whispered to his brother. Frank looked down the long table at Slim and grinned."   # [SPEC CR-14] CR-14 VOW paid, answers Ch8's "That’s a promise"
+new "“A Hardy keeps his promises, too,” Joe whispered to his brother. Frank looked down the long table at Slim and grinned."   # [SPEC CR-14] CR-14 VOW paid, answers Ch8's "That’s a promise"
 P45@accad8f103d1
   swap "The boys looked" => "The other boys looked"   # [FIX CR-30] A3-13 (CR-30) the gang, not the brothers who just whispered
 # [SPEC CR-27 CR-32] R1-2 (CR-32) supersedes CR-27: the Robinsons no longer come in with Hurd; they have been at the table from the start
 P47@c757c24a7ea5   # [CUT CR-14] CR-14 P46, the series advertisement
 P48@3354a04ba5ef
 P49@03c1a7b25005
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P50@77ead09f887c
-  swap "Hardy" => "Pardy"   # [STYLE CR-6] the family is Pardy (CR-6)
 P51@bbccc8b757e1
 P52@6d228080fd8a
 new "Out on the lawn the band struck up again, and above it every window in the two towers was lit, so that all Bayport could see that Tower Mansion was having a party at last."   # [SPEC CR-32] R1-2 (CR-32) the pun line goes (b:FR1-29); one image after Dixon's exchange: the lit towers and the band. "At last" answers Ch7's "no party since the Major’s day"
@@ -3346,6 +3116,8 @@ fingerprints
 19 P24 065df14278ee sig d18156,686f74,991540
 19 P25 2a92ce7c3910 sig b5c846,49000c,35bafb
 19 P26 b50602feab3e sig 091e60,dc7c81,fb46c7
+19 P27 b93c8d711a32 sig 796bfc,724248,382635
+19 P28 4323d5d650fe sig 75ca3c,372f7e
 19 P29 7c0cfeef2204 sig ac5f83,0fb0a3,961eb4
 19 P30 82a5ce9c7b2c sig 2da776,1b34ff,5a391c
 19 P31 0336b515a6af sig dc0de4,2230cc,69ef5a
@@ -3353,6 +3125,7 @@ fingerprints
 19 P33 c44b6b70ac8e sig bc62a3,26a223,c0bd51
 19 P34 c860fdaf2c21 sig 1c6333,1c48f6,6497e4
 19 P35 30b297d0afa6 sig 851d49,279b8a,e57bd9
+19 P36 1880fe9ea3ba sig 5c5777,ebb3de,11d819
 19 P37 515dd8db7334 sig ac8954,b5bea4,71eee6
 19 P38 1617255189f4 sig 055f82,80ee6e,9313db
 19 P39 74b3bc5adfb0 sig 10e3e8,8753d1,b1b886
@@ -3366,8 +3139,7 @@ fingerprints
 19 P47 dd6fd7ad2616 sig cbdb01,309074,08996f
 19 P49 9169e7487640 sig 45dc6e,42674d,5916eb
 19 P50 cc5192a095cf sig c25914,0a5a9b,05d280
-19 P55 1f5b918eaeae sig 99341d,7dd530,0e031e
-19 P58 eadf1e365f63 sig a1a0e5,5f989a,92b635
+19 P59 794f80f8d9dc sig a85099,94a9ad,5c9473
 19 P60 b317a7e7dc84 sig 50cac0,480926,fe5b0b
 19 P61 e5bcf656977f sig 7eed75,8325e5,52c8e0
 19 P62 2fd9fe85d184 sig 598030,3e1181,4f0d9e

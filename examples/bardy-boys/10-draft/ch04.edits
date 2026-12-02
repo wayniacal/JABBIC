@@ -4,7 +4,7 @@ title Ch 04 · The Holdup
 src 4
 
 # Beat 1: Chief Collig
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 P3
 new "The comic papers and the badges had both gone into a song Joe Hardy made last winter, which all Bayport had sung, and the chief had not forgiven him for it."   # SPEC: CR-13 Collig's grudge (mentioned, never quoted)

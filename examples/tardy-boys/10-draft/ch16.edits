@@ -1,25 +1,18 @@
-# Ch16 edit script. Spec: 09-spec/ch16.md. The hoax at the police station bench (R1-1, CR-33); Fenton notices the hurry (CR-11).
+# Ch16 edit script. Spec: 09-spec/ch16.md. Dixon's soaking at Rocco's fruit stand, as he wrote it (CR-42, which supersedes CR-33 and CR-17); Fenton notices the hurry (CR-11).
 title Ch 16 · A Confession
 src 16
 
 # P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
 P2
-  swap "on the counter" .. "it and pour" => "on the bench by the station door. Go and pour"   # SPEC: R1-1 (CR-33)
 P3
 P4
 P5
 P6
 P7
-  swap "ambled across the street" => "ambled back to the station"   # SPEC: R1-1 (CR-33)
-  swap "under Rocco’s fruit stand" => "under the bench by the police station door"   # SPEC: R1-1 (CR-33)
 P8
-  swap "Mebbe she blowa him all to da bits!" => "Maybe it’ll blow him all to bits!"   # STYLE: dialect (CR-17)
-  swap "Rocco" => "a man in the crowd"   # SPEC: R1-1 (CR-33), Rocco's line goes to the crowd, so the chief's and Smuff's answers still read
 P9
 P10
 P11
-  swap "around the fruit stand" => "around the station"   # SPEC: R1-1 (CR-33)
-  swap "went back to the fruit stand" => "went back to the station steps"   # SPEC: R1-1 (CR-33)
 P12
 P13
 P14
@@ -30,7 +23,6 @@ P18
 P19
 P20
 P21
-  swap "returned to the police station" => "went back into the police station"   # SEAM: R1-1 (CR-33), they are at its door
 P22
 P23
 P24

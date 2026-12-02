@@ -4,8 +4,6 @@ src 20
 
 P2
 P3
-  swap "the Hardy" => "the Pardy"   # STYLE: the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P4
 P5
 P6
@@ -13,13 +11,11 @@ P7
 P8
 P9
 P10
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P11
 P12
 P13
 P14
 P15
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P16
 P17
 P18
@@ -38,15 +34,12 @@ P27
 P28
 P29
 P30
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
   swap "facing a stone wall" => "at a standstill"   # FIX: R3-4 (CR-45) a:FR3-14, b:FR3-16 "stone wall" kept once, in Fenton's words to Perry (P47)
 P31
 P32
 P33
 P34
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P35
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
   cut ", but, as" .. "a stone wall"   # CUT: R3-4 (CR-45) a:FR3-14, b:FR3-16 "stone wall" kept once (P47)
 P36
   swap "I’ve done all I can" => "I’m doing all I can"   # SPEC: R1-1 (CR-31) he is still at work on the case (b:FR1-23)
@@ -58,16 +51,12 @@ P39
 # CUT: CR-3 slack, P40–P41 (Perry's scene circles one idea)
 P42
 P43
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 # CUT: CR-3 slack, P44–P45
 P46
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P47
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
   swap "I have exhausted" .. "has been done." => "I have come up against a stone wall in this case. I have been pushing at it every day since Jackley died, and I shall go on pushing. But I can promise nothing."   # SPEC: R1-1 (CR-31) the stone wall he's still pushing at (b:FR1-23)
 P48
 P49
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P50
 P51
 P52
@@ -78,7 +67,6 @@ P56
 P57
   swap "disspiritedly" => "dispiritedly"   # FIX: CR-16 typo
 P58
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P59
 P60
 P61

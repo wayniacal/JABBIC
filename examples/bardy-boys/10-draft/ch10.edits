@@ -4,7 +4,7 @@ title Ch 10 · An Important Discovery
 src 10
 
 # Beats 10.1-10.4: the crowd, the reward, the resolve
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 P3
 P4

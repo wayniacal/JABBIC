@@ -4,12 +4,10 @@ src 17
 
 new "Joe, for one, had no doubt of the outcome. In the pocket of his coat was a paper bag of confetti, and he meant to empty every scrap of it into the air the moment they found the jewels."   # SPEC: CR-11 the confetti. FIX: A3-1, K2-13 (CR-30) it flies at the find (Ch22), and the jewels are Adelia's
 P2
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P3
 P4
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P5
-  swap "Fenton Hardy, the detective? Are you his boys?”" => "Fenton Pardy’s boys, eh?” said Mr. Applegate sourly."   # FIX: a:FR1-18 (CR-38) he drove them to the mansion in Ch7; he knows them, sourly. STYLE: Pardy (CR-6)
+  swap "Fenton Hardy, the detective? Are you his boys?”" => "Fenton Hardy’s boys, eh?” said Mr. Applegate sourly."   # FIX: a:FR1-18 (CR-38) he drove them to the mansion in Ch7; he knows them, sourly.
 P6
 P7
 P8
@@ -17,7 +15,6 @@ P9
 P10
 P11
 P12
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P13
 P14
 P15
@@ -37,7 +34,6 @@ P27
 P28
 P29
 P30
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P31
 P32
 P33
@@ -50,7 +46,6 @@ P39
 P40
 P41
 P42
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P43
 P44
 P45
@@ -58,13 +53,11 @@ P46
 P47
 P48
 P49
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P50
 P51
 P52
 P53
 P54
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P55
 P56
 new "Joe shoved his hands into his coat pockets. His fingers found the paper bag, which had come open on the climb, and as he drew it out a gust of wind caught it and whirled a pinch of confetti away over the roofs of Bayport. Joe screwed the bag shut and put it back. “Not yet,” he muttered."   # SPEC: CR-11 the confetti on the roof
@@ -77,7 +70,6 @@ P62
 P63
 P64
 P65
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P66
 P67
 P68

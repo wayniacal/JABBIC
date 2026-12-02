@@ -4,7 +4,7 @@ title Ch 03 · Traces of the Thief
 src 3
 
 # Beats 1-2: the yellow car; the hayfield, to "Frank waited."
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 P3
 P4

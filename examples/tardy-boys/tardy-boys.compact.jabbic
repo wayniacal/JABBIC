@@ -1,0 +1,523 @@
+jabbic 0.6
+compact
+fp sha256-nfc-fold-12
+title "The Tardy Boys (a cover of The Tower Treasure)"
+author "Franklin W. Dixon (cover by JABBIC agents)"
+ref epub bcd83290880245865cc376508beca4e807dd8087f9315b21d09be9477afd25e6
+ref src 1 a81acff48ecde22416d85eb91555fed2ae29e171518b4d0665932dfd8b0de830
+ref src 2 7fed20692e00e645525dd3d4ce42709859e306bede79ea0408c3ccfc9b3ea00b
+ref src 3 8b9d082081d4fe8655ada30790c54266cda130f6819e8d40e0e110bcd2d0fe0c
+ref src 4 76be42d8b46542adb9d16e61bef1d94a570d2771c4e5a67406bdae4b88a43943
+ref src 5 4b902c51cff0d903ada387d8f83b590436e4c6223d2e938dd3e00d08f7c40437
+ref src 6 cbb27ae68dbec0a11a27a7e1028dd16b8bfe5e01c40d6b5d5292c865c82dadd9
+ref src 7 80d908bce8316ff78d30a9872340f0ad7b1a6065eca63d81f6afea69596d93bb
+ref src 8 99fa2425c7f34d325681c0fbebfec4c100f20f068b00d89c847e48379896fbde
+ref src 9 f4586fb500d16022d7b14c786b4ff73aa0e16d5e11987c16ee6dadfa4e036d99
+ref src 10 012ca7aa3849adee49405a6388841406cf5afaae6422c2ebb645518c1cecd240
+ref src 11 4e47099d6e3de7883e6bef9794f73d849a088ddda03443f864af396cc701120d
+ref src 12 31ab6178ed2db37bf067d206d7cd7f1fb761cda4ca0d23249cc78192c843ce3b
+ref src 13 b6b0fd94c53242f41a79cabc7e0af951b7741c16cf8bf7ca8b2ad8b10de31ade
+ref src 14 2137903a91d8d402b88571ac837e30fb7dde41109632dea2e990c4dcb018cd9d
+ref src 15 cc0605f8fef2146f955e7498f2cbd47773ce0b910a3bb0355b4c0925b384559c
+ref src 16 73dbbc2256e5eb8183f33957d8e10651c1d0299e7eef5e551b36848a111ef4d4
+ref src 17 4ded43a06aa7645236871ff7356c1df140f8b123eb7dbf83ed877abdc6fa1e34
+ref src 18 c7ac6f08c66d0fef495d9a9afa023196f08ebe594d28b34772eb1359d97cd40d
+ref src 19 84df9b496c57a2c09edf6077a301fcd0418e45f183453a736a453e6f3b2f50d8
+ref src 20 e3c2cd01d34b7b5a513990ddba10c22c01fb0e77aa3d2b2250597feeb61c89c6
+ref src 21 d232392e59c77c1e1e8e734c640eee027595f730904f398cca650d77f157c9e7
+ref src 22 48ac93e09457ce04f85684d3069b56a8f64791ff06d66c5cd13e729ce82a42b7
+ref src 23 a1f9330b219db3b9f9ef2ff7b9627cd28299d421a772766f5ffd2e9a0428372f
+ref src 24 1aca23aa1cd9af76f2f2bf13947131a35ee823c84ba64722e1cc5c3b37688755
+ref words 41163
+out 01 64b2ddd15501c82ece74e2b7527df52811ee2cf1686dacbfec02521c2a796efa
+out 02 399afdb8eece0928b4fc6b0a0df2477bcaa79c2ab128bc330e601f9f3e2b40a7
+out 03 92450c2bd03b253a92fe3f76f8b3062a82f38c9a6a46ec27b68750af367ee086
+out 04 aea7f804319e818c78e0adf14fce324727a821d4d9e45adb08fec9549c7f2624
+out 05 f13fa92f6c7f721528b8958c62aad6e2a0b1be5678e78bc3186302b354069a27
+out 06 f25c8eb0b7ef67722f332fa23b7eb2e5c946cf783d2c9b006efdb8ba3dcd1436
+out 07 1e7e796fd9510fabccd878070f628273cf50178957049312f3dd9ffd390b6eca
+out 08 d9d00abf291b5e1a8d352a0f3f489e98d4738e1fadc93684664fc3e9deb92e10
+out 09 2b7b37e9d42ff2225cc495c80b3c64864e91ec9774e1c36810a36765df7d1eb7
+out 10 8dc6bbaa7e286a413788b3e9302032a66d73fb333c46ed173f62e4137e851d42
+out 11 be47411600499e45726edad9bdf453f08382d0df64b220666e0e0b5ea1a1ba39
+out 12 6ef2a3ab04471f3584c9969ad7ed8b357ccc72bd8f9c83b173a0ff12a075c3a9
+out 13 5fde12ccb07f26b2e37dc36155e7cc5af904490bde9ba7983ebb2f74f0107dd3
+out 14 8c362faa53264b9b523ce9370e0640f87f30105aefe1d0604d524debcba5f02f
+out 15 8813ef08533e5975cdc5c1c80b5c81d21b2ea6afa2d10975cb96bd2a6c425612
+out 16 2c52182816cc4108a798e65074d07355729ecd340ea2c44489d9d2c09fdc8779
+out 17 29819c89737452eb1ef49cdc50dbbf308e192a681dca23a19e9cbe10c92da6e5
+out 18 66de93ad6b6a0aec620eac51b185a63035ee147ad6cab71d261f2cbe3f2dd74c
+out 19 607c76c8a4e6ce0d149be159271b495eeff9c889c76286e43166edd14d4b61f4
+out 20 0b9811a85ec25a1739cf92cc55af656265a63de82498fe5760d05bb5864bbc91
+out 21 e08e84bc103531ebf777e02f84db6a33a3ba5a97e7a6b3ed5efb1dd3d24ae5f9
+out 22 1527d18824bb2a7b5382dbc053c858c72dd6f677135f6449435f9513ad30c1c9
+out 23 7298027cf65b53c8db9c93e1b2ec1b7231617b4f8a04a16eba96d40dfc43ecb0
+out 24 bb0db8c21fd3e7999b40dcd7b9b6ef5b12713848c9eb3765aba8a7f32fb6a68f
+chapter 01
+title Ch 01 · The Speed Demon
+src 1
+P2..P23@b9b824e93bac
+new "Frank glanced at his wrist watch. “Real case or not, we’re due in Willowville at ten,” he said, “and it’s ten now.”"
+new "“We’d have been there by this time if I hadn’t spent a quarter of an hour hunting for my glove.”"
+new "“And if I hadn’t read the papers over twice to make sure they were all in the envelope,” Frank admitted. “Well, they’re all there, anyway. Dad would rather have them late than have one missing.”"
+new "“They don’t call us the Tardy boys at school for nothing,” said Joe, with a grin."
+P24..P29@91eb560f5894
+P30@51ab18f8c11d
+swap "from there to Willowville,” remarked Frank" => "from there to Willowville. We won’t be more than a quarter of an hour late,” remarked Frank"
+P31..P41@db2edaf796ef
+end
+chapter 02
+title Ch 02 · The Stolen Roadster
+src 2
+P2..P14@e52d49f1229c
+P15@ede2e9c984a6
+swap "had given to him, and then" => "had given to him, with an apology to the lawyer’s clerk for being twenty minutes late, and then"
+P16@80900c5c7c46
+swap "“It’s too early" .. "visit Chet Morton?”" => "“We told Chet Morton we’d be out at his place by eleven for a ride in his roadster,” he said to Joe. “We’ll be late for that, too, unless we hurry.”"
+P17@7e35077578f4
+swap "“Good idea,” agreed Joe." => "“Let’s go, then,” agreed Joe."
+P18..P27@562f2479f168
+P28@a904dac752a6
+swap "I’m glad we found him at home." => "We’re so late I was afraid he’d given us up."
+P29@5af9c4d14d94
+swap "“It is strange,” Joe agreed." => "“He promised to wait for us,” said Joe."
+P30..P32@b6da04771fcb
+P33@5751df09eb57
+swap "You’re just in time" => "You’re late"
+P34..P38@e95420f92f1a
+new "“If you fellows had come when you said, the three of us would have been out on the road in her,” Chet went on, “and he’d have found nothing but an empty garage.”"
+new "Frank flushed. He had no excuse to offer, and he did not try to make one. “You’re right, Chet,” he said. “We’re sorry.”"
+P39@21091a74d5a4
+swap "locked?”" => "locked?” asked Joe."
+P40..P61@2d18f29b8668
+end
+chapter 03
+title Ch 03 · Traces of the Thief
+src 3
+P2..P22@69fce4412572
+P23@efb978947868
+add "But he was too polite to walk away from the old farmer and his friends while they were still talking to him."
+P24@59c4be0a261e
+P27..P28@ad0f86f9ee86
+P31@955c8f26b11d
+P35@994ca7f3b465
+P37@c30378c394ca
+swap "he asked" => "Frank asked"
+P38@bbfec5f2fb70
+P39@ada0d62942d2
+keep-to "turned away."
+P40@bd86ccafd071
+P42..P57@0d9e889d77b7
+new "“Ten minutes!” groaned Joe. “We gave those farmers more than that.”"
+P58..P66@03ede9546d2f
+end
+chapter 04
+title Ch 04 · The Holdup
+src 4
+P2..P7@b08300210042
+P8@84773ee171ba
+swap "busy?”" => "busy? If it’s the holdup you’ve come about, you’re too late. The fellow’s gone.”"
+new "“We’re all late today, chief,” said Chet, “but these two always are. At school they call them the Tardy boys.”"
+new "The chief laughed heavily. “The Tardy boys! Well, well! That’s a good one,” he said."
+P9@80fb252916c8
+swap "said Chet Morton" => "said Chet"
+P10..P25@820993b3a7e8
+P26@4f6a36ccef04
+swap "anyone else." => "anyone else. Ten minutes sooner, and we’d have met him at the ticket office door."
+P27..P47@9f394c2ee9d2
+P49..P50@58c051574128
+P53..P55@4ba4a6779e49
+P56@b026f42493ce
+swap "in other towns too." => "in other towns too, and the railway police."
+P57..P58@b1d1c051f795
+end
+chapter 05
+title Ch 05 · Chet’s Auto Horn
+src 5
+P2..P35@7720a1cfe3e0
+P36@0cc65750ce41
+swap "that I met Mr. Norton" => "that I passed Mr. Norton"
+P37..P45@08e0bbf52253
+P46@d9c8fd2a34c2
+swap "going fishing up near the dam" => "going on a picnic in the woods"
+P47..P48@393a68351ecd
+P49@79822ad18cde
+swap "I’ll be there. Gosh," => "I’ll be there. And ten o’clock means ten o’clock,” he added, with a look at the Hardy boys. “Gosh,"
+P50..P56@659f4c4353fb
+P57@d33a693bf7bb
+cut "Having heard the" .. "automobile would pass. "
+cut " He did not" .. "conceal their smiles."
+P58@5258c8ad02e8
+P59@bc519813b1df
+cut " This time it" .. "insistent than before."
+P60@7079c052fc24
+P63@016b39d00c0d
+P64@aa3e2bb49ef3
+cut ", who were" .. "miss the fun,"
+cut " Then the farmer" .. "looked quickly around."
+P67..P71@683d2989797a
+P72@b5e240a3c4fc
+cut ", when Lem" .. "pay any attention,"
+P73..P74@89f549c7d89b
+P75@7818dc6fd12e
+cut ", taking off" .. "scratching his head"
+P76@d2d0fa54c694
+cut " He won’t let me pass."
+P77@f16f5cc0a2d2
+P79..P84@644d491eea98
+P89@d227108c74ef
+cut " He didn’t know what to make of it."
+cut " He took it" .. "with their fists."
+P90..P92@c409956506da
+P93@8b918e87abbb
+cut " and muttered strong" .. "against the chauffeur"
+end
+chapter 06
+title Ch 06 · Tire Tracks
+src 6
+P2..P3@0cd7c9bb12aa
+P4@fbcb76247a25
+swap "They met the" .. "covered with dust." => "They were to meet the other boys, half a dozen in all, at the crossroads near Willow River at ten o’clock. But on the way Joe, who was an amateur naturalist in his way, stopped to watch a pair of orioles building a nest in an elm, and Frank waited for him. Then they hurried along the dusty highway."
+P5@2285fe5ce2af
+swap "Chet had not" .. "under his arm." => "it was half past ten and there was nobody there. The others had gone on, but in the dust of the road Chet had scratched with a stick, in letters a foot high, the words “Willow Grove.”"
+P12@32a463980586
+new "Frank knew of a short cut, an old road that left the highway a little beyond the crossroads and ran down through the woods toward the river. It had been abandoned for years and was so overgrown with weeds and bushes that it could hardly be called a road at all, but it would save them half a mile."
+P18@631240b5af6e
+swap "It was in" .. "ground was wet." => "Near the grove the old road dipped into a hollow where the ground was wet."
+P19@cd5ebfbd0173
+swap "he muttered to himself" => "he said to Frank"
+P20..P23@9ba5d84a8d07
+P24@88fe1fd0dbf3
+swap "retraced his steps" .. "after their swim." => "hurried on with Frank, for they were late enough already. They came out in Willow Grove to find the others already there."
+swap "However, he gave" .. "thought and hurried" => "He meant to tell the others about it at the grove, and hurried"
+P6@44c38fb636cf
+swap "I wouldn’t be" .. "walk this far.”" => "I’d have gone back for you,” said Chet, as he came up to them. “As it is, I walked every step of the way and got to the crossroads on the dot, and you fellows are the ones who are late.”"
+new "“We know it,” admitted Frank. “Joe stopped to watch a pair of orioles building a nest, and I waited for him.”"
+new "Chet groaned."
+P13..P14@e3b13c603f08
+P15@a68e2caf9b5a
+keep-from "Chet took charge"
+P16@953a183a30e1
+cut " Joe Hardy, who" .. "into the woods."
+P25@e75039c06a73
+pre "Chet’s reproach, the story of the horn and the rush for the river had put the tire tracks clean out of Joe’s head. Late in the afternoon, as the boys were getting dressed after their swim, he remembered them."
+P26..P28@9dbd2916c814
+P29@89306c9f249a
+swap "from which he had just returned" => "from which he and Frank had come that morning"
+P30@c93c444f144e
+P31@30a3fbdfb877
+swap "it was used just this week" => "it was used within the past week"
+swap "not ten minutes ago" => "this morning"
+P32..P49@b7e676fcd28c
+P50@ff0bb1dd9120
+swap "He clamored into" => "He clambered into"
+P51@7137bd513ab7
+P52@665e688a7fee
+swap "talking earnestly," => "talking earnestly, as though they had been at it all afternoon,"
+P53..P54@0573a517f05e
+end
+chapter 07
+title Ch 07 · The Mansion Robbery
+src 7
+P2..P9@23d2923c6ae4
+P10@9b200422473b
+swap "arrived home that evening they met" => "arrived home that evening, late for supper after their triumphal ride through town, they met"
+P11@2656b5024171
+swap "“Good day!” he growled" => "“Coming home at this hour! Boys nowadays can’t keep time,” he growled"
+cut ", in a grudging manner"
+P12..P35@e9dec1a30b31
+P36@e678004cd717
+swap "The reason was now evident." => "His father had kept him at home that morning to help with work about the grounds."
+P37..P57@76df5aba6fe9
+end
+chapter 08
+title Ch 08 · The Arrest
+src 8
+P2..P30@b9e937a47af9
+P31@444f090ee320
+cut " As a matter" .. "accurately right now."
+P32..P59@693b800aaddd
+end
+chapter 09
+title Ch 09 · Red Hair
+src 9
+P2..P7@0ba18780a45c
+P8@8a11adaf28fb
+swap "along the shore road" => "along the country road"
+P9..P24@03642f34a2b0
+P25@e63defdc3588
+swap "he put it on again." => "he put it on again, torn or not. A wig doesn’t have to be whole to pass at a glance."
+swap "“I see it now! The man" => "“I see it now!” said Frank. “The man"
+swap "wasn’t redheaded.”" => "wasn’t redheaded. That was the trick of it: a dark-haired man at the holdup and a red-haired man in the car, and the police hunting for two men.”"
+new "“Whoever got to this wreck before us took what would sell,” Frank went on. “Nobody wanted a tuft of hair.”"
+P26..P27@22c4c6fd7559
+P28@25e8e58f3c77
+cut " It also served" .. "ticket office."
+P29..P60@fbfa207dc7b6
+end
+chapter 10
+title Ch 10 · An Important Discovery
+src 10
+P2..P21@2bc40cc83747
+P22@52495a9cee5a
+swap "the previous evening" => "the day before"
+P23..P35@b68379e481be
+P36@ec84c4ba7814
+swap "pretty white to me" => "pretty decent to me"
+P37..P87@4529727ed0c9
+new "“The one time we got somewhere first, we tramped it flat,” Frank called back from the bushes. “This time we’ll look properly. A man who leaves a car in a hurry doesn’t carry everything off with him.”"
+P88@a8483ec00378
+swap "He was interrupted by" => "Joe was about to answer when there came"
+P89..P96@0734672c89ae
+end
+chapter 11
+title Ch 11 · Mr. Hardy Investigates
+src 11
+P2..P6@f75ef3f9d14e
+P7@4fea7eb1fec9
+cut " What luck!"
+P8..P63@2866a484639b
+end
+chapter 12
+title Ch 12 · Days of Waiting
+src 12
+P2..P6@120606e83b09
+P12@cd54641fb059
+P16..P18@40d82934a4de
+P19@9c083892a44e
++ P21@9b067907f788
+cut "Not quite. Year’n a half, I’d say. "
+P22@f13167b3044c
++ P25@032272400474
+cut "” “Ain’t" .. "set of wigs."
+P26@16918af335d8
+P27@e6de6692fa23
+keep-to "looking hurt."
+P29..P42@c65c835ce022
+P43@42d7f642b015
+swap "a couple of others" => "some others"
+P44..P48@81e245b2397f
+P49@7e33ee8adf28
+swap "tossed the wig over to Morley." => "told Morley he should have the wig back as soon as the case was closed."
+P50@b14cca8d5049
+swap "I’m sure glad to get it back again" => "I’ll sure be glad to get it back again"
+P51..P63@fe837d1a13ec
+end
+chapter 13
+title Ch 13 · In Poor Quarters
+src 13
+P2@4ba0c467c056
+swap "and finally an entire week" => "and finally almost a week"
+P3..P78@d7cb220fabc3
+end
+chapter 14
+title Ch 14 · Red Jackley
+src 14
+P2@6e2a29fe7696
+P3@27c58457ce60
+swap "early one morning" => "early one Friday morning"
+P4..P27@8a9f6fe6fe62
+P28@1aca36089bdf
+swap "is well known to the police" => "is set down in an old police record"
+P29..P36@a5c19dfaf800
+P37@b9d1b3012e14
+swap "behind him, I had hoped" => "behind him; I had hoped"
+P38..P55@bd8075d56b8a
+P56@1de617734bb6
+swap "employed by the railroad, and he knows" => "employed by the railroad, on the Bayport and Coast, along the right of way near the State road, and he knows"
+P57..P77@c7efffbc10cf
+P78@76fe96da63ae
+swap "the offence" => "the offense"
+P79..P108@7783bf82b036
+P109@159cb2bc6dcd
+swap "said Frank. “Come on, Joe." => "said Frank. “Nobody in Bayport knows better than Joe and I do how a fellow misses a train. Come on, Joe."
+end
+chapter 15
+title Ch 15 · The Chief Gets a Bomb
+src 15
+P2..P8@086bc0286fff
+P9@e74e288e26cf
+swap "approaching. “You wouldn’t" => "approaching. “Here come the Tardy boys! You wouldn’t"
+P10..P78@b3f84a7a6fa0
+end
+chapter 16
+title Ch 16 · A Confession
+src 16
+P2..P54@247468029e1f
+P55@dd55c34baaea
+swap "he said. And then," => "he said. “This is the first time I ever saw you two in a hurry to be on somebody else’s doorstep so early in the day.” And then,"
+P56@3196d41723a6
+end
+chapter 17
+title Ch 17 · The Search of the Tower
+src 17
+P2..P4@3cc864559b4f
+P5@f31543a68e08
+swap "“Fenton Hardy, the detective? Are you his boys?”" => "“I remember you,” grunted Mr. Applegate."
++ P7@af5fd600bda4
+P8..P20@1e968b98ba1a
+P21@373d301fe546
+swap "She was a" .. "of thin features," => "She was a thin-featured woman with hair dyed a dusty black,"
+P22..P56@c565363a30c4
+new "“The one morning we’re early for anything,” said Joe ruefully, “and there’s nothing here to be early for.”"
+P57..P73@f2e14a011382
+end
+chapter 18
+title Ch 18 · The New Tower
+src 18
+P2..P12@40e5d3166afa
+P13@5e5d2a2fbd83
+swap "railroad handcar" => "railroad speeder"
+cut ", and he was fatally injured"
+P16..P36@1d09241be61a
+P37@75a7a918fac0
+cut " The new caretaker" .. "on the ceilings."
+P38@1823e64df2bb
+cut ", although they" .. "search was fruitless"
+P39..P44@9f47cfad41cf
+P47@38e4e2e55445
+swap "the rear tower" => "the new tower"
+P48..P62@8fe4e4ab911c
+end
+chapter 19
+title Ch 19 · The Mystery Deepens
+src 19
+P2..P3@f5dad3ac142f
+P4@57849b3f5cc6
+swap "in weeks" => "in a year"
+P5..P19@6ee3c88c7c15
+P20@d5d5cbaa9dc1
+swap "in weeks" => "in a year"
+P21..P22@c2c787e974de
+P23@c2db9442b22b
+swap "selling copies of" .. "statement was featured" => "selling the first editions of the afternoon papers, in which the story of the criminal’s last statement, as it had come from the hospital, was featured"
+P24@065df14278ee
+swap "in the morning sunshine" => "in the midday sunshine"
+P25..P26@eb50b145ba6d
+P27@b93c8d711a32
+swap "in the paper this morning" => "in the afternoon paper"
+P28..P31@a130ee136864
+P32@fe63dbb25f6c
+keep-to "their willing ears."
+new "“The Tardy boys got there first for once,” he told each one, “and look what it got them!”"
+P32@fe63dbb25f6c
+keep-from "It was not"
+P33..P36@0cbb199f26e8
+P37@515dd8db7334
+swap "True, he had" .. "himself, who" => "But Hurd Applegate"
+P38@1617255189f4
+swap "as soon as Collig had told him" => "as soon as Riley had told him"
+P39..P41@6f66123cd0f4
+P46@05a59643a246
+swap "With that, Mr. Hardy was content. He made" => "Mr. Hardy made"
+P47@dd6fd7ad2616
+P49@9169e7487640
+P50@cc5192a095cf
+keep-from "But as the"
+P51..P56@98c1440273b3
+P60@b317a7e7dc84
+P62@2fd9fe85d184
+end
+chapter 20
+title Ch 20 · The Flash in the Tower
+src 20
+P2..P18@80330f3a62e3
+P19@25096c0d5f99
+swap "taken it away, was" => "taken it away, the police will say, was"
+P20..P30@187e098063d6
+P31@df2fbebffc6f
+swap "skilful" => "skillful"
+swap "his defence" => "his defense"
+P32..P56@490777f2b41a
+P57@df82784cf60e
+swap "disspiritedly" => "dispiritedly"
+P58..P68@d1581e51b23c
+P69@39180f11ee59
+swap "the case of The Tower Treasure" => "the Tower case"
+P70..P83@9ba8bd013b3b
+end
+chapter 21
+title Ch 21 · A New Idea
+src 21
+P2@dcb0d6532a60
+P3@c431ec197fab
+cut " The fact that" .. "heavily against him."
+P4@dc9f4b497255
+cut ", and although" .. "worth the effort"
+P5..P7@4d86157fc464
+P8@8198fbf866f0
+swap "after all, eh, Smuff?" => "after all, eh, Smuff? Nor them Tardy boys, neither."
+P9..P16@6e3ba182499f
+P17@dfac992c39f9
+swap "After that we" .. "and then home.”" => "After that we’ll cut across country to Chet’s place for lunch, and then home. Chet expects us at noon.”"
+P18@82930e4ed39f
+pre "“Take this lunch along just the same,” said Mrs. Hardy, “in case you are late for his.” "
+P19..P21@4a2ca61a5156
+new "All the same, when a long freight came laboring up the grade out of the yards they pulled in to the side of the road to watch it go by, and after it had gone they stayed to see a switching engine make up another. Twice more a train held them in the same way, and the morning was nearly gone before they left the last of the yards behind them."
+P22@6466010d8516
+swap "For more than two hours they rode" => "For the better part of an hour they rode"
+P23@4383e7ded760
+swap "“It’s off the" .. "said Frank, “and" => "“It’s after twelve, and we’re too late to get across to Chet’s place for lunch now,” said Frank, looking at his watch. “This road is off the main stream of traffic, and"
+P24..P38@53580040903b
+P39@b89429283b03
+swap "railway station, but half a mile" => "railway station. But half a mile"
+P40..P53@987653ba8a9b
+new "“We were in too much of a hurry to think, the first time,” said Joe. “We ran straight to Tower Mansion and never stopped to ask which old tower he meant.”"
+end
+chapter 22
+title Ch 22 · The Search
+src 22
+P2..P48@d1fdaf331b01
+P49@248de9af87f9
+swap "turn this treasure over to the Applegates." => "turn this treasure over to Dad, and then to the Applegates."
+P50..P58@9964142b1010
+P59@ebdc3104d448
+swap "What a lucky" .. "intended and circled" => "If we had been on time for once, we’d never have come down this road!” declared Frank. “We’d have circled"
+swap "Chet’s place we would never" => "Chet’s place, the way we intended, and we would never"
+P60@a875235d7baf
+P61@33d821872b65
+add "It was a long way home, and with a fortune lashed to Frank’s carrier and their mother’s warning against speeding in their ears, they did not dare to hurry."
+end
+chapter 23
+title Ch 23 · Adelia Applegate’s Compliment
+src 23
+P2@b7eedbc42a29
+swap "that afternoon" => "that evening"
+P3@cd2b8f90b7cf
+swap "The Hardy boys had gone directly" => "The Hardy boys had reached home in the late afternoon and had gone directly"
+swap ", and Fenton" .. "suavely put it." => "."
+new "“I told you to wait until you were through school,” said Fenton Hardy, with a smile, when he had heard them out. “It seems you couldn’t wait.”"
+P3@cd2b8f90b7cf
+keep-from "Fenton Hardy had"
+P4..P18@6aebeed43b80
+P19@663badb492ac
+swap "where Jackley used to work.”" => "where Jackley used to work. I have since learned that the railway police were watching the yards after the robbery, for the man who had tried to hold up the steamboat office. He couldn’t get away with the sack, so he hid it where he knew nobody ever went and rode out on a freight empty-handed, meaning to come back for it.”"
+P20..P21@d42d69698928
+P22@aba584879f71
+swap "They found it this morning." => "They found it today."
+P23..P24@f17c2ed7c5a8
+P25@919333f45f1c
+swap "search the old tower" => "search the new tower"
+swap "never have been found." => "never have been found. I went up into the old tower myself one night with a flashlight, and all I found was dust."
+swap "spoke crossly to them. Why," => "spoke crossly to them. You call them the Tardy boys, Chief Collig. Well, they got there in the end, which is more than you did. Why,"
+P26..P60@35c69f413388
+end
+chapter 24
+title Ch 24 · The Last of the Tower Case
+src 24
+P2..P22@a04c12170b71
+new "“You fellows stood me up for lunch the day you found the treasure,” he went on, turning to the Hardy boys, “but I’ll forgive you. Being late lost me my roadster for a week, and it found you a fortune.”"
+P23@8bb1073b58f1
+swap "We have the Hardy boys to thank" => "We have the Tardy boys to thank"
+P24..P43@c594c01c57db
+P44@50b75d9cb2a9
+swap "by a man who owed" => "by an old friend who owed"
+swap "This man owed" .. "been paid first." => "This man was down on his luck, and he owed two other men besides my father."
+swap "He was afraid" .. "paid Dad, so" => "If the others had heard he had paid Dad first, they would have sued him and ruined him, so"
+P45@accad8f103d1
+P47..P48@bf6cf82d5326
+P49@03c1a7b25005
+swap "the Hardy boys and their chums." => "the Hardy boys and their chums, at any hour of day."
+P50@77ead09f887c
+new "“We’ll come, Mr. Applegate,” said Joe, when the noise had died down. “But we won’t promise to be on time!”"
+end

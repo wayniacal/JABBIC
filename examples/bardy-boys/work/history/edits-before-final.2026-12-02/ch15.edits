@@ -1,0 +1,115 @@
+# Ch15 edit script (step 7). Spec: 09-spec/ch15.md.
+# Build: python3 -I ~/src/JABBIC/tools/applyedits.py work/source 10-draft/ch15.edits 10-draft/ch15.md
+title Ch 15 · The Chief Gets a Bomb
+src 15
+
+# Beats 15.1-15.2: the train must be missed; the gang
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+  swap "“What’s the mattah?”" => "“What’s the matter?”"   # FIX: CR-14 Tony's accent as a joke
+  cut ", but he" .. "to his companions"   # FIX: CR-14 Tony's accent as a joke
+  swap ", however, and" .. "anyone else did." => "."   # FIX: CR-14 Tony laughed at for his errors; SEAM the two kept pieces
+
+# Beats 15.4-15.5: the plans (¶26-¶28, the Black Hand in Italy, cut: CR-14)
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+P21
+P22
+P23
+P24
+P25
+P29
+  swap "“Let’s get one" .. "take that train.”" => "“Let’s send the chief a letter, with no name signed to it, warning him not to take that train,” said Chet."   # FIX: CR-14 the Black Hand letter goes; SEAM Chet tagged after the ¶26-¶28 cut
+P30
+P31
+  swap "Where we get the bomb?" => "Where do we get the bomb?"   # FIX: CR-14 Tony's accent (the missing "do")
+P32
+P33
+P34
+P35
+P36
+P37
+P38
+
+# Beats 15.6-15.8: Rocco's stand; the package planted
+P39
+  swap "heard and, like most of his countrymen, he" => "heard, and he"   # FIX: CR-14 "like most of his countrymen"; SEAM
+  swap "heard, and he was of an excitable nature." => "heard."   # FIX: R1-3 (CR-37) "excitable nature" goes
+  swap "presided an Italian" .. "everything he heard" => "presided a man by the name of Rocco. He was a genial soul"   # FIX: FR2-13, FRB2-11 (CR-39) introduced by his trade, not his origin, and not as gullible
+P40
+P41
+  cut ", with much explanatory waving of arms,"   # FIX: R1-3 (CR-37) the waving arms go
+P42
+P43
+  swap "“He no can" .. "is da low.”" => "“He can’t do it!” shrieked Rocco. “My price is the lowest.”"   # FIX: CR-14 Rocco speaks plain English
+  swap "explanation of the" .. "a new country." => "defense of them."   # FIX: R1-3 (CR-37) a defense of his prices, not "a poor Italian"
+  swap "gabbled off prices" => "rattled off prices"   # FIX: CR-32 (CR-14) the narrator's tag on his speech
+P44
+  swap "You’ll have the" .. "such high prices" => "There’s been talk of a bomb around here for anybody who charges prices like yours"   # FIX: CR-14 the Black Hand becomes talk of a bomb (X5)
+P45
+  swap "“Poof! W’at do" .. "No frighten me!”" => "“Poof! What do I care for talk? Talk doesn’t frighten me!”"   # FIX: CR-14 Rocco speaks plain English; no Black Hand
+
+# Beats 15.9-15.10: Phil finds the package
+P46
+P47
+P48
+  swap "“W’at you t’ink?”" => "“What do you think?”"   # FIX: CR-14 Rocco speaks plain English
+  swap "“some boys come" .. "for da fruit.”" => "“some boys came here a while ago and said there was talk of a bomb because I charge too much for my fruit.”"   # FIX: CR-14 plain English; the Black Hand becomes talk of a bomb
+  swap "snickered the Italian" => "snickered Rocco"   # FIX: CR-32 (CR-14) the narrator's label
+P49
+P50
+  swap "“I sella da" .. "da good price.”" => "“I sell good fruit at a good price.”"   # FIX: CR-14 Rocco speaks plain English
+P51
+P52
+  swap "“Oi! What’s this?”" => "“What’s this?”"   # FIX: CR-14 Phil's "Oi!"
+P53
+  swap "“W’at you find?”" => "“What did you find?”"   # FIX: CR-14 Rocco speaks plain English
+P54
+P55
+P56
+  swap "“Put heem down!”" => "“Put it down!”"   # FIX: CR-14 Rocco speaks plain English
+P57
+P58
+
+# Beats 15.11-15.12: the police; the train goes (¶63, Smuff's Black Handers, cut: SQ-11, CR-14)
+P59
+  swap "“Bombs! Police! Da Blacka Hand!”" => "“Bombs! Police! Help!”"   # FIX: CR-14 no Black Hand; plain English
+P60
+  swap "from the Black Handers who had put" => "from whoever had put"   # FIX: CR-14 no Black Hand
+P61
+  swap "“Da bomb, she go teek-tock,”" => "“The bomb, it goes tick-tock,”"   # FIX: CR-14 Rocco speaks plain English; "tick-tock" kept for S-E
+  swap "“She blowa da stand into da little piece!”" => "“It will blow the stand into little pieces!”"   # FIX: CR-14 Rocco speaks plain English
+P62
+P64
+  swap "“She blowa up da fruit stand! Come queeck!”" => "“It will blow up the fruit stand! Come quick!”"   # FIX: CR-14 Rocco speaks plain English
+P65
+P66
+P67
+  swap "“Just lika da clock.”" => "“Just like a clock.”"   # FIX: CR-14 Rocco speaks plain English
+P68
+P69
+P70
+P71
+P72
+P73
+P74
+P75
+P76
+P77
+P78

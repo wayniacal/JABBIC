@@ -31,7 +31,7 @@ ref words 41163
 out 01 64b2ddd15501c82ece74e2b7527df52811ee2cf1686dacbfec02521c2a796efa
 out 02 399afdb8eece0928b4fc6b0a0df2477bcaa79c2ab128bc330e601f9f3e2b40a7
 out 03 92450c2bd03b253a92fe3f76f8b3062a82f38c9a6a46ec27b68750af367ee086
-out 04 432a90b636af594a475786430d3688616593a4858a3c71a0f8806338c6b72b58
+out 04 aea7f804319e818c78e0adf14fce324727a821d4d9e45adb08fec9549c7f2624
 out 05 f13fa92f6c7f721528b8958c62aad6e2a0b1be5678e78bc3186302b354069a27
 out 06 f25c8eb0b7ef67722f332fa23b7eb2e5c946cf783d2c9b006efdb8ba3dcd1436
 out 07 1e7e796fd9510fabccd878070f628273cf50178957049312f3dd9ffd390b6eca
@@ -41,14 +41,14 @@ out 10 8dc6bbaa7e286a413788b3e9302032a66d73fb333c46ed173f62e4137e851d42
 out 11 be47411600499e45726edad9bdf453f08382d0df64b220666e0e0b5ea1a1ba39
 out 12 6ef2a3ab04471f3584c9969ad7ed8b357ccc72bd8f9c83b173a0ff12a075c3a9
 out 13 5fde12ccb07f26b2e37dc36155e7cc5af904490bde9ba7983ebb2f74f0107dd3
-out 14 afec341599c8da56dc487f71b5187523a7a455e46e3d8c37c3d11649533085af
-out 15 dc294c4ede098cac2aac7b21484291effd378b69d70e4981db42df488c687ad6
-out 16 857468294237e95750ebbdc703d00186fc885c94224316d4a0433491ed1880d4
+out 14 8c362faa53264b9b523ce9370e0640f87f30105aefe1d0604d524debcba5f02f
+out 15 8813ef08533e5975cdc5c1c80b5c81d21b2ea6afa2d10975cb96bd2a6c425612
+out 16 2c52182816cc4108a798e65074d07355729ecd340ea2c44489d9d2c09fdc8779
 out 17 29819c89737452eb1ef49cdc50dbbf308e192a681dca23a19e9cbe10c92da6e5
-out 18 bdda49a3a52d35b8bcc702a0a37d404130eb6005bbd9903f9fee6a32b0d58b8c
-out 19 43855bd893ba669e254a540af93fa06f6697bd432441eb77f151d22459028e54
-out 20 401254962e4b00f29541ec9977b833a7a20011d4e2c29f7d04d1a28551ae34e4
-out 21 8504e4bd8ff8d62ab4492582333616da47e4716424b337d70d8570cb1026ad20
+out 18 66de93ad6b6a0aec620eac51b185a63035ee147ad6cab71d261f2cbe3f2dd74c
+out 19 607c76c8a4e6ce0d149be159271b495eeff9c889c76286e43166edd14d4b61f4
+out 20 0b9811a85ec25a1739cf92cc55af656265a63de82498fe5760d05bb5864bbc91
+out 21 e08e84bc103531ebf777e02f84db6a33a3ba5a97e7a6b3ed5efb1dd3d24ae5f9
 out 22 1527d18824bb2a7b5382dbc053c858c72dd6f677135f6449435f9513ad30c1c9
 out 23 7298027cf65b53c8db9c93e1b2ec1b7231617b4f8a04a16eba96d40dfc43ecb0
 out 24 bb0db8c21fd3e7999b40dcd7b9b6ef5b12713848c9eb3765aba8a7f32fb6a68f
@@ -321,6 +321,7 @@ P53@9a2630423b03
 P54@44f2f6fd7de5
 P55@58d73f0c537f
 P56@b026f42493ce
+  swap "in other towns too." => "in other towns too, and the railway police."   # [FIX CR-46] FRFa-24, FRFb-20, plants the railway police that Ch23 pays off (CR-46) (new text)
 P57@1720b6d56820
 P58@537d1e17c7ff
 
@@ -1144,6 +1145,7 @@ P75@f84be7c73b96
 P76@a2294374ca2d
 P77@58713b878b56
 P78@76fe96da63ae
+  swap "the offence" => "the offense"   # [FIX CR-47] FRFa-19, American spelling, as the rest of the book (CR-47)
 P79@22a53893e9b7
 P80@ae9b9d00a706
 P81@4211114a4fc6
@@ -1180,7 +1182,7 @@ P109@159cb2bc6dcd
 
 end
 chapter 15
-# Ch15 edit script. Spec: 09-spec/ch15.md. Chet's "Tardy boys" (CR-13); Tony's dialect trimmed (CR-17); the hoax moves to the police station bench, Rocco and the Black Hand gone (R1-1, CR-33).
+# Ch15 edit script. Spec: 09-spec/ch15.md. Chet's "Tardy boys" (CR-13); Dixon's bomb hoax at Rocco's fruit stand, as he wrote it (CR-42, which supersedes CR-33 and CR-17).
 title Ch 15 · The Chief Gets a Bomb
 src 15
 
@@ -1196,9 +1198,6 @@ P9@e74e288e26cf
   swap "approaching. “You wouldn’t" => "approaching. “Here come the Tardy boys! You wouldn’t"   # [SPEC CR-13] the nickname, by Chet, beside Dixon's "Pikers" (CR-13) (new text)
 P10@f989f26f9efe
 P11@c6ce2980c96a
-  swap "mattah" => "matter"   # [STYLE CR-17] Tony's accent cut (CR-17)
-  cut ", but he" .. "his companions"   # [STYLE CR-17] the narrator's remark on Tony's accent (CR-17)
-  cut ", however, and" .. "anyone else did"   # [STYLE CR-17] rests on the cut accent remark (CR-17)
 P12@56b57d9b2196
 P13@301ec6e26d64
 P14@6dc559a2e984
@@ -1213,11 +1212,12 @@ P22@9a73fece1074
 P23@f0175157721b
 P24@c01eafa0ff8b
 P25@f3f1e661adf9
-# P26–P29 cut: the Black Hand talk (CUT: R1-1, CR-33)
+P26@4b776fffc445
+P27@64812f5d6770
+P28@cebac0dd5212
+P29@9f2da8edd246
 P30@65f40409afa7
-  swap "“And if he" .. "old police station.”" => "“I’d like to put a bomb under his old police station,” said Joe."   # [CUT CR-33] + SEAM: R1-1 (CR-33), the Black Hand letter goes; Joe's line becomes the plan
 P31@07786ca16a3b
-  cut " “Where we get the bomb?”"   # [STYLE CR-17] Tony's dialect line (CR-17)
 P32@7b5a7b265e32
 P33@3bef64442c46
 P34@87b1bd626f10
@@ -1226,34 +1226,34 @@ P36@cc12a1e18202
 P37@a0a33fe0e500
 P38@3e8150b632f3
 P39@963670cd9b2c
-  swap "Not far from" .. "boldly forward." => "Beside the door of the Bayport police station stood a long wooden bench. Toward it the boys made their way, and they gathered about it, talking loudly of the ball game."   # [SPEC CR-33] R1-1 (CR-33) (new text), the bench replaces Rocco's stand
-+ P43@bd13e6808cb2
-  cut "“He no can" .. "high indignation. "   # [CUT CR-33] R1-1 (CR-33), Rocco's scene goes
-  swap "under the front" .. "gathering about Rocco." => "under the bench. Then the boys moved away."   # [SEAM CR-33] R1-1 (CR-33); "moved away" from p.44
-# P40–P42, P44–P45 cut: Rocco and the Black Hand warning (CUT: R1-1, CR-33)
+P40@0e87b82d2039
+P41@2d53b8463e94
+P42@10e8163d9731
+P43@bd13e6808cb2
+P44@127f87606dab
+P45@bfa278ca8aa1
 P46@8ed76c2f263b
-  swap "Phil Cohen, who" .. "fruit stand again." => "Phil Cohen walked smartly up to the police station again and sat down on the bench, idly swinging his feet."   # [SPEC CR-33] R1-1 (CR-33) (new text), Phil loiters at the bench
-# P47–P50 cut: Rocco (CUT: R1-1, CR-33)
+P47@dc444479f39c
+P48@7d4b391d2783
+P49@e05d248da3d0
+P50@9f09893b4347
 P51@ed3b648ca407
-  swap "Phil turned aside" .. "into his pocket." => "Presently the door opened and Chief Collig and Detective Smuff came out, on their way to the train. Phil bent down as though to tie his shoe."   # [SPEC CR-33] R1-1 (CR-33) (new text), Phil finds it as the police come out
-  cut " Instead, he said:"   # [SEAM CR-17] Phil's line moves to p.54 (CR-17)
-# P52–P53 cut: Phil's "Oi!" and Rocco's reply (STYLE, CR-17; R1-1, CR-33)
+P52@4463a926c25d
+P53@27663b69aa9f
 P54@a024b4ab27b4
-  swap "Rocco?" => "Chief?"   # [SPEC CR-33] R1-1 (CR-33)
-  swap "from in front of the stand" => "from beside the bench"   # [SPEC CR-33] R1-1 (CR-33)
-  swap "under the counter" => "under the bench"   # [SPEC CR-33] R1-1 (CR-33)
 P55@14f37a623eb6
-  swap "Rocco stared." => "The chief stared."   # [SPEC CR-33] R1-1 (CR-33)
-# P56–P57 cut: Rocco's shriek and his flight over the fruit (CUT: R1-1, CR-33); the chief's "A bomb!" follows (p.62)
-P62@bd46171df13d
-  swap "exclaimed" => "shrieked"   # [SEAM CR-33] R1-1 (CR-33), the chief takes the shriek of p.56
+P56@597350e92ac9
+P57@9a4c7d331caa
 P58@3474912e9fa2
-  swap "on top of the counter" => "back on the bench"   # [SPEC CR-33] R1-1 (CR-33)
-# P59–P61, P63–P64 cut: Rocco's run to the station, his plea, and Smuff's Black Hand line (CUT: R1-1, CR-33)
+P59@206d5e2cab22
+P60@47220285261f
+P61@0d0723bb6b03
+P62@bd46171df13d
+P63@6763f97b7c64
+P64@f6392f643c72
 P65@7da3f9ddb25f
-  swap "followed Rocco to the corner" => "retreated hastily to the corner"   # [SPEC CR-33] R1-1 (CR-33)
-  swap "the deserted fruit" .. "on the counter" => "the deserted bench, with the package on it"   # [SPEC CR-33] R1-1 (CR-33)
-# P66–P67 cut: the chief's question to Rocco and his answer (CUT: R1-1, CR-33)
+P66@abc948cf5bf1
+P67@f241ab0ab9b7
 P68@db4eba6a28e5
 P69@a1a759290b3a
 P70@0b3f6fc7ce9b
@@ -1261,7 +1261,6 @@ P71@88528ed7e55f
 P72@b1b954960eb5
 P73@cb8cc53b2d37
 P74@c93d102dade1
-  swap "on the fruit" .. "danced with impatience" => "on the bench"   # [SPEC CR-33] R1-1 (CR-33)
 P75@58e20a6ed465
 P76@546617a2c2c5
 P77@40ebd7e9c58f
@@ -1269,28 +1268,21 @@ P78@c0ce68fd9cb0
 
 end
 chapter 16
-# Ch16 edit script. Spec: 09-spec/ch16.md. The hoax at the police station bench (R1-1, CR-33); Fenton notices the hurry (CR-11).
+# Ch16 edit script. Spec: 09-spec/ch16.md. Dixon's soaking at Rocco's fruit stand, as he wrote it (CR-42, which supersedes CR-33 and CR-17); Fenton notices the hurry (CR-11).
 title Ch 16 · A Confession
 src 16
 
 # P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: R1-18, CR-38)
 P2@fe010ff8b9b7
-  swap "on the counter" .. "it and pour" => "on the bench by the station door. Go and pour"   # [SPEC CR-33] R1-1 (CR-33)
 P3@2b7fa9fd9b1e
 P4@7a972fd3faef
 P5@34c9f079574c
 P6@1888d2171b5f
 P7@344116fb654e
-  swap "ambled across the street" => "ambled back to the station"   # [SPEC CR-33] R1-1 (CR-33)
-  swap "under Rocco’s fruit stand" => "under the bench by the police station door"   # [SPEC CR-33] R1-1 (CR-33)
 P8@8b76570742e0
-  swap "Mebbe she blowa him all to da bits!" => "Maybe it’ll blow him all to bits!"   # [STYLE CR-17] dialect (CR-17)
-  swap "Rocco" => "a man in the crowd"   # [SPEC CR-33] R1-1 (CR-33), Rocco's line goes to the crowd, so the chief's and Smuff's answers still read
 P9@2b9d7945c2b8
 P10@931a7f64dca6
 P11@87efafbca07e
-  swap "around the fruit stand" => "around the station"   # [SPEC CR-33] R1-1 (CR-33)
-  swap "went back to the fruit stand" => "went back to the station steps"   # [SPEC CR-33] R1-1 (CR-33)
 P12@41dcb025539d
 P13@5d31111a9561
 P14@5eddb014b15b
@@ -1301,7 +1293,6 @@ P18@202ba036871f
 P19@321e7e9b748f
 P20@b0ad6dbadd6a
 P21@e569253fa77c
-  swap "returned to the police station" => "went back into the police station"   # [SEAM CR-33] R1-1 (CR-33), they are at its door
 P22@77b5f60ea01f
 P23@324b0a03fd60
 P24@820910a83a13
@@ -1477,6 +1468,7 @@ P43@e890ce9507c0
 P44@22a78f168fc8
 # P45–P46 cut: the third room and "But the loot was not found." (CUT: R2-5, CR-40)
 P47@38e4e2e55445
+  swap "the rear tower" => "the new tower"   # [FIX CR-46] FRFa-15, FRFb-13, the towers stand at each end, so "rear" reads as a third (CR-46)
 P48@bb853bd1870d
 P49@b7deaeb4275d
 P50@2cb0142beca9
@@ -1525,7 +1517,8 @@ P21@e10ef11d7ad5
 P22@7971de5535cc
 P23@c2db9442b22b
   swap "selling copies of" .. "statement was featured" => "selling the first editions of the afternoon papers, in which the story of the criminal’s last statement, as it had come from the hospital, was featured"   # [FIX CR-39] R2-3, the afternoon paper, the story from the hospital (CR-39) (new text)
-P24@065df14278ee   # K-13 "morning sunshine": no edit reaches it, left (CR-21)
+P24@065df14278ee   # K-13 "morning sunshine": left by CR-21; fixed in the final pass (CR-46)
+  swap "in the morning sunshine" => "in the midday sunshine"   # [FIX CR-46] FRFa-16, FRFb-14, the afternoon papers are out (CR-46; K-13)
 P25@2a92ce7c3910
 P26@b50602feab3e
 P27@b93c8d711a32
@@ -1607,6 +1600,8 @@ P28@ca75b404634f
 P29@b36f83a8604d
 P30@ee69885364f4
 P31@df2fbebffc6f
+  swap "skilful" => "skillful"   # [FIX CR-47] FRFa-19, American spelling, as the rest of the book (CR-47)
+  swap "his defence" => "his defense"   # [FIX CR-47] FRFa-19, American spelling, as the rest of the book (CR-47)
 P32@306f10c3eb92
 P33@6be8176db5e3
 P34@49d6afe367b3
@@ -1633,6 +1628,7 @@ P54@da2095bff016
 P55@3827433af4a0
 P56@fa3b16ebaf2c
 P57@df82784cf60e
+  swap "disspiritedly" => "dispiritedly"   # [FIX CR-47] FRFb-18, typo (CR-47)
 P58@068daf009a90
 P59@a1fd0ece017d
 P60@1633e3e8f7e1
@@ -1688,8 +1684,8 @@ P15@02f7efe2ca7b
 P16@24f9ce2a1267
 P17@dfac992c39f9
   swap "After that we" .. "and then home.”" => "After that we’ll cut across country to Chet’s place for lunch, and then home. Chet expects us at noon.”"   # [SPEC CR-29] R0-1, an appointment at the climax (CR-29) (new text)
-new "“Take this lunch along just the same,” said Mrs. Hardy, “in case you are late for his.”"   # [SPEC CR-29] R0-1, she packs it anyway (CR-29) (new text)
 P18@82930e4ed39f
+  pre "“Take this lunch along just the same,” said Mrs. Hardy, “in case you are late for his.” "   # [SPEC CR-29 CR-46] R0-1, she packs it anyway (CR-29) (new text); FIX: FRFa-20, FRFb-19, joined to her next line, one speaker in one paragraph (CR-46)
 P19@6c3e47399cab
 P20@8eb71e73cc49
 P21@013710c33949
@@ -1714,6 +1710,7 @@ P36@7e32414ff112
 P37@b7481aa46f1f
 P38@91419ba2162f
 P39@b89429283b03
+  swap "railway station, but half a mile" => "railway station. But half a mile"   # [FIX CR-47] FRFa-21, one sentence held two towers; split so each has its own place (CR-47)
 P40@e199ffa53c42
 P41@cd8cce5ab69e
 P42@f66df28b1340
@@ -2876,6 +2873,10 @@ fingerprints
 15 P23 f0175157721b sig 06e29b,80f70a,25cdb4
 15 P24 c01eafa0ff8b sig b129ae,a5945a,005a8d
 15 P25 f3f1e661adf9 sig b5a0aa,b4ea3e,23b6a8
+15 P26 4b776fffc445 sig 93ff07,02cd85,e9e326
+15 P27 64812f5d6770 sig c006c7,ae0a9a,1b0017
+15 P28 cebac0dd5212 sig 0f5eae,1cdc2b,e9e326
+15 P29 9f2da8edd246 sig f80105,4bd935,27ce1d
 15 P30 65f40409afa7 sig 0d7567,5a3365,36530f
 15 P31 07786ca16a3b sig 63e9d5,e9e326,d14a58
 15 P32 7b5a7b265e32 sig 470326,384d81,3cf46a
@@ -2886,14 +2887,34 @@ fingerprints
 15 P37 a0a33fe0e500 sig a57cf9,c9bc07,f9754b
 15 P38 3e8150b632f3 sig adbf45,e43a7e,bf9b9b
 15 P39 963670cd9b2c sig ff43a5,612054,c228bb
+15 P40 0e87b82d2039 sig 0c7aae,cf01f8,8044aa
+15 P41 2d53b8463e94 sig d86982,25fb67,f50604
+15 P42 10e8163d9731 sig b0fa1b,401045,47c4d6
 15 P43 bd13e6808cb2 sig af2dd7,57d59e,f05499
+15 P44 127f87606dab sig 36b316,5edd18,fe81f9
+15 P45 bfa278ca8aa1 sig 52d8a8,6b571f,a2df0a
 15 P46 8ed76c2f263b sig b79624,8b4c3c,5c4d35
+15 P47 dc444479f39c sig b493d4,0d6264,47c4d6
+15 P48 7d4b391d2783 sig 6cf889,1455c4,5d6713
+15 P49 e05d248da3d0 sig 97488f,10eb99,8753d1
+15 P50 9f09893b4347 sig 27ce13,683b53,aa58b2
 15 P51 ed3b648ca407 sig 21f5b5,3a7bd3,a72e5b
+15 P52 4463a926c25d sig 87f633,10beac,1eb796
+15 P53 27663b69aa9f sig 5cc5c0,e6640d,bb0347
 15 P54 a024b4ab27b4 sig efe899,618d66,4b2592
 15 P55 14f37a623eb6 sig 6b4cc8,2fa2b5,57e1f0
+15 P56 597350e92ac9 sig 762e65,a49404,eb0afd
+15 P57 9a4c7d331caa sig 69d651,0e4497,ad9a0c
 15 P58 3474912e9fa2 sig 4c3cc4,f92132,af4229
+15 P59 206d5e2cab22 sig e79e8a,eb75f0,68d664
+15 P60 47220285261f sig b738de,bf413e,ace8f8
+15 P61 0d0723bb6b03 sig 0a3f13,e290b4,6a19d9
 15 P62 bd46171df13d sig 5ecd36,eb0afd,de663a
+15 P63 6763f97b7c64 sig bf413e,c006c7,9cdc6c
+15 P64 f6392f643c72 sig f06324,6a19d9,aa58b2
 15 P65 7da3f9ddb25f sig b4efc5,24b9d2,45d227
+15 P66 abc948cf5bf1 sig 55a4bc,0b7f8f,f1537d
+15 P67 f241ab0ab9b7 sig aba857,d8198e,aa58b2
 15 P68 db4eba6a28e5 sig faea16,eb0afd,acba25
 15 P69 a1a759290b3a sig f2e9a2,ed29bc,277c9f
 15 P70 0b3f6fc7ce9b sig 2744cc

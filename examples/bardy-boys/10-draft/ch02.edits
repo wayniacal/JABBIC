@@ -4,7 +4,7 @@ title Ch 02 · The Stolen Roadster
 src 2
 
 # Beats 1-3: the near miss and "Road hog!" (CR-23: Dixon's words)
-P1
+# P1 (Dixon's chapter heading) left out: the title line carries it, and cover.py --titles prints it (FIX: CR-44)
 P2
 P3
 P4

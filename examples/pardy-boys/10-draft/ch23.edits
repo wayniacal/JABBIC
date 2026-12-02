@@ -4,13 +4,9 @@ src 23
 
 P2
 P3
-  swap "The Hardy" => "The Pardy"   # STYLE: the family is Pardy (CR-6)
-  swap "Hardy had" => "Pardy had"   # STYLE: the family is Pardy (CR-6)
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
   add "Frank and Joe, for their part, had fetched Slim from the grocery and Mrs. Robinson and the twins, Paula and Tessie, from home, while Chet Morton rounded up the gang."   # SPEC: CR-13, CR-25 the surprise party, who comes
 P4
 P5
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
   add "Nor did he notice that the heavy curtains at the end of the library bulged a little. Behind them waited Mrs. Robinson, the twins and Slim, with Chet, Biff, Jerry, Phil and Tony, who for once were keeping very quiet."   # SPEC: CR-13, CR-20, CR-25 the guests behind the curtains. FIX: A3-9 (CR-30) "for once" is the gang's, not the family's (B4)
 P6
 P7
@@ -22,7 +18,6 @@ P12
 P13
 P14
 P15
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P16
 P17
 P18
@@ -34,16 +29,13 @@ new "“And then he was stuck with the stuff,” said Frank. “With the jewel l
 P20
 P21
 P22
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
   swap "this morning." => "today."   # FIX: CR-16 K-13, they found it at lunch
 P23
 P24
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P25
   swap "search the old tower" => "search the new tower"   # FIX: R3-4 (CR-45) a:FR3-16 she let them into the old tower (Ch17) and objected to the new (Ch18)
   swap "spoke crossly to them." => "spoke crossly to them. I went up the old tower myself one night with a flashlight, and never found a thing."   # SPEC: CR-16 K-20 Adelia's flashlight (Ch20). SEAM: R3-4 (CR-45) "up there" became "up the old tower", where Ch20 puts her flashlight, now that the sentence before names the new
 P26
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P27
 P28
 P29
@@ -54,7 +46,6 @@ P33
 P34
 P35
 P36
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P37
 new "Hurd Applegate took the caretaker’s hand and shook it warmly. At that moment the heavy curtains at the end of the library parted, and out came Mrs. Robinson on Slim’s arm, with Paula and Tessie close behind her, and behind them Chet Morton and the gang. Biff Hooper called for three cheers for Mr. Robinson, and they were given with a will. Mrs. Robinson went straight to her husband, and Slim stood beside them both."   # SPEC: CR-13, CR-25 the surprise party. SPEC: R1-2 (CR-32) "The party … had begun" goes: this is only the start; Ch24 is the promised party
 new "Chief Collig stared at the curtains as though he expected the rest of Bayport to come out from behind them. Smuff only stared."   # SPEC: CR-13 the police may only stare
@@ -62,7 +53,6 @@ P38
   swap "he asked." => "asked Mr. Robinson, his wife’s hand in his."   # SEAM: the speaker after the new paragraphs. FIX: A3-10 (CR-30) he has seen his wife come in
 P39
 P40
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P41
 P42
 P43
@@ -72,9 +62,7 @@ P46
 P47
   swap "to my wife and daughters—and to Perry. He’ll" => "to all of us—and Perry will"   # FIX: K2-16 (CR-30) his family stands beside him since the curtains parted
 P48
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P49
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
 P50
 P51
 P52
@@ -86,4 +74,3 @@ P57
 P58
 P59
 P60
-  swap "Hardy" => "Pardy"   # STYLE: the family is Pardy (CR-6)
