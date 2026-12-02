@@ -2,6 +2,33 @@
 
 Newest first. Each release's full spec is in `history/`; the current one is `DESIGN.md`. Entries before 2026-12-01 name paths as they were in `~/src/lit-remix` (`tools/`, `a-christmas-carol/`); those now live in this repo under `tools/` and `examples/a-christmas-carol/`.
 
+## 0.10, 2026-12-02: what the final passes taught
+
+No format changed and no built byte changed: the Carol fixture, the three covers' checks (full and compact) and *Alongside Night*'s 24 goldens all rebuild as before. The 0.9 spec is archived as `history/DESIGN-0.9.md`.
+
+Three fresh sessions ran the *Tower Treasure* covers' final passes from 0.7's docs (`examples/*/REPORT-final.md` §3). 0.7 had fixed 16 of tardy-boys' 17 first-run gaps (one partly), 13 of pardy-boys' 13 and 14 of bardy-boys' 14. The passes then found 24 new ones (a few found twice), the next layer: what happens to a CR when the human answers, and the shape of a pass that starts after step 11.
+
+- added the records lifecycle: superseded in part or whole, held CRs answered
+- added `Confirms: CR-n`, for a human answer that confirms a delegated CR
+- added the rules for several `You` fields, option letters and mixed logs
+- added the PROCESS verb, for decisions about the process itself
+- added the final pass to PLAYBOOK §Two modes, with its mode
+- added rules: restore chains, chat answers transcribed, snapshot names, stale side files
+- added step 7's notes: reversing a global swap; P1 in pre-0.7 scripts
+- fixed review file numbering: review0, then review1 on; a final pass continues
+- added what counts as overlap between two readers' findings
+- added how a session finds its root ID for `agentstats.py`
+- fixed the cold-read template's header: both lines go; IDs keep the book's form
+- fixed `records.py`: a held CR the human answered needs no `You` line
+- added `records.py`'s check that `Confirms:` names an existing CR
+- fixed `metrics.py`: "no spec records cuts" when no spec has the section
+- fixed `metrics.py` reading a cut list that ends its spec
+- added `checkquotes.py --ref-dir DIR`; a checked file never vouches for itself
+- fixed `stats.py -o` printing the whole report as well as writing it
+- added 5 checks to `test_notes.py` and 3 to `test_vocab_habits.py`
+
+Left open: `jabbic.py stats` on a compact file counts references, not paragraphs, so tardy-boys' 1,520 reads against the full file's 1,518 (two paragraphs used twice); `stats.py` counts an operation under its first reason tag only; `cover.py` doesn't warn when a chapter's first paragraph repeats its title.
+
 ## 0.9, 2026-12-02: portable compact patches
 
 The full `.jabbic` (format 0.5) is unchanged, byte for byte, and no built byte changed: the Carol fixture, the three covers' checks and *Alongside Night*'s 24 goldens all rebuild as before. `--compact --build-only` writes release 0.8's compact file (format 0.6) byte for byte. The 0.8 spec is archived as `history/DESIGN-0.8.md`.
