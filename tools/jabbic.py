@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Prototype .jabbic exporter and builder (file format 0.5 and its compact form 0.6,
-JABBIC release 0.8; spec: spec/DESIGN.md). Older versions of this tool are in
-tools/attic/; this one builds 0.1 to 0.6 files.
+"""Prototype .jabbic exporter and builder (file format 0.5 and its compact forms, 0.7
+portable and 0.6 build-only, JABBIC release 0.9; spec: spec/DESIGN.md). Older
+versions of this tool are in tools/attic/; this one builds 0.1 to 0.7 files.
 
   python3 -I tools/jabbic.py export BOOKDIR OUT.jabbic   # bundle 10-draft/chNN.edits
-        [--compact]                          # build-only patch, format 0.6 (below)
+        [--compact]                          # portable compact patch, format 0.7 (below)
+        [--compact --build-only]             # build-only, format 0.6: align can't read it
+        [--compact --sparse N]               # experiment: 0.7, every Nth table entry in runs
   python3 -I tools/jabbic.py build  BOOKDIR IN.jabbic OUTDIR  # verify + rebuild chapters
         [--source CANON_DIR]                 # another copy of the canon
                                              # (default BOOKDIR/work/source)
@@ -58,16 +60,26 @@ An operation whose anchor isn't found once, or whose paragraph is unmapped,
 is skipped and listed in OUTDIR/REJECTS.txt, like patch's .rej. Build refuses
 a map with lines still marked "?" unless given --accept-proposals.
 
-The compact form (0.6) is the full file with the header's first line "jabbic 0.6"
-and a second line "compact", no comments, no blank lines, no fingerprint table,
-and each run of consecutive bare kept paragraphs (P12@.. P13@.. on lines of
-their own, nothing under them, no "+") as one line, each still its own output
-paragraph:
+The compact forms are the full file with no comments and no blank lines, a
+second line "compact", and each run of consecutive bare kept paragraphs
+(P12@.. P13@.. on lines of their own, nothing under them, no "+") as one line,
+each still its own output paragraph:
 
   P12..P40@<first 12 hex of sha256 of the run's fingerprints joined by spaces>
 
-It builds the same bytes. It carries no signatures and no per-paragraph
-fingerprints, so align and build --map refuse it: use the full file.
+Portable (first line "jabbic 0.7") replaces the fingerprint table with a
+positional one, a line per source chapter, its entries in paragraph order from P1:
+
+  fingerprints
+  1 +2 3fa2c1b0e4d91a2b3c4d5e6f7a8b9c +5 ...    fingerprint + signature hashes,
+                                               run together; "+N": N paragraphs
+                                               with no entry
+
+Align and build --map read it as they read the full file. With --sparse N, only
+paragraphs outside ranges, the ends of each range and every Nth paragraph
+inside one get an entry; align places the rest by position ("forced").
+Build-only (first line "jabbic 0.6") has no table, so align and build --map
+refuse it. Each form builds the same bytes as the full file.
 """
 
 import glob
@@ -88,7 +100,7 @@ spec.loader.exec_module(ae)
 
 FOLD = str.maketrans({"\u2018": "'", "\u2019": "'", "“": '"', "”": '"', "—": "-", "\u2013": "-"})
 TAGS = {"SPEC", "CUT", "FIX", "SEAM", "EPUB", "STYLE"}
-VERSIONS = ("0.1", "0.2", "0.3", "0.4", "0.5", "0.6")  # 0.6: compact only
+VERSIONS = ("0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7")  # 0.6, 0.7: compact only
 RANGE = re.compile(r"P(\d+)\.\.P(\d+)@([0-9a-f]{12})")
 MAX_ANCHOR = 8  # words; DESIGN.md Q2
 
@@ -111,11 +123,13 @@ def runhash(fps):
 
 
 def is_compact(text):
-    return text[:1] == ["jabbic 0.6"]
+    return text[:1] in (["jabbic 0.6"], ["jabbic 0.7"])
 
 
-def compact(lines):
-    """A full export's lines -> the compact form's (format 0.6)."""
+def compact(lines, table=True, sparse=0):
+    """A full export's lines -> a compact form's: format 0.7 with the positional
+    fingerprint table, or 0.6 (table=False) without. sparse=N keeps only the table
+    entries outside ranges, at each range's ends and every Nth inside it."""
     k = next(i for i, s in enumerate(lines) if s.startswith("chapter "))
     body = []
     for raw in lines[k:]:
@@ -130,20 +144,67 @@ def compact(lines):
         nxt = body[i + 1].split()[0] if i + 1 < len(body) else ""
         return m if m and nxt not in (*ae.EDITS, "add", "pre", "+") else None
 
-    out, i = ["jabbic 0.6", "compact", *lines[1:k]], 0
+    out, i = ["jabbic 0.7" if table else "jabbic 0.6", "compact", *lines[1:k]], 0
+    listed, src = set(), None  # (source chapter, paragraph) given a table entry
     while i < len(body):
         m, j = bare(i), i + 1
+        if body[i].startswith("src "):
+            src = int(body[i].split()[1])
         if m:
             hs = [m.group(2)]
             while j < len(body) and (n := bare(j)) and int(n.group(1)) == int(m.group(1)) + len(hs):
                 hs.append(n.group(2))
                 j += 1
         if j - i > 1:
-            a = int(m.group(1))
-            out.append(f"P{a:d}..P{a + len(hs) - 1:d}@{runhash(hs)}")
+            a, b = int(m.group(1)), int(m.group(1)) + len(hs) - 1
+            out.append(f"P{a:d}..P{b:d}@{runhash(hs)}")
+            listed.update(
+                (src, x) for x in range(a, b + 1) if not sparse or x == b or (x - a) % sparse == 0
+            )
         else:
             out.append(body[i])
+            listed.update((src, int(x)) for x in re.findall(r"\bP(\d+)@", body[i]))
         i = j
+    if not table:
+        return out
+    out.append("fingerprints")
+    tab = {}
+    for s in lines[lines.index("fingerprints") + 1 :]:
+        f = s.split()
+        if len(f) >= 3 and (int(f[0]), int(f[1][1:])) in listed:
+            tab.setdefault(int(f[0]), []).append(
+                (int(f[1][1:]), f[2] + "".join(f[4].split(",") if len(f) > 4 else []))
+            )
+    for n, es in sorted(tab.items()):
+        toks, pos = [str(n)], 1
+        for x, e in sorted(es):
+            toks += [f"+{x - pos:d}", e] if x > pos else [e]
+            pos = x + 1
+        out.append(" ".join(toks))
+    return out
+
+
+def read_table(text):
+    """A 0.7 file's positional table -> {(n, k): (fingerprint, [signature hashes])}."""
+    out = {}
+    start = text.index("fingerprints") + 1 if "fingerprints" in text else len(text)
+    for i, line in enumerate(text[start:], start + 1):
+        if not line:
+            continue
+        n, *toks = line.split()
+        if not n.isdigit():
+            sys.exit(f"line {i:d}: expected a source chapter number, got {n!r}")
+        pos = 1
+        for t in toks:
+            if re.fullmatch(r"\+[1-9]\d*", t):
+                pos += int(t[1:])
+            elif re.fullmatch(r"[0-9a-f]{12}(?:[0-9a-f]{6}){0,3}", t):
+                out[(int(n), pos)] = (t[:12], [t[x : x + 6] for x in range(12, len(t), 6)])
+                pos += 1
+            else:
+                sys.exit(
+                    f"line {i:d}: expected a table entry (12 to 30 hex digits) or +N, got {t!r}"
+                )
     return out
 
 
@@ -202,7 +263,7 @@ def tag_comment(line):
     return line
 
 
-def export(book, out, small=False):
+def export(book, out, small=False, table=True, sparse=0):
     paras_cache, used = {}, {}
     meta = {}
     if os.path.exists(os.path.join(book, "book.toml")):  # title and author, else the directory name
@@ -272,7 +333,7 @@ def export(book, out, small=False):
     k = max(i for i, s in enumerate(lines) if s.startswith("ref ")) + 1
     lines[k:k] = outs
     if small:
-        lines = compact(lines)
+        lines = compact(lines, table, sparse)
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     if small:  # the compact file must rebuild what the full one did
@@ -331,14 +392,15 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
     method = next((s.split()[1] for s in text if s.startswith("fp ")), None)
     if version != "0.1" and method != FP:
         sys.exit(f"unknown fingerprint method {method!r} (this tool knows {FP})")
-    small = version == "0.6"
+    small = version in ("0.6", "0.7")
     if small and text[1:2] != ["compact"]:
-        sys.exit('a jabbic 0.6 file is compact: its second line must be "compact"')
-    if small and mapfile:
+        sys.exit(f'a jabbic {version} file is compact: its second line must be "compact"')
+    if version == "0.6" and mapfile:
         sys.exit(
-            "compact patches carry no per-paragraph fingerprints; build through a map "
-            "from the full .jabbic"
+            "build-only compact patches carry no per-paragraph fingerprints; build through a "
+            "map from the full .jabbic or a portable compact one (export --compact)"
         )
+    table = read_table(text) if version == "0.7" else {}
     src_dir = source or os.path.join(book, "work", "source")
     outsums = dict(re.findall(r"^out (\S+) ([0-9a-f]{64})$", "\n".join(text), re.M))
     targets = None
@@ -388,6 +450,12 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
 
     chapters, cur_ch, cur_src = {}, None, None
     errors, rejects = 0, []
+    if targets is None:  # align trusts the table, so a reference build checks it
+        for (n, k), (h, _) in sorted(table.items()):
+            t = para(n, k)
+            if t is None or fp(t) != h:
+                print(f"ERROR fingerprint table: src {n:d} P{k:d} fingerprint mismatch")
+                errors += 1
     dead = False  # map build: the current paragraph's source is unmapped
     for i, raw in enumerate(text, 1):
         if raw.startswith("chapter "):
@@ -407,7 +475,7 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
             if targets is not None:
                 continue
             para(cur_src, 0)
-        elif small and RANGE.fullmatch(s):
+        elif small and RANGE.fullmatch(s) and targets is None:
             a, b, h = RANGE.fullmatch(s).groups()
             a, b = int(a), int(b)
             para(cur_src, 0)
@@ -421,7 +489,7 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
                 ls.append(f"P{k:d}")
                 origin.append((i, s))
             continue
-        elif re.fullmatch(r"P\d+@[0-9a-f]+", word) or word == "+":
+        elif re.fullmatch(r"P\d+@[0-9a-f]+", word) or word == "+" or (small and RANGE.fullmatch(s)):
             refs = [(int(k), h) for k, h in re.findall(r"\bP(\d+)@([0-9a-f]{12})", s)]
             if targets is None:
                 for k, h in refs:
@@ -432,38 +500,48 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
                 ls.append(re.sub(r"\b(P\d+)@[0-9a-f]{12}", r"\1", raw))
                 origin.append((i, s))
                 continue
-            # Through the map: one "src M" + "P j" (or "+ P j") per mapped member.
-            joined = word == "+" and not dead
-            for k, h in refs:
-                tgt = targets.get((cur_src, k))
-                ts = [para(tgt[0], j) for j in tgt[1]] if tgt else [None]
-                if None in ts:
-                    rejects.append(
-                        (
-                            cur_ch,
-                            i,
-                            f"src {cur_src:d} P{k:d}",
-                            "paragraph unmapped"
-                            if tgt is None
-                            else "no paragraph {:d} P{} in the other edition".format(
-                                tgt[0], "+P".join(map(str, tgt[1]))
-                            ),
+            # Through the map: one "src M" + "P j" (or "+ P j") per mapped member. Each
+            # paragraph of a range is its own group, its fingerprint from the table (if listed).
+            if RANGE.fullmatch(s):
+                a, b, _ = RANGE.fullmatch(s).groups()
+                groups = [
+                    [(k, table.get((cur_src, k), (None,))[0])] for k in range(int(a), int(b) + 1)
+                ]
+            else:
+                groups = [refs]
+            for refs in groups:
+                joined = word == "+" and not dead
+                for k, h in refs:
+                    tgt = targets.get((cur_src, k))
+                    ts = [para(tgt[0], j) for j in tgt[1]] if tgt else [None]
+                    if None in ts:
+                        rejects.append(
+                            (
+                                cur_ch,
+                                i,
+                                f"src {cur_src:d} P{k:d}",
+                                "paragraph unmapped"
+                                if tgt is None
+                                else "no paragraph {:d} P{} in the other edition".format(
+                                    tgt[0], "+P".join(map(str, tgt[1]))
+                                ),
+                            )
                         )
-                    )
-                    continue
-                if flags[(cur_src, k)][0] == "exact" and fp(" ".join(ts)) != h:
-                    print(
-                        f'ERROR line {i:d}: src {cur_src:d} P{k:d} is mapped "exact" to '
-                        f"{tgt[0]:d} P{tgt[1][0]:d}, whose fingerprint differs"
-                    )
-                    errors += 1
-                ls.append(f"src {tgt[0]:d}")
-                origin.append((i, s))
-                for j in tgt[1]:  # a paragraph the other edition split is joined again
-                    ls.append(("+ P%d" if joined else "P%d") % j)
+                        continue
+                    if flags[(cur_src, k)][0] == "exact" and (h is None or fp(" ".join(ts)) != h):
+                        print(
+                            f'ERROR line {i:d}: src {cur_src:d} P{k:d} is mapped "exact" to '
+                            f"{tgt[0]:d} P{tgt[1][0]:d}, whose fingerprint "
+                            + ("the patch doesn't carry" if h is None else "differs")
+                        )
+                        errors += 1
+                    ls.append(f"src {tgt[0]:d}")
                     origin.append((i, s))
-                    joined = True
-            dead = not joined
+                    for j in tgt[1]:  # a paragraph the other edition split is joined again
+                        ls.append(("+ P%d" if joined else "P%d") % j)
+                        origin.append((i, s))
+                        joined = True
+                dead = not joined
             continue
         elif word == "new":
             dead = False
@@ -571,10 +649,14 @@ def stats(jab):
     )
     total = next((int(s.split()[2]) for s in text if re.match(r"ref words \d+$", s)), None)
     if small:
+        form = "format 0.6, build-only"
+        if text[0] == "jabbic 0.7":
+            form = f"format 0.7, portable: {len(read_table(text)):d} fingerprint table entries"
         print(
-            "{}: compact (format 0.6), {:d} bytes, {:d} words; {:d} chapters, {:d} operations, "
+            "{}: compact ({}), {:d} bytes, {:d} words; {:d} chapters, {:d} operations, "
             "{:d} source paragraphs referenced, about {:d} new words{}".format(
                 jab,
+                form,
                 os.path.getsize(jab),
                 len(Path(jab).read_text(encoding="utf-8").split()),
                 chapters,
@@ -639,15 +721,21 @@ def main():
         del a[i : i + 2]
         return v
 
-    source, mapfile = opt("--source"), opt("--map")
-    accept, small = "--accept-proposals" in a, "--compact" in a
-    a = [s for s in a if s not in ("--accept-proposals", "--compact")]
+    source, mapfile, sparse = opt("--source"), opt("--map"), opt("--sparse")
+    accept, small, only = "--accept-proposals" in a, "--compact" in a, "--build-only" in a
+    a = [s for s in a if s not in ("--accept-proposals", "--compact", "--build-only")]
     if mapfile and not source:
         sys.exit("--map needs --source OTHER_CANON_DIR, the edition the map points into")
-    if small and a[:1] != ["export"]:
-        sys.exit("--compact is an export option")
+    if (small or only or sparse) and a[:1] != ["export"]:
+        sys.exit("--compact, --build-only and --sparse are export options")
+    if (only or sparse) and not small:
+        sys.exit("--build-only and --sparse need --compact")
+    if only and sparse:
+        sys.exit("--build-only has no fingerprint table to thin; drop --sparse")
+    if sparse and not (sparse.isdigit() and int(sparse) >= 2):
+        sys.exit("--sparse needs a whole number, 2 or more")
     if len(a) == 3 and a[0] == "export":
-        n = export(a[1], a[2], small)
+        n = export(a[1], a[2], small, not only, int(sparse or 0))
         print(f"{a[2]}: {n:d} source paragraphs fingerprinted")
     elif len(a) == 4 and a[0] == "build":
         chs, wrong, rejects = build(a[1], a[2], a[3], source=source, mapfile=mapfile, accept=accept)

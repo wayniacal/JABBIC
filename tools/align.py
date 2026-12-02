@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Map a cover's source paragraphs onto another edition (JABBIC 0.6 align mode).
+"""Map a cover's source paragraphs onto another edition (JABBIC 0.6 align mode; 0.9: compact).
 
   python3 -I tools/align.py COVER.jabbic OTHER_CANON_DIR -o MAP.txt [--min 0.85] [--report] [--ask]
 
 Reads only the .jabbic (fingerprints, hashed signatures, anchors) and the
 other edition's canon (tools/ingest.py), so a reader without the reference
-edition can run it. Each source paragraph in the fingerprint table (src N
-P k) is matched to a paragraph of the other edition, in levels:
+edition can run it. The full file (0.5) and the portable compact one (0.7)
+align alike; the build-only compact file (0.6) carries no table and is
+refused. Each source paragraph the cover uses (src N P k) is matched to a
+paragraph of the other edition, in levels:
 
   exact   its fingerprint, anywhere in the book. Proven; never shown to a reader.
   sig     every signature hash among the candidate's word hashes, and the
           anchors of its edits (if any) at least --min similar, inside its gap;
           or two thirds of the hashes in the one slot order leaves (both
           neighbours fixed, as many paragraphs between them in both editions)
+  forced  the one slot order leaves, for a paragraph a sparse patch (export
+          --sparse N) gives no fingerprint or signature
   fuzzy   score >= --min: 0.75 x anchor similarity + 0.25 x signature share,
           or the signature share alone for a paragraph without edits
 
@@ -87,9 +91,15 @@ def read_cover(path):
     version = text[0].split()[1] if text[0].startswith("jabbic ") else None
     if version not in jb.VERSIONS:
         sys.exit("{}: not a jabbic file of version {}".format(path, ", ".join(jb.VERSIONS)))
-    if jb.is_compact(text):
-        sys.exit(f"{path}: compact patches carry no signatures; align the full .jabbic")
+    if version == "0.6":
+        sys.exit(
+            f"{path}: a build-only compact patch carries no signatures; align the full .jabbic "
+            "or a portable compact one (export --compact)"
+        )
     fps, sigs = {}, {}
+    if version == "0.7":  # the positional table; a sparse file leaves some paragraphs out
+        for r, (h, s) in jb.read_table(text).items():
+            fps[r], sigs[r] = h, s
     for line in text[text.index("fingerprints") + 1 :] if "fingerprints" in text else []:
         m = re.match(r"(\d+) P(\d+) ([0-9a-f]{12})(?: sig (\S+))?", line)
         if m:
@@ -97,7 +107,7 @@ def read_cover(path):
             fps[r] = m.group(3)
             s = m.group(4).split(",") if m.group(4) else []
             sigs[r] = s if version == "0.5" else [jb.sighash(w) for w in s]  # 0.4: words
-    ev, shown = {}, {}
+    ev, shown, used = {}, {}, set()
     inside, src, members, alone = False, None, [], False
     for i, raw in enumerate(text, 1):
         if raw.startswith("chapter ") or raw == "end":
@@ -107,8 +117,13 @@ def read_cover(path):
         word = s.split()[0] if s and inside else ""
         if word == "src":
             src = int(s.split()[1])
+        elif version == "0.7" and jb.RANGE.fullmatch(s):  # bare: nothing applies to them
+            a, b, _ = jb.RANGE.fullmatch(s).groups()
+            used.update((src, k) for k in range(int(a), int(b) + 1))
+            members, alone = [], False
         elif re.fullmatch(r"P\d+@[0-9a-f]+", word) or word == "+":
             got = [(src, int(k)) for k in re.findall(r"\bP(\d+)@", s)]
+            used.update(got)
             members = got if word != "+" else members + got
             alone = word != "+" and len(got) == 1
         elif word == "new":
@@ -121,7 +136,7 @@ def read_cover(path):
                 shown.setdefault(r, []).extend(a)
             if alone:
                 ev.setdefault(members[0], []).extend(a)
-    return sorted(fps), fps, sigs, ev, shown
+    return sorted(used if version == "0.7" else fps), fps, sigs, ev, shown
 
 
 def read_other(d):
@@ -185,7 +200,7 @@ class Aligner:
         if (r, t) in self.cache:
             return self.cache[(r, t)]
         ofp, ofold, owords, oplain = self.feats(t)
-        if self.fps[r] == ofp:
+        if self.fps.get(r) == ofp:
             res = (1.0, "exact", None, None)
         else:
             sig = self.sigs.get(r)
@@ -211,10 +226,13 @@ class Aligner:
 
     def forced_ok(self, r, t):
         """Enough to take the slot order forces: two thirds of the signature, and the anchors
-        (if any) at least the minimum."""
+        (if any) at least the minimum; or nothing at all for a paragraph a sparse patch
+        lists no fingerprint for, which order alone places."""
         _sc, level, sig, an = self.score(r, t)
-        return level == "exact" or (
-            sig is not None and sig >= 2 / 3 - 1e-9 and (an is None or an >= self.smin)
+        return (
+            level == "exact"
+            or r not in self.fps
+            or (sig is not None and sig >= 2 / 3 - 1e-9 and (an is None or an >= self.smin))
         )
 
     def run(self, confirmed):
@@ -227,13 +245,14 @@ class Aligner:
         for g, h in enumerate(self.ofp):
             where.setdefault(h, []).append(g)
         count = {}
-        for r in refs:
+        for r in self.fps:
             count[self.fps[r]] = count.get(self.fps[r], 0) + 1
         pairs = [(r, confirmed[r], True) for r in refs if confirmed.get(r) is not None]
         pairs += [
             (r, (where[self.fps[r]][0],), False)
             for r in refs
             if r not in confirmed
+            and r in self.fps
             and len(where.get(self.fps[r], [])) == 1
             and count[self.fps[r]] == 1
         ]
@@ -322,7 +341,8 @@ class Aligner:
                 f = forced(r)
                 hit = next((c for c, x in cands if x == f), None)
                 if hit and hit[0] >= s - MARGIN and self.forced_ok(r, f):
-                    return None, f, "exact" if hit[1] == "exact" else "sig"
+                    lv = "exact" if hit[1] == "exact" else "sig" if r in self.fps else "forced"
+                    return None, f, lv
             return why, t, level
 
         while True:
@@ -399,6 +419,11 @@ def write_map(al, res, cover, path):
         f"# leaves), anchors (if any) at least {al.smin:.2f}.",
         '# fuzzy: anchors and signature, scored 0-1. human: confirmed by a person. "- '
         'orphan": no candidate.',
+        *(
+            ["# forced: no fingerprint in the (sparse) patch; the one slot order leaves."]
+            if len(al.fps) < len(al.refs)
+            else []
+        ),
         '# A line ending in "?" is ambiguous; its top candidates follow, commented out. To '
         "settle one,",
         '# write the right target (or "-") and replace the rest of the line with "human".',
@@ -442,11 +467,11 @@ def doubtful(res):
 
 def anchors_line(al, r):
     a = al.shown.get(r)
-    return (
-        ("anchors: " + ", ".join(f'"{x}"' for x in a))
-        if a
-        else "no edits: known only by its fingerprint and hashed signature"
-    )
+    if a:
+        return "anchors: " + ", ".join(f'"{x}"' for x in a)
+    if r not in al.fps:
+        return "no edits and no fingerprint in this sparse patch: known only by its position"
+    return "no edits: known only by its fingerprint and hashed signature"
 
 
 def report(al, res, seed):
@@ -465,7 +490,7 @@ def report(al, res, seed):
             if r[0] == ch
             and res[r][0] is not None
             and not res[r][3]
-            and res[r][1] in ("sig", "fuzzy")
+            and res[r][1] in ("sig", "forced", "fuzzy")
         ]
         for r in sorted(rnd.sample(pool, min(2, len(pool)))):
             g, level, s = res[r][:3]
@@ -566,8 +591,9 @@ def main():
                 f"{out} was made for a different copy of {other}; remove it or write elsewhere"
             )
         pos = {al.other[g][:2]: g for g in range(len(al.other))}
+        refs = set(al.refs)
         for r, t in targets.items():
-            if fl[r][0] == "human" and r in al.fps:
+            if fl[r][0] == "human" and r in refs:
                 if t is not None and any((t[0], j) not in pos for j in t[1]):
                     sys.exit(
                         f"{out}: {r[0]:d} P{r[1]:d}: no paragraph {t[0]:d} "
@@ -593,7 +619,7 @@ def main():
             len(al.refs),
             ", ".join(
                 f"{k} {levels[k]:d}"
-                for k in ("exact", "sig", "fuzzy", "human", "ambiguous", "orphan")
+                for k in ("exact", "sig", "forced", "fuzzy", "human", "ambiguous", "orphan")
                 if k in levels
             ),
         )

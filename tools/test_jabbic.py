@@ -304,7 +304,8 @@ with tempfile.TemporaryDirectory() as t:
     code, msg = cover("--source", t, out)
     check("cover --source: no canon is an error", code != 0 and "no work/source" in msg, msg)
 
-# The compact form (0.6): runs, joins, splits, cuts, swaps, new/add/pre, two sources.
+# The compact forms (0.6 build-only, 0.7 portable): runs, joins, splits, cuts, swaps,
+# new/add/pre, two sources.
 CH1 = "canon 1\n" + "".join(f"Para {k:d} of one, word{k:d} here and there.\n" for k in range(1, 11))
 CH2 = "canon 1\n" + "".join(f"Para {k:d} of two, item{k:d} here and there.\n" for k in range(1, 7))
 TWO = (
@@ -324,7 +325,7 @@ with tempfile.TemporaryDirectory() as t:
         'src 2\nP1\nP3\nP4\n  keep-to "of two,"\nP6\n', encoding="utf-8"
     )
     run("export", b, full)
-    code, out = run("export", b, small, "--compact")
+    code, out = run("export", b, small, "--compact", "--build-only")
     check("compact: export", code == 0, out)
     s = Path(small).read_text(encoding="utf-8")
     spec = importlib.util.spec_from_file_location("jabbic", TOOL)
@@ -368,7 +369,7 @@ with tempfile.TemporaryDirectory() as t:
     check(
         "compact: stats",
         code == 0
-        and f"compact (format 0.6), {len(s.encode()):d} bytes" in out
+        and f"compact (format 0.6, build-only), {len(s.encode()):d} bytes" in out
         and "20 source paragraphs referenced" in out,
         out,
     )
@@ -422,11 +423,15 @@ with tempfile.TemporaryDirectory() as t:
     )
     check(
         "compact: align refuses",
-        r.returncode != 0 and "compact patches carry no signatures" in r.stderr,
+        r.returncode != 0 and "build-only compact patch carries no signatures" in r.stderr,
         r.stderr,
     )
     code, out = run("build", b, small, os.path.join(t, "o6"), "--map", bad, "--source", other)
-    check("compact: build --map refuses", code != 0 and "from the full .jabbic" in out, out)
+    check(
+        "compact: build --map refuses build-only",
+        code != 0 and "from the full .jabbic or a portable compact one" in out,
+        out,
+    )
     code, out = run("export", b, os.path.join(t, "again.jabbic"))
     check(
         "compact: the default export is unchanged",
@@ -434,6 +439,116 @@ with tempfile.TemporaryDirectory() as t:
         and Path(full).read_text(encoding="utf-8").startswith("jabbic 0.5\n"),
         out,
     )
+
+    # Portable (0.7, the default --compact): the build-only body, then the full file's table
+    # by position.
+    port = os.path.join(t, "port.jabbic")
+    code, out = run("export", b, port, "--compact")
+    p = Path(port).read_text(encoding="utf-8")
+    pl = p.split("\n")
+    check(
+        "portable: header, then the build-only body",
+        p.startswith("jabbic 0.7\ncompact\nfp sha256-nfc-fold-12\n")
+        and pl[1 : pl.index("fingerprints")] == s.split("\n")[1:-1],
+        p,
+    )
+    check(
+        "portable: no comments, blank lines or full table lines",
+        "#" not in p and "\n\n" not in p and " sig " not in p and "\n1 P1 " not in p,
+        p,
+    )
+    ft = {}
+    for line in Path(full).read_text(encoding="utf-8").split("\n"):
+        f = line.split()
+        if len(f) >= 3 and re.fullmatch(r"\d+ P\d+ [0-9a-f]{12}", " ".join(f[:3])):
+            ft[(int(f[0]), int(f[1][1:]))] = (f[2], f[4].split(",") if len(f) > 4 else [])
+    check("portable: the table holds the full file's, entry for entry", jb.read_table(pl) == ft)
+    check(
+        "portable: positional lines, +N for paragraphs not referenced",
+        pl[-2].startswith("2 ") and pl[-2].count(" +") == 0 and len(pl[-2].split()) == 7,
+        pl[-3:],
+    )
+    code, out = run("check", b, port)
+    check("portable: check", code == 0 and "all match the output checksums" in out, out)
+    run("build", b, port, os.path.join(t, "o7"))
+    check(
+        "portable: same bytes as the full build",
+        all(
+            Path(t, "o1", c).read_bytes() == Path(t, "o7", c).read_bytes()
+            for c in ("ch01.md", "ch02.md")
+        ),
+    )
+    code, out = run("export", b, os.path.join(t, "port2.jabbic"), "--compact")
+    check(
+        "portable: export is deterministic",
+        Path(t, "port2.jabbic").read_bytes() == Path(port).read_bytes(),
+    )
+    code, out = run("stats", port)
+    check(
+        "portable: stats",
+        code == 0 and f"format 0.7, portable: {len(ft):d} fingerprint table entries" in out,
+        out,
+    )
+    code, out = run("build", b, port, os.path.join(t, "o8"), "--source", other)
+    check(
+        "portable: a changed paragraph: the range and the table entry named",
+        code != 0
+        and "src 1 P1..P3 fingerprint mismatch" in out
+        and "fingerprint table: src 1 P2 fingerprint mismatch" in out,
+        out,
+    )
+    e = ft[(2, 6)][0]
+    Path(bad).write_text(p.replace(" " + e, " " + e[::-1]), encoding="utf-8")
+    code, out = run("build", b, bad, os.path.join(t, "o9"))
+    check(
+        "portable: a wrong table entry is refused",
+        code != 0 and "fingerprint table: src 2 P6 fingerprint mismatch" in out,
+        out,
+    )
+    Path(bad).write_text(p.replace(" " + e, " " + e[:11]), encoding="utf-8")
+    code, out = run("build", b, bad, os.path.join(t, "o10"))
+    check("portable: a malformed table entry", code != 0 and "expected a table entry" in out, out)
+    Path(bad).write_text(p.replace("\ncompact\n", "\n", 1), encoding="utf-8")
+    code, out = run("build", b, bad, os.path.join(t, "o11"))
+    check("portable: 0.7 needs the compact line", code != 0 and '"compact"' in out, out)
+    # Every older reader refuses 0.7, release 0.8's (format 0.6, tools/attic/jabbic06.py) too.
+    for old in ("jabbic01", "jabbic02", "jabbic03", "jabbic04", "jabbic06"):
+        r = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                os.path.join(HERE, "attic", old + ".py"),
+                "build",
+                b,
+                port,
+                os.path.join(t, "q-" + old),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        check(
+            f"portable: {old} refuses", r.returncode != 0 and "not a jabbic" in r.stderr, r.stderr
+        )
+
+    # Sparse: P2, inside P1..P3, is the only paragraph left out of the table at N = 2.
+    sp = os.path.join(t, "sp.jabbic")
+    code, out = run("export", b, sp, "--compact", "--sparse", "2")
+    tab = jb.read_table(Path(sp).read_text(encoding="utf-8").split("\n"))
+    check(
+        "sparse: one entry left out",
+        code == 0 and tab == {k: v for k, v in ft.items() if k != (1, 2)},
+        out,
+    )
+    code, out = run("check", b, sp)
+    check("sparse: check", code == 0 and "all match" in out, out)
+    for args, msg in (
+        (["--sparse", "2"], "need --compact"),
+        (["--compact", "--build-only", "--sparse", "2"], "no fingerprint table to thin"),
+        (["--compact", "--sparse", "1"], "2 or more"),
+        (["--build-only"], "need --compact"),
+    ):
+        code, out = run("export", b, os.path.join(t, "x.jabbic"), *args)
+        check(f"export {' '.join(args)}: refused", code != 0 and msg in out, out)
 
 # The Carol fixture: the default export is byte for byte the committed file; compact
 # rebuilds it.
@@ -444,9 +559,10 @@ with tempfile.TemporaryDirectory() as t:
         "Carol: default export unchanged",
         Path(t, "c.jabbic").read_bytes() == Path(carol, "carol-fixture.jabbic").read_bytes(),
     )
-    code, out = run("export", carol, os.path.join(t, "s.jabbic"), "--compact")
-    code, out = run("check", carol, os.path.join(t, "s.jabbic"))
-    check("Carol: compact checks", code == 0 and "all match" in out, out)
+    for opts in (["--compact"], ["--compact", "--build-only"], ["--compact", "--sparse", "10"]):
+        run("export", carol, os.path.join(t, "s.jabbic"), *opts)
+        code, out = run("check", carol, os.path.join(t, "s.jabbic"))
+        check(f"Carol: {' '.join(opts)} checks", code == 0 and "all match" in out, out)
 
 # The signature's rarity and word rules, directly.
 spec = importlib.util.spec_from_file_location("jabbic", TOOL)

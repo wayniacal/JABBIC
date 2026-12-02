@@ -333,6 +333,185 @@ with tempfile.TemporaryDirectory() as t:
         out,
     )
 
+
+def body(path):
+    """A map without its "cover" line (the patch's name and hash)."""
+    return [
+        s for s in Path(path).read_text(encoding="utf-8").split("\n") if not s.startswith("cover ")
+    ]
+
+
+def same_build(a, b):
+    return sorted(os.listdir(a)) == sorted(os.listdir(b)) and all(
+        Path(a, f).read_bytes() == Path(b, f).read_bytes()
+        for f in os.listdir(a)
+        if f.endswith(".md")
+    )
+
+
+def rejected(d):
+    """REJECTS.txt without line numbers, which differ between a full and a compact patch."""
+    rows = Path(d, "REJECTS.txt").read_text(encoding="utf-8").split("\n")[2:]
+    return [re.sub(r"^(\S+)\t\d+\t", r"\1\t", s) for s in rows if s]
+
+
+# The portable compact patch (0.7) aligns and builds through a map exactly as the full one;
+# a sparse one leaves P4 (inside the range P3..P5) out of its table.
+with tempfile.TemporaryDirectory() as t:
+    book, other = os.path.join(t, "book"), os.path.join(t, "other")
+    canon(os.path.join(book, "work", "source"), REF)
+    canon(other, OTHER)
+    os.makedirs(os.path.join(book, "10-draft"))
+    Path(os.path.join(book, "10-draft", "ch01.edits")).write_text(EDITS, encoding="utf-8")
+    run("jabbic.py", "export", book, os.path.join(t, "full.jabbic"))
+    run("jabbic.py", "export", book, os.path.join(t, "port.jabbic"), "--compact")
+    run("jabbic.py", "export", book, os.path.join(t, "sp.jabbic"), "--compact", "--sparse", "2")
+    run("jabbic.py", "export", book, os.path.join(t, "bo.jabbic"), "--compact", "--build-only")
+    for name in ("full", "port", "sp"):
+        code, out = run(
+            "align.py",
+            os.path.join(t, name + ".jabbic"),
+            other,
+            "-o",
+            os.path.join(t, name + ".txt"),
+        )
+        check(f"align {name}", code == 0, out)
+    check(
+        "portable: the same map as the full patch",
+        body(os.path.join(t, "full.txt")) == body(os.path.join(t, "port.txt")),
+        body(os.path.join(t, "port.txt")),
+    )
+    for name in ("full", "port"):
+        code, out = run(
+            "jabbic.py",
+            "build",
+            book,
+            os.path.join(t, name + ".jabbic"),
+            os.path.join(t, "o-" + name),
+            "--map",
+            os.path.join(t, name + ".txt"),
+            "--source",
+            other,
+            "--accept-proposals",
+        )
+        check(f"build {name} through the map", code == 0 and "2 operations rejected" in out, out)
+    check(
+        "portable: the same chapters and rejects through the map",
+        same_build(os.path.join(t, "o-full"), os.path.join(t, "o-port"))
+        and rejected(os.path.join(t, "o-full")) == rejected(os.path.join(t, "o-port")),
+    )
+    m = lines(os.path.join(t, "sp.txt"))
+    check(
+        "sparse: P4 has no table entry and its gap's counts differ (P3 moved): ambiguous",
+        m["1 P4"].endswith("?") and m["1 P5"] == "1 P5 exact 1.00",
+        m,
+    )
+    code, out = run(
+        "align.py", os.path.join(t, "bo.jabbic"), other, "-o", os.path.join(t, "bo.txt")
+    )
+    check(
+        "build-only: align refuses",
+        code != 0 and "build-only compact patch carries no signatures" in out,
+        out,
+    )
+
+# Sparse: order alone places a paragraph with no table entry ("forced") when both
+# neighbours are fixed and the counts match, and leaves it in doubt when they don't.
+LONG = ["Heading"] + [f"Line {k:d} of the long run, with token{k:d} in it." for k in range(2, 12)]
+with tempfile.TemporaryDirectory() as t:
+    book, mp = os.path.join(t, "book"), os.path.join(t, "map.txt")
+    canon(os.path.join(book, "work", "source"), LONG)
+    os.makedirs(os.path.join(book, "10-draft"))
+    Path(os.path.join(book, "10-draft", "ch01.edits")).write_text(
+        "src 1\n" + "".join(f"P{k:d}\n" for k in range(1, 12)), encoding="utf-8"
+    )
+    jab = os.path.join(t, "sp.jabbic")
+    run("jabbic.py", "export", book, jab, "--compact", "--sparse", "5")
+    check(
+        "sparse 5: the run's ends and every 5th paragraph",
+        re.fullmatch(
+            r"1 [0-9a-f]{18} \+4 [0-9a-f]{30} \+4 [0-9a-f]{30}",
+            Path(jab).read_text(encoding="utf-8").split("\n")[-2],
+        ),
+        Path(jab).read_text(encoding="utf-8"),
+    )
+    upper = [p.upper() for p in LONG]  # no paragraph exact; signatures still match
+    canon(os.path.join(t, "o1"), upper)
+    code, out = run("align.py", jab, os.path.join(t, "o1"), "-o", mp)
+    m = lines(mp)
+    check(
+        "sparse: forced by order, every target right",
+        code == 0
+        and "sig 3, forced 8" in out
+        and all(m[f"1 P{k:d}"].startswith(f"1 P{k:d} ") for k in range(1, 12))
+        and m["1 P4"] == "1 P4 forced 0.00",
+        out + str(m),
+    )
+    os.remove(mp)
+    canon(os.path.join(t, "o2"), [*upper[:3], "AN EXTRA PARAGRAPH.", *upper[3:]])
+    code, out = run("align.py", jab, os.path.join(t, "o2"), "-o", mp)
+    m = lines(mp)
+    check(
+        "sparse: an extra paragraph inside the gap leaves it in doubt, nothing forced there",
+        code == 0
+        and all(m[f"1 P{k:d}"].endswith("?") for k in range(2, 6))
+        and all(m[f"1 P{k:d}"] == f"1 P{k + 1:d} forced 0.00" for k in range(7, 11)),
+        out + str(m),
+    )
+
+# The Carol fixture against Gutenberg: the portable patch's map and map build equal the full
+# one's; every target a sparse patch settles is the full patch's.
+with tempfile.TemporaryDirectory() as t:
+    ex = os.path.join(os.path.dirname(HERE), "examples", "a-christmas-carol")
+    carol, gut = os.path.join(ex, "fixture"), os.path.join(ex, "editions", "gutenberg", "canon")
+    res = {}
+    for name, opts in (
+        ("full", []),
+        ("port", ["--compact"]),
+        ("sp", ["--compact", "--sparse", "10"]),
+    ):
+        jab, mp = os.path.join(t, name + ".jabbic"), os.path.join(t, name + ".txt")
+        run("jabbic.py", "export", carol, jab, *opts)
+        code, out = run("align.py", jab, gut, "-o", mp)
+        res[name] = out
+        check(f"Carol: align {name}", code == 0, out)
+        code, out = run(
+            "jabbic.py",
+            "build",
+            carol,
+            jab,
+            os.path.join(t, "o-" + name),
+            "--map",
+            mp,
+            "--source",
+            gut,
+            "--accept-proposals",
+        )
+        check(f"Carol: {name}: 13 rejects", code == 0 and "13 operations rejected" in out, out)
+    check(
+        "Carol: portable aligns as the full patch",
+        body(os.path.join(t, "full.txt")) == body(os.path.join(t, "port.txt"))
+        and "exact 297, sig 366, fuzzy 5, ambiguous 3" in res["port"],
+        res["port"],
+    )
+    full, sp = lines(os.path.join(t, "full.txt")), lines(os.path.join(t, "sp.txt"))
+    check(
+        "Carol: sparse 10 settles every paragraph where the full patch does",
+        "forced 216" in res["sp"]
+        and "ambiguous 3" in res["sp"]
+        and all(v.split()[:2] == full[r].split()[:2] for r, v in sp.items() if not v.endswith("?")),
+        res["sp"],
+    )
+    check(
+        "Carol: portable and sparse build the full patch's chapters, same rejects",
+        all(
+            same_build(os.path.join(t, "o-full"), os.path.join(t, "o-" + n)) for n in ("port", "sp")
+        )
+        and rejected(os.path.join(t, "o-full"))
+        == rejected(os.path.join(t, "o-port"))
+        == rejected(os.path.join(t, "o-sp")),
+    )
+
 spec = importlib.util.spec_from_file_location("align", os.path.join(HERE, "align.py"))
 al = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(al)
