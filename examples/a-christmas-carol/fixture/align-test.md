@@ -56,3 +56,7 @@ python3 -I examples/a-christmas-carol/fixture/compare.py examples/a-christmas-ca
 ## Addendum (coordinator, 2026-11-28): two-way typography folding
 
 Map builds (`--map`) now also fold typography in the other direction: a curly quote in an anchor finds a straight one, and an em or en dash finds `--`. It's a third matching tier, tried only after the exact and one-way tiers find nothing, and never in a reference build. Capitals, words and other punctuation must still match. Rejects fell from 26 to 13, and every one left is a real difference between the editions. Tests: `test_align.py` (five new checks).
+
+## Addendum (2026-12-02, release 0.9): compact patches
+
+The portable compact patch (`jabbic.py export … --compact`, format 0.7, 32 KB against the full file's 46 KB) aligns to the same map, line for line, and its map build gives the same five chapters and the same 13 rejects. Sparse tables (`--sparse 5`, `10`, `20`) also place all 671 paragraphs at the right target here. Correctness was checked against an order-keeping alignment of the two editions' texts per stave, made from the reference text. Results and a long-run variant: `spec/CHANGELOG.md`, 0.9. The tests (`tools/test_align.py`) repeat the portable and sparse 10 runs.

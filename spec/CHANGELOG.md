@@ -2,6 +2,56 @@
 
 Newest first. Each release's full spec is in `history/`; the current one is `DESIGN.md`. Entries before 2026-12-01 name paths as they were in `~/src/lit-remix` (`tools/`, `a-christmas-carol/`); those now live in this repo under `tools/` and `examples/a-christmas-carol/`.
 
+## 0.9, 2026-12-02: portable compact patches
+
+The full `.jabbic` (format 0.5) is unchanged, byte for byte, and no built byte changed: the Carol fixture, the three covers' checks and *Alongside Night*'s 24 goldens all rebuild as before. `--compact --build-only` writes release 0.8's compact file (format 0.6) byte for byte. The 0.8 spec is archived as `history/DESIGN-0.8.md`.
+
+The human: "what size would the .jabbic be if it was compacted but still contained enough information to function against a different original text file? i feel like that is an important feature and maybe is worth being slightly bigger." The build-only file couldn't: it has no fingerprint table, so align and `build --map` refused it.
+
+- added the portable compact form, format 0.7: the default `export --compact`
+- added the positional fingerprint table: fingerprint and signature per entry, `+N` gaps
+- added align and `build --map` on portable files, ranges expanded per paragraph
+- added the reference build's check of every table entry against canon
+- reworked the build-only form as `export --compact --build-only`, unchanged
+- added `export --compact --sparse N`, an experiment: thinner tables, placed by order
+- added align's `forced` level, for a paragraph a sparse table leaves out
+- archived release 0.8's reader as `tools/attic/jabbic06.py`; it refuses 0.7
+- added 25 checks to `test_jabbic.py` and 21 to `test_align.py`
+- reworked playbook step 11: the full file is the record, the portable one is shared
+
+The Carol fixture against the Gutenberg edition (`examples/a-christmas-carol/fixture/align-test.md`), 671 source paragraphs. Every target, including the top proposal of each ambiguous line, was checked against an order-keeping alignment of the two editions' texts, stave by stave (difflib ratios, splits allowed), made from the reference text align never reads. "Forced slot" is the full file's rule: the one slot order leaves, with two of three signature hashes; the 0.6 notes' 28 counted every sig line scoring under 1.00, which also includes anchors under 1. Builds through each map use `--accept-proposals`, as answering y to every `--ask` question did in the 0.6 test.
+
+| patch | KB | gzip -9 | exact | sig | forced slot | forced, no entry | fuzzy | ambiguous | orphan | targets right | rejects | map build |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| full | 46 | 22 | 297 | 344 | 22 | 0 | 5 | 3 | 0 | 671 | 13 | |
+| portable | 32 | 17 | 297 | 344 | 22 | 0 | 5 | 3 | 0 | 671 | 13 | the full one's, and the same map |
+| sparse 5 | 26 | 14 | 210 | 241 | 13 | 199 | 5 | 3 | 0 | 671 | 13 | the full one's |
+| sparse 10, 20 | 25 | 13 | 204 | 230 | 13 | 216 | 5 | 3 | 0 | 671 | 13 | the full one's |
+| build-only | 11 | 6 | refused | | | | | | | | | refused |
+
+The fixture's kept runs are 2 to 9 paragraphs, so sparse 10 and 20 write the same file. A variant with every paragraph kept and three edits per stave (runs of 20 to 70, 713 paragraphs) tests long runs:
+
+| patch | KB | exact | sig | forced slot | forced, no entry | fuzzy | ambiguous | settled wrong | wrong top proposal |
+|---|---|---|---|---|---|---|---|---|---|
+| full, portable | 45, 24 | 314 | 366 | 29 | 0 | 1 | 3 | 0 | 0 |
+| sparse 5 | 8 | 73 | 96 | 6 | 527 | 1 | 10 | 0 | 0 |
+| sparse 10 | 6 | 39 | 69 | 3 | 592 | 1 | 9 | 0 | 1 |
+| sparse 20 | 5 | 28 | 48 | 1 | 616 | 1 | 19 | 0 | 5 |
+
+The wrong proposals sit next to Gutenberg's split of stave 1 P168: with no entry for P168, align can't see the split, and the gap's counts differ. A reader asked about them sees only positions.
+
+Sizes of the real patches (KB; the cover as `cover.py` builds it):
+
+| book | full | build-only | portable | gzip -9 | sparse 10 | gzip -9 | cover | portable / cover |
+|---|---|---|---|---|---|---|---|---|
+| *Alongside Night*, final | 419 | 172 | 212 | 92 | 205 | 88 | 273 | 78% |
+| *Alongside Night*, human-in-the-loop | 322 | 131 | 174 | 79 | 166 | 74 | 275 | 63% |
+| tardy-boys | 133 | 25 | 71 | 38 | 39 | 19 | 228 | 31% |
+| pardy-boys | 163 | 47 | 93 | 46 | 72 | 34 | 234 | 40% |
+| bardy-boys | 139 | 27 | 75 | 39 | 41 | 20 | 236 | 32% |
+
+Portable is the default compact form. Its table costs 40 to 48 KB per book and makes align's results identical to the full file's. Sparse 10 saves 7 to 8 KB on *Alongside Night* and 21 to 34 KB on the *Tower Treasure* covers, where most kept paragraphs would then carry no evidence of their own; it stays an experiment.
+
 ## 0.8, 2026-12-02: compact export
 
 The full `.jabbic` (format 0.5) is unchanged, byte for byte, and no built byte changed: the Carol fixture, the three covers' checks and *Alongside Night*'s 24 goldens all rebuild as before. The 0.7 spec is archived as `history/DESIGN-0.7.md`.

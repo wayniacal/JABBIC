@@ -1,8 +1,8 @@
 # JABBIC design
 
-Release 0.8; the `.jabbic` file format is 0.5, and its compact form, a build-only patch for sharing, is 0.6 (§The .jabbic file). No built byte changed.
+Release 0.9; the `.jabbic` file format is 0.5. Its compact forms, for sharing, are 0.7 (portable: builds, and aligns to another edition) and 0.6 (build-only) (§The .jabbic file). No built byte changed.
 
-JABBIC (Judge A Book By Its Cover): a deterministic engine for book covers, meaning a remix of a source text, plus the documented workflow that produces them. First drafted 2026-11-27; this is the current spec, made current on 2026-12-01. Each earlier release's spec is kept in `history/` (`DESIGN-0.1.md` to `DESIGN-0.7.md`). The prototype is the Python tooling in this repo's `tools/`, which made the Alongside Night cover and the three *Tower Treasure* covers in `../examples/`: `tools/jabbic.py` (export, build, check, stats; it reads 0.1 to 0.6 files), `tools/ingest.py` (canon from a clean epub), `tools/records.py` (checks the record schema) and `tools/cover.py` (the readable cover). Superseded tools are in `tools/attic/`. The operational workflow, for an agent with no memory of earlier sessions, is `../process/PLAYBOOK.md`.
+JABBIC (Judge A Book By Its Cover): a deterministic engine for book covers, meaning a remix of a source text, plus the documented workflow that produces them. First drafted 2026-11-27; this is the current spec, made current on 2026-12-01. Each earlier release's spec is kept in `history/` (`DESIGN-0.1.md` to `DESIGN-0.8.md`). The prototype is the Python tooling in this repo's `tools/`, which made the Alongside Night cover and the three *Tower Treasure* covers in `../examples/`: `tools/jabbic.py` (export, build, check, stats; it reads 0.1 to 0.7 files), `tools/align.py` (another edition), `tools/ingest.py` (canon from a clean epub), `tools/records.py` (checks the record schema) and `tools/cover.py` (the readable cover). Superseded tools are in `tools/attic/`. The operational workflow, for an agent with no memory of earlier sessions, is `../process/PLAYBOOK.md`.
 
 Changes by release, newest first: `CHANGELOG.md`.
 
@@ -34,7 +34,7 @@ The workflow layer is markdown templates, with no code to port. The Python proto
 
 1. ingest: epub (or plain text) to canon. Canon is one file per chapter with one paragraph per line, page markers, and the epub repairs already applied: page-break joins, mended hyphen breaks, epub "headings" that are body text. The prototype repeats the paragraph-rebuild rules in every tool, and a test checks that the two copies agree. Canon does it once, so no later step sees raw extraction. Ingest is the fragile step: pagination recovery is heuristic and tuned per book. Its output is hashed and the hashes go in the .jabbic, so a change in ingest shows up as a hash mismatch, never as a different cover.
 2. fingerprint: each canon paragraph gets an ID (chapter, ordinal), a fingerprint (sha256 of a normalized form: whitespace collapsed, quotes and dashes folded, page markers dropped) and a signature of three hashed rare words for align.
-3. align: for another edition, match its canon paragraphs to the reference fingerprints: exact hash, then hashed signatures by position, then the anchors as fuzzy text above a threshold. Output is an editable map file plus a report of ambiguous, split and orphaned paragraphs (see `CHANGELOG.md`, 0.6).
+3. align: for another edition, match its canon paragraphs to the reference fingerprints, from the full file or the portable compact one: exact hash, then hashed signatures by position, then the anchors as fuzzy text above a threshold. Output is an editable map file plus a report of ambiguous, split and orphaned paragraphs (see `CHANGELOG.md`, 0.6).
 4. apply: run the .jabbic operations against canon, or against an aligned edition through the mapping. Each paragraph reference is checked against its fingerprint before any edit touches it (a compact file's range of kept paragraphs, against the hash of their fingerprints).
 5. diff: the side-by-side report, with edit IDs keyed by content as in sidediff --ids.
 6. stats: totals from the .jabbic and the review files (edits by reason, words kept and new, per chapter and per book).
@@ -52,19 +52,47 @@ One UTF-8 text file per book (format 0.5), readable and diffable, the format the
 
 Operations as in the prototype: cut, cut A .. B, keep-from, keep-to, swap, split, join (+), new, add, pre. The prototype's tidy rules (spacing around punctuation, ".38", apostrophe words, glue across a cut) become normative and are written out in the format spec, since they decide bytes.
 
-### The compact form (format 0.6)
+### The compact forms (formats 0.7 and 0.6)
 
-The full file is the record: reasons, decision IDs, and the fingerprint table align needs. It is also heavier than the cover it builds (*Alongside Night*: 419 KB against a 273 KB cover). `jabbic.py export BOOK OUT --compact` writes a build-only patch, the one to share. The default export is unchanged, byte for byte.
+The full file is the record: reasons, decision IDs, and the fingerprint table align needs. It is also heavier than the cover it builds (*Alongside Night*: 419 KB against a 273 KB cover). Two compact forms drop the record and keep what a reader needs:
 
-- The header: `jabbic 0.6`, then a line `compact`, then the full file's header lines as they are (`fp`, `title`, `author`, `ref`, `ref words`, `out`).
-- No comments, no blank lines, no fingerprint table. Leading indentation is dropped.
+- portable (format 0.7), `jabbic.py export BOOK OUT --compact`: builds the cover, and aligns to another edition of the book. The one to share.
+- build-only (format 0.6), `export BOOK OUT --compact --build-only`: builds the cover from the reference edition only. Release 0.8's compact export, byte for byte.
+
+The default export (the full file) is unchanged, byte for byte. Both compact forms:
+
+- The header: the version line, then a line `compact`, then the full file's header lines as they are (`fp`, `title`, `author`, `ref`, `ref words`, `out`).
+- No comments and no blank lines. Leading indentation is dropped.
 - A run of consecutive bare kept paragraphs is one line, `P12..P40@HASH`. Bare: a `P12@hash` line on its own, with no operation, `add` or `pre` under it and no `+` after it. Each paragraph in the run is still its own output paragraph, exactly as the separate lines were. HASH is the first 12 hex digits of sha256 over the run's per-paragraph fingerprints (12 hex each) joined by single spaces, in order. A single bare paragraph stays `P12@hash`.
 - Every other line is kept as it is: joins (`P12@.. P13@..`, `+ P14@..`), lines with operations under them, `new`, `add`, `pre`, `src`, `title`, `chapter`, `end`.
-- Build checks each range against canon before use (the per-paragraph fingerprints, hashed the same way); a mismatch is an error naming the range, `src 1 P12..P40`. It can't say which paragraph in the range changed. The output is byte for byte the full file's.
-- Version: a 0.5 reader would read `P12..P40` as a join of P12 and P40 if it parsed the line, so the version line keeps it from parsing at all. Every reader before 0.6 (`tools/jabbic.py` up to release 0.7 and each one in `tools/attic/`) checks the version line first and refuses anything else. A 0.6 file without the `compact` line is refused; a range in a 0.5 file is an unknown operation.
-- align refuses a compact file ("compact patches carry no signatures; align the full .jabbic"), and so does build through a map, which needs per-paragraph fingerprints. `stats` on a compact file reports its bytes and words and says it's compact; reasons and decisions are only in the full file.
+- Build checks each range against canon before use (the per-paragraph fingerprints, hashed the same way); a mismatch is an error naming the range, `src 1 P12..P40`. The range can't say which of its paragraphs changed. The output is byte for byte the full file's.
 - Export builds the compact file it wrote and deletes it unless every chapter matches the output checksums.
-- Measured (2026-12-02; compact, its gzip -9, and the finished cover it builds): *Alongside Night* 172 KB, 68 KB, 273 KB (63%; it has 13,116 new words); the three *Tower Treasure* covers 25 KB, 12 KB, 228 KB (11%, tardy-boys), 47 KB, 20 KB, 234 KB (20%, pardy-boys) and 27 KB, 13 KB, 236 KB (12%, bardy-boys). Gzipped, the compact file is 5 to 25% of the uncompressed cover.
+- `stats` reports the bytes and words, the form, and for 0.7 the table entries; reasons and decisions are only in the full file.
+
+The portable form ends with a positional fingerprint table in place of the full file's:
+
+```text
+fingerprints
+1 b51cfab741261aaa27463411ead6ef 756ce4f8e498928582e4da3d87780f d67368dafc8c4c679ae226650ac50e 7d1fb2ea01fb4194d19300b49574b7 +1 30ea710e0a9baeb24069eac63f6255 …
+2 …
+```
+
+- One line per source chapter, the chapter number, then entries in paragraph order from P1. An entry is the paragraph's fingerprint and its signature hashes, run together: 12 hex digits plus 6 per hash, up to 30 (a paragraph of fewer than three distinct words has fewer hashes). `+N` stands for N paragraphs with no entry; in an export, paragraphs the cover doesn't use. The example is the Carol fixture's stave 1: P1 to P4 used, P5 cut whole, P6 used.
+- It holds the full table's information, entry for entry. align and `build --map` read the portable file as they read the full one: each range expands to one reference per paragraph, with its fingerprint and signature from the table. On the Carol fixture the map is line for line the full file's, and the map build gives the same chapters and the same 13 rejects (`CHANGELOG.md`, 0.9).
+- align trusts the table, so a reference build (and `check`) also checks every entry's fingerprint against canon, `fingerprint table: src 2 P6 fingerprint mismatch`.
+- The table is the cost over build-only: 46 to 48 KB on each *Tower Treasure* cover, 40 and 43 KB on the two *Alongside Night* covers.
+
+The build-only form carries no table: align refuses it, and so does build through a map, which needs per-paragraph fingerprints. Each says to use the full file or the portable one.
+
+Versions. A 0.5 reader would read `P12..P40` as a join of P12 and P40 if it parsed the line, so the version line keeps it from parsing at all. Every reader checks the version line first and refuses a version it doesn't know: `tools/jabbic.py` up to release 0.7 and the attic's 0.1 to 0.4 readers refuse 0.6 and 0.7; release 0.8's (`tools/attic/jabbic06.py`) refuses 0.7. The portable form takes a new number, not 0.6 plus a table, so that a version line says what the file holds: 0.6 means no table. Release 0.8's tools would have built a 0.6 file with a table and then refused to align it as "carrying no signatures", a false message. A compact file without the `compact` line is refused, and a range in a 0.5 file is an unknown operation.
+
+Measured (2026-12-02; the cover as `cover.py` builds it): portable *Alongside Night* 212 KB (78% of its 273 KB cover; 92 KB gzipped), the human-in-the-loop version 174 KB (63%), tardy-boys 71 KB (31%), pardy-boys 93 KB (40%) and bardy-boys 75 KB (32%). Build-only: 172, 131, 25, 47 and 27 KB. The full table is in `CHANGELOG.md`, 0.9.
+
+### Sparse tables (an experiment, not recommended)
+
+`export … --compact --sparse N` writes a 0.7 file whose table lists only the paragraphs outside ranges, the first and last of each range and every Nth inside one; the rest become `+N` gaps. align places a paragraph with no entry only by order, at the level `forced`: both neighbours fixed in its chapter and as many paragraphs between them in both editions, the rule the full file already uses (with two of three signature hashes) for its forced slots. Where the counts differ the paragraph is ambiguous, and a reader asked about it sees no evidence beyond its position.
+
+On the Carol fixture (runs of 2 to 9 kept paragraphs) N = 5 to 20 align every paragraph correctly. On a variant with runs of 20 to 70, N = 5 is still correct; N = 10 and 20 leave 9 and 19 paragraphs ambiguous (the full file: 3); near Gutenberg's split of stave 1 P168, 1 and 5 of them have a wrong top proposal. None is settled wrong. At N = 10 it saves 3 to 5% on *Alongside Night*, whose runs are short, and 23 to 45% on the *Tower Treasure* covers, whose runs are long: there most paragraphs would have no evidence of their own. The portable form stays the default; the flag stays for measurement.
 
 ## Vocabulary
 
