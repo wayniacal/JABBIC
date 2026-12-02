@@ -327,6 +327,18 @@ with tempfile.TemporaryDirectory() as t:
         out,
     )
     check("metrics ¶: beats with ¶ cites", "2 beats in the reading notes" in out, out)
+    check(
+        "metrics ¶: no spec has a cut list",
+        "no spec records cuts" in out and "- PLOT: 1 beats.\n" in out,
+        out,
+    )
+    write(os.path.join(b, "09-spec", "ch01.md"), "# Ch1\n\n## Cut from the book\n\n- 01.2: x\n")
+    rc, out = run("metrics.py", b)
+    check(
+        "metrics ¶: a cut list as the spec's last section",
+        "1 are on a spec's cut list" in out and "- CHAR: 1 beats, 1 cut (100%)." in out,
+        out,
+    )
     rc, out = run("vocab.py", "check", b)
     check("vocab: a beat-mix count (STR1) is no ID prefix", "prefix STR" not in out, out)
     rc, out = run("stats.py", b)

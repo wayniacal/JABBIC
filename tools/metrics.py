@@ -408,12 +408,13 @@ if LB or DZ or LIST["LB"] or LIST["DZ"]:
     p("")
 
 # --- 4. beats by tag, against the chapter specs' cut lists ------------------
-cut = set()
+cut, cutlists = set(), 0
 for f in glob.glob(B + "/09-spec/ch*.md"):
     s = read(f)
-    sec = re.search(r"^## Cut from the book\n(.*?)(?=^## )", s, re.M | re.S)
+    sec = re.search(r"^## Cut from the book\n(.*?)(?=^## |\Z)", s, re.M | re.S)
     if not sec:
         continue
+    cutlists += 1
     for line in sec.group(1).splitlines():
         head = line.split(":")[0]
         for a, b in re.findall(r"(\d{2}\.\d+)(?:[\u2013-](\d{2}\.\d+|\d+))?", head):
@@ -425,11 +426,17 @@ beats = re.findall(r"^- (\d{2}\.\d+) (?:p\.|¶)\S+ \[([A-Z/ -]+)\]", low, re.M)
 if beats:
     p("## Beats, by tag (from the chapter specs' cut lists)")
     p("")
-    p(
-        f"{len(beats):d} beats in the reading notes; "
-        f"{sum(1 for b, _ in beats if b in cut):d} are on a spec's cut list (some of those "
-        f'are "cut down to a line", so this counts planned cuts, not exact words).'
-    )
+    if cutlists:
+        p(
+            f"{len(beats):d} beats in the reading notes; "
+            f"{sum(1 for b, _ in beats if b in cut):d} are on a spec's cut list (some of those "
+            f'are "cut down to a line", so this counts planned cuts, not exact words).'
+        )
+    else:
+        p(
+            f"{len(beats):d} beats in the reading notes; no spec records cuts (no "
+            '"## Cut from the book" section in `09-spec/ch*.md`), so none is counted as cut.'
+        )
     p("")
 bt = collections.defaultdict(lambda: [0, 0])
 for b, tags in beats:
@@ -437,7 +444,7 @@ for b, tags in beats:
         bt[t][0] += 1
         bt[t][1] += b in cut
 for t, (n, c) in sorted(bt.items(), key=lambda kv: -kv[1][0]):
-    p(f"- {t}: {n:d} beats, {c:d} cut ({pct(c, n)}).")
+    p(f"- {t}: {n:d} beats, {c:d} cut ({pct(c, n)})." if cutlists else f"- {t}: {n:d} beats.")
 if beats:
     p("")
 
