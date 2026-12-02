@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Self-contained checks for tools/jabbic.py (file format 0.5). No copyrighted fixture.
+"""Self-contained checks for tools/jabbic.py (file format 0.5 and its compact form, 0.6).
+No copyrighted fixture.
 
 python3 -I tools/test_jabbic.py
 """
@@ -302,6 +303,150 @@ with tempfile.TemporaryDirectory() as t:
     )
     code, msg = cover("--source", t, out)
     check("cover --source: no canon is an error", code != 0 and "no work/source" in msg, msg)
+
+# The compact form (0.6): runs, joins, splits, cuts, swaps, new/add/pre, two sources.
+CH1 = "canon 1\n" + "".join(f"Para {k:d} of one, word{k:d} here and there.\n" for k in range(1, 11))
+CH2 = "canon 1\n" + "".join(f"Para {k:d} of two, item{k:d} here and there.\n" for k in range(1, 7))
+TWO = (
+    "title Ch 01 · Runs\nsrc 1\n"
+    "P1   # [SPEC] a run of three\nP2\n\nP3\n"
+    "P4 P5   # joined\n"
+    'P6\n  swap "word6 here" => "word6 swapped"\n+ P7\n'
+    'P8\n  split "of one,"\n'
+    'P9\nP10\nnew "New text of the cover."\n'
+    'src 2\nP1\n  cut "item1 here and"\nP2\nP3\n  add "Added."\nP4\n  pre "Pre."\nP5\nP6\n'
+)
+with tempfile.TemporaryDirectory() as t:
+    b, full, small = (os.path.join(t, x) for x in ("book", "full.jabbic", "small.jabbic"))
+    book(b, source=CH1, edits=TWO, draft=False)
+    Path(os.path.join(b, "work", "source", "ch02.txt")).write_text(CH2, encoding="utf-8")
+    Path(os.path.join(b, "10-draft", "ch02.edits")).write_text(
+        'src 2\nP1\nP3\nP4\n  keep-to "of two,"\nP6\n', encoding="utf-8"
+    )
+    run("export", b, full)
+    code, out = run("export", b, small, "--compact")
+    check("compact: export", code == 0, out)
+    s = Path(small).read_text(encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("jabbic", TOOL)
+    jb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(jb)
+
+    def rh(src, a, z):
+        ps = [jb.fp(p) for p in src.split("\n")[a : z + 1]]
+        return hashlib.sha256(" ".join(ps).encode()).hexdigest()[:12]
+
+    check("compact: header", s.startswith("jabbic 0.6\ncompact\nfp sha256-nfc-fold-12\n"), s[:60])
+    check(
+        "compact: runs as ranges, the rest as they were",
+        f"\nsrc 1\nP1..P3@{rh(CH1, 1, 3)}\nP4@" in s
+        and f"\nP9..P10@{rh(CH1, 9, 10)}\nnew " in s
+        and f"\nP5..P6@{rh(CH2, 5, 6)}\nend\n" in s
+        and "\nP2@" in s
+        and "\n+ P7@" in s
+        and s.split("chapter 02")[1].split("\n")[2].startswith("P1@"),
+        s,
+    )
+    check(
+        "compact: no comments, blank lines or fingerprint table",
+        "#" not in s and "\n\n" not in s and "fingerprints" not in s and " sig " not in s,
+        s,
+    )
+    code, out = run("check", b, small)
+    check("compact: check", code == 0 and "all match the output checksums" in out, out)
+    run("build", b, full, os.path.join(t, "o1"))
+    code, out = run("build", b, small, os.path.join(t, "o2"))
+    check(
+        "compact: same bytes as the full build",
+        code == 0
+        and all(
+            Path(t, "o1", c).read_bytes() == Path(t, "o2", c).read_bytes()
+            for c in ("ch01.md", "ch02.md")
+        ),
+        out,
+    )
+    code, out = run("stats", small)
+    check(
+        "compact: stats",
+        code == 0
+        and f"compact (format 0.6), {len(s.encode()):d} bytes" in out
+        and "20 source paragraphs referenced" in out,
+        out,
+    )
+    # A paragraph changed inside a range is caught, and the range named.
+    other = os.path.join(t, "other")
+    os.makedirs(other)
+    Path(other, "ch01.txt").write_text(CH1.replace("word2 here", "word2 HERE"), encoding="utf-8")
+    Path(other, "ch02.txt").write_text(CH2, encoding="utf-8")
+    code, out = run("build", b, small, os.path.join(t, "o3"), "--source", other)
+    check(
+        "compact: a changed paragraph in a range",
+        code != 0 and "src 1 P1..P3 fingerprint mismatch" in out,
+        out,
+    )
+    # Older readers refuse it; so does this one without the "compact" line, or with
+    # the version line of a full file.
+    for old in ("jabbic01", "jabbic02", "jabbic03", "jabbic04"):
+        r = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                os.path.join(HERE, "attic", old + ".py"),
+                "build",
+                b,
+                small,
+                os.path.join(t, "o-" + old),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        check(f"compact: {old} refuses", r.returncode != 0 and "not a jabbic" in r.stderr, r.stderr)
+    bad = os.path.join(t, "bad.jabbic")
+    Path(bad).write_text(s.replace("\ncompact\n", "\n", 1), encoding="utf-8")
+    code, out = run("build", b, bad, os.path.join(t, "o4"))
+    check("compact: 0.6 needs the compact line", code != 0 and '"compact"' in out, out)
+    Path(bad).write_text(s.replace("jabbic 0.6\ncompact\n", "jabbic 0.5\n", 1), encoding="utf-8")
+    code, out = run("build", b, bad, os.path.join(t, "o5"))
+    check("compact: a range in a 0.5 file", code != 0 and "unknown operation" in out, out)
+    r = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            os.path.join(HERE, "align.py"),
+            small,
+            other,
+            "-o",
+            os.path.join(t, "map.txt"),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    check(
+        "compact: align refuses",
+        r.returncode != 0 and "compact patches carry no signatures" in r.stderr,
+        r.stderr,
+    )
+    code, out = run("build", b, small, os.path.join(t, "o6"), "--map", bad, "--source", other)
+    check("compact: build --map refuses", code != 0 and "from the full .jabbic" in out, out)
+    code, out = run("export", b, os.path.join(t, "again.jabbic"))
+    check(
+        "compact: the default export is unchanged",
+        Path(t, "again.jabbic").read_bytes() == Path(full).read_bytes()
+        and Path(full).read_text(encoding="utf-8").startswith("jabbic 0.5\n"),
+        out,
+    )
+
+# The Carol fixture: the default export is byte for byte the committed file; compact
+# rebuilds it.
+with tempfile.TemporaryDirectory() as t:
+    carol = os.path.join(os.path.dirname(HERE), "examples", "a-christmas-carol", "fixture")
+    run("export", carol, os.path.join(t, "c.jabbic"))
+    check(
+        "Carol: default export unchanged",
+        Path(t, "c.jabbic").read_bytes() == Path(carol, "carol-fixture.jabbic").read_bytes(),
+    )
+    code, out = run("export", carol, os.path.join(t, "s.jabbic"), "--compact")
+    code, out = run("check", carol, os.path.join(t, "s.jabbic"))
+    check("Carol: compact checks", code == 0 and "all match" in out, out)
 
 # The signature's rarity and word rules, directly.
 spec = importlib.util.spec_from_file_location("jabbic", TOOL)

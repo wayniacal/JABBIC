@@ -2,6 +2,33 @@
 
 Newest first. Each release's full spec is in `history/`; the current one is `DESIGN.md`. Entries before 2026-12-01 name paths as they were in `~/src/lit-remix` (`tools/`, `a-christmas-carol/`); those now live in this repo under `tools/` and `examples/a-christmas-carol/`.
 
+## 0.8, 2026-12-02: compact export
+
+The full `.jabbic` (format 0.5) is unchanged, byte for byte, and no built byte changed: the Carol fixture, the three covers' checks and *Alongside Night*'s 24 goldens all rebuild as before. The 0.7 spec is archived as `history/DESIGN-0.7.md`.
+
+The full file was heavier than the cover it builds: *Alongside Night*'s 419 KB against a 273 KB cover, the *Tower Treasure* covers' 57 to 69% of their text. The weight was the reason comments (15 to 43%), one `P12@hash` line per kept paragraph, and the fingerprint table repeating those hashes with align's signatures (13 to 50%).
+
+- added `jabbic.py export BOOK OUT --compact`: format 0.6, a build-only patch for sharing
+- added the range line `P12..P40@HASH` for runs of bare kept paragraphs
+- added build and check of compact files, each range checked against canon
+- added a compact summary to `stats`: bytes, words, no reasons
+- added align's and `build --map`'s refusal of compact files
+- added export's self-check: a compact file that rebuilds differently is deleted
+- added 19 compact checks to `test_jabbic.py`, older readers' refusal included
+- added step 11's second export to the playbook: the record and the shared patch
+
+Measured on 2026-12-02 (`--compact`, then `gzip -9`; the cover as `cover.py` builds it):
+
+| book | full | compact | gzip -9 | original | cover | compact / cover |
+|---|---|---|---|---|---|---|
+| *Alongside Night*, final | 419 KB | 172 KB | 68 KB | 376 KB | 273 KB | 63% |
+| *Alongside Night*, human-in-the-loop | 322 KB | 131 KB | 54 KB | 376 KB | 275 KB | 48% |
+| tardy-boys | 133 KB | 25 KB | 12 KB | 236 KB | 228 KB | 11% |
+| pardy-boys | 163 KB | 47 KB | 20 KB | 236 KB | 234 KB | 20% |
+| bardy-boys | 139 KB | 27 KB | 13 KB | 236 KB | 236 KB | 12% |
+
+*Alongside Night*'s compact file is mostly its own text: 13,116 new words in the final version. Gzipped, every compact file is smaller than the gzipped cover: 67% for *Alongside Night*, 15 to 25% for the *Tower Treasure* covers.
+
 ## 0.7, 2026-12-01: consolidation and the first fresh-agent covers
 
 The file format stays 0.5, and no built byte changed: the Carol fixture, the three covers' `.jabbic` checks and *Alongside Night*'s 24 goldens all rebuild as before.

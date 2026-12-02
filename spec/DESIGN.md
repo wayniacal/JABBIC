@@ -1,8 +1,8 @@
 # JABBIC design
 
-Release 0.7; the `.jabbic` file format is still 0.5 (0.7 changed the repo, the process and the project-side tools, not the file or any built byte).
+Release 0.8; the `.jabbic` file format is 0.5, and its compact form, a build-only patch for sharing, is 0.6 (§The .jabbic file). No built byte changed.
 
-JABBIC (Judge A Book By Its Cover): a deterministic engine for book covers, meaning a remix of a source text, plus the documented workflow that produces them. First drafted 2026-11-27; this is the current spec, made current on 2026-12-01. Each earlier release's spec is kept in `history/` (`DESIGN-0.1.md` to `DESIGN-0.6.md`). The prototype is the Python tooling in this repo's `tools/`, which made the Alongside Night cover and the three *Tower Treasure* covers in `../examples/`: `tools/jabbic.py` (export, build, check, stats; it reads 0.1 to 0.4 files), `tools/ingest.py` (canon from a clean epub), `tools/records.py` (checks the record schema) and `tools/cover.py` (the readable cover). Superseded tools are in `tools/attic/`. The operational workflow, for an agent with no memory of earlier sessions, is `../process/PLAYBOOK.md`.
+JABBIC (Judge A Book By Its Cover): a deterministic engine for book covers, meaning a remix of a source text, plus the documented workflow that produces them. First drafted 2026-11-27; this is the current spec, made current on 2026-12-01. Each earlier release's spec is kept in `history/` (`DESIGN-0.1.md` to `DESIGN-0.7.md`). The prototype is the Python tooling in this repo's `tools/`, which made the Alongside Night cover and the three *Tower Treasure* covers in `../examples/`: `tools/jabbic.py` (export, build, check, stats; it reads 0.1 to 0.6 files), `tools/ingest.py` (canon from a clean epub), `tools/records.py` (checks the record schema) and `tools/cover.py` (the readable cover). Superseded tools are in `tools/attic/`. The operational workflow, for an agent with no memory of earlier sessions, is `../process/PLAYBOOK.md`.
 
 Changes by release, newest first: `CHANGELOG.md`.
 
@@ -35,7 +35,7 @@ The workflow layer is markdown templates, with no code to port. The Python proto
 1. ingest: epub (or plain text) to canon. Canon is one file per chapter with one paragraph per line, page markers, and the epub repairs already applied: page-break joins, mended hyphen breaks, epub "headings" that are body text. The prototype repeats the paragraph-rebuild rules in every tool, and a test checks that the two copies agree. Canon does it once, so no later step sees raw extraction. Ingest is the fragile step: pagination recovery is heuristic and tuned per book. Its output is hashed and the hashes go in the .jabbic, so a change in ingest shows up as a hash mismatch, never as a different cover.
 2. fingerprint: each canon paragraph gets an ID (chapter, ordinal), a fingerprint (sha256 of a normalized form: whitespace collapsed, quotes and dashes folded, page markers dropped) and a signature of three hashed rare words for align.
 3. align: for another edition, match its canon paragraphs to the reference fingerprints: exact hash, then hashed signatures by position, then the anchors as fuzzy text above a threshold. Output is an editable map file plus a report of ambiguous, split and orphaned paragraphs (see `CHANGELOG.md`, 0.6).
-4. apply: run the .jabbic operations against canon, or against an aligned edition through the mapping. Each paragraph reference is checked against its fingerprint before any edit touches it.
+4. apply: run the .jabbic operations against canon, or against an aligned edition through the mapping. Each paragraph reference is checked against its fingerprint before any edit touches it (a compact file's range of kept paragraphs, against the hash of their fingerprints).
 5. diff: the side-by-side report, with edit IDs keyed by content as in sidediff --ids.
 6. stats: totals from the .jabbic and the review files (edits by reason, words kept and new, per chapter and per book).
 
@@ -51,6 +51,20 @@ One UTF-8 text file per book (format 0.5), readable and diffable, the format the
 - Anchors are the shortest unique 3–8 words (Q2), to keep G2 honest. `check` warns on longer ones outside `new`, `add`, `pre` and a swap's new text, which hold the cover's own text.
 
 Operations as in the prototype: cut, cut A .. B, keep-from, keep-to, swap, split, join (+), new, add, pre. The prototype's tidy rules (spacing around punctuation, ".38", apostrophe words, glue across a cut) become normative and are written out in the format spec, since they decide bytes.
+
+### The compact form (format 0.6)
+
+The full file is the record: reasons, decision IDs, and the fingerprint table align needs. It is also heavier than the cover it builds (*Alongside Night*: 419 KB against a 273 KB cover). `jabbic.py export BOOK OUT --compact` writes a build-only patch, the one to share. The default export is unchanged, byte for byte.
+
+- The header: `jabbic 0.6`, then a line `compact`, then the full file's header lines as they are (`fp`, `title`, `author`, `ref`, `ref words`, `out`).
+- No comments, no blank lines, no fingerprint table. Leading indentation is dropped.
+- A run of consecutive bare kept paragraphs is one line, `P12..P40@HASH`. Bare: a `P12@hash` line on its own, with no operation, `add` or `pre` under it and no `+` after it. Each paragraph in the run is still its own output paragraph, exactly as the separate lines were. HASH is the first 12 hex digits of sha256 over the run's per-paragraph fingerprints (12 hex each) joined by single spaces, in order. A single bare paragraph stays `P12@hash`.
+- Every other line is kept as it is: joins (`P12@.. P13@..`, `+ P14@..`), lines with operations under them, `new`, `add`, `pre`, `src`, `title`, `chapter`, `end`.
+- Build checks each range against canon before use (the per-paragraph fingerprints, hashed the same way); a mismatch is an error naming the range, `src 1 P12..P40`. It can't say which paragraph in the range changed. The output is byte for byte the full file's.
+- Version: a 0.5 reader would read `P12..P40` as a join of P12 and P40 if it parsed the line, so the version line keeps it from parsing at all. Every reader before 0.6 (`tools/jabbic.py` up to release 0.7 and each one in `tools/attic/`) checks the version line first and refuses anything else. A 0.6 file without the `compact` line is refused; a range in a 0.5 file is an unknown operation.
+- align refuses a compact file ("compact patches carry no signatures; align the full .jabbic"), and so does build through a map, which needs per-paragraph fingerprints. `stats` on a compact file reports its bytes and words and says it's compact; reasons and decisions are only in the full file.
+- Export builds the compact file it wrote and deletes it unless every chapter matches the output checksums.
+- Measured (2026-12-02; compact, its gzip -9, and the finished cover it builds): *Alongside Night* 172 KB, 68 KB, 273 KB (63%; it has 13,116 new words); the three *Tower Treasure* covers 25 KB, 12 KB, 228 KB (11%, tardy-boys), 47 KB, 20 KB, 234 KB (20%, pardy-boys) and 27 KB, 13 KB, 236 KB (12%, bardy-boys). Gzipped, the compact file is 5 to 25% of the uncompressed cover.
 
 ## Vocabulary
 

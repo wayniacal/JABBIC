@@ -87,6 +87,8 @@ def read_cover(path):
     version = text[0].split()[1] if text[0].startswith("jabbic ") else None
     if version not in jb.VERSIONS:
         sys.exit("{}: not a jabbic file of version {}".format(path, ", ".join(jb.VERSIONS)))
+    if jb.is_compact(text):
+        sys.exit(f"{path}: compact patches carry no signatures; align the full .jabbic")
     fps, sigs = {}, {}
     for line in text[text.index("fingerprints") + 1 :] if "fingerprints" in text else []:
         m = re.match(r"(\d+) P(\d+) ([0-9a-f]{12})(?: sig (\S+))?", line)

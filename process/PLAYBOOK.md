@@ -162,6 +162,7 @@ Each step gives: who does it, what it writes, the template, how you know it's do
   - The `.jabbic` header's title and author come from `BOOK/book.toml` (`title = "…"`, `author = "…"`), else the directory name.
   - First, `python3 -I ~/src/JABBIC/tools/anchors.py rewrite BOOK`. It shortens every anchor to the shortest unique 3–8 words, so the patch quotes as little of the book as possible, and it refuses any change that alters a chapter's output.
   - `python3 -I ~/src/JABBIC/tools/jabbic.py export BOOK BOOK/BOOK.jabbic`, then `python3 -I ~/src/JABBIC/tools/jabbic.py check BOOK BOOK/BOOK.jabbic` (every chapter must match its checksum), then `python3 -I ~/src/JABBIC/tools/jabbic.py stats BOOK/BOOK.jabbic`.
+  - Export both forms. The full `.jabbic` is the record: reasons, decision IDs, and the signatures align needs. The compact one is what you share: `python3 -I ~/src/JABBIC/tools/jabbic.py export BOOK BOOK/BOOK.compact.jabbic --compact`, then `check` it the same way. It builds the same bytes at 11 to 20% of the cover's size for the *Tower Treasure* covers, but align can't read it.
   - Rebuild the cover file with `cover.py`. `python3 -I ~/src/JABBIC/tools/stats.py BOOK -o process-log/stats.md` gives the project-side numbers.
 - **Step 12: The human reads it** (the human).
   - The human reads the whole cover with a reader's log (`11-reader-log.md`: chapter, a one-line reaction, a tag). Any reaction can become a CR.
@@ -246,7 +247,7 @@ Each is `python3 -I ~/src/JABBIC/tools/…`, run from the workshop directory tha
 - `tools/sidediff.py SRC chNN.md --from N[,M] --ids chNN.pdids.json`: the side-by-side review, with stable edit IDs.
 - `tools/checkquotes.py SRC FILE.md [...] [--fix] [--ref FILE ...]`: verify quotes against the source and any reference file, and check `¶N` and `p.N` cites.
 - `tools/compile_low.py BOOK > BOOK/03-low-level.md`: compile the reading notes.
-- `tools/jabbic.py export|build|check|stats …`: the `.jabbic` file (format 0.5; reads 0.1–0.4 too). `build … --map MAP.txt --source OTHER_CANON` builds against another edition, listing what it can't apply in `REJECTS.txt`. `stats` reports the share of the book the file quotes. Superseded versions are in `tools/attic/`.
+- `tools/jabbic.py export|build|check|stats …`: the `.jabbic` file (format 0.5; reads 0.1–0.4 too). `export … --compact` writes the build-only patch for sharing (format 0.6: no comments, no fingerprint table, runs of kept paragraphs as `P12..P40@HASH`); align and `build --map` need the full file. `build … --map MAP.txt --source OTHER_CANON` builds against another edition, listing what it can't apply in `REJECTS.txt`. `stats` reports the share of the book the file quotes. Superseded versions are in `tools/attic/`.
 - `tools/align.py COVER.jabbic OTHER_CANON -o MAP.txt [--report] [--ask]`: map a cover onto another edition of the book. Check only what `--report` lists; `--ask` walks through it.
 - `tools/ingest.py FILE -o CANON [--heading REGEX] [--end REGEX]`: EPUB, plain text (Gutenberg included), markdown or HTML to canon. `--end '^THE END$'` stops before a Gutenberg text's back matter (a publisher's list of the series).
 - `tools/anchors.py report|rewrite BOOK [--chapter NN] [--dry-run]`: shorten every quoted anchor to the shortest unique 3–8 words, verified byte for byte.

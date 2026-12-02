@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Prototype .jabbic exporter and builder (file format 0.5, JABBIC release 0.6;
-spec: spec/DESIGN.md). Older versions of this tool are in tools/attic/; this one
-builds 0.1 to 0.5 files.
+"""Prototype .jabbic exporter and builder (file format 0.5 and its compact form 0.6,
+JABBIC release 0.8; spec: spec/DESIGN.md). Older versions of this tool are in
+tools/attic/; this one builds 0.1 to 0.6 files.
 
   python3 -I tools/jabbic.py export BOOKDIR OUT.jabbic   # bundle 10-draft/chNN.edits
+        [--compact]                          # build-only patch, format 0.6 (below)
   python3 -I tools/jabbic.py build  BOOKDIR IN.jabbic OUTDIR  # verify + rebuild chapters
         [--source CANON_DIR]                 # another copy of the canon
                                              # (default BOOKDIR/work/source)
@@ -56,6 +57,17 @@ the other edition's paragraph the map names. Fingerprints are checked only on
 An operation whose anchor isn't found once, or whose paragraph is unmapped,
 is skipped and listed in OUTDIR/REJECTS.txt, like patch's .rej. Build refuses
 a map with lines still marked "?" unless given --accept-proposals.
+
+The compact form (0.6) is the full file with the header's first line "jabbic 0.6"
+and a second line "compact", no comments, no blank lines, no fingerprint table,
+and each run of consecutive bare kept paragraphs (P12@.. P13@.. on lines of
+their own, nothing under them, no "+") as one line, each still its own output
+paragraph:
+
+  P12..P40@<first 12 hex of sha256 of the run's fingerprints joined by spaces>
+
+It builds the same bytes. It carries no signatures and no per-paragraph
+fingerprints, so align and build --map refuse it: use the full file.
 """
 
 import glob
@@ -76,7 +88,8 @@ spec.loader.exec_module(ae)
 
 FOLD = str.maketrans({"\u2018": "'", "\u2019": "'", "“": '"', "”": '"', "—": "-", "\u2013": "-"})
 TAGS = {"SPEC", "CUT", "FIX", "SEAM", "EPUB", "STYLE"}
-VERSIONS = ("0.1", "0.2", "0.3", "0.4", "0.5")
+VERSIONS = ("0.1", "0.2", "0.3", "0.4", "0.5", "0.6")  # 0.6: compact only
+RANGE = re.compile(r"P(\d+)\.\.P(\d+)@([0-9a-f]{12})")
 MAX_ANCHOR = 8  # words; DESIGN.md Q2
 
 
@@ -91,6 +104,47 @@ FP = "sha256-nfc-fold-12"
 def fp(text):
     norm = re.sub(r"\s+", " ", unicodedata.normalize("NFC", text).translate(FOLD)).strip()
     return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:12]
+
+
+def runhash(fps):
+    return hashlib.sha256(" ".join(fps).encode("ascii")).hexdigest()[:12]
+
+
+def is_compact(text):
+    return text[:1] == ["jabbic 0.6"]
+
+
+def compact(lines):
+    """A full export's lines -> the compact form's (format 0.6)."""
+    k = next(i for i, s in enumerate(lines) if s.startswith("chapter "))
+    body = []
+    for raw in lines[k:]:
+        if raw == "fingerprints":
+            break
+        s = ae.strip_comment(raw.strip())
+        if s:
+            body.append(s)
+
+    def bare(i):
+        m = re.fullmatch(r"P(\d+)@([0-9a-f]{12})", body[i])
+        nxt = body[i + 1].split()[0] if i + 1 < len(body) else ""
+        return m if m and nxt not in (*ae.EDITS, "add", "pre", "+") else None
+
+    out, i = ["jabbic 0.6", "compact", *lines[1:k]], 0
+    while i < len(body):
+        m, j = bare(i), i + 1
+        if m:
+            hs = [m.group(2)]
+            while j < len(body) and (n := bare(j)) and int(n.group(1)) == int(m.group(1)) + len(hs):
+                hs.append(n.group(2))
+                j += 1
+        if j - i > 1:
+            a = int(m.group(1))
+            out.append(f"P{a:d}..P{a + len(hs) - 1:d}@{runhash(hs)}")
+        else:
+            out.append(body[i])
+        i = j
+    return out
 
 
 def src_path(book, n):
@@ -148,7 +202,7 @@ def tag_comment(line):
     return line
 
 
-def export(book, out):
+def export(book, out, small=False):
     paras_cache, used = {}, {}
     meta = {}
     if os.path.exists(os.path.join(book, "book.toml")):  # title and author, else the directory name
@@ -217,8 +271,24 @@ def export(book, out):
         outs = ["out {} {}".format(c, sha(os.path.join(d, f"ch{c}.md"))) for c in chs]
     k = max(i for i, s in enumerate(lines) if s.startswith("ref ")) + 1
     lines[k:k] = outs
+    if small:
+        lines = compact(lines)
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+    if small:  # the compact file must rebuild what the full one did
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                _, wrong, _ = build(book, out, d, quiet=True)
+            except SystemExit:
+                os.remove(out)
+                raise
+        if wrong:
+            os.remove(out)
+            sys.exit(
+                "compact export differs from the full one in chapters {}; not written".format(
+                    ", ".join(wrong)
+                )
+            )
     return len(used)
 
 
@@ -261,6 +331,14 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
     method = next((s.split()[1] for s in text if s.startswith("fp ")), None)
     if version != "0.1" and method != FP:
         sys.exit(f"unknown fingerprint method {method!r} (this tool knows {FP})")
+    small = version == "0.6"
+    if small and text[1:2] != ["compact"]:
+        sys.exit('a jabbic 0.6 file is compact: its second line must be "compact"')
+    if small and mapfile:
+        sys.exit(
+            "compact patches carry no per-paragraph fingerprints; build through a map "
+            "from the full .jabbic"
+        )
     src_dir = source or os.path.join(book, "work", "source")
     outsums = dict(re.findall(r"^out (\S+) ([0-9a-f]{64})$", "\n".join(text), re.M))
     targets = None
@@ -329,6 +407,20 @@ def build(book, jab, outdir, quiet=False, source=None, mapfile=None, accept=Fals
             if targets is not None:
                 continue
             para(cur_src, 0)
+        elif small and RANGE.fullmatch(s):
+            a, b, h = RANGE.fullmatch(s).groups()
+            a, b = int(a), int(b)
+            para(cur_src, 0)
+            if not 1 <= a < b <= len(paras[cur_src]) or h != runhash(
+                [fp(para(cur_src, k)) for k in range(a, b + 1)]
+            ):
+                print(f"ERROR line {i:d}: src {cur_src:d} P{a:d}..P{b:d} fingerprint mismatch")
+                errors += 1
+                continue
+            for k in range(a, b + 1):
+                ls.append(f"P{k:d}")
+                origin.append((i, s))
+            continue
         elif re.fullmatch(r"P\d+@[0-9a-f]+", word) or word == "+":
             refs = [(int(k), h) for k, h in re.findall(r"\bP(\d+)@([0-9a-f]{12})", s)]
             if targets is None:
@@ -430,7 +522,7 @@ def stats(jab):
     text = Path(jab).read_text(encoding="utf-8").split("\n")
     by_tag, by_cr, chapters, newwords, ops = collections.Counter(), collections.Counter(), 0, 0, 0
     ranged = []  # new-text words of each range swap: its old length is in the source, not the file
-    inside = False
+    inside, small, kept = False, is_compact(text), 0
     for raw in text:
         if raw.startswith("chapter "):
             inside, chapters = True, chapters + 1
@@ -443,6 +535,11 @@ def stats(jab):
             continue
         word = body.split()[0]
         if word in ("title", "src") or re.fullmatch(r"P\d+(@[0-9a-f]+)?", word) or word == "+":
+            kept += len(re.findall(r"\bP\d+@", body))
+            continue
+        if small and RANGE.fullmatch(body):
+            a, b, _ = RANGE.fullmatch(body).groups()
+            kept += int(b) - int(a) + 1
             continue
         ops += 1
         m = re.search(r"#\s*\[([A-Z]+)((?: CR-\d+)*)\]", raw)
@@ -473,6 +570,29 @@ def stats(jab):
         for s in fps
     )
     total = next((int(s.split()[2]) for s in text if re.match(r"ref words \d+$", s)), None)
+    if small:
+        print(
+            "{}: compact (format 0.6), {:d} bytes, {:d} words; {:d} chapters, {:d} operations, "
+            "{:d} source paragraphs referenced, about {:d} new words{}".format(
+                jab,
+                os.path.getsize(jab),
+                len(Path(jab).read_text(encoding="utf-8").split()),
+                chapters,
+                ops,
+                kept,
+                newwords,
+                f" (not netted: {len(ranged):d} range swaps)" if ranged else "",
+            )
+        )
+        print(
+            "source words quoted: {:d} in {:d} anchors{}; reasons and decisions: none in a "
+            "compact file (stats on the full .jabbic)".format(
+                sum(an),
+                len(an),
+                f", {100 * sum(an) / total:.1f}% of the source's {total:d}" if total else "",
+            )
+        )
+        return
     print(
         "{}: {:d} chapters, {:d} operations, {:d} source paragraphs fingerprinted, about "
         "{:d} new words{}".format(
@@ -520,13 +640,14 @@ def main():
         return v
 
     source, mapfile = opt("--source"), opt("--map")
-    accept = "--accept-proposals" in a
-    if accept:
-        a.remove("--accept-proposals")
+    accept, small = "--accept-proposals" in a, "--compact" in a
+    a = [s for s in a if s not in ("--accept-proposals", "--compact")]
     if mapfile and not source:
         sys.exit("--map needs --source OTHER_CANON_DIR, the edition the map points into")
+    if small and a[:1] != ["export"]:
+        sys.exit("--compact is an export option")
     if len(a) == 3 and a[0] == "export":
-        n = export(a[1], a[2])
+        n = export(a[1], a[2], small)
         print(f"{a[2]}: {n:d} source paragraphs fingerprinted")
     elif len(a) == 4 and a[0] == "build":
         chs, wrong, rejects = build(a[1], a[2], a[3], source=source, mapfile=mapfile, accept=accept)
