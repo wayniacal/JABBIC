@@ -9,19 +9,24 @@ Change request (one top-level bullet, then nested fields):
   - **CR-12 · ACCEPTED** · VERB · targets
     - Change: ...                       required
     - Why / source: ...                 required (legacy "Why:", "Source:", "Decided:" accepted)
-    - You (where, date): "..."          required unless PROPOSED or OPEN: the human's words
-    - Supersedes: CR-n                  optional; CR-n must say "Superseded by: CR-12"
+    - You (where, date): "..."          required unless PROPOSED or OPEN: the human's words;
+                                        may repeat, one per place quoted
+    - Supersedes: CR-n (in part: what)  optional; CR-n must say "Superseded by: CR-12"
     - Superseded by: CR-n               optional
+    - Confirms: CR-n                    optional; a human answer that confirms a delegated CR
     - Consequences: ...                 optional (what breaks: X impacts)
     - By: LLM | human | reader          optional; default: LLM proposed, human decided
 
 Status: PROPOSED, OPEN, ACCEPTED, REJECTED, SUPERSEDED, DEPRECATED, optionally
-followed by a note in parentheses. Review item: a bullet whose bold head starts
-with an ID (FR-3, FR1a-2, PA-12, CP-A1-1, M-1, Q1, B3, 2.4, ...); a letter
-after the round number (FR1a, FR1b) keeps two readers of one round apart. A
-head written "ID · title" is always an item and needs exactly one "You:" line;
-any other bold ID counts only if it has one. IDs are unique within a section
-(Q1 may recur per chapter). Optional "Status: applied | stet | superseded | open".
+followed by a note in parentheses. A SUPERSEDED entry with no "You" line passes
+when every CR that supersedes it has one: a held (OPEN) CR the human answered.
+
+Review item: a bullet whose bold head starts with an ID (FR-3, FR1a-2, PA-12,
+CP-A1-1, M-1, Q1, B3, 2.4, ...); a letter after the round number (FR1a, FR1b)
+keeps two readers of one round apart. A head written "ID · title" is always an
+item and needs exactly one "You:" line; any other bold ID counts only if it has
+one. IDs are unique within a section (Q1 may recur per chapter). Optional
+"Status: applied | stet | superseded | open".
 
 Exit 1 on errors; warnings don't fail. --strict also lists entries with no date,
 and every legacy entry by name.
@@ -56,6 +61,11 @@ def lint_log(text, strict=False):
     errs, warns, noyou, nodate = [], [], [], []
     es = entries(text, r"^- \*\*CR-(\d+) · ([A-Z]+)([^*]*)\*\*(.*)$")
     seen = {}
+    bodies = {int(x[1].group(1)): "\n".join(x[2]) for x in es}
+
+    def has_you(b):
+        return re.search(r"^  - You\b", b, re.M)
+
     for line, m, body in es:
         n, status = int(m.group(1)), m.group(2)
         b = "\n".join(body)
@@ -69,7 +79,15 @@ def lint_log(text, strict=False):
             errs.append(f'{where}: no "Change:"')
         if not re.search(r"^  - (Why / source|Why|Source|Decided)\b[^:\n]*:", b, re.M):
             errs.append(f'{where}: no "Why / source:"')
-        if status not in ("PROPOSED", "OPEN") and not re.search(r"^  - You\b", b, re.M):
+        later = [
+            int(t)
+            for k in re.findall(r"^  - Superseded by: (.*)$", b, re.M)
+            for t in re.findall(r"CR-(\d+)", k)
+        ]
+        # a held CR the human answered: their words are in the CR that supersedes it
+        answered = status == "SUPERSEDED" and later
+        answered = answered and all(has_you(bodies.get(t, "")) for t in later)
+        if status not in ("PROPOSED", "OPEN") and not has_you(b) and not answered:
             noyou.append(n)
         if not re.search(r"\d{4}-\d{2}-\d{2}", b):
             nodate.append(n)
@@ -82,6 +100,10 @@ def lint_log(text, strict=False):
                     warns.append(
                         f'{where}: supersedes CR-{t:d}, which lacks "Superseded by: CR-{n:d}"'
                     )
+        for k in re.findall(r"^  - Confirms: (.*)$", b, re.M):
+            for t in map(int, re.findall(r"CR-(\d+)", k)):
+                if t not in bodies:
+                    errs.append(f"{where}: confirms CR-{t:d}, which does not exist")
         if status == "SUPERSEDED" and not re.search(r"^  - Superseded by: CR-\d+", b, re.M):
             errs.append(f'{where}: SUPERSEDED with no "Superseded by:"')
         if re.search(r"\b(supersed|amends)\w*\b", b, re.I) and not re.search(

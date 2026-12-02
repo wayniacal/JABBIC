@@ -159,6 +159,34 @@ with tempfile.TemporaryDirectory() as t:
         out,
     )
 
+    # records.py log: a held CR the human answered needs no "You" line; a superseded CR
+    # whose successor quotes no one still warns; Confirms: must name a CR that exists.
+    def cr(n, status, *fields):
+        return f"- **CR-{n:d} · {status}** · FIX · Ch1\n" + "".join(f"  - {f}\n" for f in fields)
+
+    base = ("Change: x", "Why / source: y, 2026-12-02")
+    log = os.path.join(t, "log.md")
+    write(
+        log,
+        cr(1, "SUPERSEDED", *base, "Superseded by: CR-2", "By: LLM (delegated)")
+        + cr(2, "ACCEPTED", *base, "Supersedes: CR-1", 'You (q.md, 2026-12-02): "(c)"')
+        + cr(3, "ACCEPTED", *base, 'You (k.md, 2026-12-01): "go"', "By: LLM (delegated)")
+        + cr(4, "ACCEPTED", *base, "Confirms: CR-3", 'You (q.md, 2026-12-02): "(a)"')
+        + cr(5, "SUPERSEDED", *base, "Superseded by: CR-6")
+        + cr(6, "ACCEPTED", *base, "Supersedes: CR-5", "By: LLM (delegated)"),
+    )
+    rc, out = run("records.py", "log", log)
+    check(
+        "records log: a held CR answered by the human passes; an unquoted chain warns",
+        rc == 0
+        and "no \"You\" line quoting the human: CR-5, CR-6\n" in out
+        and "6 records, 0 errors, 1 warnings" in out,
+        out,
+    )
+    write(log, cr(1, "ACCEPTED", *base, "Confirms: CR-9", 'You (q.md, 2026-12-02): "(a)"'))
+    rc, out = run("records.py", "log", log)
+    check("records log: Confirms a missing CR", rc == 1 and "confirms CR-9" in out, out)
+
 # agentstats.py: task labels from keywords in any book's subagent titles.
 spec = importlib.util.spec_from_file_location("agentstats", os.path.join(HERE, "agentstats.py"))
 ag = importlib.util.module_from_spec(spec)
