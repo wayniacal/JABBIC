@@ -74,7 +74,7 @@ Every round runs in one of two modes. The mode is the human's choice, made in wo
   - **The report,** `BOOK/REPORT.md`: the result, where the docs failed, tool bugs and workarounds, decisions held for the human, cost (`agentstats.py`). The three examples' reports are the model.
   - **In a parallel run** (several covers at once in one repo), never save or commit: no `just save`, jj or git. The human commits.
 - **The final pass.** A delegated cover ends with items held for the human. The pass that settles them has one shape (the three examples' `FINAL-PASS.md`, 2026-12-02):
-  1. The held items of every cover go to the human in one questions file (`examples/hardy-questions.md`): who's who, each item with its options, the lean first, and a `You:` line.
+  1. The held items of every cover go to the human in one questions file (`examples/hardy-questions.md`): who's who, then each item with its options, a marked lean and a `You:` line.
   2. A fresh session per cover, from a short kickoff that quotes the answers and names the mode. It snapshots the kickoff (`FINAL-PASS.as-read.DATE.md`) and the answered file (`NAME.with-your-answers.DATE.md`).
   3. The answers become CRs, `By: human`, superseding or confirming earlier ones (`../spec/DESIGN.md` §Records). Apply them.
   4. One cold read, two readers, the earlier rounds' prompt (IDs `FRFa`, `FRFb`), triaged into the next `reviewN.md`.
