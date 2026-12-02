@@ -1,8 +1,8 @@
 # JABBIC design
 
-Release 0.9; the `.jabbic` file format is 0.5. Its compact forms, for sharing, are 0.7 (portable: builds, and aligns to another edition) and 0.6 (build-only) (§The .jabbic file). No built byte changed.
+Release 0.10; the `.jabbic` file format is 0.5. Its compact forms, for sharing, are 0.7 (portable: builds, and aligns to another edition) and 0.6 (build-only) (§The .jabbic file). No built byte changed.
 
-JABBIC (Judge A Book By Its Cover): a deterministic engine for book covers, meaning a remix of a source text, plus the documented workflow that produces them. First drafted 2026-11-27; this is the current spec, made current on 2026-12-01. Each earlier release's spec is kept in `history/` (`DESIGN-0.1.md` to `DESIGN-0.8.md`). The prototype is the Python tooling in this repo's `tools/`, which made the Alongside Night cover and the three *Tower Treasure* covers in `../examples/`: `tools/jabbic.py` (export, build, check, stats; it reads 0.1 to 0.7 files), `tools/align.py` (another edition), `tools/ingest.py` (canon from a clean epub), `tools/records.py` (checks the record schema) and `tools/cover.py` (the readable cover). Superseded tools are in `tools/attic/`. The operational workflow, for an agent with no memory of earlier sessions, is `../process/PLAYBOOK.md`.
+JABBIC (Judge A Book By Its Cover): a deterministic engine for book covers, meaning a remix of a source text, plus the documented workflow that produces them. First drafted 2026-11-27; this is the current spec, made current on 2026-12-01. Each earlier release's spec is kept in `history/` (`DESIGN-0.1.md` to `DESIGN-0.9.md`). The prototype is the Python tooling in this repo's `tools/`, which made the Alongside Night cover and the three *Tower Treasure* covers in `../examples/`: `tools/jabbic.py` (export, build, check, stats; it reads 0.1 to 0.7 files), `tools/align.py` (another edition), `tools/ingest.py` (canon from a clean epub), `tools/records.py` (checks the record schema) and `tools/cover.py` (the readable cover). Superseded tools are in `tools/attic/`. The operational workflow, for an agent with no memory of earlier sessions, is `../process/PLAYBOOK.md`.
 
 Changes by release, newest first: `CHANGELOG.md`.
 
@@ -116,15 +116,22 @@ Records live beside the `.jabbic` (Q3), as markdown the human edits in a termina
 - **CR-12 · ACCEPTED** · VERB · targets
   - Change: what the cover does differently                      required
   - Why / source: the file and section, snapshotted, with date    required
-  - You (where, date): "the human's words, verbatim"             required once decided
+  - You (where, date): "the human's words, verbatim"             required once decided; may repeat
   - Supersedes: CR-n (in part: what)                             optional
-  - Superseded by: CR-n                                          optional; reciprocal
+  - Superseded by: CR-n (in part: what)                          optional; reciprocal
+  - Confirms: CR-n                                               optional; a human CR only
   - Consequences: what breaks or must follow (X impacts)         optional
   - By: LLM | human | reader                                     optional; default: LLM proposed, human decided
 ```
 
 - **Status lifecycle** (from ADRs): PROPOSED or OPEN, then ACCEPTED or REJECTED. A decided record is never edited to change its meaning. A later CR supersedes it, and both records say so: CR-149 "Supersedes: CR-110 (in part)", and CR-110 "Superseded by: CR-149 (in part)".
-- **Verbs:** KEEP, CUT, REWORK, ADD, MOVE, MERGE, RESTORE, STYLE, FIX, REWORD, REPLACE, PROTECT.
+  - **Superseded in part:** the old CR stays ACCEPTED and gains "Superseded by: CR-n (in part: what)".
+  - **Superseded whole:** the old CR becomes SUPERSEDED, and the new CR restates whatever of the old one still holds (pardy-boys CR-47 restates CR-6's length, chapters and tense).
+  - **A held CR the human answers:** OPEN, then SUPERSEDED by the CR that records the answer. It needs no `You` line of its own; the answer's CR quotes the human (pardy-boys CR-46 and CR-50). `records.py` doesn't warn on it.
+  - **A human answer that confirms a delegated CR:** the new CR is `By: human` and says "Confirms: CR-n"; the old CR stays ACCEPTED, with no `Superseded by`. If the answer changes part of it, that part is superseded as above.
+- **`You` fields:** one per place the human is quoted; a CR may carry several (tardy-boys CR-42 quotes three). When the human answers by picking an option ("(a)"), the `You` field quotes the answer as written, and `Why / source` quotes the words of the option it picks.
+- **`By`:** one log may mix rounds: the human's answers (`By: human`) and the CRs the LLM decides under a delegation (`By: LLM (delegated)`), even within one pass.
+- **Verbs:** KEEP, CUT, REWORK, ADD, MOVE, MERGE, RESTORE, STYLE, FIX, REWORD, REPLACE, PROTECT, and PROCESS for a decision about the process itself (what a pass does, who runs it, which readers), which changes no text.
 - **Legacy forms are accepted:** "Why:", "Source:" and "Decided:" for the source line. Alongside Night's first 29 CRs predate the schema and quote the human inside their source lines.
 
 **Review item** (a file the human answers inline):
