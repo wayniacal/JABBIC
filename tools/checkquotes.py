@@ -1,10 +1,12 @@
 """Verify every quotation in markdown notes against the source, and fix page or paragraph cites.
 
 Usage: python3 -I checkquotes.py SOURCE_DIR NOTES_OR_DOC.md [...] [--fix] [--ref FILE ...]
+                                  [--ref-dir DIR ...]
 
 For each line holding a "double-quoted" string of 3+ words:
   - looks for it in the source (the chapter named by the file/line first, then all),
-    then in each --ref file (a kickoff, a built draft, a reader's notes);
+    then in each --ref file (a kickoff, a built draft, a reader's notes) and in
+    every .md file directly inside each --ref-dir (work/history/, say);
   - reports MISSING if it is in none of them (whitespace-normalised);
   - if the line cites exactly one place and the quote sits elsewhere, reports MOVED
     (close by, same chapter) or CHECK, and with --fix rewrites a MOVED cite.
@@ -25,17 +27,26 @@ import sys
 from pathlib import Path
 
 argv, refs = sys.argv[1:], []
-while "--ref" in argv:
-    i = argv.index("--ref")
-    if i + 1 >= len(argv):
-        sys.exit(__doc__)
-    refs.append(argv[i + 1])
-    del argv[i : i + 2]
+for flag in ("--ref", "--ref-dir"):
+    while flag in argv:
+        i = argv.index(flag)
+        if i + 1 >= len(argv):
+            sys.exit(__doc__)
+        if flag == "--ref":
+            refs.append(argv[i + 1])
+        else:
+            found = sorted(glob.glob(os.path.join(glob.escape(argv[i + 1]), "*.md")))
+            if not found:
+                sys.exit(f"--ref-dir {argv[i + 1]}: no .md files there")
+            refs += found
+        del argv[i : i + 2]
 args = [a for a in argv if not a.startswith("--")]
 fix = "--fix" in argv
 if len(args) < 2:
     sys.exit(__doc__)
 srcdir, docs = args[0], args[1:]
+# a file never vouches for its own quotes, though --ref-dir may hold it
+refs = [r for r in refs if os.path.realpath(r) not in {os.path.realpath(d) for d in docs}]
 
 
 def norm(s):

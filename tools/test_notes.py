@@ -82,6 +82,19 @@ with tempfile.TemporaryDirectory() as t:
         rc == 0 and "0 missing" in out and "1 found only in --ref files" in out,
         out,
     )
+    hist = os.path.join(t, "history")
+    write(os.path.join(hist, "KICKOFF.as-read.2026-12-02.md"), Path(kick).read_text())
+    write(os.path.join(hist, "log.md"), '- "make it about lateness, and keep it long"\n')
+    rc, out = run("checkquotes.py", src, notes, "--ref-dir", hist)
+    check(
+        "checkquotes --ref-dir: every .md in the directory is a reference",
+        rc == 0 and "1 found only in --ref files" in out,
+        out,
+    )
+    rc, out = run("checkquotes.py", src, os.path.join(hist, "log.md"), "--ref-dir", hist)
+    check("checkquotes --ref-dir: a file is no reference for itself", rc == 1, out)
+    rc, out = run("checkquotes.py", src, notes, "--ref-dir", os.path.join(t, "nowhere"))
+    check("checkquotes --ref-dir: an empty directory is an error", "no .md files" in out, out)
     rc, out = run("checkquotes.py", src, notes, "--fix", "--ref", kick)
     check(
         "checkquotes --fix: a near ¶ cite is rewritten",
