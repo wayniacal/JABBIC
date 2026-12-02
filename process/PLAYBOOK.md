@@ -14,14 +14,19 @@ These came from mistakes. `lessons.md`, next to this file, has the stories.
 
 - **Only the human decides** (human mode, the default; see §Two modes for delegate mode). The LLM proposes, with a lean, and the human answers on `You:` lines. The LLM transcribes each answer into a CR in `08-decision-log.md`, quoting the human verbatim. Never tidy their words.
 - **Answer questions as questions.** Before calling a round closed, scan every `You:` line for "?", "if" and "unless". A question gets an answer, not a decision. A condition ("(a) unless glaring") becomes part of the CR.
-- **Snapshot before acting.** When the human hands back an answered file, copy it read-only into `BOOK/work/history/NAME.with-your-answers.DATE.md` (`chmod a-w`) before reading it closely or changing anything.
+  - An answer whose words read two ways: if the option's own words or example settle it, take that reading and say so in the CR (pardy-boys CR-47: "as Tardy and Bardy do" settled which titles keep the parody name). If the readings build different text, ask (tardy-boys T-1).
+- **Snapshot before acting.** When the human hands back an answered file, copy it read-only into `BOOK/work/history/NAME.with-your-answers.DATE.md` (`chmod a-w`) before reading it closely or changing anything. A file of instructions is snapshotted as read: `KICKOFF.as-read.DATE.md`, `FINAL-PASS.as-read.DATE.md`.
+  - **An answer given in chat** (a question tool, a message) is transcribed verbatim into a file before it's quoted: the question as asked, the options, and the answer, in `BOOK/work/history/NAME.with-your-answer.DATE.md`, read-only. A CR quotes that file, and `checkquotes.py --ref` can check it (tardy-boys `work/history/T-1-question.with-your-answer.2026-12-02.md`).
 - **Don't write to a file that's waiting on the human.** Once it's handed over, changes wait until it comes back and is snapshotted.
 - **Format for a terminal editor.** Files the human edits use nested bullets, not tables. Every item that names a character says who they are, because the human hasn't read the book.
 - **Never hand-edit a built chapter** (`10-draft/chNN.md`). Edit `chNN.edits` and rebuild.
 - **Verify every quote** with `checkquotes.py`. LLMs quote loosely, about 2% of the time even when told not to.
   - Quotes of the book: `checkquotes.py BOOK/work/source FILE.md`, which also checks `¶N` and `p.N` cites.
   - Quotes of anything else: add `--ref FILE` for each other source. The human's words: `--ref KICKOFF.md` or the answered file's snapshot. The cover (review files, reader notes, applied reports): `--ref` the built cover.
+  - A decision log quotes many sources across rounds: the kickoffs, every answered file, the readers' notes. `--ref-dir BOOK/work/history` reads every snapshot there at once; add `--ref` for the built cover and any live file.
 - **After a decision, grep for the object** (".38", "Monday"), not for the sentences you expect to change.
+- **Before restoring the source's text, find every CR that touched the passage.** One paragraph can carry a chain: tardy-boys CR-33 moved the Ch15 hoax, but CR-17 had already cut its accents, so undoing CR-33 alone would not have restored the source. List the CRs named on the paragraph's operations and comments (`grep -n -A8 '\bP30\b' 10-draft/ch15.edits | grep -o 'CR-[0-9]*' | sort -u` gives CR-17 and CR-33 on tardy-boys' first-run script; a cut range is named only by its ends, `# P26–P29 cut`, so check those too), read each in the log, and name them all in the restore's CR, saying which of their edits go.
+- **Stale side files and specs.** When a later CR reverses a chapter's edits, add a dated note at the top of `chNN.side.md` and `09-spec/chNN.md` (what no longer holds, and which CR says so), and leave the rest as written: it records what was decided at the time.
 - **Give subagents the project's context.** That means:
   - personal use only, with the rights holders to be asked before anything is shared;
   - the brief, and the rules above;
@@ -68,6 +73,14 @@ Every round runs in one of two modes. The mode is the human's choice, made in wo
   - **Hold for the human** what delegate mode holds (above), and list it in the report.
   - **The report,** `BOOK/REPORT.md`: the result, where the docs failed, tool bugs and workarounds, decisions held for the human, cost (`agentstats.py`). The three examples' reports are the model.
   - **In a parallel run** (several covers at once in one repo), never save or commit: no `just save`, jj or git. The human commits.
+- **The final pass.** A delegated cover ends with items held for the human. The pass that settles them has one shape (the three examples' `FINAL-PASS.md`, 2026-12-02):
+  1. The held items of every cover go to the human in one questions file (`examples/hardy-questions.md`): who's who, each item with its options, the lean first, and a `You:` line.
+  2. A fresh session per cover, from a short kickoff that quotes the answers and names the mode. It snapshots the kickoff (`FINAL-PASS.as-read.DATE.md`) and the answered file (`NAME.with-your-answers.DATE.md`).
+  3. The answers become CRs, `By: human`, superseding or confirming earlier ones (`../spec/DESIGN.md` §Records). Apply them.
+  4. One cold read, two readers, the earlier rounds' prompt (IDs `FRFa`, `FRFb`), triaged into the next `reviewN.md`.
+  5. Fix only clear errors: continuity slips, broken setups, typos, contradictions. No new ideas, no restructuring. Each fix is a CR, `By: LLM (delegated)`, quoting the answer that delegated it.
+  6. Export both forms, and write `REPORT-final.md`. This read's grades are the published ones. Fixes made after it are text no reader saw; the report says so.
+  - **The mode:** human mode for the human's answers, delegated for "clear errors only", unless the human says otherwise. A final pass doesn't start at step 0, so the kickoff names the mode in words, and the log quotes them. If it doesn't, the session asks the human before applying anything. Anything beyond a clear error is held, as in delegate mode.
 
 ## Setup (about 10 minutes)
 
@@ -128,6 +141,12 @@ Each step gives: who does it, what it writes, the template, how you know it's do
     - **add one edit:** `python3 -I ~/src/JABBIC/tools/addedit.py BOOK/work/source BOOK/10-draft/chNN.edits 'swap "old" => "new"   # FIX: why (CR-n)'`;
     - **side-by-side report:** `python3 -I ~/src/JABBIC/tools/sidediff.py BOOK/work/source BOOK/10-draft/chNN.md --from N --ids BOOK/10-draft/chNN.pdids.json`, then write `chNN.side.md` from `templates/side-file.md`: the borderline lines and questions for the human. A bold `ID ·` head is a review item and needs exactly one `You:` line.
   - **Chapter headings.** Leave the canon's own heading paragraph (P1, "I: The Speed Demon") out of every script, and put the chapter title on the script's `title` line (`title Ch 01 · The Speed Demon`). `cover.py --titles` then prints "## Chapter 1: The Speed Demon" once. Kept as a paragraph, P1 doubles the heading, and a cold reader flagged it (tardy-boys CR-38).
+    - **Covers scripted before release 0.7** (the three examples' first runs) keep P1 in every script, so `--titles` prints each heading twice. To tell: `grep -l '^P1\b' BOOK/10-draft/ch*.edits` lists the scripts that keep it, or a built chapter's first paragraph is the canon heading ("II: The Stolen Roadster"). To fix: replace each `P1` line, and any operation under it, with a comment (`# P1 (the source's chapter heading) left out: the title line carries it (CR-n)`), rebuild, and check by diff that each chapter lost only that paragraph (bardy-boys CR-44).
+  - **Reversing a global swap** (a rename made in every chapter, undone by pardy-boys CR-47):
+    - snapshot the scripts and built chapters first (`work/history/edits-before-NAME.DATE/`);
+    - change the word in the operations' text (anchors and new text), never in comments, which record what was done and why; match the no-break space too (CLAUDE.md Gotchas);
+    - drop every swap that becomes an identity (`swap "Hardy" => "Hardy"`);
+    - rebuild, and prove each chapter equals its old build with only that word changed, before any new use of the word goes in: `for f in 10-draft/ch*.md; do sed 's/Pardy/Hardy/g' work/history/edits-before-NAME.DATE/${f##*/} | cmp - $f; done` prints nothing.
   - **Verse in built output:** one italic paragraph per stanza, its lines joined by " / " (bardy-boys CR-38). One italic paragraph per line trips rumdl's MD036 when a line ends without punctuation, and `habits.py` reads an italic paragraph as verse, not narration.
   - **Reason tags on every edit:** SPEC, CUT, FIX, SEAM, EPUB or STYLE, plus the CR ID.
   - **Drafter's brief:** `templates/drafter-first.md`. Example: `examples/pardy-boys/10-draft/_drafter-brief.md`.
@@ -136,11 +155,11 @@ Each step gives: who does it, what it writes, the template, how you know it's do
   - **Cost:** 23 subagents, about $51, the biggest step.
 - **Step 8: Compile pass** (LLM subagents: one reader per act, plus one for continuity).
   - Reads the whole draft for seams between old and new text, setups cut in one chapter but used in another, and dates across chapters.
-  - Writes `11-pass/actN.md` and `continuity.md`. The LLM gathers them into `11-pass/review0.md` for the human, then applies the answers. (The three examples call this file `review.md`.) Revision rounds write `reviewN.md`, N from 1.
+  - Writes `11-pass/actN.md` and `continuity.md`. The LLM gathers them into `11-pass/review0.md` for the human, then applies the answers. (The three examples call this file `review.md`.) Revision rounds write `review1.md`, `review2.md` and on; a final pass's round takes the next number (tardy-boys `review3.md` after two rounds).
   - Run it twice: the second time after the first pass's fixes are applied, and before the first cold read. On *Alongside Night* the second pass found less; the three examples ran it once.
   - **Cost:** 8 subagents, about $16.
 - **Step 9: Cold reads** (subagents with nothing else in context, or new sessions; each in an isolated directory). This is the first read of §The revision loop, and it follows that section; what follows here is only what the first read adds.
-  - **Build the manuscript first.** The `.jabbic` is step 11's output, so run those steps now on the draft: write `BOOK/vocab.toml` (step 10), then `anchors.py rewrite`, export, check (step 11). Then `cover.py BOOK BOOK/BOOK.jabbic DIR/manuscript.md --title "TITLE"`, with the bare title: `book.toml`'s says "(a cover of …)" and tells a cold reader it's a remix. Add `--titles` when the cover keeps the source's chapter titles.
+  - **Build the manuscript first.** The `.jabbic` is step 11's output, so run those steps now on the draft: write `BOOK/vocab.toml` (step 10), then `anchors.py rewrite`, export, check (step 11). Then `cover.py BOOK BOOK/BOOK.jabbic DIR/manuscript.md --title "TITLE"`, with the bare title: `book.toml`'s says "(a cover of …)" and tells a cold reader it's a remix. Add `--titles` when the cover keeps the source's chapter titles; the scripts must then leave P1 out (step 7, and its note on covers scripted before 0.7).
   - **Run the seam detector on that file** (step 10, `habits.py --cover`) and fix what it finds before the read.
   - **Read it cold, with at least two readers:** `templates/cold-read-prompt.md`, finding IDs `FR<round><letter>` (FR1a-1, FR1b-1).
   - **Read the original beside the first cold read** (the baseline): `cover.py --source BOOK DIR/manuscript.md --title "SOURCE TITLE"` builds the source from canon, every chapter under its own heading, with no `.jabbic`. The same prompt, with only the path, title, length and IDs changed (FR0a, FR0b). Run in round 1, it costs nothing extra and makes the first grades comparable at once.
@@ -175,19 +194,21 @@ After step 9, the book improves in rounds: read, triage, decide, apply, check, r
    - Run the seam detector first (step 10). It needs `BOOK/vocab.toml` and a cover built from a draft export (step 9).
    - Then, for each reader, make a fresh directory holding exactly two files:
      - `manuscript.md`, from `cover.py … --title "TITLE"` (the bare title). Check it for project markers (`grep -E 'CR-[0-9]|SPEC:|FIX:'`), and `chmod a-w` it.
-     - `prompt.md`, from `templates/cold-read-prompt.md`, with only the path, title, length and finding-ID prefix filled in. The prefix is `FR`, the round and the reader's letter: FR2a, FR2b.
+     - `prompt.md`, from `templates/cold-read-prompt.md`, with only the path, title, length and finding-ID prefix filled in. The prefix is `FR`, the round and the reader's letter: FR2a, FR2b. A book whose earlier rounds used another form (FR3 for both readers) keeps it.
    - **Use at least two readers on the same text,** in separate new sessions or subagents; one may be a different model. A single reader's grade moves by a point on identical text (*Alongside Night*: 7 and 6, cold reads 5 and 5b).
-   - **Keep the prompt identical between rounds,** or the grades stop being comparable.
+   - **Keep the prompt identical between rounds,** apart from the path, title, length and ID prefix, or the grades stop being comparable. Diff it against the last round's.
    - **Never name a defect class you're testing for.** If you want to measure one, write down before the read what will count as the reader raising it (the voice test, CR-181).
-2. **Snapshot** each reader's notes read-only into `BOOK/work/history/cold-read-N<letter>-notes.DATE.md` before reading them closely. Lint them with `python3 -I ~/src/JABBIC/tools/records.py review`.
+2. **Snapshot** each reader's notes read-only into `BOOK/work/history/cold-read-N<letter>-notes.DATE.md` before reading them closely. Lint them with `python3 -I ~/src/JABBIC/tools/records.py review`. Quote grades and verdicts from the snapshotted notes, never from a subagent's reply to you: its summary words aren't in the notes (bardy-boys `review3.md`, caught by `checkquotes.py`).
 3. **Compare the readers:**
    - the grades;
    - which findings two readers share (robust) and which only one has (taste);
    - the overlap of the two top-ten lists;
    - any criterion written before the read.
 
+   Two findings overlap when they name the same problem, whatever fix each suggests and wherever each places it: bardy-boys FRFa-8 (Ch12, a BORED chapter without the boys), FRFa-10 and FRFb-7 (Ch14) are one topic, the father's offstage chase. Count topics, not IDs.
+
    Fix the robust findings first. *Alongside Night*'s two read-5 readers shared 7 of 17 findings and two of ten top items.
-4. **Triage into `11-pass/reviewN.md`,** N from 1 (`templates/review.md`):
+4. **Triage into `11-pass/reviewN.md`,** N from 1, or the next free number (`templates/review.md`):
    - a letter: the grades, and each reader's stated path to the next point;
    - for each finding, one of: fix as suggested, fix differently, keep against the reader, or hold for the human. Say why;
    - **check every finding against the decision log and the last round.** Readers often flag what the last round already fixed, or what the human chose;
@@ -227,7 +248,7 @@ After step 9, the book improves in rounds: read, triage, decide, apply, check, r
 
 - **Judge a round by two or more readers, never by one grade.**
 - **Stop when the readers' robust findings are fixed or held,** and what's left is one reader's taste, the source's own shape, or the human's keeps. Also stop when two-reader grades don't rise across two rounds.
-- **The baseline:** if it didn't run in round 1 (step 9), read the original now, with the same prompt and two readers. Then step 12.
+- **The baseline:** if it didn't run in round 1 (step 9), read the original now, with the same prompt and two readers. Then step 12, or for a delegated cover, the final pass (§Two modes).
 - **Say what wasn't read.** A small last round applied after the last cold read leaves text no reader saw; the report says so (all three examples did this).
 
 ## Review files, in practice
@@ -257,17 +278,17 @@ Each is `python3 -I ~/src/JABBIC/tools/…`, run from the workshop directory tha
 - `tools/habits.py BOOK [--cover FILE] [--top N]`: the habit ledger and seam detector.
 - `tools/wordlist.py BOOK [--cover FILE]`: the copyeditor's word list.
 - `tools/stats.py BOOK [-o FILE]` and `tools/metrics.py BOOK [--cover FILE] [--first PHRASE]`: the numbers.
-- `tools/agentstats.py ROOT_SESSION_PREFIX`: agent usage and API-price estimate, read from OpenCode's session database, with subagents grouped by keywords in their titles.
+- `tools/agentstats.py ROOT_SESSION_PREFIX`: agent usage and API-price estimate, read from OpenCode's session database, with subagents grouped by keywords in their titles. A session's own root ID is the `parent_id` of any subagent it launched; the last five, with their titles: `sqlite3 -readonly ~/.local/share/opencode/opencode.db "select parent_id, title from session_v2 where parent_id is not null order by time_created desc limit 5"`. A subagent's own root is its parent's root.
 - **Tests:** `just test` in `~/src/JABBIC` runs the seven `tools/test_*.py` suites (applyedits, ingest, jabbic and cover, vocab and habits and the numbers, anchors, align, notes and records); each must print ALL PASS. They need nothing outside the repo: the goldens are the Carol fixture. *Alongside Night*'s 24 goldens run from `~/src/lit-remix`.
 
 ## Examples
 
 Public domain, in the repo's `examples/`.
 
-- *The Tower Treasure* (`examples/the-tower-treasure/`), the shared source: the Standard Ebooks epub (the 1927 first-edition text), 24 chapters, in `work/source/`; Project Gutenberg #70083, the second edition, in `editions/gutenberg/`. Three covers of it, each made 2026-12-01 by a fresh agent in one delegated session, steps 0 to 11, from this repo's docs and a kickoff file. Each directory holds every artifact the steps name, the log in `process-log/`, and `REPORT.md` (the result, where the docs failed, tool bugs, held decisions, cost). Step 12, the human's read, is open for all three.
-  - `examples/tardy-boys/`: the Tardy Boys, always late. 96% of the cover is the source's words in order; two cold readers per round graded it 6 and 5, then 6 and 6, against 5 and 5 for the original under the same prompt.
-  - `examples/pardy-boys/`: the Pardy Boys, party animals. 91% verbatim; grades 6 and 6, 6 and 6, then 7 and 7, against 5 and 5.
-  - `examples/bardy-boys/`: the Bardy Boys, balladeers. 94% verbatim; grades 6 and 6 twice, against 6 and 5.
+- *The Tower Treasure* (`examples/the-tower-treasure/`), the shared source: the Standard Ebooks epub (the 1927 first-edition text), 24 chapters, in `work/source/`; Project Gutenberg #70083, the second edition, in `editions/gutenberg/`. Three covers of it, each made 2026-12-01 by a fresh agent in one delegated session, steps 0 to 11, from this repo's docs and a kickoff file. Each directory holds every artifact the steps name, the log in `process-log/`, and `REPORT.md` (the result, where the docs failed, tool bugs, held decisions, cost). On 2026-12-02 each had a final pass (§Two modes) from its `FINAL-PASS.md`, after the human answered `examples/hardy-questions.md`; `REPORT-final.md` reports it, and its grades are the published ones. Step 12, the human's read, is open for all three.
+  - `examples/tardy-boys/`: the Tardy Boys, always late. 96% of the cover is the source's words in order; two cold readers per round graded it 6 and 5, then 6 and 6, and 6 and 6 in the final pass, against 5 and 5 for the original under the same prompt.
+  - `examples/pardy-boys/`: the Pardy Boys, party animals. 91% verbatim; grades 6 and 6, 6 and 6, 7 and 7, and 7 and 7 in the final pass, against 5 and 5.
+  - `examples/bardy-boys/`: the Bardy Boys, balladeers. 94% verbatim; grades 6 and 6 twice, and 6 and 6 in the final pass, against 6 and 5.
   - Before anything is published, read `examples/the-tower-treasure/README.md`: the text is public domain in the US only, and "Hardy Boys" is a live trademark.
 - *A Christmas Carol* (`examples/a-christmas-carol/`), the align fixture.
   - Done: ingest. `work/source/` holds five staves, 28,475 words, from the Standard Ebooks epub in `epub/`. The 2-paragraph preface was skipped.

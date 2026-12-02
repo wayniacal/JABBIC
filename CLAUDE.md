@@ -29,7 +29,7 @@
 
 ## Making a cover
 
-A fresh agent asked to make a cover starts at `process/PLAYBOOK.md`. Before step 0 it asks the human which mode the round runs in, human or delegate (PLAYBOOK §Two modes), unless the human has already said. Delegation covers the scope the human names (one round, or a whole cover in a kickoff file) and never carries over. The worked examples are the three covers in `examples/tardy-boys/`, `pardy-boys/` and `bardy-boys/`; each ends with a `REPORT.md`.
+A fresh agent asked to make a cover starts at `process/PLAYBOOK.md`. Before step 0, and before the first step of any later kickoff (a final pass, a revision round), it asks the human which mode the round runs in, human or delegate (PLAYBOOK §Two modes), unless the human or the kickoff has already said so in words. Delegation covers the scope the human names (one round, or a whole cover in a kickoff file) and never carries over. The worked examples are the three covers in `examples/tardy-boys/`, `pardy-boys/` and `bardy-boys/`; each ends with a `REPORT.md`, and `REPORT-final.md` for its final pass.
 
 ## Commands
 
